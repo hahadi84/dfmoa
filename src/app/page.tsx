@@ -158,6 +158,11 @@ export default function Home() {
                       {item.priceLabel}
                     </p>
                     <p className="today-lowest-time">{item.storeName} · {item.timestamp || latestSnapshotLabel} 기준</p>
+                    <span className="recent-price-action">
+                      {item.product.slug === "bleu-de-chanel-edp-100ml" ? "롯데·신라 할인 조건 비교" :
+                        item.product.slug === "royal-salute-21-700ml" ? "기내면세 가격 비교" : "판매처·가격 확인"}
+                      <span aria-hidden="true"> →</span>
+                    </span>
                   </div>
                 </Link>
               ))}

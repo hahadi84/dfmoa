@@ -12,7 +12,7 @@ export function PriceCompareProductLinks({ children, homePlacement, className }:
     if (!(event.target instanceof Element)) return;
     const href = event.target.closest("a")?.getAttribute("href");
     const match = href?.match(/^\/product\/([a-z0-9-]+)\/?$/);
-    if (!match || (homePlacement && match[1] !== "royal-salute-21-700ml")) return;
+    if (!match || (homePlacement && homePlacement !== "recent_prices" && match[1] !== "royal-salute-21-700ml")) return;
     trackEvent("shopping_product_open", {
       language: "ko", source_page: homePlacement ? "home" : "price_compare",
       ...(homePlacement && { placement: homePlacement }),
