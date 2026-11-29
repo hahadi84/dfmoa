@@ -3,33 +3,64 @@
   "productSlug": "stscott-olivier-st8005-ssb",
   "categorySlug": "watch",
   "query": "ST8005-SSB",
-  "fetchedAt": "2026-11-29T23:44:35+09:00",
-  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84",
-      "fetchedAt": "2026-11-29T23:44:35+09:00",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST8005-SSB",
+      "fetchedAt": "2026-11-30T00:45:17+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "손목시계"
+        "ST8005-SSB",
+        "Olivier Watch Silver",
+        "st8005ssb",
+        "olivierwatchsilver"
       ],
-      "items": [
-        {
-          "id": "shilla-930722000011",
-          "title": "Olivier Watch Silver",
-          "brand": "세인트스코트",
-          "priceUsd": 20.3,
-          "priceKrw": 27257,
-          "regularUsdPrice": 29,
-          "discountRate": 30,
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Olivier%20Watch%20Silver",
-          "imageUrl": null,
-          "fetchedAt": "2026-11-29T23:44:35+09:00"
-        }
+      "items": [],
+      "error": "HTTP 403"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST8005-SSB",
+      "fetchedAt": "2026-11-29T15:45:17.877Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST8005-SSB",
+      "fetchedAt": "2026-11-29T15:45:17.877Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "ST8005-SSB"
       ],
-      "error": null
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST8005-SSB",
+      "fetchedAt": "2026-11-29T15:45:17.877Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

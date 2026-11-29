@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%83%9D%EB%A1%9C%EB%9E%91%20SL%20276%20Mica%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T12:02:09+09:00",
+      "fetchedAt": "2026-11-30T00:44:21+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "생로랑 SL 276 Mica 선글라스",
@@ -26,39 +27,44 @@
       "items": [],
       "error": "product_match_failed"
     },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%83%9D%EB%A1%9C%EB%9E%91%20SL%20276%20Mica%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T03:02:10.715Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "생로랑 SL 276 Mica 선글라스",
-        "Saint Laurent SL 276 Mica",
-        "Saint Laurent SL276",
-        "생로랑 SL276 Mica",
-        "Saint Laurent SL 276 Mica SL 276"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
-    },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%83%9D%EB%A1%9C%EB%9E%91%20SL%20276%20Mica%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T03:02:10.715Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:44:23.726Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%83%9D%EB%A1%9C%EB%9E%91%20SL%20276%20Mica%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+      "fetchedAt": "2026-11-29T15:44:23.726Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "생로랑 SL 276 Mica 선글라스",
-        "Saint Laurent SL 276 Mica",
-        "Saint Laurent SL276",
-        "생로랑 SL276 Mica",
-        "Saint Laurent SL 276 Mica SL 276"
+        "생로랑 SL 276 Mica 선글라스"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%83%9D%EB%A1%9C%EB%9E%91%20SL%20276%20Mica%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+      "fetchedAt": "2026-11-29T15:44:23.726Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

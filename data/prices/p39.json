@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-11-29T12:02:25+09:00",
+      "fetchedAt": "2026-11-30T00:44:35+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "마우이짐 피아히 B202",
@@ -23,41 +24,46 @@
         "mauijimb202"
       ],
       "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-11-29T03:02:27.489Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "마우이짐 피아히 B202",
-        "Maui Jim Peahi B202",
-        "Maui Jim B202",
-        "마우이짐피아히 B202",
-        "Maui Jim Peahi B202 B202"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-11-29T03:02:27.489Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:44:35.726Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
+      "fetchedAt": "2026-11-29T15:44:35.726Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "마우이짐 피아히 B202",
-        "Maui Jim Peahi B202",
-        "Maui Jim B202",
-        "마우이짐피아히 B202",
-        "Maui Jim Peahi B202 B202"
+        "마우이짐 피아히 B202"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
+      "fetchedAt": "2026-11-29T15:44:35.726Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

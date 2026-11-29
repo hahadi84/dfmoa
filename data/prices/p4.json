@@ -10,44 +10,55 @@
       "store": "shilla",
       "status": "error",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-11-29T11:54:37+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=skii%ED%94%BC%ED%85%8C%EB%9D%BC%EC%97%90%EC%84%BC%EC%8A%A4230ml",
+      "fetchedAt": "2026-11-30T00:37:15+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
       "attempted_queries": [
         "SK-II 피테라 에센스 230ml",
-        "skii피테라에센스230ml",
-        "SK-II 피테라 에센스"
+        "skii피테라에센스230ml"
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-11-29T02:54:39.314Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "SK-II 피테라 에센스 230ml",
-        "SK-II Facial Treatment Essence 230ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-11-29T02:54:39.314Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:37:17.399Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
+      "fetchedAt": "2026-11-29T15:37:17.399Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "SK-II 피테라 에센스 230ml",
-        "SK-II Facial Treatment Essence 230ml"
+        "SK-II 피테라 에센스 230ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
+      "fetchedAt": "2026-11-29T15:37:17.399Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

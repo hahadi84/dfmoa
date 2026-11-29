@@ -10,44 +10,55 @@
       "store": "shilla",
       "status": "error",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-11-29T11:58:50+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%84%A4%EC%8B%9Cxo700ml",
+      "fetchedAt": "2026-11-30T00:41:40+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
       "attempted_queries": [
         "헤네시 XO 700ml",
-        "헤네시xo700ml",
-        "헤네시 XO"
+        "헤네시xo700ml"
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-11-29T02:58:52.334Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "헤네시 XO 700ml",
-        "Hennessy XO 700ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-11-29T02:58:52.334Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:41:42.488Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
+      "fetchedAt": "2026-11-29T15:41:42.488Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "헤네시 XO 700ml",
-        "Hennessy XO 700ml"
+        "헤네시 XO 700ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
+      "fetchedAt": "2026-11-29T15:41:42.488Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

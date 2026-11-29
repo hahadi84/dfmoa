@@ -3,20 +3,20 @@
   "productSlug": "royal-salute-21-700ml",
   "categorySlug": "liquor",
   "query": "로얄살루트 21년 700ml",
-  "fetchedAt": "2026-11-29T11:55:17+09:00",
-  "updatedAtLabel": "2026-11-29 11:55 기준",
+  "fetchedAt": "2026-11-30T00:39:00+09:00",
+  "updatedAtLabel": "2026-11-30 00:39 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T11:55:17+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B821%EB%85%84700ml",
+      "fetchedAt": "2026-11-30T00:39:00+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
       "attempted_queries": [
         "로얄살루트 21년 700ml",
-        "로얄살루트21년700ml",
-        "로얄살루트 21년"
+        "로얄살루트21년700ml"
       ],
       "items": [
         {
@@ -30,40 +30,49 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/01/110231000020_20260801_11171311_12_110231000020_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-11-29T11:55:17+09:00"
+          "fetchedAt": "2026-11-30T00:39:00+09:00"
         }
       ],
       "error": null
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T02:55:19.248Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "로얄살루트 21년 700ml",
-        "Royal Salute 21YO 700ml",
-        "Royal Salute 21 Year Old 700ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T02:55:19.248Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:39:02.199Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-11-29T15:39:02.199Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "로얄살루트 21년 700ml",
-        "Royal Salute 21YO 700ml",
-        "Royal Salute 21 Year Old 700ml"
+        "로얄살루트 21년 700ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-11-29T15:39:02.199Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

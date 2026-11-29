@@ -3,33 +3,75 @@
   "productSlug": "godiva-carres-dark-72-36",
   "categorySlug": "food",
   "query": "72722",
-  "fetchedAt": "2026-11-29T23:44:54+09:00",
-  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "fetchedAt": "2026-11-30T00:47:27+09:00",
+  "updatedAtLabel": "2026-11-30 00:47 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94",
-      "fetchedAt": "2026-11-29T23:44:54+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=72722",
+      "fetchedAt": "2026-11-30T00:47:27+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
       "attempted_queries": [
-        "고디바"
+        "72722"
       ],
       "items": [
         {
           "id": "shilla-056427000018",
           "title": "72% 까레(Carrés) 다크 초콜릿 (36조각)",
           "brand": "고디바",
-          "priceUsd": 28.08,
           "priceKrw": 37703,
+          "priceUsd": 28.08,
           "regularUsdPrice": 52,
           "discountRate": 46,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=72%25%20%EA%B9%8C%EB%A0%88(Carr%C3%A9s)%20%EB%8B%A4%ED%81%AC%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20(36%EC%A1%B0%EA%B0%81)",
-          "imageUrl": null,
-          "fetchedAt": "2026-11-29T23:44:54+09:00"
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/05/20/056427000018_20250520_12443597_12_056427000018_5.JPG",
+          "matchScore": 59,
+          "fetchedAt": "2026-11-30T00:47:27+09:00"
         }
       ],
       "error": null
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=72722",
+      "fetchedAt": "2026-11-29T15:47:29.758Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=72722",
+      "fetchedAt": "2026-11-29T15:47:29.758Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "72722"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=72722",
+      "fetchedAt": "2026-11-29T15:47:29.758Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

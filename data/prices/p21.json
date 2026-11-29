@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-11-29T11:57:30+09:00",
+      "fetchedAt": "2026-11-30T00:40:23+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "라메르 크렘 드 라 메르 60ml",
@@ -19,37 +20,46 @@
         "라메르 크렘 드 라 메르"
       ],
       "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-11-29T02:57:32.774Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "라메르 크렘 드 라 메르 60ml",
-        "La Mer Moisturizing Cream 60ml",
-        "La Mer Creme de la Mer 60ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-11-29T02:57:32.774Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:40:23.861Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
+      "fetchedAt": "2026-11-29T15:40:23.861Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "라메르 크렘 드 라 메르 60ml",
-        "La Mer Moisturizing Cream 60ml",
-        "La Mer Creme de la Mer 60ml"
+        "라메르 크렘 드 라 메르 60ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
+      "fetchedAt": "2026-11-29T15:40:23.861Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

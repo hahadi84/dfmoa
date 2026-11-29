@@ -10,59 +10,55 @@
       "store": "shilla",
       "status": "error",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-11-26T13:03:45+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=Dior%20Sauvage%20EDP%20100ml",
+      "fetchedAt": "2026-11-30T00:39:43+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_en",
       "attempted_queries": [
         "디올 소바쥬 오 드 퍼퓸 100ml",
-        "Dior Sauvage EDP 100ml",
-        "디올 소바쥬 오 드 빠르펭",
-        "DIOR SAUVAGE EAU DE PARFUM",
-        "Sauvage Eau de Parfum 100",
-        "디올소바쥬오드퍼퓸100ml",
-        "diorsauvageedp100ml",
-        "디올소바쥬오드빠르펭",
-        "diorsauvageeaudeparfum",
-        "sauvageeaudeparfum100"
+        "Dior Sauvage EDP 100ml"
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-11-26T04:03:47.721Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "디올 소바쥬 오 드 퍼퓸 100ml",
-        "Dior Sauvage EDP 100ml",
-        "디올 소바쥬 오 드 빠르펭",
-        "DIOR SAUVAGE EAU DE PARFUM",
-        "Sauvage Eau de Parfum 100",
-        "Dior Sauvage Eau de Parfum 100ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-11-26T04:03:47.721Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:39:45.857Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
+      "fetchedAt": "2026-11-29T15:39:45.857Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "디올 소바쥬 오 드 퍼퓸 100ml",
-        "Dior Sauvage EDP 100ml",
-        "디올 소바쥬 오 드 빠르펭",
-        "DIOR SAUVAGE EAU DE PARFUM",
-        "Sauvage Eau de Parfum 100",
-        "Dior Sauvage Eau de Parfum 100ml"
+        "디올 소바쥬 오 드 퍼퓸 100ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
+      "fetchedAt": "2026-11-29T15:39:45.857Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

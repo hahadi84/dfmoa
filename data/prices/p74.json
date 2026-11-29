@@ -3,16 +3,17 @@
   "productSlug": "solgar-vitamin-d3",
   "categorySlug": "health",
   "query": "솔가 비타민D3 1000 90정",
-  "fetchedAt": "2026-11-29T11:56:30+09:00",
-  "updatedAtLabel": "2026-11-29 11:56 기준",
+  "fetchedAt": "2026-11-30T00:38:02+09:00",
+  "updatedAtLabel": "2026-11-30 00:38 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BC%20D3",
-      "fetchedAt": "2026-11-29T11:56:30+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%EB%B9%84%ED%83%80%EB%AF%BCd3",
+      "fetchedAt": "2026-11-30T00:38:02+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
       "attempted_queries": [
         "솔가 비타민 D3",
         "솔가비타민d3"
@@ -29,40 +30,49 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/02/25/286928000007_20250225_14485448_12_286928000007_1.JPG",
           "matchScore": 67,
-          "fetchedAt": "2026-11-29T11:56:30+09:00"
+          "fetchedAt": "2026-11-30T00:38:02+09:00"
         }
       ],
       "error": null
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-11-29T02:56:33.091Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "솔가 비타민D3 1000 90정",
-        "솔가 비타민 D3 1000 IU 90정",
-        "Solgar Vitamin D3 1000 IU 1000 IU / 90정"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-11-29T02:56:33.091Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:38:03.598Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
+      "fetchedAt": "2026-11-29T15:38:03.598Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "솔가 비타민D3 1000 90정",
-        "솔가 비타민 D3 1000 IU 90정",
-        "Solgar Vitamin D3 1000 IU 1000 IU / 90정"
+        "솔가 비타민D3 1000 90정"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
+      "fetchedAt": "2026-11-29T15:38:03.598Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }
