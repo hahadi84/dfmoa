@@ -1,3 +1,4 @@
+import { DocumentRoot } from "@/components/document-root";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { TopAdBanner } from "@/components/ad-banner";
@@ -60,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" >
+    <DocumentRoot>
       <head>
         {GA_ENABLED ? (
           <Script
@@ -92,6 +93,6 @@ export default function RootLayout({
           <SiteFooter />
         </div>
       </body>
-    </html>
+    </DocumentRoot>
   );
 }
