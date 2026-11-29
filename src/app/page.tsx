@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import "./airport-home.css";
 import Link from "@/components/app-link";
@@ -173,7 +174,7 @@ export default function Home() {
         </section>
       ) : null}
 
-      <div className="container"><AdBanner placement="results" /></div>
+      <div className="container"><AdBanner placement="results" compact /></div>
 
       <section className="page-section is-compact">
         <div className="container">
@@ -198,38 +199,45 @@ export default function Home() {
           </div>
 
           <div className="category-active-grid">
-            {categorySummaries.map(({ category, lowestItem, pricedCount }) => (
-              <Link key={category.slug} href={`/category/${category.slug}`} className="category-active-card">
-                <span className="chip is-soft">{category.name}</span>
-                <h3 className="card-title">{category.headline}</h3>
-                <p className="section-copy">{category.intro}</p>
-                <div className="category-lowest-line">
-                  {lowestItem ? (
-                    <span className="category-lowest-product-card">
-                      <span className="category-lowest-product-image">
-                        <SafeProductImage
-                          src={lowestItem.imageUrl}
-                          alt={`${lowestItem.product.brand} ${lowestItem.product.name} ${lowestItem.product.volume}`}
-                          categorySlug={lowestItem.product.categorySlug}
-                        />
-                      </span>
-                      <span className="category-lowest-product-copy">
-                        <strong>{lowestItem.product.displayName}</strong>
-                        <span>
-                          {lowestItem.storeName} · {lowestItem.priceLabel}
+            {categorySummaries.map(({ category, lowestItem, pricedCount }, index) => (
+              <Fragment key={category.slug}>
+                <Link href={`/category/${category.slug}`} className="category-active-card">
+                  <span className="chip is-soft">{category.name}</span>
+                  <h3 className="card-title">{category.headline}</h3>
+                  <p className="section-copy">{category.intro}</p>
+                  <div className="category-lowest-line">
+                    {lowestItem ? (
+                      <span className="category-lowest-product-card">
+                        <span className="category-lowest-product-image">
+                          <SafeProductImage
+                            src={lowestItem.imageUrl}
+                            alt={`${lowestItem.product.brand} ${lowestItem.product.name} ${lowestItem.product.volume}`}
+                            categorySlug={lowestItem.product.categorySlug}
+                          />
                         </span>
-                        <small>{lowestItem.timestamp || latestSnapshotLabel} 기준</small>
+                        <span className="category-lowest-product-copy">
+                          <strong>{lowestItem.product.displayName}</strong>
+                          <span>
+                            {lowestItem.storeName} · {lowestItem.priceLabel}
+                          </span>
+                          <small>{lowestItem.timestamp || latestSnapshotLabel} 기준</small>
+                        </span>
                       </span>
-                    </span>
-                  ) : null}
-                </div>
-                <span className="text-link">상품 목록 보기 · 가격 확인 {pricedCount}개</span>
-              </Link>
+                    ) : null}
+                  </div>
+                  <span className="text-link">상품 목록 보기 · 가격 확인 {pricedCount}개</span>
+                </Link>
+                {index === 5 && categorySummaries.length > 6 && (
+                  <div className="category-inline-ad"><AdBanner placement="results" compact /></div>
+                )}
+              </Fragment>
             ))}
           </div>
 
         </div>
       </section>
+
+      <div className="container"><AdBanner placement="results" compact /></div>
 
       <section className="page-section">
         <div className="container">
@@ -251,6 +259,9 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="section-copy">
+            <Link className="text-link" href="/japan#departure-gifts">귀국편 공항별 면세 선물 보기 · 나리타 도쿄바나나와 간사이 시로이코이비토 →</Link>
+          </p>
         </div>
       </section>
     </div>

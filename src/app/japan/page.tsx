@@ -20,6 +20,17 @@ export default function JapanPage() {
     <h1 className="page-title">엔화 환율 계산기: 일본 쇼핑 금액을 원화로</h1>
     <p className="page-description"><span lang="ja">税込</span>(세금 포함) 금액을 입력하세요. 환산액은 카드 수수료·환급 적용 전 금액입니다. <Link href="/guide/yen-rate-duty-free-comparison#japan-price-tag">가격표 읽는 예시</Link></p>
     <YenComparisonCalculator initialRate={rate.rate * 100} rateDate={rate.date} />
+    <section id="departure-gifts" className="japan-next">
+      <h2 className="section-title">한국으로 돌아오는 날, 일본 공항에서 살 면세 선물</h2>
+      <p className="section-copy">탑승권에서 출발 터미널을 먼저 확인하세요. 아래 두 매장은 국제선 보안검사를 마친 뒤 이용할 수 있습니다.</p>
+      <h3>도쿄 나리타(NRT) 제2터미널 · 도쿄바나나</h3>
+      <p>가족에게 도쿄 이름이 담긴 과자를 선물하고 싶다면 본관 3층 Fa-So-La TAX FREE AKIHABARA를 찾아보세요. 공항은 도쿄바나나(東京ばな奈)를 이 지점의 취급 품목으로 안내합니다. 선물하는 날에 맞춰 포장의 소비기한을 확인하세요.</p>
+      <a className="text-link" href="https://www.narita-airport.jp/ja/shop/shop-search/t2mn03_t0006g/">나리타공항 공식 매장 위치 보기</a>
+      <h3>오사카 간사이(KIX) 제1터미널 · 시로이코이비토</h3>
+      <p>여럿이 나눌 과자를 찾는다면 2층 TASTE OF JAPAN 関西旅日記에서 시로이코이비토(白い恋人)를 찾아보세요. 초콜릿을 선호하는 사람에게는 같은 지점에서 취급하는 로이스(ROYCE’)도 선택지입니다. 포장 수량과 보관 방법을 보고 고르세요.</p>
+      <a className="text-link" href="https://www.kansai-airport.or.jp/shop/s189">간사이공항 공식 매장 위치 보기</a>
+      <p className="section-copy">공항 공식 매장 안내 확인일 2026-11-29 · 당일 재고와 판매 가격은 매장에서 확인하세요.</p>
+    </section>
     <section className="japan-next">
       <h2 className="section-title">쇼핑 전에 가격과 귀국편 수하물 확인하기</h2>
       <p className="section-copy">히비키 재패니즈 하모니 700ml는 11월 26일 일본 배송몰과 부산면세점이 표시한 한 병 가격을 대조했습니다. 디올 향수와 SK-II 에센스는 11월 18일에 확인한 가격과 규격을 볼 수 있습니다.</p>

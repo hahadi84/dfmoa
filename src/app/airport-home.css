@@ -118,3 +118,5 @@
   .airport-home .home-history { border: 0; border-top: 1px solid #d5dde2; padding: 8px 0 0; }
   .home-history a { padding-block: 8px; }
 }
+
+.airport-home .category-inline-ad { grid-column: 1 / -1; min-width: 0; }

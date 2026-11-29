@@ -5,7 +5,7 @@ import { ADSENSE_PUBLISHER, ADSENSE_SLOTS, isAdSenseHost, isAdContentPath, hasIn
 import { loadAdSense } from "@/lib/adsense-browser";
 const subscribe=()=>()=>{};
 const clientMode=()=>isAdSenseHost(window.location.hostname)?"production":"preview";
-export function AdBanner({placement="results",slot}:{placement?:"top"|"results";slot?:string}) {
+export function AdBanner({placement="results",slot,compact=false}:{compact?:boolean;placement?:"top"|"results";slot?:string}) {
  const pathname=usePathname();
  const language=pathname.match(/^\/(en|ja|zh)(?=\/|$)/)?.[1]??"ko";
  const labels:Record<string,{label:string;preview:string}>={en:{label:"Advertisement",preview:"Advertising space"},ja:{label:"広告",preview:"広告枠"},zh:{label:"广告",preview:"广告位"},ko:{label:"광고",preview:"광고 영역"}};
@@ -43,8 +43,8 @@ export function AdBanner({placement="results",slot}:{placement?:"top"|"results";
   return()=>{cancelled=true;size.disconnect();visibility.disconnect();statusObserver.disconnect();};
  },[mode,eligible,adSlot,placement]);
  if(!eligible)return null;
- return <aside className={`ad-banner ad-banner--${placement}`} aria-label={copy.label} lang={language==="zh"?"zh-Hans":language} data-ad-state={mode==='preview'?'preview-blocked':diagnostic}><span className="ad-banner__label">{copy.label}</span><div ref={box} className="ad-banner__space">
- {mode==="production" && adSlot ? <ins ref={element} className="adsbygoogle dfmoa-manual-ad" style={{display:"block",width:"100%",height:dimensions.height,minHeight:placement==="top"?90:280}} data-ad-client={ADSENSE_PUBLISHER} data-ad-slot={adSlot}/> : mode==="preview" ? <div className="ad-banner__placeholder">{copy.preview} ({dimensions.width||"—"}×{dimensions.height})</div> : null}
+ return <aside className={`ad-banner ad-banner--${placement}${compact ? " ad-banner--compact" : ""}`} aria-label={copy.label} lang={language==="zh"?"zh-Hans":language} data-ad-state={mode==='preview'?'preview-blocked':diagnostic}><span className="ad-banner__label">{copy.label}</span><div ref={box} className="ad-banner__space">
+ {mode==="production" && adSlot ? <ins ref={element} className="adsbygoogle dfmoa-manual-ad" style={{display:"block",width:"100%",height:compact ? "100%" : dimensions.height,minHeight:compact ? 0 : placement==="top"?90:280}} data-ad-client={ADSENSE_PUBLISHER} data-ad-slot={adSlot}/> : mode==="preview" ? <div className="ad-banner__placeholder">{copy.preview} ({dimensions.width||"—"}×{dimensions.height})</div> : null}
  </div></aside>;
 }
 export function TopAdBanner(){const path=usePathname();if(path==="/search" || hasInlineTopAd(path))return null;return <div className="container"><AdBanner key={path} placement="top"/></div>;}

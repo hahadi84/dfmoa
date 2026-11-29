@@ -9,3 +9,10 @@
 
 /* Hide only confirmed unfilled slots. Never hide filled or Google-optimized responses. */
 .ad-banner[data-ad-state="unfilled"] { display: none; }
+
+.ad-banner--compact { margin-block: 12px; }
+.ad-banner--compact .ad-banner__label { margin-bottom: 4px; }
+.ad-banner--compact .ad-banner__space { height: 90px; min-height: 0; }
+@media (max-width: 640px) {
+  .ad-banner--compact .ad-banner__space { height: 50px; }
+}
