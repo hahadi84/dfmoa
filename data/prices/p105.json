@@ -1,0 +1,35 @@
+{
+  "productId": "p105",
+  "productSlug": "sandro-sd6083-001-54",
+  "categorySlug": "eyewear",
+  "query": "SD6083-1 001 54",
+  "fetchedAt": "2026-11-29T23:44:28+09:00",
+  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+      "fetchedAt": "2026-11-29T23:44:28+09:00",
+      "attempted_queries": [
+        "선글라스"
+      ],
+      "items": [
+        {
+          "id": "shilla-256225000017",
+          "title": "SD6083-1 001",
+          "brand": "산드로 아이웨어",
+          "priceUsd": 156,
+          "priceKrw": 209461,
+          "regularUsdPrice": 195,
+          "discountRate": 20,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001",
+          "imageUrl": null,
+          "fetchedAt": "2026-11-29T23:44:28+09:00"
+        }
+      ],
+      "error": null
+    }
+  }
+}

@@ -31,5 +31,137 @@
         "brand": "고디바"
       }
     ]
+  },
+  "p104": {
+    "verifiedAt": "2026-11-29T23:44:28+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+    "offers": [
+      {
+        "id": "shilla-010525002577",
+        "title": "0RB2016601/31",
+        "brand": "레이밴"
+      }
+    ]
+  },
+  "p105": {
+    "verifiedAt": "2026-11-29T23:44:28+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+    "offers": [
+      {
+        "id": "shilla-256225000017",
+        "title": "SD6083-1 001",
+        "brand": "산드로 아이웨어"
+      }
+    ]
+  },
+  "p106": {
+    "verifiedAt": "2026-11-29T23:44:28+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
+    "offers": [
+      {
+        "id": "shilla-052525001584",
+        "title": "TF-891-K-5901A",
+        "brand": "톰포드 아이웨어"
+      }
+    ]
+  },
+  "p107": {
+    "verifiedAt": "2026-11-29T23:44:35+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84",
+    "offers": [
+      {
+        "id": "shilla-930722000002",
+        "title": "#Rose / BRENTA LEATHER WATCH",
+        "brand": "세인트스코트"
+      }
+    ]
+  },
+  "p108": {
+    "verifiedAt": "2026-11-29T23:44:35+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84",
+    "offers": [
+      {
+        "id": "shilla-930722000005",
+        "title": "Fribourg Diamond WATCH",
+        "brand": "세인트스코트"
+      }
+    ]
+  },
+  "p109": {
+    "verifiedAt": "2026-11-29T23:44:35+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84",
+    "offers": [
+      {
+        "id": "shilla-930722000011",
+        "title": "Olivier Watch Silver",
+        "brand": "세인트스코트"
+      }
+    ]
+  },
+  "p110": {
+    "verifiedAt": "2026-11-29T23:44:41+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%88%AC%EB%AF%B8",
+    "offers": [
+      {
+        "id": "shilla-031914003125",
+        "title": "ALPHA BRAVO 알파 브라보 서치 백팩 블랙",
+        "brand": "투미"
+      }
+    ]
+  },
+  "p111": {
+    "verifiedAt": "2026-11-29T23:44:41+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%88%AC%EB%AF%B8",
+    "offers": [
+      {
+        "id": "shilla-031914003111",
+        "title": "ALPHA BRAVO 알파 브라보 다이나믹 백팩 블랙",
+        "brand": "투미"
+      }
+    ]
+  },
+  "p112": {
+    "verifiedAt": "2026-11-29T23:44:48+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4",
+    "offers": [
+      {
+        "id": "shilla-010723012770",
+        "title": "STILLA:PE ROUND WHITE/RHS",
+        "brand": "스와로브스키"
+      }
+    ]
+  },
+  "p113": {
+    "verifiedAt": "2026-11-29T23:44:48+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4",
+    "offers": [
+      {
+        "id": "shilla-010723013759",
+        "title": "CONNEXUS:PEND RONDEL BLU/RHS",
+        "brand": "스와로브스키"
+      }
+    ]
+  },
+  "p114": {
+    "verifiedAt": "2026-11-29T23:44:54+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94",
+    "offers": [
+      {
+        "id": "shilla-056427000447",
+        "title": "New 시그니처 나폴리탄 400g",
+        "brand": "고디바"
+      }
+    ]
+  },
+  "p115": {
+    "verifiedAt": "2026-11-29T23:44:54+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94",
+    "offers": [
+      {
+        "id": "shilla-056427000018",
+        "title": "72% 까레(Carrés) 다크 초콜릿 (36조각)",
+        "brand": "고디바"
+      }
+    ]
   }
 }

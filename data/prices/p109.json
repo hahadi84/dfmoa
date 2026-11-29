@@ -1,0 +1,35 @@
+{
+  "productId": "p109",
+  "productSlug": "stscott-olivier-st8005-ssb",
+  "categorySlug": "watch",
+  "query": "ST8005-SSB",
+  "fetchedAt": "2026-11-29T23:44:35+09:00",
+  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84",
+      "fetchedAt": "2026-11-29T23:44:35+09:00",
+      "attempted_queries": [
+        "손목시계"
+      ],
+      "items": [
+        {
+          "id": "shilla-930722000011",
+          "title": "Olivier Watch Silver",
+          "brand": "세인트스코트",
+          "priceUsd": 20.3,
+          "priceKrw": 27257,
+          "regularUsdPrice": 29,
+          "discountRate": 30,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Olivier%20Watch%20Silver",
+          "imageUrl": null,
+          "fetchedAt": "2026-11-29T23:44:35+09:00"
+        }
+      ],
+      "error": null
+    }
+  }
+}

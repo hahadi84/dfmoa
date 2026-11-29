@@ -1,0 +1,35 @@
+{
+  "productId": "p114",
+  "productSlug": "godiva-napolitains-400g",
+  "categorySlug": "food",
+  "query": "136228",
+  "fetchedAt": "2026-11-29T23:44:54+09:00",
+  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94",
+      "fetchedAt": "2026-11-29T23:44:54+09:00",
+      "attempted_queries": [
+        "고디바"
+      ],
+      "items": [
+        {
+          "id": "shilla-056427000447",
+          "title": "New 시그니처 나폴리탄 400g",
+          "brand": "고디바",
+          "priceUsd": 19.98,
+          "priceKrw": 26827,
+          "regularUsdPrice": 37,
+          "discountRate": 46,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=New%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%82%98%ED%8F%B4%EB%A6%AC%ED%83%84%20400g",
+          "imageUrl": null,
+          "fetchedAt": "2026-11-29T23:44:54+09:00"
+        }
+      ],
+      "error": null
+    }
+  }
+}

@@ -190,13 +190,13 @@ export default function Home() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Popular Categories</span>
-              <h2 className="section-title">인기 카테고리</h2>
-              <p className="section-copy">관측 가격이 있는 카테고리를 안내합니다. 매주 공개되는 과거 관측값으로, 실제 결제 가격은 판매처에서 확인하세요.</p>
+              <h2 className="section-title">카테고리별 면세 가격</h2>
+              <p className="section-copy">카테고리마다 가격을 확인한 상품 수를 표시합니다. 매주 공개되는 과거 관측값으로, 실제 결제 가격은 판매처에서 확인하세요.</p>
             </div>
           </div>
 
           <div className="category-active-grid">
-            {activeCategorySummaries.map(({ category, lowestItem, pricedCount }) => (
+            {categorySummaries.map(({ category, lowestItem, pricedCount }) => (
               <Link key={category.slug} href={`/category/${category.slug}`} className="category-active-card">
                 <span className="chip is-soft">{category.name}</span>
                 <h3 className="card-title">{category.headline}</h3>
@@ -221,23 +221,11 @@ export default function Home() {
                     </span>
                   ) : null}
                 </div>
-                <span className="text-link">관측 가격 상품 {pricedCount}개 보기</span>
+                <span className="text-link">상품 목록 보기 · 가격 확인 {pricedCount}개</span>
               </Link>
             ))}
           </div>
 
-          {readyCategorySummaries.length ? (
-            <div className="category-ready-row">
-              <strong>준비 중 카테고리</strong>
-              <div className="chip-row">
-                {readyCategorySummaries.map(({ category, pricedCount }) => (
-                  <Link key={category.slug} className="chip is-soft" href={`/category/${category.slug}`}>
-                    {category.name} · 준비 중 {pricedCount}/3
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
         </div>
       </section>
 

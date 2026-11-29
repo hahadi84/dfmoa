@@ -1,0 +1,35 @@
+{
+  "productId": "p112",
+  "productSlug": "swarovski-stilla-5636712",
+  "categorySlug": "jewelry",
+  "query": "5636712",
+  "fetchedAt": "2026-11-29T23:44:48+09:00",
+  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4",
+      "fetchedAt": "2026-11-29T23:44:48+09:00",
+      "attempted_queries": [
+        "스와로브스키"
+      ],
+      "items": [
+        {
+          "id": "shilla-010723012770",
+          "title": "STILLA:PE ROUND WHITE/RHS",
+          "brand": "스와로브스키",
+          "priceUsd": 54.29,
+          "priceKrw": 72895,
+          "regularUsdPrice": 89,
+          "discountRate": 39,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=STILLA%3APE%20ROUND%20WHITE%2FRHS",
+          "imageUrl": null,
+          "fetchedAt": "2026-11-29T23:44:48+09:00"
+        }
+      ],
+      "error": null
+    }
+  }
+}

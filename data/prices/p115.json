@@ -1,0 +1,35 @@
+{
+  "productId": "p115",
+  "productSlug": "godiva-carres-dark-72-36",
+  "categorySlug": "food",
+  "query": "72722",
+  "fetchedAt": "2026-11-29T23:44:54+09:00",
+  "updatedAtLabel": "2026-11-29 23:44 기준",
+  "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94",
+      "fetchedAt": "2026-11-29T23:44:54+09:00",
+      "attempted_queries": [
+        "고디바"
+      ],
+      "items": [
+        {
+          "id": "shilla-056427000018",
+          "title": "72% 까레(Carrés) 다크 초콜릿 (36조각)",
+          "brand": "고디바",
+          "priceUsd": 28.08,
+          "priceKrw": 37703,
+          "regularUsdPrice": 52,
+          "discountRate": 46,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=72%25%20%EA%B9%8C%EB%A0%88(Carr%C3%A9s)%20%EB%8B%A4%ED%81%AC%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20(36%EC%A1%B0%EA%B0%81)",
+          "imageUrl": null,
+          "fetchedAt": "2026-11-29T23:44:54+09:00"
+        }
+      ],
+      "error": null
+    }
+  }
+}

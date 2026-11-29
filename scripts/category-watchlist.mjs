@@ -49,6 +49,9 @@ export const CATEGORY_POOLS = {
     "don-julio-1942-750ml",
   ],
   eyewear: [
+    "rayban-rb2016-601-31",
+    "sandro-sd6083-001-54",
+    "tomford-tf891k-5901a",
     "gentle-monster-dear-01",
     "rayban-wayfarer-rb2140",
     "oakley-sutro-oo9406",
@@ -61,6 +64,8 @@ export const CATEGORY_POOLS = {
     "persol-po0649",
   ],
   fashion: [
+    "tumi-search-232789d",
+    "tumi-dynamic-232782d",
     "tumi-alpha-bravo-backpack",
     "coach-tabby-shoulder-bag",
     "samsonite-evoa-spinner",
@@ -73,6 +78,8 @@ export const CATEGORY_POOLS = {
     "lululemon-everywhere-belt-bag",
   ],
   jewelry: [
+    "swarovski-stilla-5636712",
+    "swarovski-connexus-5690042",
     "swarovski-tennis-bracelet",
     "pandora-moments-bracelet",
     "jestina-tiara-necklace",
@@ -109,6 +116,9 @@ export const CATEGORY_POOLS = {
     "samsung-galaxy-buds2-pro",
   ],
   watch: [
+    "stscott-brenta-st5088rrbr",
+    "stscott-fribourg-st7120-sss",
+    "stscott-olivier-st8005-ssb",
     "seiko-presage-cocktail-time",
     "citizen-tsuyosa-nj015",
     "tissot-prx-powermatic-80",
@@ -116,6 +126,8 @@ export const CATEGORY_POOLS = {
     "hamilton-khaki-field-mechanical",
   ],
   food: [
+    "godiva-napolitains-400g",
+    "godiva-carres-dark-72-36",
     "godiva-gold-collection",
     "royce-nama-chocolate",
     "lindt-swiss-luxury-selection",
