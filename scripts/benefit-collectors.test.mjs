@@ -125,3 +125,14 @@ test('saved coverage and counts reconcile across all four companies without rewr
   const old=JSON.parse(fs.readFileSync('data/content/benefit-publications.json','utf8')).weekly.find(x=>x.period==='2026-10-26');
   assert.equal(old.benefits.length,6);assert.equal(old.updatedAt,'2026-10-26');
 });
+test('collectors preserve condition text for the same event across all four sources', () => {
+  const terms = 'Members only: 10% up to 5000 KRW';
+  const period = { startDate: day, endDate: day };
+  const epoch = Date.parse(day);
+  const lotte = lotteCard(1).replace('<span class="date">', '<p>' + terms + '</p><span class="date">');
+  assert.equal(parseLotte(lotte, day)[0].description, terms);
+  assert.equal(parseHyundaiData({evntList:[{prmoId:'1',prmoTitl:'Benefit',prmoAddTitl:terms,prmoStDttm:epoch,prmoEndDttm:epoch}]},day)[0].description, terms);
+  assert.equal(parseShilla({eventData:[{title:'Benefit',code:'e1',subString:terms,url:'/event/eventView',startDate:epoch,endDate:epoch}]},day)[0].description, terms);
+  const record = {storeId:'shinsegae',checkedAt:day,benefits:[{title:'Benefit',url:'https://www.ssgdfs.com/kr/event/initEventDetail?event_no=1',description:terms,...period}]};
+  assert.equal(reviewedBenefits(record,'shinsegae',day)[0].description, terms);
+});

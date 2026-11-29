@@ -14,9 +14,12 @@ export function BenefitEventList({benefits}:{benefits:Benefit[]}) {
       </select>
     </div>}
     <p className="section-copy" aria-live="polite">{visible.length}개 행사</p>
-    <div className="benefit-link-list benefit-events">{visible.map(benefit=><a key={`${benefit.url}-${benefit.title}`} className="benefit-link-item" href={benefit.url} target="_blank" rel="noreferrer">
-      <span className="benefit-link-copy"><strong>{benefit.title}</strong><small>{benefit.type} · {benefit.description}</small></span>
-      <span className="text-link">상세 조건</span>
-    </a>)}</div>
+    <div className="benefit-link-list benefit-events">{visible.map(benefit=>{
+      const [period, ...notes] = benefit.description.split(' · ');
+      const terms = notes.filter(note => note && !note.endsWith('목록 확인') && !note.startsWith('공식 목록에서 행사명') && !note.startsWith('대상 회원·최소 결제액')).join(' · ');
+      return <a key={`${benefit.url}-${benefit.title}`} className="benefit-link-item" href={benefit.url} target="_blank" rel="noreferrer">
+      <span className="benefit-link-copy"><strong>{benefit.title}</strong>{terms ? <span>{terms}</span> : <small>추가 조건 미확인</small>}<small>{benefit.type} · {period}</small></span>
+      <span className="text-link">공식 행사</span>
+    </a>})}</div>
   </>;
 }

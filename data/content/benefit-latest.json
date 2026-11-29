@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29",
+  "checkedAt": "2026-11-30",
   "benefits": [
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007900",
@@ -9,9 +9,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007900",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "5만원 이상 결제 시 적용 가능"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007902",
@@ -21,9 +21,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007902",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "삼성카드 LINK 등록 후 최대 6만원 결제일 할인 받으세요!"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007905",
@@ -33,9 +33,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007905",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "2% 즉시할인 혜택"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0004044",
@@ -45,9 +45,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0004044",
       "startDate": "2023-01-18",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "상품평 작성하고 H포인트 받아가세요!"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0006095",
@@ -57,9 +57,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0006095",
       "startDate": "2025-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "기본적립급부터 추가적립금 까지 !"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0006097",
@@ -69,9 +69,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0006097",
       "startDate": "2025-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "마케팅 수신동의하고 적립금 받자!"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007041",
@@ -81,9 +81,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007041",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "H.oney 3종 + 등급 UP"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007048",
@@ -93,9 +93,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007048",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "총 1.8만원 혜택 드려요~"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007237",
@@ -105,9 +105,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007237",
       "startDate": "2026-01-21",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "글로벌 여행 필수 할인 챙겨가세요!"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007254",
@@ -117,9 +117,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007254",
       "startDate": "2026-04-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등급 업 + 적립금 증정"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007658",
@@ -129,9 +129,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007658",
       "startDate": "2026-07-16",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "26년 출국 정보 등록하고 추가적립금 혜택!"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007088",
@@ -141,9 +141,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007088",
       "startDate": "2026-02-01",
       "endDate": "2027-01-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "T멤버십 회원 누구나 H.oney 3종 혜택"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007092",
@@ -153,9 +153,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0007092",
       "startDate": "2026-02-01",
       "endDate": "2027-01-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "LG U플러스 멤버십 회원 누구나 H.oney 3종 혜택"
     },
     {
       "id": "hyundai:https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0004796",
@@ -165,21 +165,9 @@
       "url": "https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=0004796",
       "startDate": "2026-10-01",
       "endDate": "2027-08-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
-    },
-    {
-      "id": "lotte:1048857",
-      "storeId": "lotte",
-      "title": "단 3일, 원패스 시내점 프로모션",
-      "category": "행사·기타",
-      "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048857",
-      "startDate": "2026-11-27",
-      "endDate": "2026-11-29",
-      "checkedAt": "2026-11-29",
-      "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "환율(Spread) 최대 90% 우대혜택"
     },
     {
       "id": "lotte:1015172",
@@ -189,9 +177,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1015172",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "선착순 즉시할인 + 결제쿠폰"
     },
     {
       "id": "lotte:1016861",
@@ -201,9 +189,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1016861",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "USIM, eSIM 포함 최대 15% 할인"
     },
     {
       "id": "lotte:1038450",
@@ -213,9 +201,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1038450",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "11월 생일 회원 대상 제휴쿠폰 추가 증정"
     },
     {
       "id": "lotte:1038680",
@@ -225,9 +213,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1038680",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "카드사별 결제 혜택을 확인하세요"
     },
     {
       "id": "lotte:1039230",
@@ -237,9 +225,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039230",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스페셜쿠폰+등급+LDF PAY"
     },
     {
       "id": "lotte:1041897",
@@ -249,9 +237,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1041897",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스페셜쿠폰 $5 증정"
     },
     {
       "id": "lotte:1053327",
@@ -261,9 +249,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053327",
       "startDate": "2026-10-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "국제선 예매고객 스페셜 혜택"
     },
     {
       "id": "lotte:1053381",
@@ -273,9 +261,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053381",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 6개월 무이자 할부"
     },
     {
       "id": "lotte:1053758",
@@ -285,9 +273,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053758",
       "startDate": "2026-11-11",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 10% 결제쿠폰 + 무이자혜택"
     },
     {
       "id": "lotte:1053909",
@@ -297,9 +285,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053909",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "포인트 결제 시 1% 무제한 즉시할인"
     },
     {
       "id": "lotte:1055132",
@@ -309,9 +297,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055132",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "롯데멤버스카드 사용시 15만원 캐시백"
     },
     {
       "id": "lotte:1055204",
@@ -321,9 +309,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055204",
       "startDate": "2026-11-23",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "인기 상품 최대 49% 특가 혜택"
     },
     {
       "id": "lotte:1055206",
@@ -333,9 +321,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055206",
       "startDate": "2026-11-06",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 증정"
     },
     {
       "id": "lotte:1056207",
@@ -345,9 +333,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056207",
       "startDate": "2026-11-09",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "쇼핑지원금 증정"
     },
     {
       "id": "lotte:1056327",
@@ -357,9 +345,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056327",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "매일 출석하면 캔디 최대 1,800개"
     },
     {
       "id": "lotte:1056385",
@@ -369,9 +357,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056385",
       "startDate": "2026-11-06",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 65% 할인 + 경품 혜택까지"
     },
     {
       "id": "lotte:1056505",
@@ -381,9 +369,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056505",
       "startDate": "2026-11-06",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "SMN Shoppers Firenze1221 PICCOLO 증정"
     },
     {
       "id": "lotte:1056518",
@@ -393,9 +381,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056518",
       "startDate": "2026-11-06",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "괌 프레스티지석 항공권 경품 응모"
     },
     {
       "id": "lotte:1056522",
@@ -405,9 +393,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056522",
       "startDate": "2026-11-06",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "쇼핑에 특별함을 더하는 혜택"
     },
     {
       "id": "lotte:1056551",
@@ -417,9 +405,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056551",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "백화점상품권 1만원 증정"
     },
     {
       "id": "lotte:1056590",
@@ -429,9 +417,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056590",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "하이드로세라 젤크림 50ml 증정"
     },
     {
       "id": "lotte:1056599",
@@ -441,9 +429,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056599",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "시크릿에센스 샤섀북 증정"
     },
     {
       "id": "lotte:1056603",
@@ -453,9 +441,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056603",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "비타프레쉬 비타민C&D 15구미(5일분) 증정"
     },
     {
       "id": "lotte:1056630",
@@ -465,9 +453,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056630",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "OH 미라클 모이스처 폼 40ml 증정"
     },
     {
       "id": "lotte:1056638",
@@ -477,9 +465,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056638",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "LDF PAY+추가 리워드+무료 발급 혜택"
     },
     {
       "id": "lotte:1056640",
@@ -489,9 +477,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056640",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "롯데상품권 1만원권 증정"
     },
     {
       "id": "lotte:1056646",
@@ -501,9 +489,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056646",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "빌리프 뉴메로 증정"
     },
     {
       "id": "lotte:1056721",
@@ -513,9 +501,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056721",
       "startDate": "2026-11-10",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스킨레이어핏 파운데이션 파우치 #22 아이보리 증정"
     },
     {
       "id": "lotte:1056740",
@@ -525,9 +513,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056740",
       "startDate": "2026-11-17",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "부스트 앰플 4종 키트 증정"
     },
     {
       "id": "lotte:1056757",
@@ -537,9 +525,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056757",
       "startDate": "2026-11-10",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "본사랑 엑소셀 인텐시브 리버스 세럼, 크림 샤쉐(듀얼) 3ml 증정"
     },
     {
       "id": "lotte:1056772",
@@ -549,9 +537,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056772",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "백인백 멀티 파우치 증정"
     },
     {
       "id": "lotte:1056808",
@@ -561,9 +549,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056808",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 스페셜쿠폰 증정"
     },
     {
       "id": "lotte:1056819",
@@ -573,9 +561,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056819",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "에이지 프로테옴™ 어드밴스드 세럼 2ml + 카드 2개 증정"
     },
     {
       "id": "lotte:1056829",
@@ -585,9 +573,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056829",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "로제 포스트카드 1장 증정"
     },
     {
       "id": "lotte:1056831",
@@ -597,9 +585,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056831",
       "startDate": "2026-11-27",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "립스리핑마스크 베리 3g + 래디언C크림 10ml 증정"
     },
     {
       "id": "lotte:1056834",
@@ -609,9 +597,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056834",
       "startDate": "2026-11-20",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "선착순 LDF PAY+상품 특가까지"
     },
     {
       "id": "lotte:1056835",
@@ -621,9 +609,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056835",
       "startDate": "2026-11-23",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "EDP 향수 2ml 랜덤 증정"
     },
     {
       "id": "lotte:1056841",
@@ -633,9 +621,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056841",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "에센셜 데일리 루틴 키트 4종 증정"
     },
     {
       "id": "lotte:1056844",
@@ -645,9 +633,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056844",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "리프레싱 클렌징폼 50g 증정"
     },
     {
       "id": "lotte:1056898",
@@ -657,9 +645,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056898",
       "startDate": "2026-11-26",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "머그트리 팩스크럽 증정"
     },
     {
       "id": "lotte:1056970",
@@ -669,9 +657,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056970",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "더후 공진향 탄력 3종 증정"
     },
     {
       "id": "lotte:1056634",
@@ -681,9 +669,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056634",
       "startDate": "2026-11-09",
       "endDate": "2026-12-06",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "큐빅 귀걸이 증정"
     },
     {
       "id": "lotte:1056784",
@@ -693,9 +681,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056784",
       "startDate": "2026-11-13",
       "endDate": "2026-12-13",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "일본 여행 갈 때 챙겨야 할 면세 쇼핑팩"
     },
     {
       "id": "lotte:1056515",
@@ -705,9 +693,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056515",
       "startDate": "2026-11-20",
       "endDate": "2026-12-20",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$300 이상 구매 시 항공권 추첨 증정"
     },
     {
       "id": "lotte:1056624",
@@ -717,9 +705,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056624",
       "startDate": "2026-11-02",
       "endDate": "2026-12-20",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "K-브랜드 구매 사은행사"
     },
     {
       "id": "lotte:1020326",
@@ -729,9 +717,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1020326",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "환전고객 전용 등업 혜택"
     },
     {
       "id": "lotte:1029225",
@@ -741,9 +729,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1029225",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 혜택"
     },
     {
       "id": "lotte:1034683",
@@ -753,9 +741,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1034683",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 혜택"
     },
     {
       "id": "lotte:1036601",
@@ -765,9 +753,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1036601",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 혜택"
     },
     {
       "id": "lotte:1037591",
@@ -777,9 +765,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1037591",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업 + LDF PAY + 할인쿠폰까지"
     },
     {
       "id": "lotte:1037989",
@@ -789,9 +777,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1037989",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업+LDF PAY 5천원 증정"
     },
     {
       "id": "lotte:1037992",
@@ -801,9 +789,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1037992",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "GOLD 등급 + PRE LDF PAY"
     },
     {
       "id": "lotte:1037993",
@@ -813,9 +801,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1037993",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "GOLD 등급 + PRE LDF PAY"
     },
     {
       "id": "lotte:1038192",
@@ -825,9 +813,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1038192",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 혜택"
     },
     {
       "id": "lotte:1038227",
@@ -837,9 +825,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1038227",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "국제선 예매고객 스페셜 혜택"
     },
     {
       "id": "lotte:1038731",
@@ -849,9 +837,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1038731",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "해외여행자보험 10% 할인"
     },
     {
       "id": "lotte:1039063",
@@ -861,9 +849,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039063",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "회원 대상 GOLD 등업 혜택"
     },
     {
       "id": "lotte:1039145",
@@ -873,9 +861,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039145",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "국제선 예매고객 스페셜 혜택"
     },
     {
       "id": "lotte:1039369",
@@ -885,9 +873,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039369",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1039446",
@@ -897,9 +885,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039446",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+10% 할인쿠폰"
     },
     {
       "id": "lotte:1039942",
@@ -909,9 +897,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1039942",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1040096",
@@ -921,9 +909,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1040096",
       "startDate": "2026-11-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스페셜쿠폰 $12 증정"
     },
     {
       "id": "lotte:1040263",
@@ -933,9 +921,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1040263",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 혜택 + 스페셜 혜택"
     },
     {
       "id": "lotte:1040669",
@@ -945,9 +933,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1040669",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 마일리지 적립"
     },
     {
       "id": "lotte:1041079",
@@ -957,9 +945,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1041079",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+할인쿠폰"
     },
     {
       "id": "lotte:1041933",
@@ -969,9 +957,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1041933",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "온라인 등업에 쿠폰 증정까지"
     },
     {
       "id": "lotte:1042606",
@@ -981,9 +969,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1042606",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등급 프로모션"
     },
     {
       "id": "lotte:1042755",
@@ -993,9 +981,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1042755",
       "startDate": "2026-11-23",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "LDF 페이백(월~목)"
     },
     {
       "id": "lotte:1043026",
@@ -1005,9 +993,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1043026",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등급별 온·오프라인 혜택"
     },
     {
       "id": "lotte:1043962",
@@ -1017,9 +1005,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1043962",
       "startDate": "2026-01-20",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "안전귀국 시 보험료 10% 환급"
     },
     {
       "id": "lotte:1044081",
@@ -1029,9 +1017,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1044081",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "STAR 등급 이상 특별 혜택"
     },
     {
       "id": "lotte:1045765",
@@ -1041,9 +1029,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1045765",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+할인쿠폰"
     },
     {
       "id": "lotte:1046979",
@@ -1053,9 +1041,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1046979",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업 + 제휴쿠폰 증정"
     },
     {
       "id": "lotte:1047885",
@@ -1065,9 +1053,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1047885",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1048414",
@@ -1077,9 +1065,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048414",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스페셜 혜택 증정"
     },
     {
       "id": "lotte:1048415",
@@ -1089,9 +1077,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048415",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "회원 대상 등업 + LDF PAY 혜택"
     },
     {
       "id": "lotte:1048446",
@@ -1101,9 +1089,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048446",
       "startDate": "2026-06-12",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "국제선 예매고객 스페셜 혜택"
     },
     {
       "id": "lotte:1048513",
@@ -1113,9 +1101,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048513",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "온·오프라인 최대 10% 객실 할인"
     },
     {
       "id": "lotte:1048516",
@@ -1125,9 +1113,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048516",
       "startDate": "2026-02-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "GOLD 등급 + PRE LDF PAY"
     },
     {
       "id": "lotte:1048887",
@@ -1137,9 +1125,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1048887",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "PRE-LDF PAY + 등업 혜택"
     },
     {
       "id": "lotte:1049136",
@@ -1149,9 +1137,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1049136",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+LDF PAY 혜택"
     },
     {
       "id": "lotte:1049570",
@@ -1161,9 +1149,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1049570",
       "startDate": "2026-10-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "플러스쿠폰 혜택 증정"
     },
     {
       "id": "lotte:1050241",
@@ -1173,9 +1161,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1050241",
       "startDate": "2026-05-19",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 인천공항점 할인쿠폰 혜택"
     },
     {
       "id": "lotte:1050876",
@@ -1185,9 +1173,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1050876",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "네이버페이포인트 10% 적립"
     },
     {
       "id": "lotte:1051270",
@@ -1197,9 +1185,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1051270",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "렌터카 최대 추가 10% 할인"
     },
     {
       "id": "lotte:1052387",
@@ -1209,9 +1197,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052387",
       "startDate": "2026-03-12",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 혜택 + 스페셜 혜택"
     },
     {
       "id": "lotte:1052644",
@@ -1221,9 +1209,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052644",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등급별 혜택 안내"
     },
     {
       "id": "lotte:1052703",
@@ -1233,9 +1221,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052703",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "오프라인 혜택 증정"
     },
     {
       "id": "lotte:1052776",
@@ -1245,9 +1233,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052776",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "오프라인 혜택 증정"
     },
     {
       "id": "lotte:1052875",
@@ -1257,9 +1245,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052875",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1052963",
@@ -1269,9 +1257,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1052963",
       "startDate": "2026-10-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$1,300 이상 구매 시 왕복 승선권 증정"
     },
     {
       "id": "lotte:1053009",
@@ -1281,9 +1269,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053009",
       "startDate": "2026-07-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업 + PRE-LDF PAY + 음료 이용권"
     },
     {
       "id": "lotte:1053126",
@@ -1293,9 +1281,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053126",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 90% 우대"
     },
     {
       "id": "lotte:1053151",
@@ -1305,9 +1293,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053151",
       "startDate": "2026-03-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "갓성비로 즐기는 6가지 혜택"
     },
     {
       "id": "lotte:1053783",
@@ -1317,9 +1305,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1053783",
       "startDate": "2026-08-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "무료 쿠폰부터 할인 혜택까지"
     },
     {
       "id": "lotte:1054029",
@@ -1329,9 +1317,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054029",
       "startDate": "2026-10-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "LDF PAY 증정"
     },
     {
       "id": "lotte:1054120",
@@ -1341,9 +1329,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054120",
       "startDate": "2026-05-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1054159",
@@ -1353,9 +1341,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054159",
       "startDate": "2026-04-17",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "LDF PAY 3천원 증정"
     },
     {
       "id": "lotte:1054318",
@@ -1365,9 +1353,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054318",
       "startDate": "2026-05-29",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "1:1 맞춤 프라이빗 여행서비스"
     },
     {
       "id": "lotte:1054543",
@@ -1377,9 +1365,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054543",
       "startDate": "2026-06-26",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "할인쿠폰 + 무료배송권 증정"
     },
     {
       "id": "lotte:1054955",
@@ -1389,9 +1377,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054955",
       "startDate": "2026-06-29",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+픽업 할인쿠폰"
     },
     {
       "id": "lotte:1054981",
@@ -1401,9 +1389,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1054981",
       "startDate": "2026-07-10",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "할인쿠폰 + 여행파우치 + 서울마이소울 스티커 증정"
     },
     {
       "id": "lotte:1055053",
@@ -1413,9 +1401,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055053",
       "startDate": "2026-06-29",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "eSIM 최대 72% 할인+제휴혜택"
     },
     {
       "id": "lotte:1055137",
@@ -1425,9 +1413,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055137",
       "startDate": "2026-07-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "입국면세점에서 $1만 구매해도, 럭키드로우 이벤트"
     },
     {
       "id": "lotte:1055174",
@@ -1437,9 +1425,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055174",
       "startDate": "2026-07-06",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰+등업+할인쿠폰"
     },
     {
       "id": "lotte:1055359",
@@ -1449,9 +1437,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055359",
       "startDate": "2026-07-21",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "브랜드 기획전"
     },
     {
       "id": "lotte:1055386",
@@ -1461,9 +1449,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055386",
       "startDate": "2026-07-17",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "온·오프라인 혜택 + 할인쿠폰"
     },
     {
       "id": "lotte:1055474",
@@ -1473,9 +1461,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055474",
       "startDate": "2026-08-10",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "제휴쿠폰 + 등업 + 할인쿠폰"
     },
     {
       "id": "lotte:1055493",
@@ -1485,9 +1473,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055493",
       "startDate": "2026-08-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업 + PRE-LDF PAY + 할인쿠폰"
     },
     {
       "id": "lotte:1055499",
@@ -1497,9 +1485,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055499",
       "startDate": "2026-08-03",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "PRE-LDF PAY+제휴쿠폰+등업 혜택"
     },
     {
       "id": "lotte:1055534",
@@ -1509,9 +1497,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055534",
       "startDate": "2026-09-29",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "하이퍼 PDRN 원데이 키트 (1개입) 증정"
     },
     {
       "id": "lotte:1056250",
@@ -1521,9 +1509,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056250",
       "startDate": "2026-09-29",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "B5 마스크팩 5매입 증정"
     },
     {
       "id": "lotte:1056343",
@@ -1533,9 +1521,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056343",
       "startDate": "2026-10-06",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "물 프렙 겔 패드 2매입 증정"
     },
     {
       "id": "lotte:1056643",
@@ -1545,9 +1533,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056643",
       "startDate": "2026-11-03",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "슈퍼 콜라겐 멜팅 클렌징밤 미니어처 증정"
     },
     {
       "id": "lotte:1056671",
@@ -1557,9 +1545,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056671",
       "startDate": "2026-11-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "호텔 숙박권 응모하기"
     },
     {
       "id": "lotte:1056672",
@@ -1569,9 +1557,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056672",
       "startDate": "2026-11-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$300 이상 구매 시 항공권 추첨 증정"
     },
     {
       "id": "lotte:1056790",
@@ -1581,9 +1569,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056790",
       "startDate": "2026-11-17",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "KPDH PDFN 마스크 1매 증정"
     },
     {
       "id": "lotte:1056804",
@@ -1593,9 +1581,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056804",
       "startDate": "2026-11-16",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "미니 파우치 증정"
     },
     {
       "id": "lotte:1056832",
@@ -1605,9 +1593,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056832",
       "startDate": "2026-11-20",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "등업 + PRE-LDF PAY + 구매 혜택"
     },
     {
       "id": "lotte:1055768",
@@ -1617,9 +1605,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055768",
       "startDate": "2026-09-15",
       "endDate": "2027-03-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "맴버십 매칭 업그레이드 + SJM리조트 특별 패키지"
     },
     {
       "id": "lotte:1056883",
@@ -1629,9 +1617,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056883",
       "startDate": "2026-11-25",
       "endDate": "2027-06-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "스페셜 혜택 + 오프라인 혜택"
     },
     {
       "id": "lotte:1055971",
@@ -1641,9 +1629,9 @@
       "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1055971",
       "startDate": "2026-09-01",
       "endDate": "2036-08-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "브랜드 기획전"
     },
     {
       "id": "shilla:E84012",
@@ -1653,9 +1641,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/departDueDate?eventId=E84012",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "출국일자 등록만 하면, 더하기 쿠폰 지급!"
     },
     {
       "id": "shilla:E84013",
@@ -1665,9 +1653,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84013",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "3일 출석하고 더하기 쿠폰 받자!"
     },
     {
       "id": "shilla:E84014",
@@ -1677,9 +1665,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84014",
       "startDate": "2026-11-01",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "모든 혜택 한 번에 끝!"
     },
     {
       "id": "shilla:E84017",
@@ -1689,9 +1677,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84017",
       "startDate": "2026-11-09",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$200이상 구매시 랑콤, 키엘 등 최대 78% 할인 찬스!"
     },
     {
       "id": "shilla:E84030",
@@ -1701,9 +1689,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84030",
       "startDate": "2026-11-09",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "FINAL MISSION : 마지막 최후 보상을 차지하라!"
     },
     {
       "id": "shilla:E84091",
@@ -1713,9 +1701,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84091",
       "startDate": "2026-11-09",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "할인의 클라이막스! 블프 세일 마지막 찬스"
     },
     {
       "id": "shilla:E84092",
@@ -1725,9 +1713,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903747",
       "startDate": "2026-11-09",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "가입만 해도 시작되는 웰컴 혜택, 호텔 숙박권·쿠폰·페이백까지!"
     },
     {
       "id": "shilla:E84103",
@@ -1737,9 +1725,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903165",
       "startDate": "2026-11-24",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "구매금액대별 혜택 상이"
     },
     {
       "id": "shilla:E84265",
@@ -1749,9 +1737,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E84265",
       "startDate": "2026-11-18",
       "endDate": "2026-11-30",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "신라면세점X삼성라이온즈 우승 기념 댓글 이벤트!"
     },
     {
       "id": "shilla:E52973",
@@ -1761,9 +1749,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E52973&affl_id=901887",
       "startDate": "2020-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "신규가입 혜택, 등급UP까지 한번에!"
     },
     {
       "id": "shilla:E53041",
@@ -1773,9 +1761,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E53041&affl_id=901885",
       "startDate": "2020-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "U+멤버십 모든 혜택 확인해보세요!"
     },
     {
       "id": "shilla:E57886",
@@ -1785,9 +1773,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=902761",
       "startDate": "2020-05-12",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "멜론회원의 모든 혜택 확인해보세요!"
     },
     {
       "id": "shilla:E62247",
@@ -1797,9 +1785,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E62247&affl_id=900362",
       "startDate": "2023-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$1 이상 구매 고객 최대 15% 할인혜택"
     },
     {
       "id": "shilla:E62640",
@@ -1809,9 +1797,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E62640&affl_id=900374",
       "startDate": "2022-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "모든 혜택 한눈에 확인하세요!"
     },
     {
       "id": "shilla:E63078",
@@ -1821,9 +1809,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E63078&affl_id=902977",
       "startDate": "2024-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "공항 라운지 최대 2만원 혜택"
     },
     {
       "id": "shilla:E66566",
@@ -1833,9 +1821,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventChkMembership?eventId=E66566",
       "startDate": "2025-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "신라면세점 회원 전용 혜택"
     },
     {
       "id": "shilla:E66915",
@@ -1845,9 +1833,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E66915",
       "startDate": "2026-04-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "현금처럼 즉시 사용가능한 500원 증정!"
     },
     {
       "id": "shilla:E69525",
@@ -1857,9 +1845,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E69525",
       "startDate": "2023-10-04",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 10% 할인 이벤트"
     },
     {
       "id": "shilla:E70697",
@@ -1869,9 +1857,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903239",
       "startDate": "2025-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "신라멤버십 블랙 등급 UP!"
     },
     {
       "id": "shilla:E74465",
@@ -1881,9 +1869,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E74465&affl_id=903713",
       "startDate": "2023-10-04",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "$1 이상 구매 고객 최대 10% 할인 이벤트"
     },
     {
       "id": "shilla:E74673",
@@ -1893,9 +1881,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E74673&affl_id=903689",
       "startDate": "2024-11-11",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "이제는 블루멤버스 포인트로 결제하세요♪"
     },
     {
       "id": "shilla:E75921",
@@ -1905,9 +1893,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=901330",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "최대 90% 환율 우대 혜택!"
     },
     {
       "id": "shilla:E78785",
@@ -1917,9 +1905,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/kakaoStudent?affl_id=903962",
       "startDate": "2026-01-26",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "학생이라면 지금 바로 누려야 할 첫 면세 혜택 3종"
     },
     {
       "id": "shilla:E79414",
@@ -1929,9 +1917,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=904033",
       "startDate": "2025-09-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": ""
     },
     {
       "id": "shilla:E80614",
@@ -1941,9 +1929,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=901551",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "USD, EUR, JPY 최대 90% 우대!"
     },
     {
       "id": "shilla:E80752",
@@ -1953,9 +1941,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903012",
       "startDate": "2026-01-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": ""
     },
     {
       "id": "shilla:E80946",
@@ -1965,9 +1953,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/kakaoCompany?affl_id=904067",
       "startDate": "2026-01-26",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "직장인이라면 누구나, 연동하고 할인 받으세요!"
     },
     {
       "id": "shilla:E81632",
@@ -1977,9 +1965,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E81632",
       "startDate": "2026-04-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "신라면세점 플친 추가하고, 온&오프라인 혜택 받자!"
     },
     {
       "id": "shilla:E81762",
@@ -1989,9 +1977,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=900427",
       "startDate": "2026-10-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "구매금액별 적립금 할인!"
     },
     {
       "id": "shilla:E83869",
@@ -2001,9 +1989,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E83869",
       "startDate": "2026-10-01",
       "endDate": "2026-12-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "지금 다운받고 혜택을 확인하세요!"
     },
     {
       "id": "shilla:E76618",
@@ -2013,9 +2001,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903533",
       "startDate": "2026-04-24",
       "endDate": "2027-04-23",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "안전 귀국 시 보험료 10% 환급! (최대 3만원 한도)"
     },
     {
       "id": "shilla:E82728",
@@ -2025,9 +2013,9 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E82728",
       "startDate": "2026-05-13",
       "endDate": "2027-05-12",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": ""
     },
     {
       "id": "shilla:E70856",
@@ -2037,36 +2025,36 @@
       "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=900841",
       "startDate": "2025-10-01",
       "endDate": "2027-08-31",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "linkType": "detail",
-      "description": "공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요."
+      "description": "알뜰하게 환전하고 원할 때 찾아가세요!"
     }
   ],
   "coverage": [
     {
       "storeId": "lotte",
       "sourceUrl": "https://kor.lottedfs.com/kr/eventmain/benefit?onOff=ON",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "status": "ok",
-      "count": 123,
+      "count": 122,
       "scannedCount": 272,
-      "lastVerifiedAt": "2026-11-29",
+      "lastVerifiedAt": "2026-11-30",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },
     {
       "storeId": "shilla",
       "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/event?uiel=Desktop",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "status": "ok",
       "count": 33,
       "scannedCount": 36,
-      "lastVerifiedAt": "2026-11-29",
+      "lastVerifiedAt": "2026-11-30",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },
     {
       "storeId": "shinsegae",
       "sourceUrl": "https://www.ssgdfs.com/kr/event/initEventMain",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "status": "error",
       "count": 0,
       "note": "자동 수집 또는 행사 기간 확인 실패. 공식 목록에서 확인하세요.",
@@ -2075,11 +2063,11 @@
     {
       "storeId": "hyundai",
       "sourceUrl": "https://www.hddfs.com/event/op/evnt/evntShop.do",
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-11-30",
       "status": "ok",
       "count": 14,
       "scannedCount": 19,
-      "lastVerifiedAt": "2026-11-29",
+      "lastVerifiedAt": "2026-11-30",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     }
   ]

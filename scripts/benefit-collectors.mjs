@@ -26,13 +26,13 @@ export function makeBenefit(storeId, row, day) {
   return { id: `${storeId}:${row.id ?? url.href}`, storeId, title, category: benefitKind(title), url: url.href,
     startDate: row.startDate, endDate: row.endDate, checkedAt: day,
     linkType: row.linkType ?? 'detail',
-    description: '공식 목록에서 행사명과 기간을 확인했습니다. 대상 회원·최소 결제액·한도·제외 브랜드·중복 적용은 원본 상세 조건을 확인하세요.' };
+    description: clean(row.description) };
 }
 export function parseHyundai(html, day) {
   const $ = load(html); const result = [];
   $('a[href*="evntDetail.do"]').each((_, e) => {
     const a = $(e), dates = a.find('.txt_date').text().match(/\d{4}-\d{2}-\d{2}/g) ?? [];
-    const item = makeBenefit('hyundai', {title:a.find('.tit').text(),url:a.attr('href'),startDate:dates[0],endDate:dates[1]},day);
+    const item = makeBenefit('hyundai', {title:a.find('.tit').text(),description:a.find('.txt_sub').text(),url:a.attr('href'),startDate:dates[0],endDate:dates[1]},day);
     if (item) result.push(item);
   }); return dedupeBenefits(result);
 }
@@ -44,7 +44,7 @@ export function parseHyundaiData(data, day) {
     if (row.adultAucaNeedYn === 'Y' || row.otsdPrmoDevYn === 'Y' || row.stocRostUseYn === 'Y' || !/^\d+$/.test(row.prmoId ?? '')) return null;
     const start = typeof row.prmoStDttm === 'number' && Number.isFinite(row.prmoStDttm) ? koreanDay(row.prmoStDttm) : null;
     const end = typeof row.prmoEndDttm === 'number' && Number.isFinite(row.prmoEndDttm) ? koreanDay(row.prmoEndDttm) : null;
-    return makeBenefit('hyundai', {title:row.prmoTitl,url:`https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=${row.prmoId}`,startDate:start,endDate:end},day);
+    return makeBenefit('hyundai', {title:row.prmoTitl,description:row.prmoAddTitl,url:`https://www.hddfs.com/event/op/evnt/evntDetail.do?evntId=${row.prmoId}`,startDate:start,endDate:end},day);
   }).filter(Boolean));
 }
 export function parseLotte(html, day) {
@@ -54,7 +54,7 @@ export function parseLotte(html, day) {
     const dates=card.find('.date').text().match(/\d{4}-\d{2}-\d{2}/g) ?? [];
     // Only the detail route used by ordinary on-site events is resolved here.
     if (!/^\d+$/.test(id ?? '') || a.attr('evtconnsctcd') !== '01') return;
-    const item=makeBenefit('lotte',{id,title:card.find('.txt_area strong').text(),url:`https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=${id}`,startDate:dates[0],endDate:dates[1]},day);
+    const item=makeBenefit('lotte',{id,title:card.find('.txt_area strong').text(),description:card.find('.txt_area p').text(),url:`https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=${id}`,startDate:dates[0],endDate:dates[1]},day);
     if(item)result.push(item);
   }); return dedupeBenefits(result);
 }
@@ -65,7 +65,7 @@ export function parseShilla(data, day) {
     const end = typeof row.endDate === 'number' && Number.isFinite(row.endDate) ? koreanDay(row.endDate) : null;
     const relative = String(row.url ?? '');
     const url = relative.startsWith('/event/') ? `https://www.shilladfs.com/estore/kr/ko${relative}` : relative;
-    return makeBenefit('shilla',{id:row.code,title:row.title,url,startDate:start,endDate:end},day);
+    return makeBenefit('shilla',{id:row.code,title:row.title,description:row.subString?.trim() || row.exhibitionIconSubString,url,startDate:start,endDate:end},day);
   }).filter(Boolean));
 }
 export function koreanDay(value) { return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value)); }

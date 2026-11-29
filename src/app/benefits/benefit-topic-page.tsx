@@ -64,7 +64,7 @@ export function BenefitTopicPage({ topic, title, description, checks }: Props) {
                     title: event.title,
                     type: isPoints ? '적립금·포인트' : /카드|페이|결제/.test(event.title) ? '카드·결제 할인' : '할인·쿠폰',
                     url: event.url,
-                    description: `${event.startDate} ~ ${event.endDate} · ${event.checkedAt} 목록 확인`,
+                    description: `${event.startDate} ~ ${event.endDate} · ${event.checkedAt} 목록 확인 · ${event.description}`,
                   }))} />
                 ) : <p className="section-copy">공식 혜택 목록에서 적용 가능한 행사를 확인하세요.</p>}
                 <a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.name} 공식 혜택 목록</a>
