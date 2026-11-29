@@ -72,7 +72,7 @@ export function koreanDay(value) { return new Intl.DateTimeFormat('en-CA',{timeZ
 export function dedupeBenefits(items) { return [...new Map(items.map(x=>[x.id,x])).values()].sort((a,b)=>a.storeId.localeCompare(b.storeId)||a.endDate.localeCompare(b.endDate)||a.id.localeCompare(b.id)); }
 export function reviewedBenefits(record, storeId, day) {
   const age = (Date.parse(day)-Date.parse(record?.checkedAt))/86400000;
-  if (record?.storeId !== storeId || !validDay(record.checkedAt) || !Number.isFinite(age) || age<0 || age>7 || !Array.isArray(record.benefits)) return [];
+  if (record?.storeId !== storeId || !validDay(record.checkedAt) || !Number.isFinite(age) || age<0 || (age>7 && !(storeId === "shinsegae" && record.retainThroughEventEnd === true)) || !Array.isArray(record.benefits)) return [];
   return dedupeBenefits(record.benefits.map(row=>makeBenefit(storeId,row,day)).filter(Boolean).map(row=>({...row,checkedAt:record.checkedAt})));
 }
 export async function fetchPublic(url, options={}) {

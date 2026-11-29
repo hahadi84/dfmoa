@@ -56,7 +56,7 @@ test('refresh routes Hyundai pagination and retains the real Shinsegae review ex
   for(const row of fresh.benefits.filter(x=>x.storeId==='shinsegae'))assert.equal(row.checkedAt,day);
   const expired=await collectBenefits(later);
   const stale=expired.coverage.find(x=>x.storeId==='shinsegae');
-  assert.equal(stale.status,'error');assert.equal(stale.count,0);assert.equal(stale.error,'HTTP 406');
-  assert.equal(stale.lastVerifiedAt,undefined);
+  assert.equal(stale.status,'manual_verified');assert.ok(stale.count>0);assert.ok(expired.benefits.filter(x=>x.storeId==='shinsegae').every(x=>x.endDate>=later));assert.equal(stale.error,'HTTP 406');
+  assert.equal(stale.lastVerifiedAt,day);
   assert.equal(expired.coverage.find(x=>x.storeId==='hyundai').status,'ok');
 });

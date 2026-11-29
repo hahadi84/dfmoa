@@ -1,460 +1,490 @@
 {
   "storeId": "shinsegae",
-  "checkedAt": "2026-11-12",
+  "checkedAt": "2026-11-30",
   "sourceUrl": "https://www.ssgdfs.com/kr/event/initEventMain",
   "method": "browser-visible-list",
   "scannedCount": 65,
   "benefits": [
     {
-      "id": "E261195778",
-      "title": "롯데카드 TOUCH 최대 10% 결제일 할인",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261195778",
-      "startDate": "2026-11-10",
-      "endDate": "2026-11-19"
-    },
-    {
-      "id": "E261095260",
-      "title": "카카오페이 즉시 할인",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261095260",
-      "startDate": "2026-11-10",
-      "endDate": "2026-11-18"
-    },
-    {
-      "id": "E261195779",
-      "title": "애프터 쓱데이, 아로셀 선물까지 쓱-",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261195779",
-      "startDate": "2026-11-09",
-      "endDate": "2026-11-15"
-    },
-    {
       "id": "E260990598",
       "title": "캐세이 회원 전용 헬스&뷰티 특별 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260990598",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "최대 24.5만원 쇼핑 혜택"
     },
     {
       "id": "E260884820",
       "title": "GOLD 이상 고객께 드리는 쓱닷컴 특별 혜택!",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260884820",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "SSG.COM 주간/새벽배송 쿠폰"
     },
     {
       "id": "E261095288",
       "title": "로밍도깨비 eSIM 상품 할인 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261095288",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
-    },
-    {
-      "id": "E261095301",
-      "title": "KOREA DUTY-FREE FESTA",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261095301",
-      "startDate": "2026-10-29",
-      "endDate": "2026-11-15"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260990518",
       "title": "메리어트 본보이 회원 전용",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260990518",
       "startDate": "2026-10-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 20만원 쇼핑 혜택"
     },
     {
       "id": "E260991330",
       "title": "신용카드 무이자 할부",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260991330",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260989577",
       "title": "신세계포인트 회원 인증 고객 대상",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260989577",
       "startDate": "2026-10-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 38만원 혜택"
     },
     {
       "id": "E260992258",
       "title": "한눈에 보는 T 멤버십 혜택!",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260992258",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "할인·적립 및 온·오프라인 혜택"
     },
     {
       "id": "E260992238",
       "title": "한눈에 보는 KT멤버십 혜택!",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260992238",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "등급 업 및 온·오프라인 혜택"
     },
     {
       "id": "E260992218",
       "title": "한눈에 보는 LGU+멤버십 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260992218",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
-    },
-    {
-      "id": "E260989779",
-      "title": "웨딩 고객을 위한 특별한 면세 혜택",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260989779",
-      "startDate": "2026-09-21"
-    },
-    {
-      "id": "E260988936",
-      "title": "플라이퀀시 스탬프 몇 개 모으셨나요?",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260988936",
-      "startDate": "2026-11-12"
-    },
-    {
-      "id": "E260988366",
-      "title": "Kakao Tools에서 만나는 신세계면세점",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260988366",
-      "startDate": "2026-11-12"
+      "endDate": "2026-11-30",
+      "description": "등급 업 및 온·오프라인 혜택"
     },
     {
       "id": "E260887258",
       "title": "첫 만남 첫 구매 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260887258",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260884480",
       "title": "2027년 신세계면세점 등급 선정기준 변경 안내",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260884480",
       "startDate": "2026-08-10",
-      "endDate": "2027-01-31"
+      "endDate": "2027-01-31",
+      "description": ""
     },
     {
       "id": "E260681586",
       "title": "신한 SOL뱅크 환전 고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260681586",
       "startDate": "2026-07-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260782580",
       "title": "다비치안경 특별 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260782580",
       "startDate": "2026-07-01",
-      "endDate": "2027-06-30"
+      "endDate": "2027-06-30",
+      "description": ""
     },
     {
       "id": "E260782561",
       "title": "NEW! 프리미엄 공항 픽업·샌딩 서비스",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260782561",
       "startDate": "2026-07-01",
-      "endDate": "2028-01-31"
+      "endDate": "2028-01-31",
+      "description": ""
     },
     {
       "id": "E260682234",
       "title": "KB국민은행 환전 고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260682234",
       "startDate": "2026-07-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "온·오프라인 최대 34만원 할인"
     },
     {
       "id": "E260681595",
       "title": "우리은행 환전 고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260681595",
       "startDate": "2026-07-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260681590",
       "title": "하나은행 환전 고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260681590",
       "startDate": "2026-07-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "온·오프라인 최대 34만원 할인"
     },
     {
       "id": "E260884085",
       "title": "쓱7클럽 대상 특별 쇼핑혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260884085",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260681178",
       "title": "쓱7클럽 VIP 대상 특별 쇼핑혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260681178",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260580445",
       "title": "KT 로밍 고객 면세 쇼핑 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260580445",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260580443",
       "title": "클럽 T 로밍 baro 요금제 고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260580443",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
-    },
-    {
-      "id": "E260782760",
-      "title": "결제 혜택 모아보기",
-      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260782760",
-      "startDate": "2026-11-12"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260479619",
       "title": "트래블로카 회원전용",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479619",
       "startDate": "2026-05-04",
-      "endDate": "2026-11-18"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E250258715",
       "title": "네이버플러스 멤버십 회원 전용 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E250258715",
       "startDate": "2026-05-01",
-      "endDate": "2027-04-30"
+      "endDate": "2027-04-30",
+      "description": ""
     },
     {
       "id": "E260479650",
       "title": "제주항공 국제선 탑승고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479650",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "온·오프라인 쇼핑지원금"
     },
     {
       "id": "E260479218",
       "title": "트립스토어 고객 전용 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479218",
       "startDate": "2026-05-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479196",
       "title": "마이리얼트립 회원 전용",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479196",
       "startDate": "2026-05-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479189",
       "title": "온라인투어 고객 전용 면세쇼핑 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479189",
       "startDate": "2026-05-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 25만원 혜택"
     },
     {
       "id": "E260479184",
       "title": "역시 신세계 여행이지",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479184",
       "startDate": "2026-04-30",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 25만원 쇼핑 혜택"
     },
     {
       "id": "E260479180",
       "title": "노랑풍선으로 혜택을 든든하게",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479180",
       "startDate": "2026-04-30",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479226",
       "title": "NOL 고객 전용",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479226",
       "startDate": "2026-04-30",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479193",
       "title": "한진관광 면세 쇼핑 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479193",
       "startDate": "2026-04-30",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479187",
       "title": "하나투어 고객 전용 신세계면세점 쇼핑혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479187",
       "startDate": "2026-04-29",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479191",
       "title": "모두투어 고객 전용 면세쇼핑 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479191",
       "startDate": "2026-04-29",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260479410",
       "title": "싱가포르항공 회원 전용 마일리지 적립",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479410",
       "startDate": "2026-04-17",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "월 최대 크리스플라이어 500마일"
     },
     {
       "id": "E260479405",
       "title": "싱가포르항공 회원 전용 더블 적립",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260479405",
       "startDate": "2026-04-17",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 2,000 크리스플라이어 마일"
     },
     {
       "id": "E260277752",
       "title": "CJ ONE 회원에게 매일 드리는 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260277752",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260277747",
       "title": "OK캐쉬백 고객, 매일받는 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260277747",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E260277490",
       "title": "중국남방항공 회원 전용",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260277490",
       "startDate": "2026-02-13",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260277482",
       "title": "캐세이 회원 전용 스페셜 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260277482",
       "startDate": "2026-02-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E260176860",
       "title": "신세계면세점 멤버십 안내",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260176860",
       "startDate": "2026-02-01",
-      "endDate": "2027-01-31"
+      "endDate": "2027-01-31",
+      "description": ""
     },
     {
       "id": "E260176679",
       "title": "VIP 멤버스 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260176679",
       "startDate": "2026-02-01",
-      "endDate": "2027-01-31"
+      "endDate": "2027-01-31",
+      "description": ""
     },
     {
       "id": "E260176468",
       "title": "VIP&BLACK 멤버스 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E260176468",
       "startDate": "2026-02-01",
-      "endDate": "2027-01-31"
+      "endDate": "2027-01-31",
+      "description": ""
     },
     {
       "id": "E251275591",
       "title": "에어서울 국제선 탑승고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E251275591",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "온·오프라인 쇼핑지원금"
     },
     {
       "id": "E251275589",
       "title": "에어부산 국제선 탑승고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E251275589",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "온·오프라인 쇼핑지원금"
     },
     {
       "id": "E251275585",
       "title": "이스타항공 국제선 탑승고객 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E251275585",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": "온·오프라인 쇼핑지원금"
     },
     {
       "id": "E251275536",
       "title": "NOL 특별 할인 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E251275536",
       "startDate": "2026-01-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "신세계면세점 회원 5% 할인"
     },
     {
       "id": "E250360550",
       "title": "글로벌와이파이 최대20% 특급할인",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E250360550",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E251072792",
       "title": "신세계 유니버스 클럽 회원 전용 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E251072792",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E250767685",
       "title": "문자 수신 동의하고 더 큰 혜택 받으세요!",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E250767685",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E250360065",
       "title": "나와 친구 모두 받는 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E250360065",
       "startDate": "2025-04-01",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": "최대 9천원 증정"
     },
     {
       "id": "E250155840",
       "title": "신세계면세점 회원 로밍 20% 특별 할인",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E250155840",
       "startDate": "2025-02-03",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "description": ""
     },
     {
       "id": "E241254101",
       "title": "출국정보 등록 혜택",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E241254101",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E241253101",
       "title": "매일매일 출석체크",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E241253101",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E240642518",
       "title": "신규회원이면 받을 수 있는",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E240642518",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E231024918",
       "title": "와이파이 도시락 eSIM",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E231024918",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E221217299",
       "title": "이 달의 혜택 한 번에 끝내기",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E221217299",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
     },
     {
       "id": "E210505684",
       "title": "누구나 쉬운 쓱-환전",
       "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E210505684",
       "startDate": "2026-11-01",
-      "endDate": "2026-11-30"
+      "endDate": "2026-11-30",
+      "description": ""
+    },
+    {
+      "id": "E261196379",
+      "title": "삼성월렛",
+      "description": "1만 2천원 포인트 적립",
+      "startDate": "2026-11-24",
+      "endDate": "2026-11-30",
+      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261196379"
+    },
+    {
+      "id": "E261196059",
+      "title": "삼성카드",
+      "description": "최대 10% 결제일 할인",
+      "startDate": "2026-11-21",
+      "endDate": "2026-11-30",
+      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261196059"
+    },
+    {
+      "id": "E261094332",
+      "title": "네이버페이",
+      "description": "최대 12만원 포인트 적립",
+      "startDate": "2026-11-21",
+      "endDate": "2026-11-30",
+      "url": "https://www.ssgdfs.com/kr/event/initEventDetail?event_no=E261094332"
     }
-  ]
+  ],
+  "retainThroughEventEnd": true
 }
