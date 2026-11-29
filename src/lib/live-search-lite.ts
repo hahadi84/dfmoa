@@ -132,7 +132,7 @@ function findKnownProduct(query: string) {
         return false;
       }
 
-      return queryKey === valueKey || queryKey.includes(valueKey) || valueKey.includes(queryKey);
+      return queryKey === valueKey && queryKey !== getCompactSearchKey(product.brand);
     })
   );
 }
@@ -967,7 +967,7 @@ async function crawlHyundai(query: string): Promise<StoreCrawlerResult> {
       status: detectOfferStatus(card.find(".prd_condition").text()),
       pickupAirports: store?.pickupAirports ?? [],
       updatedAt,
-      sourceUrl: href.startsWith("http") ? href : `https://m.hddfs.com${href}`,
+      sourceUrl: href.startsWith("/") || href.startsWith("https://m.hddfs.com/") ? new URL(href, searchUrl).href : searchUrl,
       searchUrl,
       note: "공식 검색 결과 기준",
       eventBadges: collectEventBadges(
@@ -1352,22 +1352,17 @@ export async function searchDutyFreeOffersLite(
   const [lotteResult, hyundaiResult, shillaResult, shinsegaeResult] =
     await runStoreCrawlersWithQueryFallbacks(crawlerQueries);
 
-  const statuses = [lotteResult.status, hyundaiResult.status, shillaResult.status, shinsegaeResult.status];
+  const stores = [lotteResult, hyundaiResult, shillaResult, shinsegaeResult];
+  const statuses = stores.map(store => store.status);
+  const knownProduct = findKnownProduct(trimmedQuery);
+  const offers = stores.flatMap(store => store.offers)
+    .filter(offer => knownProduct && offer.krwPrice > 0 && isVerifiedProductOffer(knownProduct, offer))
+    .sort((left, right) => left.krwPrice - right.krwPrice);
   const result = {
     query: trimmedQuery,
-    offers: [...lotteResult.offers, ...hyundaiResult.offers, ...shillaResult.offers, ...shinsegaeResult.offers].sort(
-      (left, right) => left.krwPrice - right.krwPrice
-    ),
-    relatedOffers: dedupeOffers(
-      [lotteResult, hyundaiResult, shillaResult, shinsegaeResult].flatMap((crawlerResult) =>
-        (crawlerResult.candidates ?? []).filter(
-          (candidate) =>
-            ![...lotteResult.offers, ...hyundaiResult.offers, ...shillaResult.offers, ...shinsegaeResult.offers].some(
-              (offer) => offer.storeId === candidate.storeId && offer.id === candidate.id
-            )
-        )
-      )
-    )
+    offers,
+    relatedOffers: dedupeOffers(stores.flatMap(store => [...store.offers, ...(store.candidates ?? [])]))
+      .filter(candidate => !offers.some(offer => offer.storeId === candidate.storeId && offer.id === candidate.id))
       .sort((left, right) => {
         if (right.matchScore !== left.matchScore) {
           return right.matchScore - left.matchScore;
@@ -1379,17 +1374,9 @@ export async function searchDutyFreeOffersLite(
     statuses,
     sourceHealth: buildSourceHealth(statuses, searchedAt),
     searchedAt,
-    summary: buildPriceRangeSummary([
-      ...lotteResult.offers,
-      ...hyundaiResult.offers,
-      ...shillaResult.offers,
-      ...shinsegaeResult.offers,
-    ]),
+    summary: buildPriceRangeSummary(offers),
   };
 
-  const knownProduct = findKnownProduct(trimmedQuery);
-  result.offers = knownProduct ? result.offers.filter(offer => offer.krwPrice > 0 && isVerifiedProductOffer(knownProduct, { title: offer.title })) : [];
-  result.summary = buildPriceRangeSummary(result.offers);
   result.statuses = result.statuses.map(status => {
     const offerCount = result.offers.filter(offer => offer.storeId === status.storeId).length;
     return status.state === "live" ? { ...status, offerCount, state: offerCount ? "live" : "empty", message: offerCount ? status.message : "상품 구성 미확인 — 원본 면세점 확인" } : status;
@@ -1434,7 +1421,7 @@ export async function searchDutyFreeImageCandidatesLite(
     await runStoreCrawlersWithQueryFallbacks(crawlerQueries);
   const crawlerResults = [lotteResult, hyundaiResult, shillaResult, shinsegaeResult];
   const offers = dedupeOffers(
-    crawlerResults.flatMap((result) => result.candidates ?? result.offers).filter((offer) => { const product = findKnownProduct(trimmedQuery); return offer.imageUrl && product && isVerifiedProductOffer(product, { title: offer.title }); })
+    crawlerResults.flatMap((result) => result.candidates ?? result.offers).filter((offer) => { const product = findKnownProduct(trimmedQuery); return offer.imageUrl && product && isVerifiedProductOffer(product, offer); })
   ).sort((left, right) => {
     if (right.matchScore !== left.matchScore) {
       return right.matchScore - left.matchScore;
