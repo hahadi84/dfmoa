@@ -41,6 +41,7 @@ function getSearchErrorMessage() {
 }
 
 type ProductPageClientProps = {
+  events?: import("@/lib/calculator-events").CalculatorEvent[];
   reviewedComparison?: React.ReactNode;
   categoryName?: string;
   initialResult?: SearchApiResponse;
@@ -52,6 +53,7 @@ type ProductPageClientProps = {
 export function ProductPageClient({
   categoryName,
   reviewedComparison,
+  events,
   initialResult,
   product,
   productContext,
@@ -311,7 +313,7 @@ export function ProductPageClient({
         )}
 
         {!isLoading && !error ? (
-          <EffectivePriceCalculator product={product} sourcePrices={calculatorPrices} />
+          <EffectivePriceCalculator events={events} product={product} sourcePrices={calculatorPrices} />
         ) : null}
 
 

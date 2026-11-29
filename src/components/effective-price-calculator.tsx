@@ -64,9 +64,11 @@ function toNumber(value: string) {
 export function EffectivePriceCalculator({
   product,
   sourcePrices,
+  events = [],
 }: {
   product: Product;
   sourcePrices: SourcePrice[];
+  events?: import("@/lib/calculator-events").CalculatorEvent[];
 }) {
   const [ready, setReady] = useState(false);
   const [preferences, setPreferences] = useState<EffectivePricePreferences>(() => readPreferences(product.slug));
@@ -76,6 +78,8 @@ export function EffectivePriceCalculator({
   const selectedSource =
     pricedSources.find((sourcePrice) => sourcePrice.sourceId === preferences.sourceId) ?? pricedSources[0];
   const selectedStore = selectedSource ? getStoreById(selectedSource.sourceId as StoreId) : undefined;
+  const day = ready ? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date()) : "";
+  const activeEvents = events.filter(event => event.storeId === selectedSource?.sourceId && event.startDate <= day && event.endDate >= day).slice(0, 3);
   const sourceRules = selectedSource ? getBenefitRulesForSource(selectedSource.sourceId) : [];
   const excludesCouponAndPoints = product.slug === "bleu-de-chanel-edp-100ml" && selectedSource?.sourceId === "lotte";
   const usesExchangeRate = selectedSource?.currency === "USD";
@@ -269,6 +273,14 @@ export function EffectivePriceCalculator({
         </div>
       </div>
 
+      {activeEvents.length > 0 && <section className="estimate-details" aria-label="수집한 공식 행사">
+        <h3>{selectedStore?.shortName}에서 확인할 행사</h3>
+        <p>상품 제외 조건과 본인 자격을 확인한 뒤 사용 가능한 쿠폰 금액을 입력하세요.</p>
+        <ul>{activeEvents.map(event => <li key={event.id}>
+          <a href={event.url} target="_blank" rel="noreferrer">{event.title} ↗</a>
+          <p>{event.description}</p><small>{event.endDate}까지 · {event.checkedAt} 확인</small>
+        </li>)}</ul>
+      </section>}
       {estimate ? (
         <details className="estimate-details">
           <summary>계산 근거 보기</summary>

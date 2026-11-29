@@ -34,7 +34,7 @@
 .airport-home .today-lowest-card .card-title { font-size: 14px; line-height: 1.5; white-space: normal; }
 .airport-home .today-lowest-price { color: #174f70; font-size: 15px; font-weight: 700; white-space: normal; font-variant-numeric: tabular-nums; }
 .airport-home .today-lowest-time { font-size: 12px; line-height: 1.5; white-space: normal; }
-.airport-home .weekly-benefit-banner { background: #fff; border-left: 6px solid #f2c94c; border-radius: 8px; padding: 20px; }
+.airport-home .weekly-benefit-banner { min-height: 130px; background: #fff; border-left: 6px solid #f2c94c; border-radius: 8px; padding: 20px; }
 .airport-home .weekly-benefit-banner > span:not(.text-link) { white-space: normal; line-height: 1.6; }
 .airport-home a:focus-visible, .airport-home button:focus-visible { outline: 3px solid #d39000; outline-offset: 4px; }
 @media(max-width:1000px) { .airport-home .today-lowest-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
@@ -44,7 +44,7 @@
  .airport-home .hero-lowest-preview-list { display: grid; grid-template-columns: 1fr; overflow: visible; }
  .airport-home .hero-lowest-preview-card { min-width: 0; }
  .airport-home .today-lowest-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .airport-home .weekly-benefit-banner { grid-template-columns: 1fr; gap: 8px; }
+ .airport-home .weekly-benefit-banner { min-height: 296px; align-content: center; grid-template-columns: 1fr; gap: 8px; }
  .airport-home .hero-chip-strip { align-items: flex-start; }
 }
 
@@ -120,3 +120,5 @@
 }
 
 .airport-home .category-inline-ad { grid-column: 1 / -1; min-width: 0; }
+
+.airport-home .benefit-store-names { display: block; margin-bottom: 4px; color: var(--ink); word-break: keep-all; }

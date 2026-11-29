@@ -1,3 +1,4 @@
+import { calculatorEvents } from "@/lib/calculator-events";
 import reviewedPrices from "../../../../data/reviewed-product-prices.json";
 import { ReviewedPriceComparison, type ComparisonObservation } from "@/components/reviewed-price-comparison";
 import type { Metadata } from "next";
@@ -94,6 +95,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <ProductPageClient
           reviewedComparison={comparison.length ? <ReviewedPriceComparison title={product.query} rows={comparison} builtAt={Date.now()} /> : null}
+          events={calculatorEvents(product)}
           categoryName={category?.name}
           initialResult={initialResult}
           product={product}
