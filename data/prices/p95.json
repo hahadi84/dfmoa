@@ -10,9 +10,9 @@
       "store": "shilla",
       "status": "error",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%8C%EB%9D%BC%EC%9A%B4%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-11-28T12:48:29+09:00",
-      "matched_via": "original",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%8C%EB%9D%BC%EC%9A%B4%EC%8B%9C%EB%A6%AC%EC%A6%889%ED%94%84%EB%A1%9C",
+      "fetchedAt": "2026-11-29T11:55:31+09:00",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
         "브라운 시리즈 9 프로",
         "브라운시리즈9프로"
@@ -25,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B8%8C%EB%9D%BC%EC%9A%B4%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-11-28T03:48:31.969Z",
+      "fetchedAt": "2026-11-29T02:55:32.794Z",
       "matched_via": "original",
       "attempted_queries": [
         "브라운 시리즈 9 프로",
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B8%8C%EB%9D%BC%EC%9A%B4%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-11-28T03:48:31.969Z",
+      "fetchedAt": "2026-11-29T02:55:32.794Z",
       "matched_via": "original",
       "attempted_queries": [
         "브라운 시리즈 9 프로",

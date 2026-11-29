@@ -1,35 +1,35 @@
 {
-  "generatedAt": "2026-11-28T03:58:37.862Z",
-  "generatedAtKst": "2026-11-28 12:58:37",
+  "generatedAt": "2026-11-29T03:04:49.861Z",
+  "generatedAtKst": "2026-11-29 12:04:49",
   "requiredTotal": 40,
-  "searchDemandGeneratedAt": "2026-11-28T03:47:05.379Z",
+  "searchDemandGeneratedAt": "2026-11-29T02:53:53.979Z",
   "prioritizedSlugs": [
-    "johnnie-walker-blue-label-750ml",
     "ballantines-21-700ml",
-    "sk2-pitera-essence-230ml",
+    "johnnie-walker-blue-label-750ml",
     "tom-ford-oud-wood-50ml",
     "bleu-de-chanel-edp-100ml",
-    "estee-lauder-anr-100ml",
+    "le-labo-santal-33-50ml",
     "maison-margiela-lazy-sunday-morning-100ml",
-    "royal-salute-21-700ml",
+    "sk2-pitera-essence-230ml",
+    "creed-aventus-50ml",
+    "estee-lauder-anr-100ml",
     "hibiki-harmony-700ml",
+    "royal-salute-21-700ml",
     "sulwhasoo-first-care-serum-90ml",
     "braun-series-9-pro",
     "byredo-blanche-100ml",
-    "creed-aventus-50ml",
     "don-julio-1942-750ml",
     "gnc-mega-men-sport-180-tablets",
     "godiva-gold-collection",
+    "hera-black-cushion-15g",
     "kgc-everytime-royal",
     "lancome-genifique-100ml",
-    "le-labo-santal-33-50ml",
     "penhaligons-halfeti-100ml",
     "solgar-vitamin-d3",
     "sony-wf-1000xm5",
     "sony-wh-1000xm5",
     "sony-wh-ch720n",
     "swarovski-swan-necklace",
-    "swatch-moonswatch-mission-moon",
     "tiffany-return-to-tiffany-bracelet",
     "tumi-alpha-bravo-backpack"
   ],
@@ -47,35 +47,34 @@
     "food": 3
   },
   "attempted": [
-    "johnnie-walker-blue-label-750ml",
     "ballantines-21-700ml",
-    "sk2-pitera-essence-230ml",
+    "johnnie-walker-blue-label-750ml",
     "tom-ford-oud-wood-50ml",
     "bleu-de-chanel-edp-100ml",
-    "estee-lauder-anr-100ml",
+    "le-labo-santal-33-50ml",
     "maison-margiela-lazy-sunday-morning-100ml",
-    "royal-salute-21-700ml",
+    "sk2-pitera-essence-230ml",
+    "creed-aventus-50ml",
+    "estee-lauder-anr-100ml",
     "hibiki-harmony-700ml",
+    "royal-salute-21-700ml",
     "sulwhasoo-first-care-serum-90ml",
     "braun-series-9-pro",
     "byredo-blanche-100ml",
-    "creed-aventus-50ml",
     "don-julio-1942-750ml",
     "gnc-mega-men-sport-180-tablets",
     "godiva-gold-collection",
+    "hera-black-cushion-15g",
     "kgc-everytime-royal",
     "lancome-genifique-100ml",
-    "le-labo-santal-33-50ml",
     "penhaligons-halfeti-100ml",
     "solgar-vitamin-d3",
     "sony-wf-1000xm5",
     "sony-wh-1000xm5",
     "sony-wh-ch720n",
     "swarovski-swan-necklace",
-    "swatch-moonswatch-mission-moon",
     "tiffany-return-to-tiffany-bracelet",
     "tumi-alpha-bravo-backpack",
-    "hera-black-cushion-15g",
     "kiehls-ultra-facial-cream-125ml",
     "la-mer-moisturizing-cream-60ml",
     "shiseido-ultimune-75ml",
@@ -125,29 +124,29 @@
   ],
   "selected": [
     {
-      "productId": "p26",
-      "productSlug": "johnnie-walker-blue-label-750ml",
-      "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:05+09:00",
-      "priceKrw": 381394,
-      "priceUsd": 284.05
-    },
-    {
       "productId": "p25",
       "productSlug": "ballantines-21-700ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:13+09:00",
+      "fetchedAt": "2026-11-29T11:53:54+09:00",
       "priceKrw": 132390,
       "priceUsd": 98.6
+    },
+    {
+      "productId": "p26",
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "categorySlug": "liquor",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-11-29T11:54:01+09:00",
+      "priceKrw": 381394,
+      "priceUsd": 284.05
     },
     {
       "productId": "p14",
       "productSlug": "tom-ford-oud-wood-50ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:27+09:00",
+      "fetchedAt": "2026-11-29T11:54:08+09:00",
       "priceKrw": 216591,
       "priceUsd": 161.31
     },
@@ -156,34 +155,52 @@
       "productSlug": "bleu-de-chanel-edp-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:34+09:00",
+      "fetchedAt": "2026-11-29T11:54:15+09:00",
       "priceKrw": 205433,
       "priceUsd": 153
     },
     {
-      "productId": "p17",
-      "productSlug": "estee-lauder-anr-100ml",
-      "categorySlug": "beauty",
+      "productId": "p11",
+      "productSlug": "le-labo-santal-33-50ml",
+      "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:40+09:00",
-      "priceKrw": 137506,
-      "priceUsd": 102.41
+      "fetchedAt": "2026-11-29T11:54:23+09:00",
+      "priceKrw": 265318,
+      "priceUsd": 197.6
     },
     {
       "productId": "p15",
       "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:47+09:00",
+      "fetchedAt": "2026-11-29T11:54:30+09:00",
       "priceKrw": 117822,
       "priceUsd": 87.75
+    },
+    {
+      "productId": "p1",
+      "productSlug": "creed-aventus-50ml",
+      "categorySlug": "perfume",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-11-29T11:54:44+09:00",
+      "priceKrw": 362529,
+      "priceUsd": 270
+    },
+    {
+      "productId": "p17",
+      "productSlug": "estee-lauder-anr-100ml",
+      "categorySlug": "beauty",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-11-29T11:54:51+09:00",
+      "priceKrw": 137506,
+      "priceUsd": 102.41
     },
     {
       "productId": "p29",
       "productSlug": "royal-salute-21-700ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:47:55+09:00",
+      "fetchedAt": "2026-11-29T11:55:17+09:00",
       "priceKrw": 148879,
       "priceUsd": 110.88
     },
@@ -192,7 +209,7 @@
       "productSlug": "sulwhasoo-first-care-serum-90ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:48:22+09:00",
+      "fetchedAt": "2026-11-29T11:55:24+09:00",
       "priceKrw": 89800,
       "priceUsd": 66.88
     },
@@ -201,34 +218,16 @@
       "productSlug": "byredo-blanche-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:48:36+09:00",
+      "fetchedAt": "2026-11-29T11:55:37+09:00",
       "priceKrw": 288748,
       "priceUsd": 215.05
-    },
-    {
-      "productId": "p1",
-      "productSlug": "creed-aventus-50ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:48:43+09:00",
-      "priceKrw": 362529,
-      "priceUsd": 270
-    },
-    {
-      "productId": "p32",
-      "productSlug": "don-julio-1942-750ml",
-      "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:48:50+09:00",
-      "priceKrw": 229602,
-      "priceUsd": 171
     },
     {
       "productId": "p103",
       "productSlug": "gnc-mega-men-sport-180-tablets",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:48:57+09:00",
+      "fetchedAt": "2026-11-29T11:55:49+09:00",
       "priceKrw": 64960,
       "priceUsd": 48.38
     },
@@ -237,7 +236,7 @@
       "productSlug": "godiva-gold-collection",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:04+09:00",
+      "fetchedAt": "2026-11-29T11:55:56+09:00",
       "priceKrw": 38428,
       "priceUsd": 28.62
     },
@@ -246,7 +245,7 @@
       "productSlug": "kgc-everytime-royal",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:12+09:00",
+      "fetchedAt": "2026-11-29T11:56:10+09:00",
       "priceKrw": 97010,
       "priceUsd": 72.25
     },
@@ -255,25 +254,16 @@
       "productSlug": "lancome-genifique-100ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:19+09:00",
+      "fetchedAt": "2026-11-29T11:56:16+09:00",
       "priceKrw": 170120,
       "priceUsd": 126.7
-    },
-    {
-      "productId": "p11",
-      "productSlug": "le-labo-santal-33-50ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:26+09:00",
-      "priceKrw": 265318,
-      "priceUsd": 197.6
     },
     {
       "productId": "p16",
       "productSlug": "penhaligons-halfeti-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:33+09:00",
+      "fetchedAt": "2026-11-29T11:56:23+09:00",
       "priceKrw": 323859,
       "priceUsd": 241.2
     },
@@ -282,7 +272,7 @@
       "productSlug": "solgar-vitamin-d3",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:39+09:00",
+      "fetchedAt": "2026-11-29T11:56:30+09:00",
       "priceKrw": 20476,
       "priceUsd": 15.25
     },
@@ -291,7 +281,7 @@
       "productSlug": "sony-wf-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:46+09:00",
+      "fetchedAt": "2026-11-29T11:56:38+09:00",
       "priceKrw": 265049,
       "priceUsd": 197.4
     },
@@ -300,7 +290,7 @@
       "productSlug": "sony-wh-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:49:54+09:00",
+      "fetchedAt": "2026-11-29T11:56:44+09:00",
       "priceKrw": 382334,
       "priceUsd": 284.75
     },
@@ -309,7 +299,7 @@
       "productSlug": "sony-wh-ch720n",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:50:00+09:00",
+      "fetchedAt": "2026-11-29T11:56:51+09:00",
       "priceKrw": 165797,
       "priceUsd": 123.48
     },
@@ -318,7 +308,7 @@
       "productSlug": "swarovski-swan-necklace",
       "categorySlug": "jewelry",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:50:07+09:00",
+      "fetchedAt": "2026-11-29T11:56:57+09:00",
       "priceKrw": 145790,
       "priceUsd": 108.58
     },
@@ -327,7 +317,7 @@
       "productSlug": "tumi-alpha-bravo-backpack",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:50:30+09:00",
+      "fetchedAt": "2026-11-29T11:57:12+09:00",
       "priceKrw": 560712,
       "priceUsd": 417.6
     },
@@ -336,7 +326,7 @@
       "productSlug": "aesop-resurrection-hand-balm-75ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-28T12:51:16+09:00",
+      "fetchedAt": "2026-11-29T11:57:51+09:00",
       "priceKrw": 34440,
       "priceUsd": 25.65
     },
@@ -361,9 +351,19 @@
       "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
-      "productId": "p59",
-      "productSlug": "swatch-moonswatch-mission-moon",
-      "categorySlug": "watch",
+      "productId": "p32",
+      "productSlug": "don-julio-1942-750ml",
+      "categorySlug": "liquor",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:HTTP 403, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
+    },
+    {
+      "productId": "p19",
+      "productSlug": "hera-black-cushion-15g",
+      "categorySlug": "beauty",
       "sourceId": null,
       "fetchedAt": null,
       "priceKrw": null,
@@ -374,16 +374,6 @@
       "productId": "p65",
       "productSlug": "tiffany-return-to-tiffany-bracelet",
       "categorySlug": "jewelry",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
-    },
-    {
-      "productId": "p19",
-      "productSlug": "hera-black-cushion-15g",
-      "categorySlug": "beauty",
       "sourceId": null,
       "fetchedAt": null,
       "priceKrw": null,
@@ -471,6 +461,16 @@
       "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
+      "productId": "p53",
+      "productSlug": "tissot-prx-powermatic-80",
+      "categorySlug": "watch",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
+    },
+    {
       "productId": "p61",
       "productSlug": "swarovski-tennis-bracelet",
       "categorySlug": "jewelry",
@@ -521,21 +521,21 @@
       "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
-      "productId": "p59",
-      "productSlug": "swatch-moonswatch-mission-moon",
-      "categorySlug": "watch",
+      "productId": "p32",
+      "productSlug": "don-julio-1942-750ml",
+      "categorySlug": "liquor",
+      "error": "shilla:HTTP 403, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
+    },
+    {
+      "productId": "p19",
+      "productSlug": "hera-black-cushion-15g",
+      "categorySlug": "beauty",
       "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
       "productId": "p65",
       "productSlug": "tiffany-return-to-tiffany-bracelet",
       "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
-    },
-    {
-      "productId": "p19",
-      "productSlug": "hera-black-cushion-15g",
-      "categorySlug": "beauty",
       "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
@@ -626,7 +626,7 @@
       "productId": "p46",
       "productSlug": "mcm-stark-backpack",
       "categorySlug": "fashion",
-      "error": "shilla:HTTP 403, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
+      "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
       "productId": "p48",
@@ -764,7 +764,7 @@
       "productId": "p66",
       "productSlug": "swarovski-matrix-earrings",
       "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
+      "error": "shilla:HTTP 403, shinsegae:cookie_or_login_required, lotte:disabled_by_policy"
     },
     {
       "productId": "p68",

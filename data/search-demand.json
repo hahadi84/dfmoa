@@ -1,18 +1,14 @@
 {
-  "generatedAt": "2026-11-28T03:47:05.379Z",
+  "generatedAt": "2026-11-29T02:53:53.979Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
-    {
-      "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 5
-    },
     {
       "productSlug": "ballantines-21-700ml",
       "count": 4
     },
     {
-      "productSlug": "sk2-pitera-essence-230ml",
+      "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 4
     },
     {
@@ -24,7 +20,7 @@
       "count": 3
     },
     {
-      "productSlug": "estee-lauder-anr-100ml",
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 3
     },
     {
@@ -32,11 +28,23 @@
       "count": 3
     },
     {
-      "productSlug": "royal-salute-21-700ml",
+      "productSlug": "sk2-pitera-essence-230ml",
       "count": 3
     },
     {
+      "productSlug": "creed-aventus-50ml",
+      "count": 2
+    },
+    {
+      "productSlug": "estee-lauder-anr-100ml",
+      "count": 2
+    },
+    {
       "productSlug": "hibiki-harmony-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
       "count": 2
     },
     {
@@ -52,10 +60,6 @@
       "count": 1
     },
     {
-      "productSlug": "creed-aventus-50ml",
-      "count": 1
-    },
-    {
       "productSlug": "don-julio-1942-750ml",
       "count": 1
     },
@@ -68,15 +72,15 @@
       "count": 1
     },
     {
+      "productSlug": "hera-black-cushion-15g",
+      "count": 1
+    },
+    {
       "productSlug": "kgc-everytime-royal",
       "count": 1
     },
     {
       "productSlug": "lancome-genifique-100ml",
-      "count": 1
-    },
-    {
-      "productSlug": "le-labo-santal-33-50ml",
       "count": 1
     },
     {
@@ -101,10 +105,6 @@
     },
     {
       "productSlug": "swarovski-swan-necklace",
-      "count": 1
-    },
-    {
-      "productSlug": "swatch-moonswatch-mission-moon",
       "count": 1
     },
     {
