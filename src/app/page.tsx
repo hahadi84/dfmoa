@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./airport-home.css";
 import Link from "@/components/app-link";
 import { PriceCompareProductLinks } from "@/components/price-compare-product-links";
+import { AdBanner } from "@/components/ad-banner";
 import { SavedProductsPanel } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { SearchForm } from "@/components/search-form";
@@ -126,6 +127,7 @@ export default function Home() {
             ) : null}
 
           </div>
+          <SavedProductsPanel products={products} />
         </div>
       </section>
 
@@ -171,7 +173,7 @@ export default function Home() {
         </section>
       ) : null}
 
-      <SavedProductsPanel products={products} />
+      <div className="container"><AdBanner placement="results" /></div>
 
       <section className="page-section is-compact">
         <div className="container">

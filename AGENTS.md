@@ -102,3 +102,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-11-29 사용자 요청으로 외국어 가이드 문서 언어 수정 release(requested-guide-lang): 2026-11-29 운영 공개 1회를 승인한다.
 
 - 2026-11-29 사용자 요청으로 카테고리 5개와 확인 가격 공개 release(requested-category-prices): 2026-11-29 운영 배포 1회를 승인한다.
+
+- 2026-11-29 사용자 요청으로 한국어 홈 최근·관심상품 위치 및 최근 가격 아래 광고 변경 release(requested-home-history): 2026-11-29 운영 배포 1회를 승인한다.

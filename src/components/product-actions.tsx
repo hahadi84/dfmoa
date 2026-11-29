@@ -120,29 +120,10 @@ export function SavedProductsPanel({ products }: { products: Product[] }) {
   }
 
   return (
-    <section className="page-section is-compact">
-      <div className="container">
-        <article className="surface-card saved-products-panel">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Retention</span>
-              <h2 className="section-title">다시 확인할 상품</h2>
-              <p className="section-copy">
-                관심상품과 최근 본 상품에서 공개가 상태, 예상 실결제가, 원본 링크를 이어서 확인할 수 있습니다.
-              </p>
-            </div>
-            <Link className="ghost-button" href="/favorites">
-              관심상품 전체 보기
-            </Link>
-          </div>
-
-          <div className="saved-products-grid">
-            <SavedProductList title="관심상품" items={favoriteItems} />
-            <SavedProductList title="최근 본 상품" items={recentItems} />
-          </div>
-        </article>
-      </div>
-    </section>
+    <aside className="home-history" aria-label="다시 확인할 상품">
+      {favoriteItems.length > 0 && <SavedProductList title="관심상품" items={favoriteItems} />}
+      {recentItems.length > 0 && <SavedProductList title="최근 본 상품" items={recentItems} />}
+    </aside>
   );
 }
 
@@ -158,19 +139,14 @@ function SavedProductList({
   items: Array<Product | FavoriteProduct | RecentProduct>;
 }) {
   return (
-    <div className="saved-products-list">
-      <strong>{title}</strong>
-      {items.length ? (
-        <div className="chip-row">
-          {items.map((item) => (
-            <Link key={item.slug} className="chip is-soft" href={`/product/${item.slug}`}>
-              {getItemName(item)}
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <span className="subtle-copy">아직 저장된 상품이 없습니다.</span>
-      )}
-    </div>
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {items.slice(0, 3).map((item) => (
+          <li key={item.slug}><Link href={`/product/${item.slug}`}>{getItemName(item)}</Link></li>
+        ))}
+      </ul>
+      {title === "관심상품" && <Link href="/favorites">관심상품 전체 보기 →</Link>}
+    </section>
   );
 }
