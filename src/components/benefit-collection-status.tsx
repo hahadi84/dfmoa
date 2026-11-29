@@ -16,6 +16,6 @@ export function BenefitCollectionStatus({coverage}:{coverage?: BenefitCoverage[]
         <td style={{padding:'12px 8px'}}><a className="text-link" href={item.sourceUrl} target="_blank" rel="noreferrer">원본 확인</a></td>
       </tr>)}</tbody>
     </table></div>
-    <p className="section-copy">기간 누락·종료·예정 행사, 2099·9999년 종료일의 상시 안내, 상세 연결이 불명확한 항목과 별도 검토가 필요한 카드 발급 캐시백은 집계에서 제외합니다. 자동 수집 제한 시 브라우저 확인 자료는 최대 7일만 사용하며, 종료된 행사는 먼저 제외합니다.</p>
+    <p className="section-copy">기간 누락·종료·예정 행사, 2099·9999년 종료일의 상시 안내, 상세 연결이 불명확한 항목과 별도 검토가 필요한 카드 발급 캐시백은 집계에서 제외합니다. 신세계 브라우저 검수 행사는 마지막 확인일 당시 공지된 종료일까지 표시합니다. 이후 변경이나 조기 종료가 있을 수 있습니다.</p>
   </section>;
 }

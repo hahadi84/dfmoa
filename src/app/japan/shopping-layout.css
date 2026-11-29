@@ -1,0 +1,11 @@
+.japan-shopping-layout { display:grid; gap:18px; align-items:start; }
+.japan-shopping-layout > * { min-width:0; }
+.japan-shopping-layout article { padding:16px 0; border-bottom:1px solid #d5dde2; }
+.japan-shopping-layout article p { margin-block:8px; line-height:1.65; }
+.japan-shopping-layout :is(#departure-gifts,#yen-tools) { scroll-margin-top:6rem; }
+.japan-shopping-layout .yen-fields { grid-template-columns:minmax(0,1fr); }
+@media(min-width:960px) {
+  .japan-shopping-layout { grid-template-columns:minmax(0, 2fr) minmax(300px, 1fr); }
+  .japan-shopping-layout #yen-tools { grid-column:2; grid-row:1 / 3; }
+  .japan-shopping-layout .japan-more { grid-column:1; }
+}

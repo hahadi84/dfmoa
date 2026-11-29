@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductFeedback } from "@/components/product-feedback";
 import { getPriceDisplay } from "@/lib/price-display";
 import { startTransition, useEffect, useState } from "react";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
@@ -361,6 +362,7 @@ export function ProductPageClient({
           <CategoryTravelNotice categorySlug={product.categorySlug} />
           {!isLoading && !error ? <SourceHealthPanel sourceHealth={result?.sourceHealth ?? []} /> : null}
         </div>
+        <ProductFeedback key={product.slug} slug={product.slug} />
       </div>
 
       <aside className="sticky-panel">
@@ -376,7 +378,7 @@ export function ProductPageClient({
             <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
               {getPriceStatusLabel(aggregateStatus)}
             </span>
-            <FavoriteButton product={product} />
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
           </div>
           <p className="meta-kicker">{storeCount > 1 ? "최저 확인가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
