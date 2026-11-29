@@ -104,7 +104,6 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1 className="hero-title">면세점 가격 비교</h1>
-            <p className="hero-description">위스키·향수·화장품을 검색하고 같은 용량의 면세 가격을 비교하세요.</p>
             <SearchForm />
             {royalSalute && (
               <PriceCompareProductLinks homePlacement="search">
@@ -193,9 +192,7 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Popular Categories</span>
               <h2 className="section-title">카테고리별 면세 가격</h2>
-              <p className="section-copy">카테고리마다 가격을 확인한 상품 수를 표시합니다. 매주 공개되는 과거 관측값으로, 실제 결제 가격은 판매처에서 확인하세요.</p>
             </div>
           </div>
 
@@ -203,9 +200,8 @@ export default function Home() {
             {categorySummaries.map(({ category, lowestItem, pricedCount }, index) => (
               <Fragment key={category.slug}>
                 <Link href={`/category/${category.slug}`} className="category-active-card">
-                  <span className="chip is-soft">{category.name}</span>
-                  <h3 className="card-title">{category.headline}</h3>
-                  <p className="section-copy">{category.intro}</p>
+                  <h3 className="category-name">{category.name}</h3>
+                  <strong className="category-subtitle">{category.headline}</strong>
                   <div className="category-lowest-line">
                     {lowestItem ? (
                       <span className="category-lowest-product-card">
@@ -224,7 +220,7 @@ export default function Home() {
                           <small>{lowestItem.timestamp || latestSnapshotLabel} 기준</small>
                         </span>
                       </span>
-                    ) : null}
+                    ) : <span className="category-price-empty">현재 확인된 공개가가 없습니다.</span>}
                   </div>
                   <span className="text-link">상품 목록 보기 · 가격 확인 {pricedCount}개</span>
                 </Link>
@@ -244,19 +240,16 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Guides</span>
-              <h2 className="section-title">일본 여행, 쇼핑 전에 비교하세요</h2>
-              <p className="section-copy">엔화 환산 비용부터 면세 환급까지 확인하세요. <Link href="/japan">엔화 계산기 열기</Link></p>
+              <h2 className="section-title">일본 여행 쇼핑 가이드</h2>
+              <Link className="text-link" href="/japan">엔화 계산기 열기</Link>
             </div>
           </div>
 
           <div className="three-grid">
             {featuredGuides.map((guide) => (
               <Link key={guide.slug} href={`/guide/${guide.slug}`} className="guide-card">
-                <span className="chip is-soft">Guide</span>
                 <h3 className="card-title">{guide.title}</h3>
                 <p className="section-copy">{guide.excerpt}</p>
-                <span className="text-link">보기</span>
               </Link>
             ))}
           </div>
