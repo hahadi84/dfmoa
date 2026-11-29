@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%94%84%EB%9D%BC%EB%8B%A4%20PR%2017WS%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-30T00:43:52+09:00",
+      "fetchedAt": "2026-11-30T08:22:06+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -23,14 +23,14 @@
         "pradapr17ws"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%94%84%EB%9D%BC%EB%8B%A4%20PR%2017WS%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T15:43:52.727Z",
+      "fetchedAt": "2026-11-29T23:22:08.080Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -42,7 +42,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%94%84%EB%9D%BC%EB%8B%A4%20PR%2017WS%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T15:43:52.727Z",
+      "fetchedAt": "2026-11-29T23:22:08.080Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -57,7 +57,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%94%84%EB%9D%BC%EB%8B%A4%20PR%2017WS%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-11-29T15:43:52.727Z",
+      "fetchedAt": "2026-11-29T23:22:08.080Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

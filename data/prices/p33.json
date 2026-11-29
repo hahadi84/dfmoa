@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-11-30T00:43:31+09:00",
+      "fetchedAt": "2026-11-30T08:21:43+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -24,14 +24,14 @@
         "oakleysutro9406"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-11-29T15:43:31.332Z",
+      "fetchedAt": "2026-11-29T23:21:44.429Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -43,7 +43,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-11-29T15:43:31.332Z",
+      "fetchedAt": "2026-11-29T23:21:44.429Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -58,7 +58,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-11-29T15:43:31.332Z",
+      "fetchedAt": "2026-11-29T23:21:44.429Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

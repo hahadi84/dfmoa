@@ -3,20 +3,19 @@
   "productSlug": "tumi-alpha-bravo-backpack",
   "categorySlug": "fashion",
   "query": "투미 알파 브라보 내비게이션 백팩 블랙",
-  "fetchedAt": "2026-11-30T00:42:31+09:00",
-  "updatedAtLabel": "2026-11-30 00:42 기준",
+  "fetchedAt": "2026-11-30T08:20:37+09:00",
+  "updatedAtLabel": "2026-11-30 08:20 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TUMI%20Alpha%20Bravo%20Backpack",
-      "fetchedAt": "2026-11-30T00:42:31+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%88%AC%EB%AF%B8%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EB%B0%B1%ED%8C%A9",
+      "fetchedAt": "2026-11-30T08:20:37+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_en",
+      "matched_via": "original",
       "attempted_queries": [
-        "투미 알파 브라보 백팩",
-        "TUMI Alpha Bravo Backpack"
+        "투미 알파 브라보 백팩"
       ],
       "items": [
         {
@@ -30,7 +29,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=ALPHA%20BRAVO%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EB%82%B4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98%20%EB%B0%B1%ED%8C%A9%20%EB%B8%94%EB%9E%99",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2023/07/05/031914003129_20230705_18282035_12_031914003129_1.JPG",
           "matchScore": 71,
-          "fetchedAt": "2026-11-30T00:42:31+09:00"
+          "fetchedAt": "2026-11-30T08:20:37+09:00"
         }
       ],
       "error": null
@@ -40,7 +39,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%88%AC%EB%AF%B8%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EB%82%B4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98%20%EB%B0%B1%ED%8C%A9%20%EB%B8%94%EB%9E%99",
-      "fetchedAt": "2026-11-29T15:42:33.409Z",
+      "fetchedAt": "2026-11-29T23:20:39.202Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +51,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%88%AC%EB%AF%B8%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EB%82%B4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98%20%EB%B0%B1%ED%8C%A9%20%EB%B8%94%EB%9E%99",
-      "fetchedAt": "2026-11-29T15:42:33.409Z",
+      "fetchedAt": "2026-11-29T23:20:39.202Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +66,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%88%AC%EB%AF%B8%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EB%82%B4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98%20%EB%B0%B1%ED%8C%A9%20%EB%B8%94%EB%9E%99",
-      "fetchedAt": "2026-11-29T15:42:33.409Z",
+      "fetchedAt": "2026-11-29T23:20:39.202Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
