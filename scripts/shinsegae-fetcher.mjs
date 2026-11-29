@@ -206,18 +206,9 @@ async function assertRobotsAllowed() {
   return robots;
 }
 
-function parseCurrencyNumber(value) {
-  const text = cleanText(value);
-  const match = text.match(/\$\s*([0-9,]+(?:\.[0-9]+)?)/) ?? text.match(/([0-9,]+(?:\.[0-9]+)?)/);
-  const parsed = Number(match?.[1]?.replace(/,/g, ""));
-
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-}
-
-function parseKrw(value) {
-  const parsed = Number(cleanText(value).replace(/[^0-9]/g, ""));
-
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+function singleAmount(text, pattern) {
+  const matches = [...text.matchAll(pattern)];
+  return matches.length === 1 ? Number(matches[0][1].replaceAll(",", "")) || undefined : undefined;
 }
 
 function isSecurityChallenge(response, html) {
@@ -309,9 +300,9 @@ export function parseShinsegaeSearchHtml(html, query, product, fetchedAt, matche
     const title =
       cleanText(root.find("[class*='name'], [class*='tit'], .goosNm, .productName, strong").first().text()) ||
       cleanText(anchor.text());
-    const brand = cleanText(root.find("[class*='brand'], .brand, .brandNm, .txtBrand").first().text()) || cleanText(product?.brand);
-    const priceUsd = parseCurrencyNumber(fullText);
-    const priceKrw = parseKrw(fullText);
+    const brand = cleanText(root.find("[class*='brand'], .brand, .brandNm, .txtBrand").first().text());
+    const priceUsd = singleAmount(fullText, /\$\s*([\d,]+(?:\.\d+)?)/g);
+    const priceKrw = singleAmount(fullText, /([\d,]+)\s*원/g);
     const href = anchor.attr("href");
     const imageUrl = resolveUrl(
       root.find("img").first().attr("data-src") ??

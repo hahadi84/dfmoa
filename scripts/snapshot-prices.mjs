@@ -8,6 +8,9 @@ import ts from "typescript";
 import { fetchShillaPrices, shillaCrawlerConfig } from "./shilla-fetcher.mjs";
 import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
 
+import { createRetailerCollector } from "./retailer-snapshot.mjs";
+const collectRetailers = createRetailerCollector();
+
 const ROOT_DIR = process.cwd();
 const require = createRequire(import.meta.url);
 const SITE_DATA_PATH = path.join(ROOT_DIR, "src/lib/site-data.ts");
@@ -61,6 +64,8 @@ function buildSourceRecord(result, sourceId) {
     source_status: result.status,
     searchUrl: result.searchUrl,
     fetchedAt: result.fetchedAt,
+    queryAttempted: result.queryAttempted,
+    httpStatus: result.httpStatus,
     matched_via: result.matched_via ?? null,
     attempted_queries: result.attempted_queries ?? [result.query].filter(Boolean),
     items: result.items ?? [],
@@ -133,26 +138,6 @@ function buildErrorResult(sourceId, product, error) {
   };
 }
 
-function buildDisabledResult(sourceId, product, error = "disabled_by_policy") {
-  const fetchedAt = new Date().toISOString();
-  const searchUrl =
-    sourceId === "lotte"
-      ? `https://kor.lottedfs.com/kr/search?comSearchWord=${encodeURIComponent(product.query)}`
-      : `https://www.ssgdfs.com/kr/search/resultsTotal?query=${encodeURIComponent(product.query)}`;
-
-  return {
-    store: sourceId,
-    query: product.query,
-    searchUrl,
-    fetchedAt,
-    status: "disabled_by_policy",
-    items: [],
-    error,
-    matched_via: "original",
-    attempted_queries: buildLookupQueries(product),
-  };
-}
-
 async function fetchSource(sourceId, fetcher, product) {
   try {
     return await fetcher(product.query, { product });
@@ -173,10 +158,7 @@ async function collectProduct(product, shillaSearchCache) {
     ...shillaProduct,
     query: cachedQuery || product.query,
   });
-  const shinsegaeResult = buildDisabledResult("shinsegae", product, "cookie_or_login_required");
-  const lotteResult = buildDisabledResult("lotte", product);
-
-  return buildSnapshot(product, [shillaResult, shinsegaeResult, lotteResult]);
+  return buildSnapshot(product, [shillaResult, ...await collectRetailers(product)]);
 }
 
 function appendHistory(product, snapshot) {
@@ -301,6 +283,17 @@ function topUpSelectedWithFailures(selected, failures, productBySlug) {
 async function main() {
   const { products } = loadSiteData();
   const shillaSearchCache = loadShillaSearchCache();
+  const target = process.argv.find(arg => arg.startsWith("--product="))?.slice(10);
+  if (target) {
+    const product = products.find(item => item.slug === target);
+    if (!product) throw new Error("Unknown product: " + target);
+    const snapshot = filterVerifiedSnapshot(product, await collectProduct(product, shillaSearchCache));
+    const file = path.join(PRICE_DIR, product.id + ".json");
+    const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+    fs.writeFileSync(file, JSON.stringify(filterVerifiedSnapshot(product, mergeSnapshotAfterFailure(previous, snapshot)), null, 2) + "\n");
+    console.log(JSON.stringify(snapshot, null, 2));
+    return;
+  }
   const productBySlug = new Map(products.map((product) => [product.slug, product]));
   const selected = [];
   const attempted = [];
@@ -351,10 +344,11 @@ async function main() {
     return successful;
   };
 
-  // Real internal demand comes first, including categories outside the curated quotas.
+  // Refresh the reviewed comparison even when demand or category quotas change.
+  await collect(productBySlug.get("ballantines-21-700ml"));
   for (const { productSlug } of searchDemand.products.slice(0, 30)) {
     const product = productBySlug.get(productSlug);
-    if (product) await collect(product);
+    if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);
   }
 
   for (const [group, quota] of Object.entries(CATEGORY_QUOTAS)) {

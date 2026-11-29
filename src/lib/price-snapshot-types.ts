@@ -21,6 +21,9 @@ export type SnapshotSourceRecord = {
   searchUrl?: string | null;
   fetchedAt?: string | null;
   matched_via?: "original" | "alias_en" | "alias_nospace" | null;
+  lastCheckedAt?: string;
+  queryAttempted?: boolean;
+  httpStatus?: number;
   attempted_queries?: string[];
   items: SnapshotPriceItem[];
   error?: string | null;

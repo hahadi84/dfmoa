@@ -5615,3 +5615,15 @@ textarea:focus,
   .fragrance-store + .fragrance-store { border-inline-start: 0; border-top: 1px solid #d6dfe6; }
   .fragrance-actions .button { width: 100%; }
 }
+
+.status-list-detailed {
+  grid-template-columns: 1fr;
+}
+.status-list-detailed .status-copy {
+  display: grid;
+  gap: 3px;
+}
+.status-list-detailed .status-text {
+  white-space: normal;
+  line-height: 1.4;
+}

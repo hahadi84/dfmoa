@@ -21,7 +21,7 @@ export function mergeSnapshotAfterFailure(previous, current) {
     // Only transient failures keep a previous observation. Policy exclusions and mismatches must not.
     if (source.status === "error" && !source.items?.length && prior?.items?.length &&
         !/match|policy|robots|cookie|login|403|406/.test(source.error ?? "")) {
-      return [key, { ...source, items: prior.items, fetchedAt: prior.fetchedAt }];
+      return [key, { ...source, lastCheckedAt: source.fetchedAt, items: prior.items, fetchedAt: prior.fetchedAt }];
     }
     return [key, source];
   }));

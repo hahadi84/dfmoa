@@ -15,6 +15,7 @@ export type StoreStatusListItem = {
 
 type StoreStatusListProps = {
   items: StoreStatusListItem[];
+  showDescription?: boolean;
 };
 
 function getSignalLabel(state: StoreSearchStatus["state"]) {
@@ -64,9 +65,9 @@ function getCompactDescription(item: StoreStatusListItem) {
   return "오류";
 }
 
-export function StoreStatusList({ items }: StoreStatusListProps) {
+export function StoreStatusList({ items, showDescription }: StoreStatusListProps) {
   return (
-    <div className="status-list">
+    <div className={showDescription ? "status-list status-list-detailed" : "status-list"}>
       {items.map((item) => {
         const displayName = formatStoreName(item.name);
         const title = [item.description, ...(item.eventBadges ?? [])].filter(Boolean).join(" · ");
@@ -88,7 +89,7 @@ export function StoreStatusList({ items }: StoreStatusListProps) {
 
             <p className="status-copy">
               <strong className="status-name">{displayName}</strong>
-              <span className="status-text">{getCompactDescription(item)}</span>
+              <span className="status-text">{showDescription ? item.description : getCompactDescription(item)}</span>
             </p>
 
             <span className="status-signal" aria-label={`${displayName} ${getSignalLabel(item.state)} ${item.count}건`}>

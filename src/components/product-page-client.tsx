@@ -41,6 +41,7 @@ function getSearchErrorMessage() {
 }
 
 type ProductPageClientProps = {
+  reviewedComparison?: React.ReactNode;
   categoryName?: string;
   initialResult?: SearchApiResponse;
   product: Product;
@@ -50,6 +51,7 @@ type ProductPageClientProps = {
 
 export function ProductPageClient({
   categoryName,
+  reviewedComparison,
   initialResult,
   product,
   productContext,
@@ -209,6 +211,7 @@ export function ProductPageClient({
         <h1 className={isChanelEdp ? "fragrance-heading" : "page-title"}>{product.query}{product.slug === "estee-lauder-anr-100ml" ? " 면세점 가격 비교" : " 면세 가격"}</h1>
         <p className="section-copy">{product.displayName}</p>
         {!isChanelEdp && <p className="page-description">{product.summary}</p>}
+        {reviewedComparison}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
             <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
@@ -261,7 +264,7 @@ export function ProductPageClient({
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                최근 확인 공개가
+                {reviewedComparison ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
                 최종 결제가는 면세점 원본에서 확인해 주세요.
@@ -327,9 +330,9 @@ export function ProductPageClient({
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <div className="surface-card">
-            <p className="panel-title">연결 상태</p>
+            <p className="panel-title">{reviewedComparison ? "정기 수집 조회 상태" : "연결 상태"}</p>
             <div style={{ marginTop: 8 }}>
-              {storeCards.length ? <StoreStatusList items={storeCards} /> : null}
+              {storeCards.length ? <StoreStatusList items={storeCards} showDescription /> : null}
               {!isLoading && !storeCards.length ? (
                 <p className="empty-state">연결 결과가 없습니다.</p>
               ) : null}

@@ -1,3 +1,5 @@
+import reviewedPrices from "../../../../data/reviewed-product-prices.json";
+import { ReviewedPriceComparison, type ComparisonObservation } from "@/components/reviewed-price-comparison";
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
@@ -53,6 +55,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const relatedProducts = getRelatedProducts(product.categorySlug, product.id);
   const priceSnapshot = readProductPriceSnapshot(product.id);
   const initialResult = buildSearchResultFromSnapshot(product, priceSnapshot);
+  const reviews = reviewedPrices[product.id as keyof typeof reviewedPrices] ?? [];
+  const comparison: ComparisonObservation[] = [];
+  if (reviews.length) {
+    for (const [store, source] of Object.entries(priceSnapshot?.sources ?? {})) {
+      const item = source.items[0];
+      const checkedAt = item?.fetchedAt || source.fetchedAt;
+      const url = item?.url || source.searchUrl;
+      if (item && checkedAt && url) comparison.push({
+        store, checkedAt, url, method: "자동 확인", priceUsd: item.priceUsd,
+        priceKrw: item.priceKrw, regularUsd: item.regularUsdPrice, discountRate: item.discountRate,
+      });
+    }
+    comparison.push(...reviews.map(row => ({ ...row, method: "수동 확인" as const })));
+  }
   const productContext = readProductContext(product.slug);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "홈", path: "/" },
@@ -77,6 +93,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <ProductPageClient
+          reviewedComparison={comparison.length ? <ReviewedPriceComparison title={product.query} rows={comparison} builtAt={Date.now()} /> : null}
           categoryName={category?.name}
           initialResult={initialResult}
           product={product}

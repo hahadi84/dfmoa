@@ -3,27 +3,19 @@
   "productSlug": "ballantines-21-700ml",
   "categorySlug": "liquor",
   "query": "발렌타인 21년 700ml",
-  "fetchedAt": "2026-11-29T11:53:54+09:00",
-  "updatedAtLabel": "2026-11-29 11:53 기준",
+  "fetchedAt": "2026-11-30T00:23:56+09:00",
+  "updatedAtLabel": "2026-11-30 00:23 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T11:53:54+09:00",
+      "fetchedAt": "2026-11-30T00:23:56+09:00",
+      "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "발렌타인 21년 700ml",
-        "Ballantine's 21 700ml",
-        "Ballantines 21 Year Old 700ml",
-        "발렌타인21년 700ml",
-        "발렌타인21년700ml",
-        "ballantines21700ml",
-        "ballantines21yearold700ml",
-        "발렌타인 21년",
-        "Ballantine's 21",
-        "Ballantines 21 Year Old"
+        "발렌타인 21년 700ml"
       ],
       "items": [
         {
@@ -37,46 +29,49 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/07/22/046131000043_20260722_16361779_12_046131000043_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-11-29T11:53:54+09:00"
+          "fetchedAt": "2026-11-30T00:23:56+09:00"
         }
       ],
       "error": null
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T02:53:56.392Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "발렌타인 21년 700ml",
-        "Ballantine's 21 700ml",
-        "Ballantines 21 Year Old 700ml",
-        "발렌타인21년 700ml",
-        "Ballantine's 21YO 700ml",
-        "Ballantine's 21 Year Old 700ml"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-11-29T02:53:56.392Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-29T15:23:57.679Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-11-29T15:23:57.681Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "발렌타인 21년 700ml",
-        "Ballantine's 21 700ml",
-        "Ballantines 21 Year Old 700ml",
-        "발렌타인21년 700ml",
-        "Ballantine's 21YO 700ml",
-        "Ballantine's 21 Year Old 700ml"
+        "발렌타인 21년 700ml"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-11-29T15:23:57.682Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

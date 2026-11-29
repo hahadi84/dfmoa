@@ -1,4 +1,4 @@
-import { buildOfficialSearchUrl, getDutyFreeSource } from "@/lib/source-policy";
+import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import { formatKrw, formatUsd, getStoreById, stores, type Product, type StoreId } from "@/lib/site-data";
 import { createEmptyHistorySummary } from "@/lib/search-types";
 import { observationState, formatObservationTime } from './observation-policy.mjs';
@@ -14,20 +14,6 @@ import type { ProductPriceSnapshot, SnapshotSourceRecord } from "@/lib/price-sna
 
 const IMAGE_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
 const FAILURE_MESSAGE = "가격 확인 준비 중 — 원본 면세점 확인";
-const EMPTY_MESSAGE = "가격 미확인 — 원본 면세점 확인";
-const BLOCKED_MESSAGE = "자동 수집 제외 — 원본 면세점 확인";
-const ERROR_MESSAGE = "확인 오류 — 원본 면세점 확인";
-
-const REAL_ERROR_REASONS = new Set<SourceHealthErrorReason>([
-  "network_error",
-  "parse_error",
-  "function_timeout",
-  "cors_or_403",
-  "cookie_or_login_required",
-  "frontend_state_error",
-  "unknown_error",
-]);
-
 export function formatSnapshotTimestamp(value?: string | null) {
   if (!value) {
     return "";
@@ -142,8 +128,9 @@ function normalizeSnapshotErrorReason(error?: string | null): SourceHealthErrorR
   switch (error) {
     case "robots_or_terms_restricted":
     case "disabled_by_policy":
-    case "request_failed_406":
       return "robots_or_terms_restricted";
+    case "request_failed_406":
+      return "cookie_or_login_required";
     case "product_match_failed":
       return "product_match_failed";
     case "low_confidence_match":
@@ -166,20 +153,24 @@ function getEmptySnapshotStatus(
   source: SnapshotSourceRecord | undefined,
   query: string
 ): StoreSearchStatus {
-  const dutyFreeSource = getDutyFreeSource(store.id);
-  const errorReason = normalizeSnapshotErrorReason(source?.error);
-  const isPolicyBlocked =
-    source?.status === "disabled_by_policy" ||
-    source?.source_status === "disabled_by_policy" ||
-    errorReason === "robots_or_terms_restricted" ||
-    dutyFreeSource?.accessPolicy === "blocked_by_policy";
-  const isRealError = Boolean(errorReason && REAL_ERROR_REASONS.has(errorReason));
-  const state: StoreSearchStatus["state"] = isPolicyBlocked ? "blocked" : isRealError ? "error" : "empty";
-
+  const restricted = source?.error === "robots_or_terms_restricted";
+  const legacyExcluded = source?.status === "disabled_by_policy" && source.queryAttempted === undefined;
+  let state: StoreSearchStatus["state"] = "empty";
+  let message = "상품 조회 기록 없음";
+  if (restricted || legacyExcluded || source?.queryAttempted === false) {
+    state = "blocked";
+    message = restricted ? "상품 미조회 · 자동 수집 제한" : "상품 미조회 · 수집 제외 또는 접근 조건 미확인";
+  } else if (source?.error === "product_match_failed") {
+    message = "조회 완료 · 같은 규격의 공개가 미확인";
+  } else if (source?.queryAttempted || source?.status === "error") {
+    state = "error";
+    message = source.httpStatus === 406 || source.httpStatus === 403 || source.error === "cookie_or_login_required"
+      ? "조회 시도 · 판매처 접근 제한" : "조회 시도 · 가격 응답 확인 실패";
+  }
   return {
     storeId: store.id,
     state,
-    message: state === "blocked" ? BLOCKED_MESSAGE : state === "error" ? ERROR_MESSAGE : EMPTY_MESSAGE,
+    message,
     searchUrl: source?.searchUrl || buildOfficialSearchUrl(store.id, query) || store.siteUrl,
     offerCount: 0,
     eventBadges: [],
@@ -189,9 +180,7 @@ function getEmptySnapshotStatus(
 function buildSnapshotSourceHealth(
   status: StoreSearchStatus,
   source: SnapshotSourceRecord | undefined,
-  product: Product,
-  firstFetchedAt: string,
-  snapshotFetchedAt?: string | null
+  product: Product
 ): SourceHealth {
   const errorReason = normalizeSnapshotErrorReason(source?.error);
   const healthStatus: SourceHealth["status"] =
@@ -200,8 +189,9 @@ function buildSnapshotSourceHealth(
   return {
     sourceId: status.storeId,
     productId: product.id,
-    lastAttemptedAt: formatSnapshotTimestamp(source?.fetchedAt ?? snapshotFetchedAt) || firstFetchedAt || "최근 확인 시각 없음",
-    lastSuccessAt: status.offerCount > 0 ? firstFetchedAt : null,
+    lastAttemptedAt: source?.queryAttempted === false || source?.status === "disabled_by_policy" && !source.queryAttempted
+      ? "" : formatSnapshotTimestamp(source?.lastCheckedAt ?? source?.fetchedAt),
+    lastSuccessAt: status.offerCount > 0 ? formatSnapshotTimestamp(source?.fetchedAt) : null,
     status: healthStatus,
     errorReason:
       status.offerCount > 0
@@ -226,7 +216,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
       return {
         storeId: store.id,
         state: "live",
-        message: `${store.shortName} 최근 확인 공개가 ${offerCount}건`,
+        message: source?.status === "error" ? "최근 조회 실패 · 이전 확인가 표시" : `${store.shortName} 최근 확인 공개가 ${offerCount}건`,
         searchUrl: source?.searchUrl || buildOfficialSearchUrl(store.id, product.query) || store.siteUrl,
         offerCount,
         eventBadges: [],
@@ -236,7 +226,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
     return getEmptySnapshotStatus(store, source, product.query);
   });
   const sourceHealth: SourceHealth[] = statuses.map((status) =>
-    buildSnapshotSourceHealth(status, snapshot?.sources?.[status.storeId], product, firstFetchedAt, snapshot?.fetchedAt)
+    buildSnapshotSourceHealth(status, snapshot?.sources?.[status.storeId], product)
   );
 
   return {

@@ -32,7 +32,7 @@ const rules = {
  p22: { name: /ultimune|얼티뮨/i },
  p23: { name: /life\s*plankton|라이프\s*플랑크톤/i },
  p24: { name: /resurrection|레저렉션/i, require: /hand\s*balm|핸드\s*밤/i },
- p25: { name: /ballantine|발렌타인/i, require: /21\s*(?:year|yo|년)/i, reject: /edition|에디션|말본|아티스트/i },
+ p25: { name: /ballantine|발렌타인/i, require: /21\s*(?:year|yo|년)/i, reject: /edition|에디션|말본|malbon|아티스트|glenburgie|글렌버기|single\s*malt|싱글\s*몰트/i },
  p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /blue\s*label|블루\s*라벨/i },
  p27: { name: /macallan|맥캘란/i, require: /double\s*cask|더블\s*캐스크/i },
  p28: { name: /yamazaki|야마자키/i, require: /12\s*(?:year|yo|년)/i },

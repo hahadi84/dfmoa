@@ -539,10 +539,12 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
     return cached.result;
   }
 
+  let queryAttempted = false;
   try {
     await assertRobotsAllowed();
 
     const searchUrl = getSearchUrl(trimmedQuery);
+    queryAttempted = true;
     const searchResponse = await fetchWithTimeout(searchUrl);
     const html = await searchResponse.text();
     const csrfToken = extractCsrfToken(html);
@@ -604,6 +606,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
       store: "shilla",
       query: trimmedQuery,
       searchUrl,
+      queryAttempted,
       items,
       fetchedAt,
       status: items.length ? "ok" : "error",
@@ -623,6 +626,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
       store: "shilla",
       query: trimmedQuery,
       searchUrl: getSearchUrl(trimmedQuery),
+      queryAttempted,
       items: [],
       fetchedAt,
       status: "error",
@@ -637,7 +641,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
 
 export async function fetchShillaPrices(query, options = {}) {
   const attempts = buildQueryAttempts(query, options.product);
-  const attemptedQueries = attempts.map((attempt) => attempt.query);
+  const attemptedQueries = [];
   let lastResult = null;
   let originalFailureLogged = false;
 
@@ -653,6 +657,8 @@ export async function fetchShillaPrices(query, options = {}) {
 
     const result = await fetchShillaPricesOnce(attempt.query, options, attempt.matchedVia);
     lastResult = result;
+    if (result.queryAttempted) attemptedQueries.push(attempt.query);
+    if (result.queryAttempted === false) break;
 
     if (result.status === "ok" && result.items.length) {
       return {
@@ -673,6 +679,7 @@ export async function fetchShillaPrices(query, options = {}) {
       error: "product_match_failed",
       matched_via: "original",
     }),
+    queryAttempted: attemptedQueries.length > 0,
     query: cleanText(query),
     searchUrl: getSearchUrl(query),
     attempted_queries: attemptedQueries,
