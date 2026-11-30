@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-26T13:07:18+09:00",
+      "fetchedAt": "2026-11-30T12:19:29+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "락토핏 골드 유산균",
@@ -20,35 +21,44 @@
       "items": [],
       "error": "HTTP 403"
     },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-26T04:07:18.980Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "락토핏 골드 유산균",
-        "Lacto-Fit Gold",
-        "Lacto-Fit Gold Probiotics Stick"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
-    },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-26T04:07:18.980Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
+      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "락토핏 골드 유산균",
-        "Lacto-Fit Gold",
-        "Lacto-Fit Gold Probiotics Stick"
+        "락토핏 골드 유산균"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
+      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

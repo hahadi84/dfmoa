@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%82%98%EC%9A%B0%20%EC%98%A4%EB%A9%94%EA%B0%803",
-      "fetchedAt": "2026-11-26T13:07:30+09:00",
+      "fetchedAt": "2026-11-30T12:19:41+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "나우 오메가3",
@@ -20,35 +21,44 @@
       "items": [],
       "error": "HTTP 403"
     },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%82%98%EC%9A%B0%20%EC%98%A4%EB%A9%94%EA%B0%803",
-      "fetchedAt": "2026-11-26T04:07:30.415Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "나우 오메가3",
-        "NOW Omega-3",
-        "NOW Omega-3 Softgels"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
-    },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%82%98%EC%9A%B0%20%EC%98%A4%EB%A9%94%EA%B0%803",
-      "fetchedAt": "2026-11-26T04:07:30.415Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:19:41.236Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%82%98%EC%9A%B0%20%EC%98%A4%EB%A9%94%EA%B0%803",
+      "fetchedAt": "2026-11-30T03:19:41.236Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "나우 오메가3",
-        "NOW Omega-3",
-        "NOW Omega-3 Softgels"
+        "나우 오메가3"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%82%98%EC%9A%B0%20%EC%98%A4%EB%A9%94%EA%B0%803",
+      "fetchedAt": "2026-11-30T03:19:41.236Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

@@ -3,19 +3,21 @@
   "productSlug": "godiva-carres-dark-72-36",
   "categorySlug": "food",
   "query": "72722",
-  "fetchedAt": "2026-11-30T08:25:13+09:00",
-  "updatedAtLabel": "2026-11-30 08:25 기준",
+  "fetchedAt": "2026-11-30T12:23:46+09:00",
+  "updatedAtLabel": "2026-11-30 12:23 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=72722",
-      "fetchedAt": "2026-11-30T08:25:13+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=72%EA%B9%8C%EB%A0%88carrs%EB%8B%A4%ED%81%AC%EC%B4%88%EC%BD%9C%EB%A6%BF36%EC%A1%B0%EA%B0%81",
+      "fetchedAt": "2026-11-30T12:23:46+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "72722"
+        "72722",
+        "72% 까레(Carrés) 다크 초콜릿 (36조각)",
+        "72까레carrs다크초콜릿36조각"
       ],
       "items": [
         {
@@ -29,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=72%25%20%EA%B9%8C%EB%A0%88(Carr%C3%A9s)%20%EB%8B%A4%ED%81%AC%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20(36%EC%A1%B0%EA%B0%81)",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/05/20/056427000018_20250520_12443597_12_056427000018_5.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-11-30T08:25:13+09:00"
+          "fetchedAt": "2026-11-30T12:23:46+09:00"
         }
       ],
       "error": null
@@ -39,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=72722",
-      "fetchedAt": "2026-11-29T23:25:14.356Z",
+      "fetchedAt": "2026-11-30T03:23:48.222Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=72722",
-      "fetchedAt": "2026-11-29T23:25:14.356Z",
+      "fetchedAt": "2026-11-30T03:23:48.222Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -66,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=72722",
-      "fetchedAt": "2026-11-29T23:25:14.356Z",
+      "fetchedAt": "2026-11-30T03:23:48.222Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

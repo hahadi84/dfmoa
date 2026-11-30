@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:15:27.502Z",
+  "generatedAt": "2026-11-30T03:13:00.276Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -69,6 +69,10 @@
     },
     {
       "productSlug": "tiffany-return-to-tiffany-bracelet",
+      "count": 1
+    },
+    {
+      "productSlug": "tumi-alpha-bravo-backpack",
       "count": 1
     }
   ]

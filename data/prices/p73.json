@@ -11,44 +11,54 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%BC%ED%8A%B8%EB%A3%B8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
-      "fetchedAt": "2026-11-26T13:07:11+09:00",
+      "fetchedAt": "2026-11-30T12:19:23+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "센트룸 멀티비타민",
         "센트룸멀티비타민"
       ],
       "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%84%BC%ED%8A%B8%EB%A3%B8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
-      "fetchedAt": "2026-11-26T04:07:12.587Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "센트룸 멀티비타민",
-        "Centrum Multivitamin",
-        "Centrum Multivitamin Tablets"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%84%BC%ED%8A%B8%EB%A3%B8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
-      "fetchedAt": "2026-11-26T04:07:12.587Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:19:23.789Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%84%BC%ED%8A%B8%EB%A3%B8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
+      "fetchedAt": "2026-11-30T03:19:23.789Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "센트룸 멀티비타민",
-        "Centrum Multivitamin",
-        "Centrum Multivitamin Tablets"
+        "센트룸 멀티비타민"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%84%BC%ED%8A%B8%EB%A3%B8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
+      "fetchedAt": "2026-11-30T03:19:23.789Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

@@ -11,44 +11,53 @@
       "status": "error",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-11-26T13:06:49+09:00",
+      "fetchedAt": "2026-11-30T12:18:58+09:00",
+      "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "GNC 메가맨",
-        "gnc메가맨"
+        "GNC 메가맨"
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-11-26T04:06:51.782Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "GNC 메가맨",
-        "GNC Mega Men",
-        "GNC Mega Men Tablets"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-11-26T04:06:51.782Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:19:00.601Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
+      "fetchedAt": "2026-11-30T03:19:00.601Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "GNC 메가맨",
-        "GNC Mega Men",
-        "GNC Mega Men Tablets"
+        "GNC 메가맨"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
+      "fetchedAt": "2026-11-30T03:19:00.601Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

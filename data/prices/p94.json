@@ -11,44 +11,54 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-11-26T13:05:14+09:00",
+      "fetchedAt": "2026-11-30T12:17:49+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "다이슨 슈퍼소닉 드라이어",
         "다이슨슈퍼소닉드라이어"
       ],
       "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-11-26T04:05:15.415Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "다이슨 슈퍼소닉 드라이어",
-        "Dyson Supersonic",
-        "Dyson Supersonic Hair Dryer"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-11-26T04:05:15.415Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:17:49.584Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
+      "fetchedAt": "2026-11-30T03:17:49.584Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "다이슨 슈퍼소닉 드라이어",
-        "Dyson Supersonic",
-        "Dyson Supersonic Hair Dryer"
+        "다이슨 슈퍼소닉 드라이어"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
+      "fetchedAt": "2026-11-30T03:17:49.584Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

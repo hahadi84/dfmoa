@@ -11,7 +11,8 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-11-26T13:05:33+09:00",
+      "fetchedAt": "2026-11-30T12:18:18+09:00",
+      "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "JBL 플립 6",
@@ -20,35 +21,44 @@
       "items": [],
       "error": "product_match_failed"
     },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-11-26T04:05:34.942Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "JBL 플립 6",
-        "JBL Flip 6",
-        "JBL Flip 6 Speaker"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
-    },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-11-26T04:05:34.942Z",
-      "matched_via": "original",
+      "fetchedAt": "2026-11-30T03:18:20.423Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=JBL%20%ED%94%8C%EB%A6%BD%206",
+      "fetchedAt": "2026-11-30T03:18:20.423Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
       "attempted_queries": [
-        "JBL 플립 6",
-        "JBL Flip 6",
-        "JBL Flip 6 Speaker"
+        "JBL 플립 6"
       ],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=JBL%20%ED%94%8C%EB%A6%BD%206",
+      "fetchedAt": "2026-11-30T03:18:20.423Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }
