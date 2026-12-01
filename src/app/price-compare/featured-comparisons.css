@@ -1,0 +1,22 @@
+.featured-comparisons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.featured-comparisons a {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  padding: .7rem 1rem;
+  border: 1px solid #c9d7df;
+  border-radius: .5rem;
+  background: white;
+  color: #18384d;
+}
+
+.featured-comparisons a:hover strong,
+.featured-comparisons a:focus-visible strong {
+  text-decoration: underline;
+}
