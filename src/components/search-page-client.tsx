@@ -44,6 +44,7 @@ export function SearchPageClient() {
   const query = searchParams.get("q")?.trim() ?? "";
   const [state, setState] = useState<{
     query: string;
+    done?: boolean;
     result: SearchApiResponse | null;
     error: string | null;
   }>({
@@ -70,7 +71,7 @@ export function SearchPageClient() {
 
     const controller = new AbortController();
 
-    fetch(buildSearchApiPath(query), {
+    fetch(buildSearchApiPath(query) + "&stream=1", {
       signal: controller.signal,
       cache: "no-store",
     })
@@ -79,20 +80,27 @@ export function SearchPageClient() {
           throw new Error(`HTTP ${response.status}`);
         }
 
-        return (await response.json()) as SearchApiResponse;
-      })
-      .then((data) => {
-        if (cancelled) {
+        if (response.headers.get("content-type")?.includes("application/json")) {
+          const data: SearchApiResponse = await response.json();
+          if (!cancelled) setState({ query, result: data, done: true, error: null });
           return;
         }
-
-        startTransition(() => {
-          setState({
-            query,
-            result: data,
-            error: null,
-          });
-        });
+        if (!response.body) throw new Error("Missing search response");
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = "";
+        let done = false;
+        while (!done) {
+          const chunk = await reader.read();
+          if (chunk.done) throw new Error("Incomplete search response");
+          buffer += chunk.value;
+          let boundary;
+          while ((boundary = buffer.indexOf("\n")) !== -1) {
+            const frame = JSON.parse(buffer.slice(0, boundary)) as { result: SearchApiResponse; done: boolean };
+            buffer = buffer.slice(boundary + 1);
+            done = frame.done;
+            if (!cancelled) setState({ query, result: frame.result, done, error: null });
+          }
+        }
       })
       .catch((fetchError: unknown) => {
         if (cancelled || (fetchError instanceof DOMException && fetchError.name === "AbortError")) {
@@ -100,11 +108,12 @@ export function SearchPageClient() {
         }
 
         startTransition(() => {
-          setState({
+          setState(previous => ({
             query,
-            result: null,
+            done: true,
+            result: previous.query === query ? previous.result : null,
             error: getSearchErrorMessage(),
-          });
+          }));
         });
       });
 
@@ -173,7 +182,7 @@ export function SearchPageClient() {
 
   const result = state.query === query ? state.result : null;
   const error = state.query === query ? state.error : null;
-  const isLoading = Boolean(query) && state.query !== query;
+  const isLoading = Boolean(query) && (state.query !== query || !state.done);
   const domesticResult = domesticState.query === query ? domesticState.result : null;
   const domesticError = domesticState.query === query ? domesticState.error : null;
   const isDomesticLoading = Boolean(query) && domesticState.query !== query;
@@ -221,7 +230,7 @@ export function SearchPageClient() {
   const aggregateStatus = getAggregatePriceStatus(sourcePrices);
   const aggregateCopy = getAggregatePriceCopy(sourcePrices);
   const comparablePrices = getComparableSourcePrices(sourcePrices);
-  const needsNextStep = Boolean(query && result && !comparablePrices.length);
+  const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
   const key = searchKey(query);
   const catalogMatch = needsNextStep && products.find(product =>
     [product.query, product.displayName].some(name => searchKey(name) === key));
@@ -306,7 +315,8 @@ export function SearchPageClient() {
           <aside className="feature-panel status-panel">
             <p className="panel-title">연결 상태</p>
             <div style={{ marginTop: 5 }}>
-              <StoreStatusList items={storeCards} />
+              {isLoading && <p role="status">{stores.filter(store => !result?.statuses.some(status => status.storeId === store.id)).map(store => store.name).join(" · ") || "최종 결과"} 확인 중</p>}
+              {(!isLoading || result) && <StoreStatusList items={storeCards} />}
             </div>
           </aside>
         </div>
@@ -330,7 +340,7 @@ export function SearchPageClient() {
             </article>
           ) : null}
 
-          {query && isLoading ? (
+          {query && isLoading && !result ? (
             <PriceLoadingCard
               title="공개가 확인 중"
               description="공식 검색 결과와 원본 링크를 순서대로 확인하고 있습니다."
@@ -371,7 +381,7 @@ export function SearchPageClient() {
             </article>
           ) : null}
 
-          {query && !isLoading && !error && liveOffers.length === 0 && relatedLiveOffers.length > 0 ? (
+          {query && liveOffers.length === 0 && relatedLiveOffers.length > 0 ? (
             <article className="surface-card">
               <div className="section-head">
                 <div>
@@ -388,7 +398,7 @@ export function SearchPageClient() {
             </article>
           ) : null}
 
-          {!isLoading && !error && liveOffers.length > 0 ? (
+          {liveOffers.length > 0 ? (
             <article className="surface-card">
               <div className="section-head">
                 <div>
@@ -405,7 +415,7 @@ export function SearchPageClient() {
               </div>
 
               {result?.summary ? <PriceRangeSummary summary={result.summary} offers={result.offers} /> : null}
-              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} />
+              {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} />}
               <BenefitApplicationPanel offers={liveOffers} />
               <OfferTable offers={liveOffers} showAd />
             </article>

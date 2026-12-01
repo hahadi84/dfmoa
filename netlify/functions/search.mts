@@ -1,6 +1,6 @@
 import { recordPriceHistory } from "../../src/lib/price-history";
 import { searchDutyFreeOffersLite } from "../../src/lib/live-search-lite";
-import { createEmptyHistorySummary } from "../../src/lib/search-types";
+import { createEmptyHistorySummary, type DutyFreeSearchResult } from "../../src/lib/search-types";
 import { Buffer } from "node:buffer";
 
 function decodeSearchQueryPayload(value: string | null) {
@@ -35,8 +35,7 @@ const handler = async (req: Request) => {
   const url = new URL(req.url);
   const query = getSearchQuery(url);
   const productId = getProductId(url);
-  const result = await searchDutyFreeOffersLite(query);
-  const history = await recordPriceHistory(result, {
+  const getHistory = (result: DutyFreeSearchResult) => recordPriceHistory(result, {
     subject: productId
       ? {
           type: "product",
@@ -46,6 +45,29 @@ const handler = async (req: Request) => {
       : undefined,
   }).catch(() => createEmptyHistorySummary());
 
+  if (url.searchParams.get("stream") === "1") {
+    let cancelled = false;
+    const encoder = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        function send(result: DutyFreeSearchResult, done: boolean, history = createEmptyHistorySummary()) {
+          if (!cancelled) controller.enqueue(encoder.encode(JSON.stringify({ result: { ...result, history }, done }) + "\n"));
+        }
+        try {
+          const result = await searchDutyFreeOffersLite(query, { onProgress: partial => send(partial, false) });
+          send(result, true, await getHistory(result));
+          if (!cancelled) controller.close();
+        } catch (error) {
+          if (!cancelled) controller.error(error);
+        }
+      },
+      cancel() { cancelled = true; },
+    });
+    return new Response(body, { headers: { "content-type": "application/x-ndjson", "cache-control": "no-store" } });
+  }
+
+  const result = await searchDutyFreeOffersLite(query);
+  const history = await getHistory(result);
   return Response.json(
     {
       ...result,

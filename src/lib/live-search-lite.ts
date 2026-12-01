@@ -1254,7 +1254,7 @@ async function safelyRunCrawler(
   }
 }
 
-async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[]) {
+async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onStore?: (result: StoreCrawlerResult) => void) {
   const primaryQuery = searchQueries[0] ?? "";
   const crawlerFactories = [
     {
@@ -1302,7 +1302,10 @@ async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[]) {
       }
 
       return bestCandidateResult ?? latestResult ?? getBlockedStatus(storeId, primaryQuery, fallbackMessage);
-    })
+    }).map(task => task.then(result => {
+      onStore?.(result);
+      return result;
+    }))
   );
 }
 
@@ -1324,35 +1327,7 @@ function dedupeOffers(offers: LiveOffer[]) {
   return deduped;
 }
 
-export async function searchDutyFreeOffersLite(
-  query: string,
-  options: SearchDutyFreeOptions = {}
-): Promise<DutyFreeSearchResult> {
-  const trimmedQuery = cleanText(query);
-  const searchedAt = formatTimestamp();
-
-  if (!trimmedQuery) {
-    return {
-      query: "",
-      offers: [],
-      statuses: [],
-      sourceHealth: [],
-      searchedAt,
-      summary: createEmptyPriceRangeSummary(),
-    };
-  }
-
-  const cached = !options.bypassCache ? resultCache.get(trimmedQuery) : undefined;
-
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.result;
-  }
-
-  const crawlerQueries = getCrawlerSearchQueries(trimmedQuery);
-  const [lotteResult, hyundaiResult, shillaResult, shinsegaeResult] =
-    await runStoreCrawlersWithQueryFallbacks(crawlerQueries);
-
-  const stores = [lotteResult, hyundaiResult, shillaResult, shinsegaeResult];
+function combineSearchResults(trimmedQuery: string, searchedAt: string, stores: StoreCrawlerResult[]) {
   const statuses = stores.map(store => store.status);
   const knownProduct = findKnownProduct(trimmedQuery);
   const offers = stores.flatMap(store => store.offers)
@@ -1382,6 +1357,40 @@ export async function searchDutyFreeOffersLite(
     return status.state === "live" ? { ...status, offerCount, state: offerCount ? "live" : "empty", message: offerCount ? status.message : "상품 구성 미확인 — 원본 면세점 확인" } : status;
   });
   result.sourceHealth = buildSourceHealth(result.statuses, searchedAt);
+  return result;
+}
+
+export async function searchDutyFreeOffersLite(
+  query: string,
+  options: SearchDutyFreeOptions & { onProgress?: (result: DutyFreeSearchResult) => void } = {}
+): Promise<DutyFreeSearchResult> {
+  const trimmedQuery = cleanText(query);
+  const searchedAt = formatTimestamp();
+
+  if (!trimmedQuery) {
+    return {
+      query: "",
+      offers: [],
+      statuses: [],
+      sourceHealth: [],
+      searchedAt,
+      summary: createEmptyPriceRangeSummary(),
+    };
+  }
+
+  const cached = !options.bypassCache ? resultCache.get(trimmedQuery) : undefined;
+
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.result;
+  }
+
+  const crawlerQueries = getCrawlerSearchQueries(trimmedQuery);
+  const completed: StoreCrawlerResult[] = [];
+  const stores = await runStoreCrawlersWithQueryFallbacks(crawlerQueries, options.onProgress && (store => {
+    completed.push(store);
+    options.onProgress?.(combineSearchResults(trimmedQuery, searchedAt, completed));
+  }));
+  const result = combineSearchResults(trimmedQuery, searchedAt, stores);
   if (!options.bypassCache) {
     resultCache.set(trimmedQuery, {
       expiresAt: Date.now() + CACHE_TTL_MS,
