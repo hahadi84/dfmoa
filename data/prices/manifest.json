@@ -1,19 +1,21 @@
 {
-  "generatedAt": "2026-11-30T03:24:22.646Z",
-  "generatedAtKst": "2026-11-30 12:24:22",
+  "generatedAt": "2026-12-01T10:42:19.443Z",
+  "generatedAtKst": "2026-12-01 19:42:19",
   "requiredTotal": 40,
-  "searchDemandGeneratedAt": "2026-11-30T03:13:00.276Z",
+  "searchDemandGeneratedAt": "2026-12-01T10:29:28.498Z",
   "prioritizedSlugs": [
-    "johnnie-walker-blue-label-750ml",
     "ballantines-21-700ml",
+    "maison-margiela-lazy-sunday-morning-100ml",
     "sk2-pitera-essence-230ml",
-    "tom-ford-oud-wood-50ml",
     "bleu-de-chanel-edp-100ml",
     "creed-aventus-50ml",
-    "le-labo-santal-33-50ml",
-    "maison-margiela-lazy-sunday-morning-100ml",
-    "solgar-vitamin-d3",
     "estee-lauder-anr-100ml",
+    "glenfiddich-15-700ml",
+    "johnnie-walker-blue-label-750ml",
+    "le-labo-santal-33-50ml",
+    "polo-ralph-lauren-cap",
+    "solgar-vitamin-d3",
+    "tom-ford-oud-wood-50ml",
     "gentle-monster-dear-01",
     "hera-black-cushion-15g",
     "hibiki-harmony-700ml",
@@ -38,15 +40,17 @@
   },
   "attempted": [
     "ballantines-21-700ml",
-    "johnnie-walker-blue-label-750ml",
+    "maison-margiela-lazy-sunday-morning-100ml",
     "sk2-pitera-essence-230ml",
-    "tom-ford-oud-wood-50ml",
     "bleu-de-chanel-edp-100ml",
     "creed-aventus-50ml",
-    "le-labo-santal-33-50ml",
-    "maison-margiela-lazy-sunday-morning-100ml",
-    "solgar-vitamin-d3",
     "estee-lauder-anr-100ml",
+    "glenfiddich-15-700ml",
+    "johnnie-walker-blue-label-750ml",
+    "le-labo-santal-33-50ml",
+    "polo-ralph-lauren-cap",
+    "solgar-vitamin-d3",
+    "tom-ford-oud-wood-50ml",
     "gentle-monster-dear-01",
     "hera-black-cushion-15g",
     "hibiki-harmony-700ml",
@@ -66,7 +70,6 @@
     "shiseido-ultimune-75ml",
     "biotherm-life-plankton-125ml",
     "aesop-resurrection-hand-balm-75ml",
-    "glenfiddich-15-700ml",
     "macallan-12-double-cask-700ml",
     "yamazaki-12-700ml",
     "glenmorangie-original-10-700ml",
@@ -125,11 +128,7 @@
     "goldendew-diamond-necklace",
     "godiva-napolitains-400g",
     "godiva-carres-dark-72-36",
-    "godiva-gold-collection",
-    "royce-nama-chocolate",
-    "lindt-swiss-luxury-selection",
-    "haribo-goldbears",
-    "loacker-quadratini"
+    "godiva-gold-collection"
   ],
   "selected": [
     {
@@ -137,71 +136,89 @@
       "productSlug": "ballantines-21-700ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:01+09:00",
-      "priceKrw": 143803,
+      "fetchedAt": "2026-12-01T19:29:28+09:00",
+      "priceKrw": 143632,
       "priceUsd": 107.1
-    },
-    {
-      "productId": "p26",
-      "productSlug": "johnnie-walker-blue-label-750ml",
-      "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:08+09:00",
-      "priceKrw": 381394,
-      "priceUsd": 284.05
-    },
-    {
-      "productId": "p12",
-      "productSlug": "bleu-de-chanel-edp-100ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:29+09:00",
-      "priceKrw": 205433,
-      "priceUsd": 153
-    },
-    {
-      "productId": "p11",
-      "productSlug": "le-labo-santal-33-50ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:41+09:00",
-      "priceKrw": 265318,
-      "priceUsd": 197.6
     },
     {
       "productId": "p15",
       "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:49+09:00",
-      "priceKrw": 117822,
+      "fetchedAt": "2026-12-01T19:29:36+09:00",
+      "priceKrw": 117682,
       "priceUsd": 87.75
+    },
+    {
+      "productId": "p12",
+      "productSlug": "bleu-de-chanel-edp-100ml",
+      "categorySlug": "perfume",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:29:51+09:00",
+      "priceKrw": 205188,
+      "priceUsd": 153
+    },
+    {
+      "productId": "p1",
+      "productSlug": "creed-aventus-50ml",
+      "categorySlug": "perfume",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:29:59+09:00",
+      "priceKrw": 362097,
+      "priceUsd": 270
+    },
+    {
+      "productId": "p17",
+      "productSlug": "estee-lauder-anr-100ml",
+      "categorySlug": "beauty",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:30:06+09:00",
+      "priceKrw": 137342,
+      "priceUsd": 102.41
+    },
+    {
+      "productId": "p26",
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "categorySlug": "liquor",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:30:20+09:00",
+      "priceKrw": 380939,
+      "priceUsd": 284.05
+    },
+    {
+      "productId": "p11",
+      "productSlug": "le-labo-santal-33-50ml",
+      "categorySlug": "perfume",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:30:33+09:00",
+      "priceKrw": 265001,
+      "priceUsd": 197.6
     },
     {
       "productId": "p74",
       "productSlug": "solgar-vitamin-d3",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:13:56+09:00",
-      "priceKrw": 20476,
-      "priceUsd": 15.25
+      "fetchedAt": "2026-12-01T19:30:45+09:00",
+      "priceKrw": 20787,
+      "priceUsd": 15.5
     },
     {
-      "productId": "p29",
-      "productSlug": "royal-salute-21-700ml",
-      "categorySlug": "liquor",
+      "productId": "p14",
+      "productSlug": "tom-ford-oud-wood-50ml",
+      "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:14:53+09:00",
-      "priceKrw": 148879,
-      "priceUsd": 110.88
+      "fetchedAt": "2026-12-01T19:30:52+09:00",
+      "priceKrw": 216333,
+      "priceUsd": 161.31
     },
     {
       "productId": "p42",
       "productSlug": "tumi-alpha-bravo-backpack",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:15:10+09:00",
-      "priceKrw": 560712,
+      "fetchedAt": "2026-12-01T19:32:03+09:00",
+      "priceKrw": 560043,
       "priceUsd": 417.6
     },
     {
@@ -209,8 +226,8 @@
       "productSlug": "byredo-blanche-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:15:26+09:00",
-      "priceKrw": 288748,
+      "fetchedAt": "2026-12-01T19:32:27+09:00",
+      "priceKrw": 288404,
       "priceUsd": 215.05
     },
     {
@@ -218,26 +235,44 @@
       "productSlug": "penhaligons-halfeti-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:15:41+09:00",
-      "priceKrw": 323859,
+      "fetchedAt": "2026-12-01T19:32:41+09:00",
+      "priceKrw": 323473,
       "priceUsd": 241.2
+    },
+    {
+      "productId": "p3",
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "categorySlug": "beauty",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:32:48+09:00",
+      "priceKrw": 89693,
+      "priceUsd": 66.88
     },
     {
       "productId": "p18",
       "productSlug": "lancome-genifique-100ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:15:53+09:00",
-      "priceKrw": 170120,
+      "fetchedAt": "2026-12-01T19:32:56+09:00",
+      "priceKrw": 169917,
       "priceUsd": 126.7
+    },
+    {
+      "productId": "p24",
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
+      "categorySlug": "beauty",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:33:31+09:00",
+      "priceKrw": 34399,
+      "priceUsd": 25.65
     },
     {
       "productId": "p32",
       "productSlug": "don-julio-1942-750ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:17:21+09:00",
-      "priceKrw": 229602,
+      "fetchedAt": "2026-12-01T19:34:20+09:00",
+      "priceKrw": 229328,
       "priceUsd": 171
     },
     {
@@ -245,8 +280,8 @@
       "productSlug": "sony-wh-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:17:28+09:00",
-      "priceKrw": 382334,
+      "fetchedAt": "2026-12-01T19:34:27+09:00",
+      "priceKrw": 381878,
       "priceUsd": 284.75
     },
     {
@@ -254,8 +289,8 @@
       "productSlug": "sony-wf-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:17:35+09:00",
-      "priceKrw": 265049,
+      "fetchedAt": "2026-12-01T19:34:34+09:00",
+      "priceKrw": 264733,
       "priceUsd": 197.4
     },
     {
@@ -263,8 +298,8 @@
       "productSlug": "tumi-search-232789d",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:18:32+09:00",
-      "priceKrw": 633217,
+      "fetchedAt": "2026-12-01T19:35:42+09:00",
+      "priceKrw": 632463,
       "priceUsd": 471.6
     },
     {
@@ -272,8 +307,8 @@
       "productSlug": "tumi-dynamic-232782d",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:18:39+09:00",
-      "priceKrw": 497873,
+      "fetchedAt": "2026-12-01T19:35:49+09:00",
+      "priceKrw": 497280,
       "priceUsd": 370.8
     },
     {
@@ -281,8 +316,8 @@
       "productSlug": "gnc-mega-men-sport-180-tablets",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:18:46+09:00",
-      "priceKrw": 64960,
+      "fetchedAt": "2026-12-01T19:35:55+09:00",
+      "priceKrw": 64882,
       "priceUsd": 48.38
     },
     {
@@ -290,8 +325,8 @@
       "productSlug": "sandro-sd6083-001-54",
       "categorySlug": "eyewear",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:19:53+09:00",
-      "priceKrw": 209461,
+      "fetchedAt": "2026-12-01T19:37:14+09:00",
+      "priceKrw": 209212,
       "priceUsd": 156
     },
     {
@@ -299,27 +334,45 @@
       "productSlug": "tomford-tf891k-5901a",
       "categorySlug": "eyewear",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:20:02+09:00",
-      "priceKrw": 245513,
+      "fetchedAt": "2026-12-01T19:37:20+09:00",
+      "priceKrw": 245220,
       "priceUsd": 182.85
+    },
+    {
+      "productId": "p67",
+      "productSlug": "swarovski-swan-necklace",
+      "categorySlug": "jewelry",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:41:29+09:00",
+      "priceKrw": 169488,
+      "priceUsd": 126.38
     },
     {
       "productId": "p114",
       "productSlug": "godiva-napolitains-400g",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:23:39+09:00",
-      "priceKrw": 26330,
-      "priceUsd": 19.61
+      "fetchedAt": "2026-12-01T19:41:58+09:00",
+      "priceKrw": 26795,
+      "priceUsd": 19.98
     },
     {
       "productId": "p115",
       "productSlug": "godiva-carres-dark-72-36",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-11-30T12:23:46+09:00",
-      "priceKrw": 37703,
+      "fetchedAt": "2026-12-01T19:42:06+09:00",
+      "priceKrw": 37658,
       "priceUsd": 28.08
+    },
+    {
+      "productId": "p81",
+      "productSlug": "godiva-gold-collection",
+      "categorySlug": "food",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-01T19:42:12+09:00",
+      "priceKrw": 38382,
+      "priceUsd": 28.62
     },
     {
       "productId": "p4",
@@ -332,34 +385,14 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p14",
-      "productSlug": "tom-ford-oud-wood-50ml",
-      "categorySlug": "perfume",
+      "productId": "p5",
+      "productSlug": "glenfiddich-15-700ml",
+      "categorySlug": "liquor",
       "sourceId": null,
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p1",
-      "productSlug": "creed-aventus-50ml",
-      "categorySlug": "perfume",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p17",
-      "productSlug": "estee-lauder-anr-100ml",
-      "categorySlug": "beauty",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p7",
@@ -369,7 +402,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p19",
@@ -399,7 +432,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p65",
@@ -409,17 +442,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p3",
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "categorySlug": "beauty",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p20",
@@ -432,16 +455,6 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p21",
-      "productSlug": "la-mer-moisturizing-cream-60ml",
-      "categorySlug": "beauty",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
       "productId": "p102",
       "productSlug": "sony-wh-ch720n",
       "categorySlug": "electronics",
@@ -449,7 +462,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p71",
@@ -469,7 +482,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p108",
@@ -479,32 +492,12 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p112",
       "productSlug": "swarovski-stilla-5636712",
       "categorySlug": "jewelry",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p113",
-      "productSlug": "swarovski-connexus-5690042",
-      "categorySlug": "jewelry",
-      "sourceId": null,
-      "fetchedAt": null,
-      "priceKrw": null,
-      "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p81",
-      "productSlug": "godiva-gold-collection",
-      "categorySlug": "food",
       "sourceId": null,
       "fetchedAt": null,
       "priceKrw": null,
@@ -520,28 +513,22 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p14",
-      "productSlug": "tom-ford-oud-wood-50ml",
-      "categorySlug": "perfume",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "productId": "p5",
+      "productSlug": "glenfiddich-15-700ml",
+      "categorySlug": "liquor",
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p1",
-      "productSlug": "creed-aventus-50ml",
-      "categorySlug": "perfume",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p17",
-      "productSlug": "estee-lauder-anr-100ml",
-      "categorySlug": "beauty",
+      "productId": "p45",
+      "productSlug": "polo-ralph-lauren-cap",
+      "categorySlug": "fashion",
       "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p7",
       "productSlug": "gentle-monster-dear-01",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p19",
@@ -562,34 +549,34 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
+      "productId": "p29",
+      "productSlug": "royal-salute-21-700ml",
+      "categorySlug": "liquor",
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
       "productId": "p51",
       "productSlug": "seiko-presage-cocktail-time",
       "categorySlug": "watch",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p65",
       "productSlug": "tiffany-return-to-tiffany-bracelet",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p9",
       "productSlug": "diptyque-do-son-75ml",
       "categorySlug": "perfume",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p13",
       "productSlug": "dior-sauvage-edp-100ml",
       "categorySlug": "perfume",
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p3",
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p20",
@@ -601,13 +588,13 @@
       "productId": "p21",
       "productSlug": "la-mer-moisturizing-cream-60ml",
       "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p22",
       "productSlug": "shiseido-ultimune-75ml",
       "categorySlug": "beauty",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p23",
@@ -616,22 +603,10 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p24",
-      "productSlug": "aesop-resurrection-hand-balm-75ml",
-      "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p5",
-      "productSlug": "glenfiddich-15-700ml",
-      "categorySlug": "liquor",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
       "productId": "p27",
       "productSlug": "macallan-12-double-cask-700ml",
       "categorySlug": "liquor",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p28",
@@ -655,13 +630,13 @@
       "productId": "p102",
       "productSlug": "sony-wh-ch720n",
       "categorySlug": "electronics",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p94",
       "productSlug": "dyson-supersonic",
       "categorySlug": "electronics",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p95",
@@ -679,7 +654,7 @@
       "productId": "p93",
       "productSlug": "bose-quietcomfort-ultra",
       "categorySlug": "electronics",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p96",
@@ -727,43 +702,43 @@
       "productId": "p73",
       "productSlug": "centrum-multivitamin",
       "categorySlug": "health",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p76",
       "productSlug": "lacto-fit-gold",
       "categorySlug": "health",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p78",
       "productSlug": "blackmores-propolis",
       "categorySlug": "health",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p79",
       "productSlug": "now-omega-3",
       "categorySlug": "health",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p104",
       "productSlug": "rayban-rb2016-601-31",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p8",
       "productSlug": "rayban-wayfarer-rb2140",
       "categorySlug": "eyewear",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p33",
       "productSlug": "oakley-sutro-oo9406",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p34",
@@ -775,19 +750,19 @@
       "productId": "p35",
       "productSlug": "prada-pr-17ws",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p36",
       "productSlug": "gucci-gg0061s",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p37",
       "productSlug": "celine-triomphe-cl40194u",
       "categorySlug": "eyewear",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p38",
@@ -811,13 +786,13 @@
       "productId": "p107",
       "productSlug": "stscott-brenta-st5088rrbr",
       "categorySlug": "watch",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p108",
       "productSlug": "stscott-fribourg-st7120-sss",
       "categorySlug": "watch",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p109",
@@ -829,19 +804,19 @@
       "productId": "p52",
       "productSlug": "citizen-tsuyosa-nj015",
       "categorySlug": "watch",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p53",
       "productSlug": "tissot-prx-powermatic-80",
       "categorySlug": "watch",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p54",
       "productSlug": "casio-g-shock-ga-2100",
       "categorySlug": "watch",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p57",
@@ -853,13 +828,13 @@
       "productId": "p112",
       "productSlug": "swarovski-stilla-5636712",
       "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p113",
       "productSlug": "swarovski-connexus-5690042",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p61",
@@ -871,13 +846,13 @@
       "productId": "p62",
       "productSlug": "pandora-moments-bracelet",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p63",
       "productSlug": "jestina-tiara-necklace",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p64",
@@ -892,16 +867,10 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p67",
-      "productSlug": "swarovski-swan-necklace",
-      "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
       "productId": "p68",
       "productSlug": "pandora-sparkling-charm",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p69",
@@ -913,36 +882,6 @@
       "productId": "p70",
       "productSlug": "goldendew-diamond-necklace",
       "categorySlug": "jewelry",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p81",
-      "productSlug": "godiva-gold-collection",
-      "categorySlug": "food",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p82",
-      "productSlug": "royce-nama-chocolate",
-      "categorySlug": "food",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p85",
-      "productSlug": "lindt-swiss-luxury-selection",
-      "categorySlug": "food",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p84",
-      "productSlug": "haribo-goldbears",
-      "categorySlug": "food",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p89",
-      "productSlug": "loacker-quadratini",
-      "categorySlug": "food",
       "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     }
   ]

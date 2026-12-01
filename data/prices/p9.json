@@ -9,9 +9,9 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%A5%EB%94%94%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-11-30T12:15:21+09:00",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%A5%EB%94%94%ED%81%AC%EB%8F%84%EC%86%90%EC%98%A4%EB%93%9C%EB%9A%9C%EC%99%88%EB%A0%9B",
+      "fetchedAt": "2026-12-01T19:32:20+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -23,18 +23,17 @@
         "딥디크도손오드뚜왈렛75ml",
         "diptyquedosonedt",
         "디프티크도손",
-        "딥디크도손오드뚜왈렛",
-        "dosoneaudetoilette75"
+        "딥디크도손오드뚜왈렛"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%EB%94%94%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-11-30T03:15:21.937Z",
+      "fetchedAt": "2026-12-01T10:32:21.815Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -46,7 +45,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%94%A5%EB%94%94%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-11-30T03:15:21.937Z",
+      "fetchedAt": "2026-12-01T10:32:21.815Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -61,7 +60,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%EB%94%94%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-11-30T03:15:21.937Z",
+      "fetchedAt": "2026-12-01T10:32:21.815Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

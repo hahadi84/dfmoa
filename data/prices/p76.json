@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-30T12:19:29+09:00",
+      "fetchedAt": "2026-12-01T19:36:42+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -19,14 +19,14 @@
         "락토핏골드유산균"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "fetchedAt": "2026-12-01T10:36:43.948Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "fetchedAt": "2026-12-01T10:36:43.948Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -53,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-11-30T03:19:29.069Z",
+      "fetchedAt": "2026-12-01T10:36:43.948Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

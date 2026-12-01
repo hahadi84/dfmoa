@@ -1,22 +1,18 @@
 {
-  "generatedAt": "2026-11-30T03:13:00.276Z",
+  "generatedAt": "2026-12-01T10:29:28.498Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
-    {
-      "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 4
-    },
     {
       "productSlug": "ballantines-21-700ml",
       "count": 3
     },
     {
-      "productSlug": "sk2-pitera-essence-230ml",
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "count": 3
     },
     {
-      "productSlug": "tom-ford-oud-wood-50ml",
+      "productSlug": "sk2-pitera-essence-230ml",
       "count": 3
     },
     {
@@ -28,11 +24,23 @@
       "count": 2
     },
     {
+      "productSlug": "estee-lauder-anr-100ml",
+      "count": 2
+    },
+    {
+      "productSlug": "glenfiddich-15-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 2
+    },
+    {
       "productSlug": "le-labo-santal-33-50ml",
       "count": 2
     },
     {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "productSlug": "polo-ralph-lauren-cap",
       "count": 2
     },
     {
@@ -40,8 +48,8 @@
       "count": 2
     },
     {
-      "productSlug": "estee-lauder-anr-100ml",
-      "count": 1
+      "productSlug": "tom-ford-oud-wood-50ml",
+      "count": 2
     },
     {
       "productSlug": "gentle-monster-dear-01",

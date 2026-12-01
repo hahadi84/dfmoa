@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-11-30T12:20:58+09:00",
+      "fetchedAt": "2026-12-01T19:38:50+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -24,14 +24,14 @@
         "celinecl40194u"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-11-30T03:20:58.670Z",
+      "fetchedAt": "2026-12-01T10:38:52.694Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -43,7 +43,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-11-30T03:20:58.670Z",
+      "fetchedAt": "2026-12-01T10:38:52.694Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -58,7 +58,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-11-30T03:20:58.670Z",
+      "fetchedAt": "2026-12-01T10:38:52.694Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
