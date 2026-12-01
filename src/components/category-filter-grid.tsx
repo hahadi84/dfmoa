@@ -122,9 +122,6 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
             초기화
           </button>
         </div>
-        <p className="form-fine-print">
-          필터 URL은 공유할 수 있지만 sitemap에는 포함하지 않습니다. 검색 수요가 검증된 조합만 별도 콘텐츠로 검토합니다.
-        </p>
       </details>
 
       <p className="section-copy">

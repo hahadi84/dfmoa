@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CategoryIndexPage() {
   return (
-    <section className="page-section is-tight">
+    <section className="page-section is-tight category-directory">
       <div className="container">
         <div className="breadcrumb">
           <Link href="/">홈</Link>
@@ -20,20 +20,16 @@ export default function CategoryIndexPage() {
           <span>카테고리</span>
         </div>
 
-        <span className="eyebrow" style={{ marginTop: 24 }}>
-          Categories
-        </span>
         <h1 className="page-title">인기 카테고리</h1>
-        <p className="page-description">비교하기 좋은 면세점 카테고리 10개를 한 번에 봅니다.</p>
 
         <div className="cards-grid category-index-grid" style={{ marginTop: 14 }}>
           {categories.map((category) => (
             <Link key={category.slug} href={`/category/${category.slug}`} className="store-card category-card">
-              <span className="chip is-soft">{category.name}</span>
+              <h2 className="directory-name">{category.name}</h2>
               <div className="store-meta">
                 <div className="store-name-row">
-                  <h2 className="card-title">{category.headline}</h2>
-                  <span className="text-link">보기</span>
+                  <strong className="card-title">{category.headline}</strong>
+                  <span aria-hidden="true">→</span>
                 </div>
                 <p className="section-copy">{category.intro}</p>
               </div>

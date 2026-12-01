@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   );
 
   return (
-    <section className="page-section is-tight">
+    <section className="page-section is-tight category-directory">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([breadcrumbJsonLd, itemListJsonLd]) }}
@@ -73,9 +73,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <span>{category.name}</span>
         </div>
 
-        <span className="eyebrow" style={{ marginTop: 24 }}>
-          Category Landing
-        </span>
         <h1 className="page-title">{category.headline}</h1>
         <p className="page-description">{category.intro}</p>
 
@@ -89,7 +86,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
         <div className="section-head" style={{ marginTop: 15 }}>
           <div>
-            <span className="eyebrow">Representative Products</span>
             <h2 className="section-title">대표 상품 {categoryProducts.length}가지</h2>
             <p className="section-copy">
               브랜드와 가격 확인 여부로 상품을 좁히고, 같은 용량의 공개가를 비교하세요.

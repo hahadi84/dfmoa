@@ -239,7 +239,7 @@ export function SearchPageClient() {
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;
 
   return (
-    <section className="page-section is-tight">
+    <section className="page-section is-tight search-results-page">
       <div className="container">
         <div className="breadcrumb">
           <Link href="/">홈</Link>
