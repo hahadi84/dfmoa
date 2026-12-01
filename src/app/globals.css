@@ -4734,12 +4734,19 @@ textarea:focus,
   }
 
   .search-form {
-    flex-direction: column;
-    align-items: stretch;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     border-radius: var(--radius-md);
   }
 
-  .search-button {
+  .search-combobox {
+    position: static;
+  }
+
+  .search-combobox .search-input {
+    box-sizing: border-box;
     width: 100%;
   }
 
