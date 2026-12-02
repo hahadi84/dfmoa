@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "@/components/app-link";
+import { trackEvent } from "@/lib/analytics";
 import { FavoriteButton } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { getSnapshotPriceLine } from "@/lib/price-snapshot-view";
@@ -41,7 +42,17 @@ export function FeaturedProductGrid({ products, priceSnapshotsByProductId = {} }
                 <span className="chip is-soft">{product.badge}</span>
                 <FavoriteButton product={product} className="product-card-favorite" />
               </div>
-              <Link href={`/product/${product.slug}`} className="featured-product-link">
+              <Link
+                href={`/product/${product.slug}`}
+                className="featured-product-link"
+                onClick={() => trackEvent("shopping_product_open", {
+                  language: "ko",
+                  source_page: "category",
+                  category_slug: product.categorySlug,
+                  placement: "product_card",
+                  product_slug: product.slug,
+                })}
+              >
                 <div className="featured-product-image">
                   <SafeProductImage
                     src={priceLine.imageUrl}

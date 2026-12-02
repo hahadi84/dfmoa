@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useTransition } from "react";
+import { useSearchParams } from "next/navigation";
 import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { trackEvent } from "@/lib/analytics";
 import { hasSnapshotPrice } from "@/lib/snapshot-summaries";
@@ -18,7 +18,7 @@ function unique(values: string[]) {
 }
 
 export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: CategoryFilterGridProps) {
-  const router = useRouter();
+
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const brand = searchParams.get("brand") ?? "";
@@ -56,6 +56,19 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
     });
   }, [brand, products, size, sort]);
   const pricedCount = filteredProducts.filter((product) => hasSnapshotPrice(priceSnapshotsByProductId[product.id])).length;
+  const pendingEvent = useRef<{ query: string; key: string; hasValue: boolean } | null>(null);
+  const query = searchParams.toString();
+
+  useEffect(() => {
+    const event = pendingEvent.current;
+    if (!event || event.query !== query || isPending) return;
+    pendingEvent.current = null;
+    trackEvent("category_filter_apply", {
+      filter_key: event.key,
+      has_value: event.hasValue,
+      result_count: pricedCount,
+    });
+  }, [query, pricedCount, isPending]);
 
   function updateFilter(key: "brand" | "size" | "sort", value: string) {
     const next = new URLSearchParams(searchParams.toString());
@@ -66,19 +79,21 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
       next.delete(key);
     }
 
-    startTransition(() => {
-      router.replace(next.toString() ? `?${next.toString()}` : "?", { scroll: false });
-    });
-    trackEvent("category_filter_apply", {
-      filter_key: key,
-      has_value: Boolean(value),
-      result_count: filteredProducts.length,
-    });
+    applyFilters(next, key, Boolean(value));
   }
 
   function resetFilters() {
+    const next = new URLSearchParams(query);
+    for (const key of ["brand", "size", "sort"]) next.delete(key);
+    applyFilters(next, "reset", false);
+  }
+
+  function applyFilters(next: URLSearchParams, key: string, hasValue: boolean) {
+    const nextQuery = next.toString();
+    if (nextQuery === query) return;
+    pendingEvent.current = { query: nextQuery, key, hasValue };
     startTransition(() => {
-      router.replace("?", { scroll: false });
+      window.history.replaceState(null, "", `?${nextQuery}`);
     });
   }
 
