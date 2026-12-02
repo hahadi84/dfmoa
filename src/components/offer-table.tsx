@@ -17,14 +17,16 @@ type OfferTableProps = {
   offers: LiveOffer[];
   productSlug?: string;
   showAd?: boolean;
+  relatedCandidates?: boolean;
 };
 
-export function OfferTable({ offers, productSlug, showAd = false }: OfferTableProps) {
+export function OfferTable({ offers, productSlug, showAd = false, relatedCandidates = false }: OfferTableProps) {
   if (!offers.length) {
     return <p className="empty-state">현재 확인된 공개가가 없습니다. 공식 면세점 링크에서 판매 여부를 확인해 주세요.</p>;
   }
 
-  const lowestPrice = offers[0]?.krwPrice;
+  const comparablePrices = offers.map(offer => offer.krwPrice).filter(price => Number.isFinite(price) && price > 0);
+  const lowestPrice = !relatedCandidates && comparablePrices.length > 1 ? Math.min(...comparablePrices) : undefined;
 
   return (
     <>
@@ -51,7 +53,7 @@ export function OfferTable({ offers, productSlug, showAd = false }: OfferTablePr
                 <td title={store?.name ?? offer.storeId}>
                   <div className="table-store">
                     <strong>{store?.name ?? offer.storeId}</strong>
-                    <span>{offer.note}</span>
+                    <span>{relatedCandidates ? "관련 후보 · 가격 비교 제외" : offer.note}</span>
                     {offer.eventBadges.length ? (
                       <div className="table-badge-row">
                         {offer.eventBadges.map((badge) => (

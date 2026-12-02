@@ -394,7 +394,7 @@ export function SearchPageClient() {
                 </div>
               </div>
 
-              <OfferTable offers={relatedLiveOffers} />
+              <OfferTable offers={relatedLiveOffers} relatedCandidates />
             </article>
           ) : null}
 
