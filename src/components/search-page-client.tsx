@@ -15,6 +15,7 @@ import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
 import { categories, featureSearches, getStoreById, products, searchProducts, stores } from "@/lib/site-data";
+import { findKnownProduct } from "@/lib/catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
 import {
@@ -136,7 +137,8 @@ export function SearchPageClient() {
 
     const controller = new AbortController();
 
-    fetch(buildDomesticPriceApiPath(query), {
+    const product = findKnownProduct(query);
+    fetch(buildDomesticPriceApiPath(product?.query ?? query, { productId: product?.slug }), {
       signal: controller.signal,
       cache: "no-store",
     })
@@ -232,8 +234,7 @@ export function SearchPageClient() {
   const comparablePrices = getComparableSourcePrices(sourcePrices);
   const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
   const key = searchKey(query);
-  const catalogMatch = needsNextStep && products.find(product =>
-    [product.query, product.displayName].some(name => searchKey(name) === key));
+  const catalogMatch = needsNextStep && findKnownProduct(query);
   const matchingBrands = needsNextStep && !catalogMatch ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;

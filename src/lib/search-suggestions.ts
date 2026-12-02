@@ -1,3 +1,4 @@
+import { findKnownProduct, manualAliases, normalizeCatalogText } from "./catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { categories, featureSearches, products } from "@/lib/site-data";
 
@@ -13,51 +14,6 @@ export type SearchSuggestion = {
   aliases?: string[];
 };
 
-export type SearchAlias = {
-  canonical: string;
-  aliases: string[];
-  targetType: "product" | "brand" | "category";
-  targetId: string;
-};
-
-function normalizeSearchText(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/\s+/g, "")
-    .replace(/[^\p{L}\p{N}]/gu, "");
-}
-
-const manualAliases: SearchAlias[] = [
-  {
-    canonical: "크리드 어벤투스 50ml",
-    aliases: ["크리드어벤투스", "creedaventus", "creed아벤투스50", "어벤투스50ml", "aventus50"],
-    targetType: "product",
-    targetId: "creed-aventus-50ml",
-  },
-  {
-    canonical: "조말론 잉글리쉬 페어 100ml",
-    aliases: [
-      "jomaloneenglishpear",
-      "조말론잉글리쉬페어",
-      "englishpear100",
-    ],
-    targetType: "product",
-    targetId: "jo-malone-english-pear-100ml",
-  },
-  {
-    canonical: "설화수 윤조에센스 90ml",
-    aliases: ["설화수윤조에센스", "sulwhasoofirstcare", "firstcare90", "윤조90"],
-    targetType: "product",
-    targetId: "sulwhasoo-first-care-serum-90ml",
-  },
-  {
-    canonical: "히비키 하모니 700ml",
-    aliases: ["히비키하모니", "hibikiharmony", "hibiki700"],
-    targetType: "product",
-    targetId: "hibiki-harmony-700ml",
-  },
-];
-
 export function buildSearchSuggestions(): SearchSuggestion[] {
   const productSuggestions: SearchSuggestion[] = products.map((product) => {
     const aliases = [
@@ -67,9 +23,9 @@ export function buildSearchSuggestions(): SearchSuggestion[] {
       product.name,
       product.volume,
       ...product.searchTerms,
-      ...manualAliases
-        .filter((alias) => alias.targetType === "product" && alias.targetId === product.slug)
-        .flatMap((alias) => [alias.canonical, ...alias.aliases]),
+      ...(product.aliases ?? []),
+      ...manualAliases.filter(alias => alias.targetId === product.slug)
+        .flatMap(alias => [alias.canonical, ...alias.aliases]),
     ];
 
     return {
@@ -109,30 +65,42 @@ export function buildSearchSuggestions(): SearchSuggestion[] {
   return [...productSuggestions, ...brandSuggestions, ...categorySuggestions, ...popularSuggestions];
 }
 
+const initialLetters = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const suggestionIndex = buildSearchSuggestions().map(suggestion => {
+  const names = [suggestion.label, suggestion.value, ...(suggestion.aliases ?? [])];
+  const keys = [...new Set(names.map(name => normalizeCatalogText(name).replaceAll(" ", "")))];
+  const initials = names.map(name => name.replace(/[가-힣]/g, syllable =>
+    initialLetters[Math.floor((syllable.charCodeAt(0) - 0xac00) / 588)]).replace(/\s+/g, ""));
+  return { suggestion, keys, initials };
+});
+
+// A spelling suggestion never establishes a price match.
+function oneLetterOff(a: string, b: string) {
+  if (a.length < 3 || b.length < 3 || Math.abs(a.length - b.length) > 1) return false;
+  if (a.match(/\d+/g)?.join("|") !== b.match(/\d+/g)?.join("|")) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
 export function getSearchSuggestions(input: string, limit = 8) {
-  const suggestions = buildSearchSuggestions();
-  const normalizedInput = normalizeSearchText(input);
-
-  if (normalizedInput.length < 2) {
-    return suggestions
-      .filter((suggestion) => suggestion.type === "popular_query" || suggestion.type === "brand")
-      .slice(0, limit);
-  }
-
-  return suggestions
-    .map((suggestion) => {
-      const haystack = [suggestion.label, suggestion.value, ...(suggestion.aliases ?? [])].map(normalizeSearchText);
-      const exact = haystack.some((item) => item === normalizedInput);
-      const startsWith = haystack.some((item) => item.startsWith(normalizedInput));
-      const includes = haystack.some((item) => item.includes(normalizedInput));
-
-      return {
-        suggestion,
-        score: exact ? 100 : startsWith ? 70 : includes ? 40 : 0,
-      };
-    })
-    .filter((item) => item.score > 0)
-    .sort((left, right) => right.score - left.score)
-    .slice(0, limit)
-    .map((item) => item.suggestion);
+  const key = normalizeCatalogText(input).replaceAll(" ", "");
+  if (!key) return suggestionIndex.map(entry => entry.suggestion)
+    .filter(item => item.type === "popular_query" || item.type === "brand").slice(0, limit);
+  const product = findKnownProduct(input);
+  const consonants = input.trim().replace(/\s+/g, "");
+  const initialsQuery = /^[ㄱ-ㅎ]{2,}$/.test(consonants);
+  return suggestionIndex.map(({ suggestion, keys, initials }) => {
+    let score = 0;
+    if (product && suggestion.productId === product.id) score = 120;
+    else if (keys.includes(key)) score = suggestion.type === "brand" || suggestion.type === "category" ? 115 : 100;
+    else if (keys.some(name => name.startsWith(key))) score = 70;
+    else if (keys.some(name => name.includes(key))) score = 40;
+    else if (initialsQuery && initials.some(name => name.includes(consonants))) score = 35;
+    else if (keys.some(name => oneLetterOff(key, name))) score = 20;
+    return { suggestion, score };
+  }).filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit).map(item => item.suggestion);
 }

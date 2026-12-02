@@ -1,3 +1,4 @@
+import { findKnownProduct } from "./catalog-query";
 import { load } from "cheerio";
 import { isVerifiedProductOffer } from "./product-offer-validation.mjs";
 import {
@@ -6,7 +7,7 @@ import {
   isExternalSnapshotFresh,
   readExternalStoreSnapshot,
 } from "./external-store-snapshots";
-import { getStoreById, products, type OfferStatus, type Product, type StoreId } from "./site-data";
+import { getStoreById, type OfferStatus, type StoreId } from "./site-data";
 import { createEmptyPriceRangeSummary, type DutyFreeSearchResult, type LiveOffer, type StoreSearchStatus } from "./search-types";
 import { buildSourceHealth } from "./source-policy";
 
@@ -101,40 +102,6 @@ function includesSearchToken(haystack: string, token: string) {
   }
 
   return haystack.split(/\s+/).some((part) => part === token || part.startsWith(token));
-}
-
-function getCompactSearchKey(value: string) {
-  return normalizeText(value).replace(/\s+/g, "");
-}
-
-function getKnownProductSearchValues(product: Product) {
-  return [
-    product.query,
-    product.displayName,
-    `${product.brand} ${product.name} ${product.volume}`,
-    `${product.name} ${product.volume}`,
-    ...product.searchTerms,
-  ];
-}
-
-function findKnownProduct(query: string) {
-  const queryKey = getCompactSearchKey(query);
-
-  if (!queryKey) {
-    return undefined;
-  }
-
-  return products.find((product) =>
-    getKnownProductSearchValues(product).some((value) => {
-      const valueKey = getCompactSearchKey(value);
-
-      if (!valueKey) {
-        return false;
-      }
-
-      return queryKey === valueKey && queryKey !== getCompactSearchKey(product.brand);
-    })
-  );
 }
 
 function getCrawlerSearchQueries(query: string) {

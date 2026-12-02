@@ -71,6 +71,11 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
         product_id: suggestion.productId,
         suggestion_slug: suggestion.slug,
       });
+      if ((suggestion.type === "brand" || suggestion.type === "category") && suggestion.slug) {
+        setIsOpen(false);
+        router.push(`/${suggestion.type}/${suggestion.slug}`);
+        return;
+      }
       if (fromPriceCompare && suggestion.type === "product" && suggestion.slug) {
         trackEvent("shopping_product_open", {
           language: "ko", source_page: "price_compare", placement: "autocomplete",
