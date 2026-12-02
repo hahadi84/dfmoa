@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T19:30:13+09:00",
+      "fetchedAt": "2026-12-03T02:19:52+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -25,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:30:15.584Z",
+      "fetchedAt": "2026-12-02T17:19:54.948Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:30:15.584Z",
+      "fetchedAt": "2026-12-02T17:19:54.948Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -49,15 +49,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:30:15.584Z",
+      "fetchedAt": "2026-12-02T17:19:54.948Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

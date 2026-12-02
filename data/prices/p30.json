@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T19:34:09+09:00",
+      "fetchedAt": "2026-12-03T02:28:28+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -20,14 +20,14 @@
         "글렌모렌지 오리지널 10년"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:34:09.720Z",
+      "fetchedAt": "2026-12-02T17:28:30.554Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:34:09.720Z",
+      "fetchedAt": "2026-12-02T17:28:30.554Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -51,15 +51,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-01T10:34:09.720Z",
+      "fetchedAt": "2026-12-02T17:28:30.554Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

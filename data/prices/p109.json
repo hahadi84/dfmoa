@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST8005-SSB",
-      "fetchedAt": "2026-12-01T19:40:02+09:00",
+      "fetchedAt": "2026-12-03T02:35:49+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -28,7 +28,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST8005-SSB",
-      "fetchedAt": "2026-12-01T10:40:03.953Z",
+      "fetchedAt": "2026-12-02T17:35:50.700Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -40,7 +40,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST8005-SSB",
-      "fetchedAt": "2026-12-01T10:40:03.953Z",
+      "fetchedAt": "2026-12-02T17:35:50.700Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -52,15 +52,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST8005-SSB",
-      "fetchedAt": "2026-12-01T10:40:03.953Z",
+      "fetchedAt": "2026-12-02T17:35:50.700Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

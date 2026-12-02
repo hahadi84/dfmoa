@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A0%88%EC%9D%B4%EB%B0%B4%20%EC%9B%A8%EC%9D%B4%ED%8E%98%EC%96%B4%EB%9F%AC%20RB2140",
-      "fetchedAt": "2026-12-01T19:37:43+09:00",
+      "fetchedAt": "2026-12-03T02:31:42+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -27,14 +27,14 @@
         "raybanwayfarerclassic"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A0%88%EC%9D%B4%EB%B0%B4%20%EC%9B%A8%EC%9D%B4%ED%8E%98%EC%96%B4%EB%9F%AC%20RB2140",
-      "fetchedAt": "2026-12-01T10:37:43.275Z",
+      "fetchedAt": "2026-12-02T17:31:44.311Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -46,7 +46,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A0%88%EC%9D%B4%EB%B0%B4%20%EC%9B%A8%EC%9D%B4%ED%8E%98%EC%96%B4%EB%9F%AC%20RB2140",
-      "fetchedAt": "2026-12-01T10:37:43.275Z",
+      "fetchedAt": "2026-12-02T17:31:44.311Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -58,15 +58,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A0%88%EC%9D%B4%EB%B0%B4%20%EC%9B%A8%EC%9D%B4%ED%8E%98%EC%96%B4%EB%9F%AC%20RB2140",
-      "fetchedAt": "2026-12-01T10:37:43.275Z",
+      "fetchedAt": "2026-12-02T17:31:44.311Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

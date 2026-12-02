@@ -3,33 +3,34 @@
   "productSlug": "don-julio-1942-750ml",
   "categorySlug": "liquor",
   "query": "돈 훌리오 1942 750ml",
-  "fetchedAt": "2026-12-01T19:34:20+09:00",
-  "updatedAtLabel": "2026-12-01 19:34 기준",
+  "fetchedAt": "2026-12-03T02:28:58+09:00",
+  "updatedAtLabel": "2026-12-03 02:28 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A41942750ml",
-      "fetchedAt": "2026-12-01T19:34:20+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A4",
+      "fetchedAt": "2026-12-03T02:28:58+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "돈훌리오1942750ml"
+        "돈훌리오1942750ml",
+        "돈훌리오"
       ],
       "items": [
         {
           "id": "shilla-254931000001",
           "title": "돈훌리오 1942 750ml",
           "brand": "돈훌리오",
-          "priceKrw": 229328,
+          "priceKrw": 226524,
           "priceUsd": 171,
           "regularUsdPrice": 180,
           "discountRate": 5,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/16/254931000001_20261116_11181192_12_254931000001_7.JPG",
           "matchScore": 115,
-          "fetchedAt": "2026-12-01T19:34:20+09:00"
+          "fetchedAt": "2026-12-03T02:28:58+09:00"
         }
       ],
       "error": null
@@ -39,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-01T10:34:21.968Z",
+      "fetchedAt": "2026-12-02T17:28:59.772Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-01T10:34:21.968Z",
+      "fetchedAt": "2026-12-02T17:28:59.772Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -63,15 +64,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-01T10:34:21.968Z",
+      "fetchedAt": "2026-12-02T17:28:59.772Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

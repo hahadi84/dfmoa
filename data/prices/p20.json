@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%82%A4%EC%97%98%EC%9A%B8%ED%8A%B8%EB%9D%BC%ED%9B%BC%EC%9D%B4%EC%85%9C%ED%81%AC%EB%A6%BC125ml",
-      "fetchedAt": "2026-12-01T19:33:03+09:00",
+      "fetchedAt": "2026-12-03T02:26:17+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -26,7 +26,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-01T10:33:04.563Z",
+      "fetchedAt": "2026-12-02T17:26:19.803Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-01T10:33:04.563Z",
+      "fetchedAt": "2026-12-02T17:26:19.803Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -50,15 +50,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-01T10:33:04.563Z",
+      "fetchedAt": "2026-12-02T17:26:19.803Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

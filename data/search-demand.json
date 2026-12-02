@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-01T10:29:28.498Z",
+  "generatedAt": "2026-12-02T17:18:22.344Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
-      "productSlug": "ballantines-21-700ml",
-      "count": 3
-    },
-    {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "count": 3
-    },
-    {
-      "productSlug": "sk2-pitera-essence-230ml",
-      "count": 3
-    },
-    {
-      "productSlug": "bleu-de-chanel-edp-100ml",
-      "count": 2
-    },
-    {
       "productSlug": "creed-aventus-50ml",
-      "count": 2
+      "count": 3
     },
     {
       "productSlug": "estee-lauder-anr-100ml",
+      "count": 3
+    },
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 3
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
+      "count": 3
+    },
+    {
+      "productSlug": "ballantines-21-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 2
     },
     {
@@ -32,11 +32,15 @@
       "count": 2
     },
     {
-      "productSlug": "johnnie-walker-blue-label-750ml",
+      "productSlug": "hera-black-cushion-15g",
       "count": 2
     },
     {
       "productSlug": "le-labo-santal-33-50ml",
+      "count": 2
+    },
+    {
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "count": 2
     },
     {
@@ -48,15 +52,15 @@
       "count": 2
     },
     {
-      "productSlug": "tom-ford-oud-wood-50ml",
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 2
     },
     {
-      "productSlug": "gentle-monster-dear-01",
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
       "count": 1
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "gentle-monster-dear-01",
       "count": 1
     },
     {
@@ -68,15 +72,19 @@
       "count": 1
     },
     {
-      "productSlug": "royal-salute-21-700ml",
-      "count": 1
-    },
-    {
       "productSlug": "seiko-presage-cocktail-time",
       "count": 1
     },
     {
+      "productSlug": "sk2-pitera-essence-230ml",
+      "count": 1
+    },
+    {
       "productSlug": "tiffany-return-to-tiffany-bracelet",
+      "count": 1
+    },
+    {
+      "productSlug": "tomford-tf891k-5901a",
       "count": 1
     },
     {

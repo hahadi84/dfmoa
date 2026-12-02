@@ -3,15 +3,15 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-01T19:30:20+09:00",
-  "updatedAtLabel": "2026-12-01 19:30 기준",
+  "fetchedAt": "2026-12-03T02:19:07+09:00",
+  "updatedAtLabel": "2026-12-03 02:19 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-01T19:30:20+09:00",
+      "fetchedAt": "2026-12-03T02:19:07+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -22,27 +22,27 @@
           "id": "shilla-046331000096",
           "title": "조니워커 블루라벨 아주르 750ml",
           "brand": "조니워커",
-          "priceKrw": 380939,
+          "priceKrw": 376281,
           "priceUsd": 284.05,
           "regularUsdPrice": 299,
           "discountRate": 5,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20%EC%95%84%EC%A3%BC%EB%A5%B4%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/10/15/046331000096_20261015_17453403_12_046331000096_1.JPG",
           "matchScore": 123,
-          "fetchedAt": "2026-12-01T19:30:20+09:00"
+          "fetchedAt": "2026-12-03T02:19:07+09:00"
         },
         {
           "id": "shilla-046331000095",
           "title": "조니워커 블루 라벨 양띠 에디션 750ml",
           "brand": "조니워커",
-          "priceKrw": 346540,
+          "priceKrw": 342302,
           "priceUsd": 258.4,
           "regularUsdPrice": 272,
           "discountRate": 5,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%20%EB%9D%BC%EB%B2%A8%20%EC%96%91%EB%9D%A0%20%EC%97%90%EB%94%94%EC%85%98%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/25/046331000095_20261125_12015764_12_046331000095_1.JPG",
           "matchScore": 123,
-          "fetchedAt": "2026-12-01T19:30:20+09:00"
+          "fetchedAt": "2026-12-03T02:19:07+09:00"
         }
       ],
       "error": null
@@ -52,7 +52,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-01T10:30:22.588Z",
+      "fetchedAt": "2026-12-02T17:19:09.766Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -64,7 +64,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-01T10:30:22.588Z",
+      "fetchedAt": "2026-12-02T17:19:09.766Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -76,15 +76,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-01T10:30:22.588Z",
+      "fetchedAt": "2026-12-02T17:19:09.766Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }

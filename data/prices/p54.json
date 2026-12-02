@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100",
-      "fetchedAt": "2026-12-01T19:40:24+09:00",
+      "fetchedAt": "2026-12-03T02:36:35+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -25,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100",
-      "fetchedAt": "2026-12-01T10:40:26.269Z",
+      "fetchedAt": "2026-12-02T17:36:37.147Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100",
-      "fetchedAt": "2026-12-01T10:40:26.269Z",
+      "fetchedAt": "2026-12-02T17:36:37.147Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -49,15 +49,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100",
-      "fetchedAt": "2026-12-01T10:40:26.269Z",
+      "fetchedAt": "2026-12-02T17:36:37.147Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "The operation was aborted due to timeout"
     }
   }
 }
