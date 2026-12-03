@@ -1,7 +1,7 @@
 "use client";
 
 import { ProductFeedback } from "@/components/product-feedback";
-import { getPriceDisplay } from "@/lib/price-display";
+import { getPriceDisplay, selectPilotPrices } from "@/lib/price-display";
 import { startTransition, useEffect, useState } from "react";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { CategoryTravelNotice } from "@/components/category-travel-notice";
@@ -11,6 +11,8 @@ import { EffectivePriceCalculator } from "@/components/effective-price-calculato
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
 import { PriceHistoryPanel } from "@/components/price-history-panel";
+import { pilotBottle } from "@/lib/whisky-pilot.mjs";
+import { useObservationClock } from "./use-observation-clock";
 import { PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { FavoriteButton, RecentProductsTracker } from "@/components/product-actions";
@@ -46,6 +48,7 @@ type ProductPageClientProps = {
   reviewedComparison?: React.ReactNode;
   categoryName?: string;
   initialResult?: SearchApiResponse;
+  initialTime: number;
   product: Product;
   productContext?: ContentContext | null;
   relatedProducts: Product[];
@@ -56,10 +59,12 @@ export function ProductPageClient({
   reviewedComparison,
   events,
   initialResult,
+  initialTime,
   product,
   productContext,
   relatedProducts,
 }: ProductPageClientProps) {
+  const pilot = Boolean(pilotBottle(product.id));
   const [result, setResult] = useState<SearchApiResponse | null>(initialResult ?? null);
   const [isLoading, setIsLoading] = useState(!initialResult);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +79,7 @@ export function ProductPageClient({
   });
 
   useEffect(() => {
-    if (initialResult) {
+    if (initialResult && !pilot) {
       return;
     }
 
@@ -98,7 +103,7 @@ export function ProductPageClient({
         }
 
         startTransition(() => {
-          setResult(data);
+          setResult(initialResult?.history.points.length ? { ...data, history: initialResult.history } : data);
           setIsLoading(false);
           setError(null);
         });
@@ -109,7 +114,7 @@ export function ProductPageClient({
         }
 
         startTransition(() => {
-          setResult(null);
+          setResult(initialResult ?? null);
           setIsLoading(false);
           setError(getSearchErrorMessage());
         });
@@ -119,7 +124,7 @@ export function ProductPageClient({
       cancelled = true;
       controller.abort();
     };
-  }, [initialResult, product.query, product.slug]);
+  }, [initialResult, pilot, product.query, product.slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -169,8 +174,22 @@ export function ProductPageClient({
     };
   }, [product.query, product.slug]);
 
-  const offers = result?.offers ?? [];
-  const statuses = result?.statuses ?? [];
+  const now = useObservationClock(initialTime, pilot);
+  const refreshed = result && result !== initialResult;
+  const rawOffers = result?.offers ?? [];
+  const offers = pilot ? selectPilotPrices(product.id,
+    refreshed ? [...(initialResult?.offers ?? []), ...rawOffers] : rawOffers,
+    refreshed ? Math.max(now, Date.now()) : now) : rawOffers;
+  const blockingError = error && !initialResult;
+  const statuses = (result?.statuses ?? []).map(status => {
+    if (!pilot) return status;
+    const offer = offers.find(row => row.storeId === status.storeId);
+    if (refreshed && offer?.note === "정기 수집 확인가") {
+      return { ...status, offerCount: 1, message: "정기 수집에서 확인한 공개가" };
+    }
+    return status.offerCount && !offer
+      ? { ...status, offerCount: 0, state: "empty" as const, message: "비교 기간에 해당하는 공개가가 없습니다." } : status;
+  });
   const { storeCount, representative: lowestOffer } = getPriceDisplay(offers);
   const domesticResult = domesticState.query === product.query ? domesticState.result : null;
   const domesticError = domesticState.query === product.query ? domesticState.error : null;
@@ -238,7 +257,7 @@ export function ProductPageClient({
             </div>
             <footer className="fragrance-actions">
               <small>한국어 공식몰 확인 · <time dateTime="2026-11-28T23:21:00+09:00">2026.11.28 23:21 KST</time></small>
-              {!isLoading && !error && <a className="button is-primary" href="#effective-price">예상 결제액 계산</a>}
+              {!isLoading && !blockingError && <a className="button is-primary" href="#effective-price">예상 결제액 계산</a>}
             </footer>
           </section>
         )}
@@ -267,7 +286,7 @@ export function ProductPageClient({
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {reviewedComparison ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
+                {reviewedComparison && !pilot ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
                 최종 결제가는 면세점 원본에서 확인해 주세요.
@@ -276,11 +295,12 @@ export function ProductPageClient({
           </div>
 
           <p className="section-copy" style={{ marginTop: 4 }}>
-            가격 기준 시각: {result?.searchedAt ?? "최근 확인 시각 없음"} 기준
+            가격 기준 시각: {(pilot ? lowestOffer?.updatedAt : result?.searchedAt) ?? "최근 확인 시각 없음"}
           </p>
 
           {isLoading ? <PriceLoadingCard description="면세점별 공개가와 혜택 태그를 확인하고 있습니다." /> : null}
-          {error ? (
+          {error && initialResult && <p className="section-copy">실시간 조회에 실패했습니다. 정기 수집 기록을 기준으로 표시합니다.</p>}
+          {blockingError ? (
             <div className="empty-state search-state-card">
               <strong>{error}</strong>
               <span>공식 면세점 링크에서 현재 판매 여부를 확인해 주세요.</span>
@@ -288,9 +308,9 @@ export function ProductPageClient({
             </div>
           ) : null}
 
-          {!isLoading && !error ? (
+          {!isLoading && !blockingError ? (
             <>
-              {result?.summary && offers.length ? <PriceRangeSummary summary={result.summary} offers={offers} /> : null}
+              {offers.length ? <PriceRangeSummary pilot={pilot} offers={offers} /> : null}
               <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} product={product} />
               {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} /> : null}
               {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
@@ -313,12 +333,12 @@ export function ProductPageClient({
           </section>
         )}
 
-        {!isLoading && !error ? (
+        {!isLoading && !blockingError ? (
           <EffectivePriceCalculator events={events} product={product} sourcePrices={calculatorPrices} />
         ) : null}
 
 
-        {!isLoading && !error ? (
+        {!isLoading && !blockingError ? (
           <DomesticPricePanel
             domestic={domesticResult}
             dutyFreeLowestOffer={lowestOffer}
@@ -329,11 +349,11 @@ export function ProductPageClient({
           />
         ) : null}
 
-        {!isLoading && !error ? <PriceHistoryPanel history={result?.history} /> : null}
+        {!isLoading && !blockingError ? <PriceHistoryPanel history={result?.history} /> : null}
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <div className="surface-card">
-            <p className="panel-title">{reviewedComparison ? "정기 수집 조회 상태" : "연결 상태"}</p>
+            <p className="panel-title">{reviewedComparison && !pilot ? "정기 수집 조회 상태" : "연결 상태"}</p>
             <div style={{ marginTop: 8 }}>
               {storeCards.length ? <StoreStatusList items={storeCards} showDescription /> : null}
               {!isLoading && !storeCards.length ? (
@@ -360,7 +380,7 @@ export function ProductPageClient({
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <CategoryTravelNotice categorySlug={product.categorySlug} />
-          {!isLoading && !error ? <SourceHealthPanel sourceHealth={result?.sourceHealth ?? []} /> : null}
+          {!isLoading && !blockingError ? <SourceHealthPanel sourceHealth={result?.sourceHealth ?? []} /> : null}
         </div>
         <ProductFeedback key={product.slug} slug={product.slug} />
       </div>

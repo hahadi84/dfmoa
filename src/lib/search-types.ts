@@ -33,11 +33,13 @@ export type LiveOffer = {
   krwPrice: number;
   regularUsdPrice?: number;
   conditionalPriceKrw?: number;
+  priceEvidenceUrl?: string;
   discountRate?: number;
   imageUrl?: string;
   status: OfferStatus;
   pickupAirports: string[];
   updatedAt: string;
+  observedAt?: string;
   sourceUrl: string;
   searchUrl: string;
   note: string;
@@ -48,6 +50,7 @@ export type LiveOffer = {
 export type StoreSearchStatus = {
   storeId: StoreId;
   state: "live" | "blocked" | "empty" | "error";
+  errorReason?: SourceHealthErrorReason;
   message: string;
   searchUrl: string;
   offerCount: number;
@@ -55,6 +58,7 @@ export type StoreSearchStatus = {
 };
 
 export type SourceHealthErrorReason =
+  | "rate_limited"
   | "network_error"
   | "parse_error"
   | "function_timeout"
@@ -104,9 +108,11 @@ export type DutyFreeSearchResult = {
 };
 
 export type SearchHistoryOfferPoint = {
+  id?: string;
+  priceEvidenceUrl?: string;
   storeId: StoreId;
   krwPrice: number;
-  usdPrice: number;
+  usdPrice: number | null;
   title?: string;
   brand?: string;
   sourceUrl?: string;
@@ -133,7 +139,7 @@ export type StoreTrendSummary = {
   points: {
     searchedAt: string;
     krwPrice: number;
-    usdPrice: number;
+    usdPrice: number | null;
   }[];
 };
 

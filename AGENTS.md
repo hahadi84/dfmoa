@@ -108,3 +108,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-11-30 사용자 요청으로 홈 광고 3곳과 일본 공항 쇼핑 안내 수정본 release(requested-home-slim-ads): 2026-11-30 운영 배포 1회를 승인한다.
 
 - 2026-11-30 사용자 요청으로 행사별 혜택 조건과 수집기 release(requested-benefit-terms): 2026-11-30 운영 배포 1회를 승인한다.
+
+- 2026-12-04 사용자 요청으로 발렌타인 21년 700ml와 조니워커 블루라벨 750ml의 신라·신세계 가격 비교를 운영에 1회 공개한다. `release(requested-whisky-pilot): 2026-12-04`에 기존 날짜·운영 환경·중복 검사를 적용한다.

@@ -1,5 +1,6 @@
+import { catalogKeywords, catalogProductSizes, catalogSizes, matchesCatalogWords, compactCatalogText, normalizeCatalogQuery, normalizeCatalogText } from "./catalog-text.mjs";
 import { directoryBrands, brandNameKey } from "./brand-directory";
-import { products, type Product } from "./site-data";
+import { getCategoryBySlug, products, type Product } from "./site-data";
 
 export type SearchAlias = {
   canonical: string;
@@ -39,19 +40,17 @@ export const manualAliases: SearchAlias[] = [
   },
 ];
 
-export function normalizeCatalogText(text: string) {
-  return text.normalize("NFKC").toLowerCase()
-    .replace(/\p{Script=Latin}/gu, letter => letter.normalize("NFD").replace(/\p{M}/gu, ""))
-    .replace(/(\d)\s*(?:밀리리터|미리리터|미리|밀리|ml)(?![a-z])/gu, "$1ml")
-    .replace(/(\d)\s*년산/gu, "$1년")
-    .replace(/(\d)\s*그램/gu, "$1g")
-    .replace(/(?<=\d)\.(?=\d)/g, "∙")
-    .replace(/[^\p{L}\p{N}∙+×]+/gu, " ").trim();
-}
+export { normalizeCatalogText } from "./catalog-text.mjs";
 
 function keysFor(text: string) {
-  const words = normalizeCatalogText(text).split(/\s+/);
-  return [words.join(""), words.sort().join("|")];
+  const normalized = normalizeCatalogText(text);
+  const keys = [compactCatalogText(normalized), normalized.split(" ").sort().join("|")];
+  const sizes = catalogSizes(normalized);
+  if (sizes.length === 1) {
+    const name = normalized.replace(sizes[0], " ").trim();
+    if (name) keys.push(`${sizes[0]}:${compactCatalogText(name)}`);
+  }
+  return keys;
 }
 
 // These catalog keywords describe a type, colour or style shared by multiple products.
@@ -83,6 +82,7 @@ for (const product of products) {
     ...manualAliases.filter(alias => alias.targetId === product.slug)
       .flatMap(alias => [alias.canonical, ...alias.aliases]),
   ];
+  if (/^\d{5,}$/.test(product.query)) indexName(product.query, product);
   for (const name of names) {
     const key = keysFor(name)[0];
     if (!key || discoveryTerms.has(key) || /^\d+(?:년|yo)?$/.test(key) || brandKeys.has(key) || (measured && key === volume)) continue;
@@ -96,7 +96,36 @@ for (const product of products) {
 }
 
 export function findKnownProduct(query: string) {
-  for (const key of keysFor(query)) {
+  for (const key of keysFor(normalizeCatalogQuery(query))) {
     if (lookup.has(key)) return lookup.get(key) ?? undefined;
   }
+}
+
+const productSearchIndex = products.map(product => ({
+  product,
+  names: catalogKeywords([product.displayName, product.query, product.name, ...(product.aliases ?? [])]),
+  keywords: catalogKeywords([product.brand, product.displayName, product.name, product.query, product.volume,
+    getCategoryBySlug(product.categorySlug)?.name ?? "", product.badge, ...product.tags,
+    ...product.searchTerms, ...(product.aliases ?? [])]),
+  sizes: catalogProductSizes(product),
+}));
+
+export function searchProducts(query: string) {
+  const normalized = normalizeCatalogQuery(query);
+  if (!normalized) return [];
+  const key = compactCatalogText(normalized);
+  const words = normalized.split(" ");
+  const sizes = catalogSizes(normalized);
+  const exact = findKnownProduct(query);
+  if (exact) return [{ product: exact, score: 12 }];
+
+  return productSearchIndex.flatMap(({ product, names, keywords, sizes: offeredSizes }) => {
+    if (sizes.some(requested => !offeredSizes.includes(requested))) return [];
+    let score = 0;
+    if (names.includes(key)) score = 10;
+    else if (keywords.includes(key)) score = 8;
+    else if (names.some(name => name.includes(key))) score = 6;
+    else if (matchesCatalogWords(words, keywords)) score = 4;
+    return score ? [{ product, score }] : [];
+  }).sort((a, b) => b.score - a.score);
 }

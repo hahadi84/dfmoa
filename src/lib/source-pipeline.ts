@@ -3,6 +3,7 @@ import { dutyFreeSources } from "@/lib/source-policy";
 import type { SourceHealthErrorReason } from "@/lib/search-types";
 
 export const sourceHealthErrorReasons: SourceHealthErrorReason[] = [
+  "rate_limited",
   "network_error",
   "parse_error",
   "function_timeout",

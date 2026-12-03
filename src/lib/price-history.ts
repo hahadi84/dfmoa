@@ -1,14 +1,12 @@
-import { products } from "@/lib/site-data";
-import { isVerifiedProductOffer } from "@/lib/product-offer-validation.mjs";
+import { findKnownProduct } from "./catalog-query";
+import { summarizeHistory, verifiedHistoryPoint } from "./history-points";
 import { getDeployStore, getStore } from "@netlify/blobs";
 import type {
   DutyFreeSearchResult,
   SearchHistoryPoint,
   SearchHistorySummary,
-  StoreTrendSummary,
 } from "@/lib/search-types";
 import { createEmptyHistorySummary } from "@/lib/search-types";
-import type { StoreId } from "@/lib/site-data";
 
 const HISTORY_STORE_NAME = "dfmoa-history";
 const MAX_HISTORY_POINTS = 180;
@@ -99,6 +97,8 @@ function buildHistoryPoint(result: DutyFreeSearchResult): SearchHistoryPoint {
     bestKrwPrice: result.offers[0]?.krwPrice ?? null,
     bestStoreId: result.offers[0]?.storeId ?? null,
     offers: result.offers.map((offer) => ({
+      id: offer.id,
+      priceEvidenceUrl: offer.priceEvidenceUrl,
       storeId: offer.storeId,
       krwPrice: offer.krwPrice,
       usdPrice: offer.usdPrice,
@@ -128,91 +128,13 @@ function isSamePoint(left: SearchHistoryPoint | undefined, right: SearchHistoryP
     const other = right.offers[index];
     return (
       offer.storeId === other?.storeId &&
+      offer.id === other?.id &&
+      offer.title === other?.title &&
       offer.krwPrice === other?.krwPrice &&
       offer.usdPrice === other?.usdPrice &&
       offer.sourceUrl === other?.sourceUrl
     );
   });
-}
-
-function getStoreTrend(points: SearchHistoryPoint[], storeId: StoreId): StoreTrendSummary {
-  const history = points
-    .map((point) => ({
-      searchedAt: point.searchedAt,
-      offer: point.offers.find((item) => item.storeId === storeId) ?? null,
-    }))
-    .filter((item): item is { searchedAt: string; offer: NonNullable<typeof item.offer> } => Boolean(item.offer));
-
-  const prices = history.map((item) => item.offer.krwPrice);
-  const current = history.at(-1)?.offer.krwPrice ?? null;
-  const previous = history.length > 1 ? history.at(-2)?.offer.krwPrice ?? null : null;
-  const change = current !== null && previous !== null ? current - previous : null;
-
-  let changeDirection: StoreTrendSummary["changeDirection"] = "new";
-
-  if (change === null) {
-    changeDirection = "new";
-  } else if (change === 0) {
-    changeDirection = "flat";
-  } else if (change > 0) {
-    changeDirection = "up";
-  } else {
-    changeDirection = "down";
-  }
-
-  return {
-    storeId,
-    currentKrwPrice: current,
-    previousKrwPrice: previous,
-    lowestKrwPrice: prices.length ? Math.min(...prices) : null,
-    highestKrwPrice: prices.length ? Math.max(...prices) : null,
-    changeKrwPrice: change,
-    changeDirection,
-    observations: history.length,
-    points: history.map((item) => ({
-      searchedAt: item.searchedAt,
-      krwPrice: item.offer.krwPrice,
-      usdPrice: item.offer.usdPrice,
-    })),
-  };
-}
-
-function summarizeHistory(points: SearchHistoryPoint[], subject: HistorySubject): SearchHistorySummary {
-  if (!points.length) {
-    return {
-      ...createEmptyHistorySummary(),
-      subject,
-    };
-  }
-
-  const storeIds = new Set<StoreId>();
-
-  for (const point of points) {
-    for (const offer of point.offers) {
-      storeIds.add(offer.storeId);
-    }
-  }
-
-  const storeTrends = Array.from(storeIds)
-    .map((storeId) => getStoreTrend(points, storeId))
-    .sort((left, right) => {
-      if (left.currentKrwPrice === null) {
-        return 1;
-      }
-
-      if (right.currentKrwPrice === null) {
-        return -1;
-      }
-
-      return left.currentKrwPrice - right.currentKrwPrice;
-    });
-
-  return {
-    subject,
-    points,
-    storeTrends,
-    lastRecordedAt: points.at(-1)?.searchedAt ?? null,
-  };
 }
 
 export async function recordPriceHistory(
@@ -226,31 +148,27 @@ export async function recordPriceHistory(
   }
 
   const subject = getHistorySubject(result, options.subject);
+  const product = findKnownProduct(result.query);
+  if (!product) return summarizeHistory([], subject);
+  if (subject.type === "product" && product.id !== subject.key && product.slug !== subject.key) {
+    return summarizeHistory([], subject);
+  }
+
   const store = getHistoryStore();
   const key = getHistoryKey(subject);
-  const existing = (await store.get(key, { type: "json" })) as QueryHistoryRecord | null;
-  const product = products.find(product => product.id === subject.key || product.query === result.query || product.displayName === result.query);
-  const points = product ? (existing?.points ?? []).map(point => {
-    const offers = point.offers.filter(offer => isVerifiedProductOffer(product, { title: offer.title })).sort((a,b) => a.krwPrice-b.krwPrice);
-    return { ...point, offers, bestKrwPrice: offers[0]?.krwPrice ?? null, bestStoreId: offers[0]?.storeId ?? null };
-  }).filter(point => point.offers.length) : [];
+  const nextPoint = verifiedHistoryPoint(product, buildHistoryPoint(result));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const entry = await store.getWithMetadata(key, { type: "json" });
+    if (entry && !entry.etag) throw new Error("Missing price history revision");
+    const existing = entry?.data as QueryHistoryRecord | undefined;
+    // Historical rows retain the source title and brand. Recheck both and rebuild the minimum.
+    const points = (existing?.points ?? []).flatMap(point => verifiedHistoryPoint(product, point) ?? []);
+    if (!nextPoint || isSamePoint(points.at(-1), nextPoint)) return summarizeHistory(points, subject);
 
-  if (!result.offers.length) {
-    return summarizeHistory(points, subject);
+    const nextPoints = [...points, nextPoint].sort((a, b) => a.searchedAt.localeCompare(b.searchedAt)).slice(-MAX_HISTORY_POINTS);
+    const written = await store.setJSON(key, { subject, query: result.query, points: nextPoints },
+      entry ? { onlyIfMatch: entry.etag } : { onlyIfNew: true });
+    if (written.modified) return summarizeHistory(nextPoints, subject);
   }
-
-  const nextPoint = buildHistoryPoint(result);
-  const nextPoints = isSamePoint(points.at(-1), nextPoint)
-    ? points
-    : [...points, nextPoint].slice(-MAX_HISTORY_POINTS);
-
-  if (nextPoints !== points) {
-    await store.setJSON(key, {
-      subject,
-      query: result.query,
-      points: nextPoints,
-    });
-  }
-
-  return summarizeHistory(nextPoints, subject);
+  throw new Error("Concurrent price history update");
 }

@@ -291,6 +291,7 @@ async function main() {
     const file = path.join(PRICE_DIR, product.id + ".json");
     const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
     fs.writeFileSync(file, JSON.stringify(filterVerifiedSnapshot(product, mergeSnapshotAfterFailure(previous, snapshot)), null, 2) + "\n");
+    appendHistory(product, snapshot);
     console.log(JSON.stringify(snapshot, null, 2));
     return;
   }
@@ -344,8 +345,9 @@ async function main() {
     return successful;
   };
 
-  // Refresh the reviewed comparison even when demand or category quotas change.
+  // Keep both standard whisky bottles in every scheduled comparison run.
   await collect(productBySlug.get("ballantines-21-700ml"));
+  await collect(productBySlug.get("johnnie-walker-blue-label-750ml"));
   for (const { productSlug } of searchDemand.products.slice(0, 30)) {
     const product = productBySlug.get(productSlug);
     if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);

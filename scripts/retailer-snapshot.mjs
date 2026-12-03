@@ -1,5 +1,7 @@
 import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "../src/lib/guest-price.mjs";
 import { load } from "cheerio";
+import { pilotBottle, SHINSEGAE_HOME } from "../src/lib/whisky-pilot.mjs";
+import { readShinsegaePilotListing } from "../src/lib/shinsegae-pilot-listing.mjs";
 import robotsParser from "robots-parser";
 import { parseLotteSearchHtml } from "./lotte-fetcher.mjs";
 import { parseShinsegaeSearchHtml } from "./shinsegae-fetcher.mjs";
@@ -45,9 +47,19 @@ export function createRetailerCollector(request = fetch) {
     }
     return policies.get(origin);
   }
+  // Both pilot products use the same rotating public list during a collection run.
+  let listing;
+  async function readListing() {
+    const response = await get(SHINSEGAE_HOME);
+    if (!response.ok) return { httpStatus: response.status };
+    const html = await response.text();
+    const fetchedAt = new Date().toISOString();
+    return { httpStatus: response.status, cards: readShinsegaePilotListing(html, fetchedAt), fetchedAt };
+  }
   return (product) => Promise.all(retailers.map(async ([store, base, parse]) => {
     const query = product.query;
-    const searchUrl = base + encodeURIComponent(query);
+    const bottle = store === "shinsegae" && pilotBottle(product.id);
+    const searchUrl = bottle ? SHINSEGAE_HOME : base + encodeURIComponent(query);
     const fetchedAt = new Date().toISOString();
     const record = { store, query, searchUrl, fetchedAt, queryAttempted: false, attempted_queries: [], items: [] };
     try {
@@ -56,6 +68,15 @@ export function createRetailerCollector(request = fetch) {
         return { ...record, status: "disabled_by_policy", error: "robots_or_terms_restricted" };
       record.queryAttempted = true;
       record.attempted_queries.push(query);
+      if (bottle) {
+        if (!listing || Date.now() >= listing.expires) listing = { result: readListing(), expires: Date.now() + 300_000 };
+        const { cards, fetchedAt: observedAt, httpStatus } = await listing.result;
+        record.httpStatus = httpStatus;
+        if (!cards) throw new Error("request_failed_" + httpStatus);
+        const item = cards.get(bottle.ssgCode);
+        return { ...record, fetchedAt: observedAt, items: item ? [item] : [], status: item ? "ok" : "error",
+          error: item ? null : cards.has(bottle.ssgCode) ? "product_match_failed" : "listing_not_featured" };
+      }
       const response = await get(searchUrl);
       record.httpStatus = response.status;
       if (!response.ok) throw new Error("request_failed_" + response.status);

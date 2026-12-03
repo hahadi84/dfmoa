@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
+import { useObservationClock } from "./use-observation-clock";
+import { COMPARISON_WINDOW_MS, formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
 import { formatKrw, formatUsd, getStoreById } from "@/lib/site-data";
 import type { StoreId } from "@/lib/site-data";
 
@@ -20,20 +20,17 @@ export type ComparisonObservation = {
 export function ReviewedPriceComparison({ rows, title, builtAt }: {
   rows: ComparisonObservation[]; title: string; builtAt: number;
 }) {
-  const [now, setNow] = useState(builtAt);
-  useEffect(() => {
-    const refresh = () => setNow(Date.now());
-    refresh();
-    const timer = setInterval(refresh, 60000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useObservationClock(builtAt);
   const latestByStore = new Map<string, ComparisonObservation>();
   for (const row of rows) {
     const prior = latestByStore.get(row.store);
     if (row.priceUsd && observationState(row.checkedAt, now) === "recent" &&
         (!prior || Date.parse(row.checkedAt) > Date.parse(prior.checkedAt))) latestByStore.set(row.store, row);
   }
-  const prices = [...latestByStore.values()].map(row => Number(row.priceUsd));
+  const recent = [...latestByStore.values()];
+  const newest = Math.max(...recent.map(row => Date.parse(row.checkedAt)));
+  const prices = recent.filter(row => newest - Date.parse(row.checkedAt) <= COMPARISON_WINDOW_MS)
+    .map(row => Number(row.priceUsd));
   return (
     <section className="surface-card fragrance-comparison" aria-label="동일 규격 판매가 비교">
       <h2 className="card-title">{title} 한 병 판매가</h2>

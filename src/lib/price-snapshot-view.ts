@@ -1,3 +1,5 @@
+import { buildPriceRangeSummary } from "./price-display";
+import { pilotBottle } from "./whisky-pilot.mjs";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import { formatKrw, formatUsd, getStoreById, stores, type Product, type StoreId } from "@/lib/site-data";
 import { createEmptyHistorySummary } from "@/lib/search-types";
@@ -5,7 +7,6 @@ import { observationState, formatObservationTime } from './observation-policy.mj
 import type {
   LiveOffer,
   SearchApiResponse,
-  SearchPriceRangeSummary,
   SourceHealth,
   SourceHealthErrorReason,
   StoreSearchStatus,
@@ -67,7 +68,8 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
   const store = getStoreById(sourceId);
   const priceUsd = Number(item?.priceUsd ?? 0);
   const priceKrw = Number(item?.priceKrw ?? 0);
-  const updatedAt = formatSnapshotTimestamp(source.fetchedAt ?? item?.fetchedAt);
+  const observedAt = item?.fetchedAt ?? source.fetchedAt ?? undefined;
+  const updatedAt = formatSnapshotTimestamp(observedAt);
 
   if (!item || !(priceKrw > 0) || !store) {
     return null;
@@ -82,46 +84,18 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
     regularUsdPrice: item.regularUsdPrice ?? undefined,
     krwPrice: priceKrw,
     conditionalPriceKrw: item.conditionalPriceKrw,
+    priceEvidenceUrl: item.priceEvidenceUrl,
     discountRate: item.discountRate ?? undefined,
     imageUrl: item.imageUrl ?? undefined,
     status: "check",
     pickupAirports: store.pickupAirports,
     updatedAt,
-    sourceUrl: item.url || source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,
+    observedAt,
+    sourceUrl: item.priceEvidenceUrl || item.url || source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,
     searchUrl: source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,
-    note: "최근 확인 공개가 기준",
+    note: pilotBottle(product.id) ? "정기 수집 확인가" : "최근 확인 공개가 기준",
     eventBadges: [],
     matchScore: item.matchScore ?? 99,
-  };
-}
-
-function buildSummary(offers: LiveOffer[]): SearchPriceRangeSummary {
-  if (!offers.length) {
-    return {
-      offerCount: 0,
-      lowestOffer: null,
-      highestOffer: null,
-      spreadKrwPrice: null,
-    };
-  }
-
-  const sorted = [...offers].sort((left, right) => left.krwPrice - right.krwPrice);
-  const lowestOffer = sorted[0];
-  const highestOffer = sorted.at(-1) ?? lowestOffer;
-
-  return {
-    offerCount: offers.length,
-    lowestOffer: {
-      storeId: lowestOffer.storeId,
-      krwPrice: lowestOffer.krwPrice,
-      usdPrice: lowestOffer.usdPrice,
-    },
-    highestOffer: {
-      storeId: highestOffer.storeId,
-      krwPrice: highestOffer.krwPrice,
-      usdPrice: highestOffer.usdPrice,
-    },
-    spreadKrwPrice: Math.max(highestOffer.krwPrice - lowestOffer.krwPrice, 0),
   };
 }
 
@@ -161,6 +135,8 @@ function getEmptySnapshotStatus(
   if (restricted || legacyExcluded || source?.queryAttempted === false) {
     state = "blocked";
     message = restricted ? "상품 미조회 · 자동 수집 제한" : "상품 미조회 · 수집 제외 또는 접근 조건 미확인";
+  } else if (source?.error === "listing_not_featured") {
+    message = "공식 홈페이지에 현재 이 상품이 표시되지 않습니다.";
   } else if (source?.error === "product_match_failed") {
     message = "조회 완료 · 같은 규격의 공개가 미확인";
   } else if (source?.queryAttempted || source?.status === "error") {
@@ -217,7 +193,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
       return {
         storeId: store.id,
         state: "live",
-        message: source?.status === "error" ? "최근 조회 실패 · 이전 확인가 표시" : `${store.shortName} 최근 확인 공개가 ${offerCount}건`,
+        message: source?.error === "listing_not_featured" ? "홈페이지 미노출 · 이전 확인가 표시" : source?.status === "error" ? "최근 조회 실패 · 이전 확인가 표시" : `${store.shortName} 최근 확인 공개가 ${offerCount}건`,
         searchUrl: source?.searchUrl || buildOfficialSearchUrl(store.id, product.query) || store.siteUrl,
         offerCount,
         eventBadges: [],
@@ -237,7 +213,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
     statuses,
     sourceHealth,
     searchedAt: firstFetchedAt || "최근 확인 시각 없음",
-    summary: buildSummary(offers),
+    summary: buildPriceRangeSummary(offers),
     history: createEmptyHistorySummary(),
   };
 }

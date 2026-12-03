@@ -1,3 +1,5 @@
+import { createEmptyPriceRangeSummary } from "./search-types";
+export { selectPilotPrices } from "./pilot-prices.mjs";
 import type { LiveOffer } from "./search-types";
 
 export function getPriceDisplay(offers: LiveOffer[]) {
@@ -7,4 +9,29 @@ export function getPriceDisplay(offers: LiveOffer[]) {
     : offers[0];
 
   return { storeCount, representative };
+}
+
+export function buildPriceRangeSummary(offers: LiveOffer[]) {
+  if (!offers.length) {
+    return createEmptyPriceRangeSummary();
+  }
+
+  const sorted = [...offers].sort((left, right) => left.krwPrice - right.krwPrice);
+  const lowestOffer = sorted[0];
+  const highestOffer = sorted.at(-1) ?? lowestOffer;
+
+  return {
+    offerCount: sorted.length,
+    lowestOffer: {
+      storeId: lowestOffer.storeId,
+      krwPrice: lowestOffer.krwPrice,
+      usdPrice: lowestOffer.usdPrice,
+    },
+    highestOffer: {
+      storeId: highestOffer.storeId,
+      krwPrice: highestOffer.krwPrice,
+      usdPrice: highestOffer.usdPrice,
+    },
+    spreadKrwPrice: Math.max(highestOffer.krwPrice - lowestOffer.krwPrice, 0),
+  };
 }

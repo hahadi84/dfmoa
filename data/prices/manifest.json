@@ -180,10 +180,11 @@
       "productId": "p26",
       "productSlug": "johnnie-walker-blue-label-750ml",
       "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-01T19:30:20+09:00",
-      "priceKrw": 380939,
-      "priceUsd": 284.05
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:product_match_failed"
     },
     {
       "productId": "p11",
@@ -883,6 +884,12 @@
       "productSlug": "goldendew-diamond-necklace",
       "categorySlug": "jewelry",
       "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p26",
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "categorySlug": "liquor",
+      "error": "shilla:product_match_failed"
     }
   ]
 }

@@ -1,4 +1,5 @@
-import { findKnownProduct, manualAliases, normalizeCatalogText } from "./catalog-query";
+import { catalogKeywords, catalogProductSizes, catalogSizes, compactCatalogText, matchesCatalogWords, matchesRequestedOptions, normalizeCatalogQuery } from "./catalog-text.mjs";
+import { findKnownProduct, manualAliases } from "./catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { categories, featureSearches, products } from "@/lib/site-data";
 
@@ -68,10 +69,11 @@ export function buildSearchSuggestions(): SearchSuggestion[] {
 const initialLetters = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const suggestionIndex = buildSearchSuggestions().map(suggestion => {
   const names = [suggestion.label, suggestion.value, ...(suggestion.aliases ?? [])];
-  const keys = [...new Set(names.map(name => normalizeCatalogText(name).replaceAll(" ", "")))];
+  const keys = catalogKeywords(names);
   const initials = names.map(name => name.replace(/[가-힣]/g, syllable =>
     initialLetters[Math.floor((syllable.charCodeAt(0) - 0xac00) / 588)]).replace(/\s+/g, ""));
-  return { suggestion, keys, initials };
+  const catalogItem = suggestion.type === "product" ? products.find(product => product.id === suggestion.productId) : undefined;
+  return { suggestion, keys, initials, sizes: catalogItem ? catalogProductSizes(catalogItem) : [] };
 });
 
 // A spelling suggestion never establishes a price match.
@@ -85,27 +87,29 @@ function oneLetterOff(a: string, b: string) {
 }
 
 export function getSearchSuggestions(input: string, limit = 8) {
-  const normalized = normalizeCatalogText(input);
-  const key = normalized.replaceAll(" ", "");
+  const normalized = normalizeCatalogQuery(input);
+  const key = compactCatalogText(normalized);
   const words = normalized.split(" ");
-  const size = words.find(word => /^\d+(?:∙\d+)?(?:ml|g|정|포|개)$/.test(word));
-  const description = words.filter(word => word !== size).join("");
-  if (!key) return suggestionIndex.map(entry => entry.suggestion)
+  const sizes = catalogSizes(normalized);
+  if (!key) return input.trim() ? [] : suggestionIndex.map(entry => entry.suggestion)
     .filter(item => item.type === "popular_query" || item.type === "brand").slice(0, limit);
   const product = findKnownProduct(input);
   const consonants = input.trim().replace(/\s+/g, "");
   const initialsQuery = /^[ㄱ-ㅎ]{2,}$/.test(consonants);
-  return suggestionIndex.map(({ suggestion, keys, initials }) => {
+  return suggestionIndex.map(({ suggestion, keys, initials, sizes: offeredSizes }) => {
     let score = 0;
+    if (suggestion.type === "product" && (
+      (product && suggestion.productId !== product.id) ||
+      sizes.some(size => !offeredSizes.includes(size))
+    )) return { suggestion, score };
     if (product && suggestion.productId === product.id) score = 120;
     else if (keys.includes(key)) score = suggestion.type === "brand" || suggestion.type === "category" ? 115 : 100;
     else if (keys.some(name => name.startsWith(key))) score = 70;
     else if (keys.some(name => name.includes(key))) score = 40;
-    else if (suggestion.type === "product" && words.length > 1 &&
-      (words.every(word => keys.includes(word)) ||
-        (size && normalizeCatalogText(suggestion.volume ?? "") === size && keys.includes(description)))) score = 38;
+    else if (suggestion.type === "product" && words.length > 1 && matchesCatalogWords(words, keys)) score = 38;
     else if (initialsQuery && initials.some(name => name.includes(consonants))) score = 35;
-    else if (keys.some(name => oneLetterOff(key, name))) score = 20;
+    else if (!/[+×]/.test(key) && keys.some(name => oneLetterOff(key, name)) &&
+      matchesRequestedOptions(input, suggestion.label + " " + suggestion.value)) score = 20;
     return { suggestion, score };
   }).filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score)

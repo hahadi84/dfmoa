@@ -42,17 +42,17 @@ export const dutyFreeSources: DutyFreeSource[] = [
     searchUrlTemplate: "https://kor.lottedfs.com/kr/search?comSearchWord={query}",
     accessPolicy: "blocked_by_policy",
     policyNote: "롯데는 robots.txt 제한으로 현재 자동 수집을 지원하지 않습니다. 원본 링크에서 직접 확인해 주세요.",
-    robotsCheckedAt: "2026-04-20",
+    robotsCheckedAt: "2026-12-03",
   },
   {
     id: "hyundai",
     name: "현대면세점",
     homepageUrl: "https://www.hddfs.com/shop/dm/main.do",
     searchUrlTemplate: "https://m.hddfs.com/shop/sr/searchResult.do?searchTerm={query}&searchType=basic",
-    accessPolicy: "limited",
+    accessPolicy: "blocked_by_policy",
     crawlDelaySeconds: 5,
-    policyNote: "공개 검색 결과를 제한된 빈도로 확인하고 원본 링크를 함께 제공합니다.",
-    robotsCheckedAt: "2026-04-19",
+    policyNote: "현대 검색 경로는 DFMOA 자동 수집이 제한됩니다. 공식 검색에서 확인해 주세요.",
+    robotsCheckedAt: "2026-12-03",
   },
   {
     id: "shilla",
@@ -69,11 +69,11 @@ export const dutyFreeSources: DutyFreeSource[] = [
     name: "신세계면세점",
     homepageUrl: "https://www.ssgdfs.com/kr/main/initMain",
     searchUrlTemplate: "https://www.ssgdfs.com/kr/search/resultsTotal?query={query}",
-    accessPolicy: "blocked_by_policy",
+    accessPolicy: "limited",
     crawlDelaySeconds: 5,
     policyNote:
-      "robots.txt는 허용하지만 검색 결과와 관련 XHR이 FEC 보안 챌린지/세션 토큰을 요구해 서버사이드 자동 수집은 현재 제외합니다.",
-    robotsCheckedAt: "2026-04-21",
+      "전체 검색 접근이 제한되어 공개 기획전과 수집 시각이 확인된 외부 검색 자료에서 가격을 확인합니다.",
+    robotsCheckedAt: "2026-12-03",
   },
 ];
 
@@ -221,12 +221,10 @@ function getUnavailableStatus(source: DutyFreeSource, status?: StoreSearchStatus
     return "manual_only";
   }
 
+  if (status?.state === "error") return "error";
+  if (status?.state === "empty") return "unavailable";
   if (source.accessPolicy === "blocked_by_policy" || status?.state === "blocked") {
     return "blocked_by_policy";
-  }
-
-  if (status?.state === "error") {
-    return "error";
   }
 
   return "unavailable";
@@ -406,6 +404,8 @@ function getHealthReason(status: StoreSearchStatus, source?: DutyFreeSource): So
   if (status.state === "live" && status.offerCount > 0) {
     return undefined;
   }
+
+  if (status.errorReason) return status.errorReason;
 
   if (source?.accessPolicy === "manual_only" || source?.accessPolicy === "blocked_by_policy") {
     return "robots_or_terms_restricted";

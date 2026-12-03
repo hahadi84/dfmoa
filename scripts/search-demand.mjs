@@ -1,3 +1,5 @@
+import { formatObservationTime, observationState } from "../src/lib/observation-policy.mjs";
+import { pilotBottle } from "../src/lib/whisky-pilot.mjs";
 export function validateSearchDemand(value, knownSlugs, now = Date.now()) {
   if (!value || value.windowDays !== 7 || value.metric !== "daily_tab_product_searches" ||
       !Array.isArray(value.products) || !Number.isFinite(Date.parse(value.generatedAt)) ||
@@ -21,12 +23,14 @@ export function mergeSnapshotAfterFailure(previous, current) {
     // Only transient failures keep a previous observation. Policy exclusions and mismatches must not.
     if (source.status === "error" && !source.items?.length && prior?.items?.length &&
         !/match|policy|robots|cookie|login|403|406/.test(source.error ?? "")) {
-      return [key, { ...source, lastCheckedAt: source.fetchedAt, items: prior.items, fetchedAt: prior.fetchedAt }];
+      const items = pilotBottle(current.productId) ? prior.items.filter(item =>
+        observationState(item.fetchedAt ?? prior.fetchedAt, Date.parse(source.fetchedAt)) === "recent") : prior.items;
+      if (items.length) return [key, { ...source, lastCheckedAt: source.fetchedAt, items, fetchedAt: prior.fetchedAt }];
     }
     return [key, source];
   }));
   const fetchedAt = Object.values(sources).filter((source) => source.items?.length)
-    .map((source) => source.fetchedAt).filter(Boolean).sort().at(-1) ?? null;
+    .map((source) => source.fetchedAt).filter(Boolean).sort((left, right) => Date.parse(left) - Date.parse(right)).at(-1) ?? null;
   return { ...current, sources, fetchedAt,
-    updatedAtLabel: fetchedAt ? `${fetchedAt.replace("T", " ").slice(0, 16)} 기준` : null };
+    updatedAtLabel: fetchedAt ? `${formatObservationTime(fetchedAt)} 기준` : null };
 }

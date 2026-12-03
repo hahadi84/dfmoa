@@ -1,4 +1,5 @@
 export const RECENT_OBSERVATION_MS = 3 * 24 * 60 * 60 * 1000;
+export const COMPARISON_WINDOW_MS = 24 * 60 * 60 * 1000;
 export function observationState(value, now = Date.now()) {
   const time = Date.parse(value ?? '');
   if (!Number.isFinite(time) || time > now + 60_000) return 'unknown';

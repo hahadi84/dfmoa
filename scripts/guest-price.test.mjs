@@ -28,15 +28,15 @@ test("an old Shilla observation is corrected once and keeps its original observa
 });
 
 test("Lotte, Hyundai and Shinsegae use visible guest prices and skip conditional-only cards", async () => {
-  const product = { id: "p25", query: "발렌타인 21년 700ml", brand: "발렌타인", volume: "700ml" };
+  const product = { id: "p29", query: "로얄살루트 21년 700ml", brand: "로얄살루트", volume: "700ml" };
   const variants = ["", "회원가 보기", "쿠폰 적용가", "로그인 후 할인율 확인"];
   const html = {
     lotte: '<ul id="unitStyleList">' + variants.map((label, index) => `<li><a class="unit_link" data-prdno="${index + 1}"></a>
-      <div class="unit_info"><b class="brand">발렌타인</b><span class="name">${product.query}</span></div>
+      <div class="unit_info"><b class="brand">로얄살루트</b><span class="name">${product.query}</span></div>
       <div class="unit_price"><span class="price02">$90</span><span class="price03">120,000원</span></div>${label}</li>`).join("") + "</ul>",
-    hyundai: "<ul>" + variants.map((label, index) => `<li><div class="prd_tit2" data-gooscd="${index}" data-goosnm="${product.query}" data-brannm="발렌타인">
+    hyundai: "<ul>" + variants.map((label, index) => `<li><div class="prd_tit2" data-gooscd="${index}" data-goosnm="${product.query}" data-brannm="로얄살루트">
       <a href="/product/${index}"></a><span class="sale" data-price="50">$90</span><span class="won" data-price="66000">120,000원</span></div>${label}</li>`).join("") + "</ul>",
-    shinsegae: "<ul>" + variants.map((label, index) => `<li><b class="brand">발렌타인</b><div><a href="/kr/goos/view/${index}"><strong class="name">${product.query}</strong></a></div><span>$90</span><span>120,000원</span><i style="display:none">$50</i>${label}</li>`).join("") + "</ul>",
+    shinsegae: "<ul>" + variants.map((label, index) => `<li><b class="brand">로얄살루트</b><div><a href="/kr/goos/view/${index}"><strong class="name">${product.query}</strong></a></div><span>$90</span><span>120,000원</span><i style="display:none">$50</i>${label}</li>`).join("") + "</ul>",
   };
   const collect = createRetailerCollector(async url => {
     if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");

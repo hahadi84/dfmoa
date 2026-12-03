@@ -1,4 +1,6 @@
+import { reportPilotComparison } from "./pilot-comparison.mjs";
 import fs from "node:fs";
+import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
@@ -126,6 +128,7 @@ function printSummary(title, summary) {
 }
 
 const { products } = loadSiteData();
+const catalogById = new Map(products.map(product => [product.id, product]));
 const manifest = readJson(MANIFEST_PATH);
 const snapshotBySlug = new Map(
   fs
@@ -133,7 +136,9 @@ const snapshotBySlug = new Map(
     .filter((name) => /^p\d+\.json$/.test(name))
     .map((name) => {
       const snapshot = readJson(path.join(PRICE_DIR, name));
-      return [snapshot.productSlug, snapshot];
+      const product = catalogById.get(snapshot.productId);
+      const verified = product?.slug === snapshot.productSlug ? filterVerifiedSnapshot(product, snapshot) : null;
+      return [snapshot.productSlug, verified];
     })
 );
 
@@ -216,3 +221,13 @@ if (!attemptedSummary.failures.length) {
     console.log(`  - ${failure.slug} (${failure.failureReason})`);
   }
 }
+
+const pilot = reportPilotComparison(catalogById, snapshotBySlug, path.join(ROOT_DIR, "data/history/comparison-pilot"),
+  process.argv.includes("--record-pilot"));
+console.log("\n위스키 두 상품의 공개가 비교");
+for (const row of pilot.current.products) {
+  const prices = row.offers.map(offer => offer.storeId + " " + offer.krwPrice.toLocaleString("ko-KR") + "원");
+  console.log(catalogById.get(row.id).query + " · " + row.offers.length + "곳 · " + (prices.join(" / ") || "공개가 미확인"));
+}
+console.log("두 상품 모두 비교된 점검일(KST) · " + (pilot.days.join(", ") || "아직 없음"));
+console.log("서로 다른 날짜 두 차례 점검 · " + (pilot.days.length >= 2 ? "충족" : "진행 중"));

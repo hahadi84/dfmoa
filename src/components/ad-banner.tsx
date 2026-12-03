@@ -47,4 +47,8 @@ export function AdBanner({placement="results",slot,compact=false}:{compact?:bool
  {mode==="production" && adSlot ? <ins ref={element} className="adsbygoogle dfmoa-manual-ad" style={{display:"block",width:"100%",height:compact ? "100%" : dimensions.height,minHeight:compact ? 0 : placement==="top"?90:280}} data-ad-client={ADSENSE_PUBLISHER} data-ad-slot={adSlot}/> : mode==="preview" ? <div className="ad-banner__placeholder">{copy.preview} ({dimensions.width||"—"}×{dimensions.height})</div> : null}
  </div></aside>;
 }
-export function TopAdBanner(){const path=usePathname();if(path==="/search" || hasInlineTopAd(path))return null;return <div className="container"><AdBanner key={path} placement="top"/></div>;}
+export function TopAdBanner() {
+  const path = usePathname().replace(/\/$/, "") || "/";
+  if (path === "/search" || hasInlineTopAd(path)) return null;
+  return <div className="container"><AdBanner key={path} placement="top" /></div>;
+}

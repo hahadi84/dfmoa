@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-03T17:08:37.731Z",
+  "products": {
+    "p25": [
+      {
+        "storeId": "shilla",
+        "id": "shilla-046131000043",
+        "title": "발렌타인 21년 700ml",
+        "brand": "발렌타인",
+        "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/b/ballantine",
+        "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/b/ballantine",
+        "krwPrice": 142025,
+        "usdPrice": 107.1,
+        "observedAt": "2026-12-04T01:57:16+09:00",
+        "confirmed": true
+      },
+      {
+        "storeId": "shinsegae",
+        "id": "shinsegae-102487200028",
+        "title": "발렌타인 21년 700ml",
+        "brand": "발렌타인",
+        "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
+        "sourceUrl": "https://www.ssgdfs.com/kr/main/initMain",
+        "krwPrice": 129400,
+        "usdPrice": 97.58,
+        "observedAt": "2026-12-03T16:57:19.721Z",
+        "confirmed": true
+      }
+    ],
+    "p26": [
+      {
+        "storeId": "shilla",
+        "id": "shilla-046331000002",
+        "title": "조니워커 블루 750ml",
+        "brand": "조니워커",
+        "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/b/johnniewalker",
+        "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/b/johnniewalker",
+        "krwPrice": 210763,
+        "usdPrice": 158.93,
+        "observedAt": "2026-12-04T00:44:49+09:00",
+        "confirmed": true
+      },
+      {
+        "storeId": "shinsegae",
+        "id": "shinsegae-102447200008",
+        "title": "조니워커 블루라벨 750ml",
+        "brand": "조니워커",
+        "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
+        "sourceUrl": "https://www.ssgdfs.com/kr/main/initMain",
+        "krwPrice": 210717,
+        "usdPrice": 158.9,
+        "observedAt": "2026-12-03T15:51:09.011Z",
+        "confirmed": true
+      }
+    ]
+  }
+}

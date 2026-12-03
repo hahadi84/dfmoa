@@ -34,6 +34,8 @@ jobs:
         # Uses public duty-free search pages only; no Netlify environment variables are required.
         run: npm run snapshot
         timeout-minutes: 20
+      - name: Record verified whisky comparison after collection
+        run: node scripts/report-coverage.mjs --record-pilot
       - name: Commit updated prices
         if: always()
         id: commit

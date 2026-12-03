@@ -6,6 +6,9 @@ import { BenefitApplicationPanel } from "@/components/benefit-application-panel"
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
+import { selectPilotPrices } from "@/lib/price-display";
+import { pilotBottle } from "@/lib/whisky-pilot.mjs";
+import { useObservationClock } from "./use-observation-clock";
 import { PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { SearchForm } from "@/components/search-form";
@@ -14,9 +17,9 @@ import { OfficialSourceLinks, SourcePriceStatusPanel } from "@/components/source
 import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { categories, featureSearches, formatKrw, getStoreById, products, searchProducts, stores } from "@/lib/site-data";
+import { categories, featureSearches, formatKrw, getStoreById, products, stores } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
-import { findKnownProduct } from "@/lib/catalog-query";
+import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
 import {
@@ -45,7 +48,7 @@ function searchKey(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 }
 
-export function SearchPageClient({ observations }: { observations: Record<string, SearchObservation[]> }) {
+export function SearchPageClient({ observations, initialTime }: { observations: Record<string, SearchObservation[]>; initialTime: number }) {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
   const [state, setState] = useState<{
@@ -193,7 +196,12 @@ export function SearchPageClient({ observations }: { observations: Record<string
   const domesticResult = domesticState.query === query ? domesticState.result : null;
   const domesticError = domesticState.query === query ? domesticState.error : null;
   const isDomesticLoading = Boolean(query) && domesticState.query !== query;
-  const liveOffers = result?.offers ?? [];
+  const catalogMatch = findKnownProduct(query);
+  const pilot = Boolean(pilotBottle(catalogMatch?.id));
+  const now = useObservationClock(initialTime, pilot);
+  const records = catalogMatch ? observations[catalogMatch.id] ?? [] : [];
+  const liveOffers = pilot && catalogMatch ? selectPilotPrices(catalogMatch.id,
+    [...records.flatMap(row => row.offer ? [row.offer] : []), ...(result?.offers ?? [])], result ? Math.max(now, Date.now()) : now) : result?.offers ?? [];
   const relatedLiveOffers = result?.relatedOffers ?? [];
   const relatedProducts = query ? searchProducts(query).slice(0, 3) : [];
   const comparableStoreCount = new Set(liveOffers.map((offer) => offer.storeId)).size;
@@ -239,8 +247,7 @@ export function SearchPageClient({ observations }: { observations: Record<string
   const comparablePrices = getComparableSourcePrices(sourcePrices);
   const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
   const key = searchKey(query);
-  const catalogMatch = findKnownProduct(query);
-  const recordedPrices = (catalogMatch ? observations[catalogMatch.id] ?? [] : []).filter(row =>
+  const recordedPrices = records.filter(row =>
     !liveOffers.some(offer => offer.storeId === row.storeId) && observationState(row.observedAt) !== "unknown");
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
@@ -281,7 +288,7 @@ export function SearchPageClient({ observations }: { observations: Record<string
                     {row.conditionalPriceKrw && <p>조건부 할인가 {formatKrw(row.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
                     <p>{row.title}</p>
                     <p><small>{observationState(row.observedAt) === "historical" ? "과거 관측" : "확인 시각"} · <time dateTime={row.observedAt}>{formatObservationTime(row.observedAt)} KST</time></small></p>
-                    <a className="text-link" href={buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer">공식몰에서 확인</a>
+                    <a className="text-link" href={row.offer?.sourceUrl ?? buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer">공식몰에서 확인</a>
                   </div>
                 </li>
               ))}
@@ -329,9 +336,9 @@ export function SearchPageClient({ observations }: { observations: Record<string
                 <p className="metric-copy">브랜드 + 상품명 + 용량</p>
               </div>
               <div className="metric-card">
-                <p className="metric-title">실시간 가격 확인 면세점</p>
+                <p className="metric-title">{pilot ? "최근 공개가 확인 면세점" : "실시간 가격 확인 면세점"}</p>
                 <p className="metric-value">{comparableStoreCount}</p>
-                <p className="metric-copy">{isLoading ? "확인 중" : "비교 가능 결과"}</p>
+                <p className="metric-copy">{pilot ? "실시간 조회 및 정기 수집 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
               </div>
               <div className="metric-card">
                 <p className="metric-title">조회 시각</p>
@@ -452,7 +459,7 @@ export function SearchPageClient({ observations }: { observations: Record<string
                 </span>
               </div>
 
-              {result?.summary ? <PriceRangeSummary summary={result.summary} offers={result.offers} /> : null}
+              <PriceRangeSummary pilot={pilot} offers={liveOffers} />
               {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} />}
               <BenefitApplicationPanel offers={liveOffers} />
               <OfferTable offers={liveOffers} showAd />

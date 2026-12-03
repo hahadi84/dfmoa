@@ -8,6 +8,7 @@ export type SnapshotPriceItem = {
   priceUsd?: number | null;
   regularUsdPrice?: number | null;
   priceBasis?: "guest";
+  priceEvidenceUrl?: string;
   conditionalPriceUsd?: number;
   conditionalPriceKrw?: number;
   discountRate?: number | null;

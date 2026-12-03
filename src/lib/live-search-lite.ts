@@ -1,15 +1,21 @@
-import { shillaGuestPrice, conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "./guest-price.mjs";
+import { catalogSizes, matchesRequestedOptions, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
+import { readShillaSearchPage } from "./shilla-search-page.mjs";
+import { createRetailerAccessCheck, retailerUserAgent } from "./retailer-access.mjs";
+import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "./guest-price.mjs";
+import { buildPriceRangeSummary } from "./price-display";
+import { pilotBottle, SHINSEGAE_HOME } from "./whisky-pilot.mjs";
+import { readShinsegaePilotListing } from "./shinsegae-pilot-listing.mjs";
+import { readShillaListingPrices, shillaResultPrice } from "./shilla-listing-price.mjs";
 import { findKnownProduct } from "./catalog-query";
 import { load } from "cheerio";
-import { isVerifiedProductOffer } from "./product-offer-validation.mjs";
+import { isRelatedProductOffer, isVerifiedProductOffer } from "./product-offer-validation.mjs";
 import {
   buildLiveOffersFromExternalSnapshot,
-  getExternalSnapshotFreshnessHours,
   isExternalSnapshotFresh,
   readExternalStoreSnapshot,
 } from "./external-store-snapshots";
 import { getStoreById, type OfferStatus, type StoreId } from "./site-data";
-import { createEmptyPriceRangeSummary, type DutyFreeSearchResult, type LiveOffer, type StoreSearchStatus } from "./search-types";
+import { createEmptyPriceRangeSummary, type DutyFreeSearchResult, type LiveOffer, type SourceHealthErrorReason, type StoreSearchStatus } from "./search-types";
 import { buildOfficialSearchUrl, buildSourceHealth } from "./source-policy";
 
 type StoreCrawlerResult = {
@@ -34,6 +40,7 @@ type ShillaAjaxProduct = {
   productNameForDisp?: string;
   brandName?: string;
   brandDisplayName?: string;
+  brandCategory?: { displayName?: string; brandName?: string; enName?: string };
   discountPrice?: number;
   discountRate?: number;
   stockAvailable?: number;
@@ -64,8 +71,7 @@ const DEFAULT_HEADERS = {
   "accept-language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
   "cache-control": "no-cache",
   pragma: "no-cache",
-  "user-agent":
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+  "user-agent": retailerUserAgent,
 };
 const resultCache = new Map<string, { expiresAt: number; result: DutyFreeSearchResult }>();
 const candidateCache = new Map<string, { expiresAt: number; result: DutyFreeSearchResult }>();
@@ -112,8 +118,11 @@ function getCrawlerSearchQueries(query: string) {
     return [query];
   }
 
+  const size = normalizeCatalogText(product.volume);
+  const retailAlias = product.aliases?.find(alias => catalogSizes(normalizeCatalogText(alias)).includes(size));
   return dedupeText([
     product.query,
+    ...(retailAlias ? [retailAlias] : []),
     `${product.name} ${product.volume}`,
     product.displayName,
     `${product.brand} ${product.name} ${product.volume}`,
@@ -319,8 +328,9 @@ function collectEventBadges(values: string[], giftCount?: number) {
 }
 
 function getVolumeTokens(value: string) {
-  const matches = cleanText(value).match(/\d+(?:\.\d+)?\s?(?:ml|g|kg|oz|cl|l)\b/gi);
-  return matches ? matches.map((match) => normalizeText(match)) : [];
+  const normalized = normalizeLiquidSizes(cleanText(value).normalize("NFKC").toLowerCase());
+  return (normalized.match(/[\d.,]*\d\s*(?:ml|kg|g|oz|cl|l)(?![a-z])/gi) ?? [])
+    .map(match => match.replace(/\s/g, ""));
 }
 
 function scoreOffer(query: string, offer: Pick<LiveOffer, "title" | "brand" | "krwPrice">) {
@@ -341,8 +351,9 @@ function scoreOffer(query: string, offer: Pick<LiveOffer, "title" | "brand" | "k
     }
   }
 
+  const offeredVolumes = getVolumeTokens(offer.title);
   for (const volume of volumeTokens) {
-    if (title.includes(volume)) {
+    if (offeredVolumes.includes(volume)) {
       score += 8;
     }
   }
@@ -360,7 +371,8 @@ function hasQueryTextSignal(query: string, offer: Pick<LiveOffer, "title" | "bra
   const volumeTokens = new Set(getVolumeTokens(query));
   const textTokens = getTokens(query).filter((token) => token.length > 1 && !volumeTokens.has(token));
   const matchedTextCount = textTokens.filter((token) => includesSearchToken(haystack, token)).length;
-  const matchedVolumeCount = Array.from(volumeTokens).filter((token) => haystack.includes(token)).length;
+  const offeredVolumes = getVolumeTokens(offer.title);
+  const matchedVolumeCount = Array.from(volumeTokens).filter(token => offeredVolumes.includes(token)).length;
   const rawTextTokens = cleanText(query)
     .normalize("NFKC")
     .toLowerCase()
@@ -399,11 +411,12 @@ function hasRelatedQuerySignal(query: string, offer: Pick<LiveOffer, "title" | "
     .toLowerCase()
     .split(/\s+/)
     .filter((token) => token.length > 1 && /\p{L}/u.test(token) && !getVolumeTokens(token).length);
-  const matchedVolumeCount = Array.from(volumeTokens).filter((token) => haystack.includes(token)).length;
+  const offeredVolumes = getVolumeTokens(offer.title);
+  const matchedVolumeCount = Array.from(volumeTokens).filter(token => offeredVolumes.includes(token)).length;
   const matchedTextCount = textTokens.filter((token) => includesSearchToken(haystack, token)).length;
   const matchedRawTextCount = rawTextTokens.filter((token) => includesSearchToken(rawHaystack, token)).length;
 
-  if (volumeTokens.size > 0 && matchedVolumeCount === 0) {
+  if (matchedVolumeCount !== volumeTokens.size) {
     return false;
   }
 
@@ -441,31 +454,6 @@ function formatTimestamp(date = new Date()) {
   const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
 
   return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
-}
-
-function buildPriceRangeSummary(offers: LiveOffer[]) {
-  if (!offers.length) {
-    return createEmptyPriceRangeSummary();
-  }
-
-  const sorted = [...offers].sort((left, right) => left.krwPrice - right.krwPrice);
-  const lowestOffer = sorted[0];
-  const highestOffer = sorted.at(-1) ?? lowestOffer;
-
-  return {
-    offerCount: sorted.length,
-    lowestOffer: {
-      storeId: lowestOffer.storeId,
-      krwPrice: lowestOffer.krwPrice,
-      usdPrice: lowestOffer.usdPrice,
-    },
-    highestOffer: {
-      storeId: highestOffer.storeId,
-      krwPrice: highestOffer.krwPrice,
-      usdPrice: highestOffer.usdPrice,
-    },
-    spreadKrwPrice: Math.max(highestOffer.krwPrice - lowestOffer.krwPrice, 0),
-  };
 }
 
 function buildShillaEventMap(html: string) {
@@ -682,7 +670,8 @@ function hasShinsegaeQueryMatch(query: string, offer: Pick<LiveOffer, "title" | 
   const volumeTokens = getVolumeTokens(query);
   const textTokens = queryTokens.filter((token) => !volumeTokens.includes(token));
   const matchedTextCount = textTokens.filter((token) => haystack.includes(token)).length;
-  const matchedVolumeCount = volumeTokens.filter((token) => haystack.includes(token)).length;
+  const offeredVolumes = getVolumeTokens(offer.title);
+  const matchedVolumeCount = volumeTokens.filter(token => offeredVolumes.includes(token)).length;
 
   if (!normalizedQuery) {
     return false;
@@ -707,7 +696,10 @@ function hasShinsegaeQueryMatch(query: string, offer: Pick<LiveOffer, "title" | 
   return matchedTextCount >= Math.min(2, textTokens.length);
 }
 
+const checkRetailerAccess = createRetailerAccessCheck();
+
 async function fetchResponse(url: string, init: RequestInit = {}) {
+  await checkRetailerAccess(url);
   const response = await fetch(url, {
     ...init,
     headers: {
@@ -715,6 +707,7 @@ async function fetchResponse(url: string, init: RequestInit = {}) {
       ...(init.headers ?? {}),
     },
     cache: "no-store",
+    redirect: "error",
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
@@ -746,14 +739,6 @@ function extractResponseCookies(headers: Headers) {
   return rawSetCookie.split(/,(?=\s*[^;,=\s]+=[^;]+)/g);
 }
 
-function extractShillaCsrfToken(html: string) {
-  return cleanText(html.match(/name="CSRFToken"\s+value="([^"]+)"/)?.[1]);
-}
-
-function extractShillaExchangeRate(html: string) {
-  return parseNumber(html.match(/id="exchangeRate"\s+value="([^"]+)"/)?.[1]);
-}
-
 function detectShillaOfferStatus(stockAvailable: number | undefined, stockReserved: number | undefined) {
   const available = stockAvailable ?? 0;
   const reserved = stockReserved ?? 0;
@@ -777,8 +762,11 @@ function finalizeStoreResult(
   resultSourceLabel = "공식 검색 결과"
 ) {
   const store = getStoreById(storeId);
+  const product = findKnownProduct(query);
   const rankedOffers = offers
-    .filter((offer) => hasQueryTextSignal(query, offer) && !hasKnownVariantMismatch(query, offer))
+    .filter(offer => !hasKnownVariantMismatch(query, offer) && (
+      (product && isVerifiedProductOffer(product, offer)) || hasQueryTextSignal(query, offer)
+    ))
     .map((offer) => ({
       ...offer,
       matchScore: scoreOffer(query, offer),
@@ -792,7 +780,7 @@ function finalizeStoreResult(
     });
   const relatedCandidates = offers
     .filter((offer) => !rankedOffers.some((rankedOffer) => rankedOffer.id === offer.id))
-    .filter((offer) => hasRelatedQuerySignal(query, offer))
+    .filter(offer => product ? isRelatedProductOffer(product, offer) : hasRelatedQuerySignal(query, offer))
     .map((offer) => ({
       ...offer,
       matchScore: scoreOffer(query, offer),
@@ -957,16 +945,14 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
   const html = await searchResponse.text();
   const shillaEventMap = buildShillaEventMap(html);
   const shillaImageMap = buildShillaImageMap(html);
-  const csrfToken = extractShillaCsrfToken(html);
-  const exchangeRate = extractShillaExchangeRate(html);
+  const { csrfToken, exchangeRate } = readShillaSearchPage(html);
   const cookieHeader = extractResponseCookies(searchResponse.headers)
     .map((cookie) => cookie.split(";")[0])
     .filter(Boolean)
     .join("; ");
 
-  if (!csrfToken || !exchangeRate || !cookieHeader) {
-    throw new Error("Missing Shilla session data");
-  }
+  if (!csrfToken || !cookieHeader) throw new Error("guest_session_unavailable");
+  if (!exchangeRate) throw new Error("price_page_format");
 
   const requestBody = new URLSearchParams({
     json: JSON.stringify({
@@ -1007,16 +993,20 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
     },
     body: requestBody,
   });
-  const payload = (JSON.parse(await ajaxResponse.text()) as { results?: ShillaAjaxProduct[] }) ?? {};
-  const updatedAt = formatTimestamp();
+  const payload = await ajaxResponse.json() as { results?: ShillaAjaxProduct[] } | null;
+  if (!Array.isArray(payload?.results)) throw new Error("price_page_format");
   const offers: LiveOffer[] = [];
 
-  for (const item of payload.results ?? []) {
+  const listingPrice = await readShillaListingPrices(payload.results, fetchHtml).catch(() => null);
+  const observed = new Date();
+  const observedAt = observed.toISOString();
+  const updatedAt = formatTimestamp(observed);
+  for (const item of payload.results) {
     const skuNo = cleanText(item.skuNo);
     const code = cleanText(item.code);
     const title = cleanText(item.productNameForDisp ?? item.name);
-    const brand = cleanText(item.brandDisplayName ?? item.brandName);
-    const prices = shillaGuestPrice(item, exchangeRate);
+    const brand = cleanText(item.brandDisplayName || item.brandName || item.brandCategory?.displayName || item.brandCategory?.brandName || item.brandCategory?.enName);
+    const prices = shillaResultPrice(item, exchangeRate, listingPrice);
     if (!skuNo || !title || !brand || !prices) {
       continue;
     }
@@ -1028,7 +1018,8 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
       brand,
       usdPrice: prices.priceUsd,
       krwPrice: prices.priceKrw,
-      conditionalPriceKrw: prices.conditionalPriceKrw,
+      conditionalPriceKrw: "conditionalPriceKrw" in prices ? prices.conditionalPriceKrw : undefined,
+      priceEvidenceUrl: "priceEvidenceUrl" in prices ? prices.priceEvidenceUrl : undefined,
       imageUrl:
         extractShillaGalleryImageUrl(item) ??
         shillaImageMap.get(code) ??
@@ -1037,7 +1028,8 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
       status: detectShillaOfferStatus(item.stockAvailable, item.stockReserved),
       pickupAirports: store?.pickupAirports ?? [],
       updatedAt,
-      sourceUrl: code ? `https://www.shilladfs.com/estore/kr/ko/search?text=${encodeURIComponent(title)}` : searchUrl,
+      observedAt,
+      sourceUrl: "priceEvidenceUrl" in prices ? prices.priceEvidenceUrl : code ? `https://www.shilladfs.com/estore/kr/ko/search?text=${encodeURIComponent(title)}` : searchUrl,
       searchUrl,
       note: "공식 검색 결과 기준",
       eventBadges: buildShillaItemEventBadges(item, title, shillaEventMap),
@@ -1055,6 +1047,7 @@ function parseShinsegaeSourceOffers(
   exchangeRate: number
 ) {
   const store = getStoreById("shinsegae");
+  const product = findKnownProduct(query);
   const $ = load(html);
   const updatedAt = formatTimestamp();
   const seenIds = new Set<string>();
@@ -1102,7 +1095,7 @@ function parseShinsegaeSourceOffers(
       matchScore: 0,
     };
 
-    if (!hasShinsegaeQueryMatch(query, offer)) {
+    if (!hasShinsegaeQueryMatch(query, offer) && !(product && isVerifiedProductOffer(product, offer))) {
       return;
     }
 
@@ -1125,24 +1118,29 @@ async function readShinsegaeOfficialPages() {
       return page.status === "fulfilled";
     })
     .map((page) => page.value);
+  const listingPages = successfulPages.filter(page => load(page.html)(".prodCont").length > 0);
   const exchangeRate = successfulPages
     .map((page) => extractShinsegaeExchangeRate(page.html))
     .find((value): value is number => Boolean(value));
 
-  if (!successfulPages.length || !exchangeRate) {
-    throw new Error("No accessible Shinsegae source pages");
+  if (!successfulPages.length) {
+    const failure = settledPages.find(page => page.status === "rejected");
+    throw failure?.reason ?? new Error("No accessible Shinsegae source pages");
+  }
+  if (!exchangeRate || !listingPages.length) {
+    throw new Error("price_page_format");
   }
 
-  return { successfulPages, exchangeRate };
+  return { listingPages, exchangeRate };
 }
 
 type ReadShinsegaePages = typeof readShinsegaeOfficialPages;
 
 async function crawlShinsegaeOfficialPages(query: string, readPages: ReadShinsegaePages): Promise<StoreCrawlerResult> {
-  const { successfulPages, exchangeRate } = await readPages();
+  const { listingPages, exchangeRate } = await readPages();
   const offerMap = new Map<string, LiveOffer>();
 
-  for (const page of successfulPages) {
+  for (const page of listingPages) {
     for (const offer of parseShinsegaeSourceOffers(query, page.source, page.html, exchangeRate)) {
       const existingOffer = offerMap.get(offer.id);
 
@@ -1152,17 +1150,23 @@ async function crawlShinsegaeOfficialPages(query: string, readPages: ReadShinseg
     }
   }
 
-  return finalizeStoreResult(
+  const result = finalizeStoreResult(
     query,
     "shinsegae",
     getShinsegaeSearchUrl(query),
     [...offerMap.values()],
     "공식 노출 상품"
   );
+  if (result.candidates.length) return result;
+  return {
+    ...result,
+    status: { ...result.status, state: "empty" as const, errorReason: "product_match_failed" as const,
+      message: `신세계 공개 페이지 ${SHINSEGAE_SOURCE_PAGES.length}곳 중 가격을 읽은 ${listingPages.length}곳에서 해당 상품을 찾지 못했습니다. 전체 상품은 공식 검색에서 확인하세요.` },
+  };
 }
 
 async function crawlShinsegae(query: string, readPages: ReadShinsegaePages): Promise<StoreCrawlerResult> {
-  const snapshot = await readExternalStoreSnapshot(query, "shinsegae");
+  const snapshot = await readExternalStoreSnapshot(query, "shinsegae").catch(() => null);
 
   const guestOffers = snapshot && isExternalSnapshotFresh(snapshot) ? buildLiveOffersFromExternalSnapshot(snapshot) : [];
   if (snapshot && guestOffers.length) {
@@ -1177,51 +1181,53 @@ async function crawlShinsegae(query: string, readPages: ReadShinsegaePages): Pro
 
   try {
     return await crawlShinsegaeOfficialPages(query, readPages);
-  } catch {
+  } catch (error) {
+    const result = failedLookup("shinsegae", query, error);
     if (snapshot && !isExternalSnapshotFresh(snapshot)) {
-      return getBlockedStatus(
-        "shinsegae",
-        query,
-        `신세계 외부 수집 데이터가 ${getExternalSnapshotFreshnessHours()}시간을 넘어 보류되었습니다.`
-      );
+      result.status.message += " 이전 외부 수집 가격은 확인 기간이 지났습니다.";
     }
-
-    return getBlockedStatus("shinsegae", query, "신세계는 접근 가능한 공식 노출 상품만 부분 반영 중입니다.");
+    return result;
   }
 }
 
-function getBlockedStatus(storeId: StoreId, query: string, message: string): StoreCrawlerResult {
-  const searchUrl =
-    storeId === "shilla"
-      ? getShillaSearchUrl(query)
-      : storeId === "shinsegae"
-        ? getShinsegaeSearchUrl(query)
-        : storeId === "lotte"
-          ? getLotteSearchUrl(query)
-          : getHyundaiSearchUrl(query);
-
+function failedLookup(storeId: StoreId, query: string, error: unknown): StoreCrawlerResult {
+  const name = getStoreById(storeId)?.name ?? storeId;
+  const detail = error instanceof Error ? error : new Error("");
+  let state: StoreSearchStatus["state"] = "error";
+  let reason: SourceHealthErrorReason = "network_error";
+  let message = "판매처 응답을 받지 못했습니다.";
+  if (detail.message === "robots_or_terms_restricted") {
+    state = "blocked";
+    reason = "robots_or_terms_restricted";
+    message = "판매처 수집 정책으로 자동 조회가 제한됩니다. 공식 검색에서 확인하세요.";
+  } else if (detail.message === "retailer_rate_limit" || detail.message === "HTTP 429") {
+    state = "blocked";
+    reason = "rate_limited";
+    message = "판매처 조회 간격에 도달했습니다. 잠시 후 다시 확인해 주세요.";
+  } else if (/^HTTP (401|403|406)$/.test(detail.message)) {
+    state = "blocked";
+    reason = "cors_or_403";
+    message = `판매처가 자동 조회를 제한했습니다 (${detail.message}).`;
+  } else if (detail.message === "guest_session_unavailable") {
+    state = "blocked";
+    reason = "cookie_or_login_required";
+    message = "비로그인 검색 세션을 확인하지 못했습니다.";
+  } else if (detail.message === "price_page_format" || detail instanceof SyntaxError) {
+    reason = "parse_error";
+    message = "판매처 응답에서 가격 정보를 읽지 못했습니다.";
+  } else if (detail.name === "TimeoutError" || detail.name === "AbortError") {
+    reason = "function_timeout";
+    message = "판매처 응답 시간이 초과되었습니다.";
+  } else if (detail.message === "robots_unavailable") {
+    message = "판매처 수집 정책을 확인할 수 없어 조회를 보류했습니다.";
+  }
   return {
     offers: [],
     status: {
-      storeId,
-      state: "blocked",
-      message,
-      searchUrl,
-      offerCount: 0,
-      eventBadges: [],
+      storeId, state, errorReason: reason, message: `${name} · ${message}`,
+      searchUrl: buildOfficialSearchUrl(storeId, query) ?? "", offerCount: 0, eventBadges: [],
     },
   };
-}
-
-async function safelyRunCrawler(
-  crawler: () => Promise<StoreCrawlerResult>,
-  fallback: StoreCrawlerResult
-) {
-  try {
-    return await crawler();
-  } catch {
-    return fallback;
-  }
 }
 
 async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onStore?: (result: StoreCrawlerResult) => void) {
@@ -1230,39 +1236,56 @@ async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onSto
   // Alias retries search the same official pages. Share them only within this request.
   let shinsegaePages: ReturnType<ReadShinsegaePages> | undefined;
   const readPages = () => shinsegaePages ??= readShinsegaeOfficialPages();
+  const bottle = pilotBottle(product?.id);
+  async function readPilotResult() {
+    const html = await fetchHtml(SHINSEGAE_HOME);
+    const observed = new Date();
+    const item = readShinsegaePilotListing(html, observed.toISOString()).get(bottle!.ssgCode);
+    const offers: LiveOffer[] = item ? [{
+      id: item.id, title: item.title, brand: item.brand, storeId: "shinsegae",
+      usdPrice: item.priceUsd, krwPrice: item.priceKrw, regularUsdPrice: item.regularUsdPrice,
+      priceEvidenceUrl: item.priceEvidenceUrl, sourceUrl: SHINSEGAE_HOME, searchUrl: SHINSEGAE_HOME,
+      imageUrl: item.imageUrl, updatedAt: formatTimestamp(observed), observedAt: item.fetchedAt,
+      status: "check", eventBadges: [], pickupAirports: getStoreById("shinsegae")?.pickupAirports ?? [],
+      note: "신세계 공식 홈페이지 공개가", matchScore: 0,
+    }] : [];
+    const result = finalizeStoreResult(primaryQuery, "shinsegae", SHINSEGAE_HOME, offers, "공식 홈페이지");
+    if (!item) result.status.message = "공식 홈페이지에서 동일 상품의 공개가를 확인하지 못했습니다.";
+    return result;
+  }
+  let pilotResult: ReturnType<typeof readPilotResult> | undefined;
   const crawlerFactories = [
     {
       storeId: "lotte" as const,
       run: crawlLotte,
-      fallbackMessage: "롯데면세점 검색 결과를 불러오지 못했습니다.",
     },
     {
       storeId: "hyundai" as const,
       run: crawlHyundai,
-      fallbackMessage: "현대면세점 검색 결과를 불러오지 못했습니다.",
     },
     {
       storeId: "shilla" as const,
       run: crawlShilla,
-      fallbackMessage: "신라면세점 검색 결과를 불러오지 못했습니다.",
     },
     {
       storeId: "shinsegae" as const,
-      run: (query: string) => crawlShinsegae(query, readPages),
-      fallbackMessage: "신세계면세점 데이터를 불러오지 못했습니다.",
+      run: (query: string) => bottle ? (pilotResult ??= readPilotResult()) : crawlShinsegae(query, readPages),
     },
   ];
 
   return Promise.all(
-    crawlerFactories.map(async ({ storeId, run, fallbackMessage }) => {
+    crawlerFactories.map(async ({ storeId, run }) => {
       let latestResult: StoreCrawlerResult | null = null;
       let bestCandidateResult: StoreCrawlerResult | null = null;
 
       for (const searchQuery of searchQueries) {
-        const result = await safelyRunCrawler(
-          () => run(searchQuery),
-          getBlockedStatus(storeId, searchQuery, fallbackMessage)
-        );
+        let result: StoreCrawlerResult;
+        try {
+          result = await run(searchQuery);
+        } catch (error) {
+          return failedLookup(storeId, primaryQuery, error);
+        }
+        if (result.status.state === "blocked" || result.status.state === "error") return result;
 
         latestResult = result;
 
@@ -1287,7 +1310,7 @@ async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onSto
         }
       }
 
-      return bestCandidateResult ?? latestResult ?? getBlockedStatus(storeId, primaryQuery, fallbackMessage);
+      return bestCandidateResult ?? latestResult ?? failedLookup(storeId, primaryQuery, null);
     }).map(task => task.then(result => {
       onStore?.(result);
       return result;
@@ -1323,6 +1346,7 @@ function combineSearchResults(trimmedQuery: string, searchedAt: string, stores: 
     query: trimmedQuery,
     offers,
     relatedOffers: dedupeOffers(stores.flatMap(store => [...store.offers, ...(store.candidates ?? [])]))
+      .filter(candidate => (!knownProduct || isRelatedProductOffer(knownProduct, candidate)) && matchesRequestedOptions(trimmedQuery, candidate.title))
       .filter(candidate => !offers.some(offer => offer.storeId === candidate.storeId && offer.id === candidate.id))
       .sort((left, right) => {
         if (right.matchScore !== left.matchScore) {
@@ -1340,7 +1364,11 @@ function combineSearchResults(trimmedQuery: string, searchedAt: string, stores: 
 
   result.statuses = result.statuses.map(status => {
     const offerCount = result.offers.filter(offer => offer.storeId === status.storeId).length;
-    return status.state === "live" ? { ...status, offerCount, state: offerCount ? "live" : "empty", message: offerCount ? status.message : "상품 구성 미확인 — 원본 면세점 확인" } : status;
+    if (status.state !== "live" || offerCount) return status;
+    const partialCatalog = status.storeId === "shinsegae";
+    return { ...status, offerCount: 0, state: "empty", errorReason: "product_match_failed",
+      message: partialCatalog ? "신세계 수집 결과에서 같은 규격의 공개가를 확인하지 못했습니다. 공식 검색에서 확인하세요."
+        : "판매처 검색 결과에서 같은 규격의 공개가를 확인하지 못했습니다." };
   });
   result.sourceHealth = buildSourceHealth(result.statuses, searchedAt);
   return result;
@@ -1377,7 +1405,7 @@ export async function searchDutyFreeOffersLite(
     options.onProgress?.(combineSearchResults(trimmedQuery, searchedAt, completed));
   }));
   const result = combineSearchResults(trimmedQuery, searchedAt, stores);
-  if (!options.bypassCache) {
+  if (!options.bypassCache && !result.statuses.some(s => s.state === "error" || s.errorReason === "rate_limited")) {
     resultCache.set(trimmedQuery, {
       expiresAt: Date.now() + CACHE_TTL_MS,
       result,
@@ -1435,7 +1463,7 @@ export async function searchDutyFreeImageCandidatesLite(
     summary: buildPriceRangeSummary(offers),
   };
 
-  if (!options.bypassCache) {
+  if (!options.bypassCache && !result.statuses.some(s => s.state === "error" || s.errorReason === "rate_limited")) {
     candidateCache.set(trimmedQuery, {
       expiresAt: Date.now() + CACHE_TTL_MS,
       result,

@@ -373,9 +373,11 @@ async function fetchShinsegaePricesOnce(query, options = {}, matchedVia = "origi
     return cached.result;
   }
 
+  let queryAttempted = false;
   try {
     await assertRobotsAllowed();
 
+    queryAttempted = true;
     const response = await fetchWithTimeout(searchUrl);
     const html = await response.text();
 
@@ -388,6 +390,7 @@ async function fetchShinsegaePricesOnce(query, options = {}, matchedVia = "origi
         fetchedAt,
         status: "disabled_by_policy",
         error: "cookie_or_login_required",
+        queryAttempted,
         matched_via: matchedVia,
       };
 
@@ -410,6 +413,7 @@ async function fetchShinsegaePricesOnce(query, options = {}, matchedVia = "origi
       searchUrl,
       items,
       fetchedAt,
+      queryAttempted,
       status: items.length ? "ok" : "error",
       error: items.length ? undefined : "product_match_failed",
       matched_via: matchedVia,
@@ -430,6 +434,7 @@ async function fetchShinsegaePricesOnce(query, options = {}, matchedVia = "origi
       searchUrl,
       items: [],
       fetchedAt,
+      queryAttempted,
       status: errorMessage === "robots_or_terms_restricted" ? "disabled_by_policy" : "error",
       matched_via: matchedVia,
       error:
@@ -442,11 +447,12 @@ async function fetchShinsegaePricesOnce(query, options = {}, matchedVia = "origi
 
 export async function fetchShinsegaePrices(query, options = {}) {
   const attempts = buildQueryAttempts(query, options.product);
-  const attemptedQueries = attempts.map((attempt) => attempt.query);
+  const attemptedQueries = [];
   let lastResult = null;
 
   for (const attempt of attempts) {
     const result = await fetchShinsegaePricesOnce(attempt.query, options, attempt.matchedVia);
+    if (result.queryAttempted) attemptedQueries.push(attempt.query);
     lastResult = result;
 
     if (result.status === "ok" && result.items.length) {
@@ -496,7 +502,7 @@ function getCliQuery(argv) {
   return argv.filter((arg) => !arg.startsWith("--")).join(" ");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (import.meta.url && process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const query = getCliQuery(process.argv.slice(2));
   fetchShinsegaePrices(query)
     .then((result) => {

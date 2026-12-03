@@ -1,6 +1,18 @@
+import { compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
+import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
 export const OFFER_VALIDATION_VERSION = 'exact-product-v2';
+export const SHILLA_BLUE_LABEL_LISTING = whiskyPilot.p26.shillaUrl;
+
+// Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
+export function hasPublicPriceEvidence(productId, storeId, item) {
+ const bottle = pilotBottle(productId);
+ if (!bottle) return true;
+ if (storeId === 'shinsegae') return item.id === 'shinsegae-' + bottle.ssgCode && item.priceEvidenceUrl === SHINSEGAE_HOME;
+ if (storeId !== 'shilla') return true;
+ return item.id === 'shilla-' + bottle.shillaSku && item.priceEvidenceUrl === bottle.shillaUrl;
+}
 const brands = {
  p1:['CREED','크리드'],p2:['Jo Malone','Jo Malone London','조말론','조말론런던'],p3:['Sulwhasoo','설화수'],p4:['SK-II','에스케이투'],p5:['Glenfiddich','글렌피딕'],
  p6:['Hibiki','히비키','Suntory','산토리'],p9:['Diptyque','딥티크'],p10:['Byredo','바이레도'],p11:['Le Labo','르 라보'],p12:['Chanel','샤넬'],p13:['Dior','디올'],p14:['Tom Ford','Tom Ford Beauty','톰 포드 뷰티'],
@@ -12,7 +24,7 @@ const brands = {
 const normalizeBrand = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/\p{Script=Latin}/gu, letter => letter.normalize('NFD').replace(/\p{M}/gu, '')).replace(/[^a-z0-9가-힣]/g, '');
 // One fail-closed matching policy for exported pages, live results and daily snapshots.
 const rules = {
- p1: { name: /aventus|어벤투스/i, reject: /cologne|코롱|for\s*her|포\s*허/i },
+ p1: { name: /aventus|어벤투스/i, reject: /cologne|코롱|absolu|앱솔루|압솔루|앱솔뤼|for\s*her|포\s*허/i },
  p2: { name: /english\s*pear.*freesia|잉글리쉬\s*페어.*프리지아/i },
  p3: { name: /first\s*care|윤조/i },
  p4: { name: /facial\s*treatment\s*essence|페이셜\s*트리트먼트\s*에센스|피테라/i, reject: /\bmen\b|맨\s*페이셜/i },
@@ -35,7 +47,7 @@ const rules = {
  p23: { name: /life\s*plankton|라이프\s*플랑크톤/i },
  p24: { name: /resurrection|레저렉션/i, require: /hand\s*balm|핸드\s*밤/i },
  p25: { name: /ballantine|발렌타인/i, require: /21\s*(?:year|yo|년)/i, reject: /edition|에디션|말본|malbon|아티스트|glenburgie|글렌버기|single\s*malt|싱글\s*몰트/i },
- p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /blue\s*label|블루\s*라벨/i, reject: /edition|에디션|xordinaire|엑스오디네어/i },
+ p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /\bblue\b|블루/i, reject: /edition|에디션|xordinaire|엑스오디네어/i },
  p27: { name: /macallan|맥캘란/i, require: /(?=.*(?:double\s*cask|더블\s*캐스크))(?=.*(?:^|[^\d])12\s*(?:년|yo|year))/i },
  p28: { name: /yamazaki|야마자키/i, require: /12\s*(?:year|yo|년)/i },
  p29: { name: /royal\s*salute|로얄\s*살루트/i, require: /21\s*(?:year|yo|년)/i, reject: /vintage|빈티지|edition|에디션|루나|뉴이어/i },
@@ -49,6 +61,35 @@ const rules = {
  p102: { name: /^(?:가벼운 노이즈캔슬링 헤드폰 (?:화이트|블랙) )?WH[\s-]*CH720N\/(?:[BWN]|BCE)$/i, modelOnly: true },
  p103: { name: /^메가맨\s*스포츠\s*남성\s*멀티비타민\s*180정(?:\s*\(비타민,종합,BCAA\))?$/, modelOnly: true },
 };
+export function supportsOfferValidation(product) {
+ return Boolean(rules[product.id] || verifiedIdentities[product.id]);
+}
+
+function matchesBrand(product, item) {
+ return !product.brand || (brands[product.id] ?? [product.brand]).some(brand => normalizeBrand(brand) === normalizeBrand(item.brand));
+}
+
+// Related candidates may be special editions, but must still belong to the requested product family.
+export function isRelatedProductOffer(product, item) {
+ if (!matchesBrand(product, item)) return false;
+ const title = (item.title ?? '').normalize('NFKC');
+ const rule = rules[product.id];
+ if (rule) return rule.name.test(title) && (!rule.require || rule.require.test(title));
+ const identity = verifiedIdentities[product.id];
+ if (identity?.offers.some(offer => offer.id === item.id)) return true;
+ const name = compactCatalogText(normalizeCatalogText(product.name ?? ''));
+ return name.length > 2 && compactCatalogText(normalizeCatalogText(title)).includes(name);
+}
+
+function isStandardBlueLabel(title) {
+ // The standard listing consists of the brand, Blue Label, size and optional whisky/ABV description.
+ const remainder = normalizeLiquidSizes(title)
+   .replace(/johnnie\s*walker|조니\s*워커|blue(?:\s*label)?|블루(?:\s*라벨)?/gi, '')
+   .replace(/\b(?:blended|scotch|whisk[e]?y|abv)\b|블렌디드|스카치|위스키/gi, '')
+   .replace(/\d+(?:\.\d+)?\s*(?:ml|%)/gi, '');
+ return !/[\p{L}\p{N}]/u.test(remainder);
+}
+
 /** @param {{id:string,volume:string}} product @param {{title?:string,priceKrw?:number|null,priceUsd?:number|null}} item */
 export function getOfferMatchReason(product, item) {
  const sourceTitle = (item.title ?? '').normalize('NFKC');
@@ -66,9 +107,16 @@ export function getOfferMatchReason(product, item) {
  }
  const rule = rules[product.id];
  if (!rule) return 'model_not_verified';
- if (product.brand && !(brands[product.id] ?? [product.brand]).some(brand => normalizeBrand(brand) === normalizeBrand(item.brand))) return 'brand_not_verified';
+ if (!matchesBrand(product, item)) return 'brand_not_verified';
  if (!title || !rule.name.test(title) || (rule.require && !rule.require.test(title)) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
- const capacities = title.match(/[\d.,]*\d\s*(?:ml|g)(?![a-z])/gi) ?? [];
+ if (product.id === 'p26' && !isStandardBlueLabel(title)) return 'different_or_unverified_model';
+ const bottle = pilotBottle(product.id);
+ if (bottle) {
+  // These retailers have distinct SKUs for the standard bottle and limited editions.
+  if (item.id?.startsWith('shilla-') && item.id !== 'shilla-' + bottle.shillaSku) return 'different_or_unverified_model';
+  if (item.id?.startsWith('shinsegae-') && item.id !== 'shinsegae-' + bottle.ssgCode) return 'different_or_unverified_model';
+ }
+ const capacities = normalizeLiquidSizes(title).match(/[\d.,]*\d\s*(?:ml|g)(?![a-z])/gi) ?? [];
  if (capacities.length > 1) return 'multiple_sizes';
  if (!rule.modelOnly) {
   const volume = product.volume.match(/^(\d+(?:\.\d+)?)\s*(ml|g)$/i);
@@ -85,7 +133,7 @@ export function filterVerifiedSnapshot(product, snapshot) {
  if (!snapshot || typeof snapshot !== 'object' || !('sources' in snapshot)) return snapshot;
  const value = /** @type {{sources:Record<string,any>}} */ (snapshot);
  const sources = Object.fromEntries(Object.entries(value.sources).map(([id,source]) => {
-  const verified = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item));
+  const verified = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item) && hasPublicPriceEvidence(product.id, id, item));
   const items = id === 'shilla' ? verified.map(normalizeShillaSnapshotItem).filter(Boolean) : verified.filter(item => item.priceBasis === "guest");
   return [id,{...source,items,...(source.items?.length && !items.length ? {status:'error',error:'product_match_failed'} : {})}];
  }));

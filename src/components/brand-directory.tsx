@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
+import { useObservationClock } from "./use-observation-clock";
 import Link from "@/components/app-link";
 import { brandNameKey } from "@/lib/brand-directory";
 import { observationState } from "@/lib/observation-policy.mjs";
@@ -11,12 +12,6 @@ const priceStates = {
   unknown: "공식몰에서 확인",
 };
 const priceOrder = { recent: 0, historical: 1, unknown: 2 };
-const getClock = () => Math.floor(Date.now() / 60_000) * 60_000;
-function subscribeClock(callback: () => void) {
-  const timer = window.setInterval(callback, 60_000);
-  return () => window.clearInterval(timer);
-}
-
 export type BrandDirectoryEntry = {
   nameKo: string;
   nameEn: string;
@@ -33,7 +28,7 @@ export function BrandDirectory({ entries, initialTime }: { entries: BrandDirecto
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [priceFilter, setPriceFilter] = useState("");
-  const now = useSyncExternalStore(subscribeClock, getClock, () => initialTime);
+  const now = useObservationClock(initialTime);
   const categoryOptions = Array.from(new Map(entries.map(entry => [entry.category, entry.categoryName])));
   const keyword = brandNameKey(query);
   const visible = entries.map(entry => {

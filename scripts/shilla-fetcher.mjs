@@ -1,8 +1,12 @@
-import { shillaGuestPrice } from "../src/lib/guest-price.mjs";
+import { isVerifiedProductOffer, supportsOfferValidation } from "../src/lib/product-offer-validation.mjs";
+import { readShillaSearchPage } from "../src/lib/shilla-search-page.mjs";
+import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
+import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
 
+const checkListingAccess = createRetailerAccessCheck();
 const SHILLA_BASE_URL = "https://www.shilladfs.com";
 const SEARCH_PATH = "/estore/kr/ko/search";
 const AJAX_PRODUCTS_URL = `${SHILLA_BASE_URL}/estore/kr/ko/ajaxProducts`;
@@ -75,17 +79,6 @@ function getVolumeTokens(value) {
   return cleanText(value)
     .match(/\d+(?:\.\d+)?\s?(?:ml|g|kg|oz|cl|l)\b/gi)
     ?.map((token) => normalizeText(token).replace(/\s+/g, "")) ?? [];
-}
-
-function parseNumber(value) {
-  const numeric = cleanText(value).replace(/[^0-9.]/g, "");
-
-  if (!numeric) {
-    return undefined;
-  }
-
-  const parsed = Number(numeric);
-  return Number.isFinite(parsed) ? parsed : undefined;
 }
 
 function getSearchUrl(query) {
@@ -189,17 +182,6 @@ function extractResponseCookies(headers) {
   }
 
   return rawSetCookie.split(/,(?=\s*[^;,=\s]+=[^;]+)/g);
-}
-
-function extractCsrfToken(html) {
-  const $ = load(html);
-  const inputToken = $('input[name="CSRFToken"]').val();
-  const configToken = html.match(/ACC\.config\.CSRFToken\s*=\s*["']([^"']+)["']/)?.[1];
-  return cleanText(inputToken || configToken);
-}
-
-function extractExchangeRate(html) {
-  return parseNumber(html.match(/id="exchangeRate"\s+value="([^"]+)"/)?.[1]);
 }
 
 function resolveUrl(url) {
@@ -403,14 +385,17 @@ function scoreItem(item, query, product) {
   return score;
 }
 
-function getBestItems(items, query, product) {
+export function selectShillaItems(items, query, product, exchangeRate, imageMap, fetchedAt, listingPrice = null) {
+  const validate = product && supportsOfferValidation(product);
   return items
     .map((item) => ({
       item,
       score: scoreItem(item, query, product),
     }))
-    .filter(({ score }) => score >= 40)
+    .filter(({ score }) => validate || score >= 40)
     .sort((left, right) => right.score - left.score)
+    .map((rankedItem) => toPublicItem(rankedItem, exchangeRate, imageMap, query, fetchedAt, listingPrice))
+    .filter(item => item && (!validate || isVerifiedProductOffer(product, item)))
     .slice(0, 3);
 }
 
@@ -467,7 +452,7 @@ async function assertRobotsAllowed() {
   return robots;
 }
 
-function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt) {
+function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt, listingPrice) {
   const skuNo = cleanText(item.skuNo);
   const code = cleanText(item.code);
   const title = cleanText(item.productNameForDisp ?? item.name);
@@ -478,7 +463,7 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt)
       item.brandCategory?.brandName ??
       item.brandCategory?.enName
   );
-  const prices = shillaGuestPrice(item, exchangeRate);
+  const prices = shillaResultPrice(item, exchangeRate, listingPrice);
   if (!skuNo || !title || !brand || !prices) {
     return null;
   }
@@ -497,7 +482,7 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt)
       imageMap.get(skuNo) ??
       imageMap.get(normalizeText(title)) ??
       null,
-    matchScore: score,
+    matchScore: Math.max(score, 0),
     fetchedAt,
   };
 }
@@ -533,8 +518,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
     queryAttempted = true;
     const searchResponse = await fetchWithTimeout(searchUrl);
     const html = await searchResponse.text();
-    const csrfToken = extractCsrfToken(html);
-    const exchangeRate = extractExchangeRate(html);
+    const { csrfToken, exchangeRate } = readShillaSearchPage(html);
     const cookieHeader = extractResponseCookies(searchResponse.headers)
       .map((cookie) => cookie.split(";")[0])
       .filter(Boolean)
@@ -584,10 +568,12 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
     });
     const payload = await ajaxResponse.json();
     const imageMap = buildImageMap(html);
-    const rankedItems = getBestItems(payload.results ?? [], trimmedQuery, options.product);
-    const items = rankedItems
-      .map((rankedItem) => toPublicItem(rankedItem, exchangeRate, imageMap, trimmedQuery, fetchedAt))
-      .filter(Boolean);
+    const results = payload.results ?? [];
+    const listingPrice = await readShillaListingPrices(results, async url => {
+      await checkListingAccess(url);
+      return (await fetchWithTimeout(url, { redirect: "error" })).text();
+    }).catch(() => null);
+    const items = selectShillaItems(results, trimmedQuery, options.product, exchangeRate, imageMap, fetchedAt, listingPrice);
     const result = {
       store: "shilla",
       query: trimmedQuery,
@@ -690,7 +676,7 @@ function getCliQuery(argv) {
   return argv.filter((arg) => arg !== "--verbose").join(" ");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (import.meta.url && process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const query = getCliQuery(process.argv.slice(2));
 
   fetchShillaPrices(query)

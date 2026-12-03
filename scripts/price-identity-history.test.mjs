@@ -1,0 +1,97 @@
+import { selectPilotPrices } from "../src/lib/pilot-prices.mjs";
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import ts from "typescript";
+import * as validation from "../src/lib/product-offer-validation.mjs";
+import * as time from "../src/lib/observation-policy.mjs";
+import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
+import { buildVerifiedHistoryRecord } from "./verified-price-history.mjs";
+
+const standard = { skuNo: "046331000002", code: "287148", userPrice: { guestPrice: 215.65 } };
+const fixture = (usd = "158.93", krw = "210,763") => `<li class="product_box"><a data-code="287148"></a>
+  <strong class="info_brand">조니워커</strong><p class="info_name">조니워커 블루 750ml</p>
+  <div class="info_price"><p class="p_rate"><strong>30%</strong><i class="strike">$227</i></p>
+  <p class="p_sum"><strong>$${usd}</strong><i>${krw}원</i></p></div></li>`;
+const product = {id: "p26", slug: "johnnie-walker-blue-label-750ml", query: "조니워커 블루라벨 750ml", brand: "Johnnie Walker", volume: "750ml"};
+const offer = { priceEvidenceUrl: validation.SHILLA_BLUE_LABEL_LISTING, storeId: "shilla", id: "shilla-046331000002", brand: "조니워커", title: "조니워커 블루 750ml", krwPrice: 210763, usdPrice: 158.93 };
+const azure = { ...offer, id: "shilla-046331000096", title: "조니워커 블루라벨 아주르 750ml", krwPrice: 100 };
+
+test("standard Blue Label takes both public amounts from its own visible official card", async () => {
+  const prices = await readShillaListingPrices([standard], async () => fixture());
+  const row = prices.get(standard.skuNo);
+  assert.deepEqual([row.priceUsd, row.priceKrw, row.regularUsdPrice], [158.93, 210763, 227]);
+  assert.equal(shillaResultPrice(standard, 1325, prices), row);
+  const hidden = fixture().replace('class="p_sum"', 'class="p_sum" style="display:none"');
+  for (const html of [hidden, fixture().replace("287148","287149"), fixture().replace("블루 750ml","블루라벨 아주르 750ml"),
+    fixture().replace("</li>", "로그인 후 할인가</li>"), fixture("158", "0"), fixture() + fixture("200")]) {
+    const missing = await readShillaListingPrices([standard], async () => html);
+    assert.equal(shillaResultPrice(standard, 1325, missing), null);
+  }
+  assert.equal(shillaResultPrice({...standard,code:"different"}, 1325, prices), null);
+  assert.equal((await readShillaListingPrices([], () => assert.fail("unrelated product requested a whisky page"))).size, 0);
+});
+
+function loadModule(name, requires) {
+  const source = fs.readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8");
+  const js = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText;
+  const context = {exports: {}, require(id) { assert.ok(id in requires, id); return requires[id]; }};
+  vm.runInNewContext(js, context);
+  return context.exports;
+}
+
+const types = loadModule("search-types", {});
+const points = loadModule("history-points", {"./observation-policy.mjs":time,"./product-offer-validation.mjs":validation,"./search-types":types});
+const stamp = "2026-12-04T00:23:02+09:00";
+test("scheduled trends use original guest observations and never trust stale summary amounts", () => {
+  const row = {priceEvidenceUrl:offer.priceEvidenceUrl,itemId: offer.id, brand: offer.brand, title: offer.title, fetchedAt: stamp, priceKrw: offer.krwPrice, priceUsd: offer.usdPrice, priceBasis:"guest"};
+  const history = values => points.scheduledHistoryPoints(product, values, Date.parse(stamp));
+  const record = {productId:"p26", shilla:10, observations:{shilla:row}};
+  const older = {ts:stamp,shilla:50};
+  const marked = (patch) => ({...record, observations:{shilla:{...row,...patch}}});
+  assert.equal(history([older,marked({priceBasis:undefined}),marked({priceEvidenceUrl:undefined}),marked({title:azure.title}),marked({itemId:azure.id}),marked({brand:"wrong"}),
+    marked({fetchedAt:"2026-02-01T02:00:00Z"}),marked({fetchedAt:"2027-02-01T02:00:00Z"})]).length,0);
+  const clean=history([older,record,record,marked({title:azure.title})]);
+  assert.equal(clean.length,1);assert.equal(clean[0].offers.length,1);
+  assert.equal(clean[0].searchedAt,"2026-12-04 00:23");assert.equal(clean[0].bestKrwPrice,offer.krwPrice);
+  const saved=buildVerifiedHistoryRecord(product,{sources:{shilla:{fetchedAt:"2026-12-04T03:15:00+09:00",items:[
+    {id:offer.id,brand:offer.brand,title:offer.title,priceEvidenceUrl:offer.priceEvidenceUrl,priceBasis:"guest",fetchedAt:stamp,priceKrw:offer.krwPrice,priceUsd:offer.usdPrice}]}}});
+  assert.equal(saved.ts,stamp);
+  assert.equal(history([saved])[0].bestKrwPrice,offer.krwPrice);
+});
+
+test("search history revalidates old and new offers, also after a concurrent write", async () => {
+  const old = { searchedAt: "2026-12-02 11:00", bestKrwPrice:100, bestStoreId:"shilla", offers:[azure,offer] };
+  let data = {points:[old]},revision=1,calls=0;
+  const store = {
+    async getWithMetadata(){return {data,etag:String(revision)};},
+    async setJSON(_, next, options){assert.equal(options.onlyIfMatch,String(revision));calls++;revision++;
+      if(calls===1){data={points:[old,{...old,searchedAt:"2026-12-03 11:00",offers:[{...offer,krwPrice:200000}]}]};return {modified:false};}
+      data=next;return {modified:true};
+    }
+  };
+  const mod = loadModule("price-history",{"./catalog-query":{findKnownProduct:()=>product},"./history-points":points,
+    "@netlify/blobs":{getDeployStore:()=>store},"@/lib/search-types":types});
+  const input = {query:product.query,searchedAt:"2026-12-04 11:00",offers:[azure,{...offer,krwPrice:215000}]};
+  const result=await mod.recordPriceHistory(input,{subject:{type:"product",key:product.slug}});
+  assert.equal(calls,2);assert.deepEqual(Array.from(result.points,p=>p.bestKrwPrice),[210763,200000,215000]);
+  const rejected = await mod.recordPriceHistory({...input,offers:[azure]}, {subject:{type:"product",key:product.id}});
+  assert.equal(rejected.points.length,3);assert.equal(calls,2);
+  const wrong=await mod.recordPriceHistory(input,{subject:{type:"product",key:"p1"}});assert.equal(wrong.points.length,0);
+});
+
+
+test("the comparison uses independent retailers, the newest observation per retailer and the 72h/24h boundaries", () => {
+  const now = Date.parse(stamp);
+  const at = (hours, extraMs=0) => new Date(now - hours * 3600000 - extraMs).toISOString();
+  const pick = (...offers) => Array.from(selectPilotPrices("p26", offers, now), item => item.krwPrice);
+  const shilla = {...offer, observedAt:at(48), krwPrice:211000};
+  const ssg = {...offer, observedAt:at(72), storeId:"shinsegae", id:"shinsegae-102447200008",
+    priceEvidenceUrl:"https://www.ssgdfs.com/kr/main/initMain", krwPrice:210000};
+  assert.deepEqual(pick(shilla,ssg), [210000,211000]);
+  assert.deepEqual(pick({...shilla,observedAt:at(47)},ssg), [211000]);
+  assert.deepEqual(pick({...shilla,observedAt:at(71)},{...ssg,observedAt:at(72,1)}), [211000]);
+  assert.deepEqual(pick({...shilla,observedAt:at(49),krwPrice:100},shilla), [211000]);
+  assert.deepEqual(pick({...ssg,priceEvidenceUrl:undefined},{...shilla,observedAt:at(-1)}), []);
+});

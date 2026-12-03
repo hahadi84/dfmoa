@@ -1,8 +1,10 @@
+import { SITE_SERVICE_URL } from "./site-service-url.mjs";
+
 export const SITE_OPERATOR = {
   name: "DFMOA 운영자",
   email: "dfmoa.contact@gmail.com",
   siteName: "면세모아 DFMOA",
-  serviceUrl: "https://www.dfmoa.com",
+  serviceUrl: SITE_SERVICE_URL,
   legacyUrls: ["https://dfmoa.netlify.app"],
   operationType: "개인 · 비영리",
   incomeStatus: "현재 영업 수익 발생 전 (쿠팡 파트너스 제휴 링크 포함)",

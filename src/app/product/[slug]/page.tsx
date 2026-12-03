@@ -8,7 +8,7 @@ import { ProductPageClient } from "@/components/product-page-client";
 import { readProductContext } from "@/lib/context-content";
 import { buildBreadcrumbJsonLd, buildProductPageJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { buildSearchResultFromSnapshot } from "@/lib/price-snapshot-view";
-import { readProductPriceSnapshot } from "@/lib/static-price-snapshots";
+import { readProductPriceSnapshot, readScheduledHistory } from "@/lib/static-price-snapshots";
 import { buildProductMetadata } from "@/lib/seo-metadata";
 import {
   getCategoryBySlug,
@@ -55,14 +55,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const category = getCategoryBySlug(product.categorySlug);
   const relatedProducts = getRelatedProducts(product.categorySlug, product.id);
   const priceSnapshot = readProductPriceSnapshot(product.id);
-  const initialResult = buildSearchResultFromSnapshot(product, priceSnapshot);
+  const initialResult = { ...buildSearchResultFromSnapshot(product, priceSnapshot), history: readScheduledHistory(product) };
   const reviews = reviewedPrices[product.id as keyof typeof reviewedPrices] ?? [];
   const comparison: ComparisonObservation[] = [];
   if (reviews.length) {
     for (const [store, source] of Object.entries(priceSnapshot?.sources ?? {})) {
       const item = source.items[0];
       const checkedAt = item?.fetchedAt || source.fetchedAt;
-      const url = item?.url || source.searchUrl;
+      const url = item?.priceEvidenceUrl || item?.url || source.searchUrl;
       if (item && checkedAt && url) comparison.push({
         store, checkedAt, url, method: "자동 확인", priceUsd: item.priceUsd,
         priceKrw: item.priceKrw, regularUsd: item.regularUsdPrice, discountRate: item.discountRate,
@@ -98,6 +98,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           events={calculatorEvents(product)}
           categoryName={category?.name}
           initialResult={initialResult}
+          initialTime={Date.now()}
           product={product}
           productContext={productContext}
           relatedProducts={relatedProducts}

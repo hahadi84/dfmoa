@@ -434,10 +434,7 @@ async function fetchLottePricesOnce(query, options = {}, matchedVia = "original"
   }
 }
 
-export async function fetchLottePrices(query, options = {}) {
-  const attempts = buildQueryAttempts(query, options.product);
-  const attemptedQueries = attempts.map((attempt) => attempt.query);
-
+export async function fetchLottePrices(query) {
   return {
     store: "lotte",
     query: cleanText(query),
@@ -446,7 +443,8 @@ export async function fetchLottePrices(query, options = {}) {
     fetchedAt: nowKstIso(),
     status: "disabled_by_policy",
     matched_via: "original",
-    attempted_queries: attemptedQueries,
+    queryAttempted: false,
+    attempted_queries: [],
     error: "disabled_by_policy",
   };
 }

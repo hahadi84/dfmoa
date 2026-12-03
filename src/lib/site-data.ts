@@ -607,7 +607,7 @@ export const products: Product[] = [
     badge: "블루라벨",
     tags: ["조니워커", "블루라벨", "750ml"],
     searchTerms: ["johnnie walker", "blue label", "조니워커", "블루"],
-    aliases: ["Johnnie Walker Blue Label 750ml", "Johnnie Walker Blue 750ml", "조니워커블루라벨 750ml"],
+    aliases: ["조니워커 블루 750ml", "Johnnie Walker Blue Label 750ml", "Johnnie Walker Blue 750ml", "조니워커블루라벨 750ml"],
   },
   {
     id: "p27",
@@ -1974,75 +1974,6 @@ export function getRelatedProducts(categorySlug: string, excludeProductId?: stri
   return getProductsByCategory(categorySlug)
     .filter((product) => product.id !== excludeProductId)
     .slice(0, 3);
-}
-
-function normalizeText(value: string) {
-  return value
-    .normalize("NFKC")
-    .trim()
-    .toLowerCase()
-    .replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣぁ-んァ-ン一-龥\s]+/g, " ")
-    .replace(/\s+/g, " ");
-}
-
-export function searchProducts(query: string) {
-  const normalizedQuery = normalizeText(query);
-
-  if (!normalizedQuery) {
-    return [];
-  }
-
-  const tokens = normalizedQuery.split(" ").filter(Boolean);
-
-  return products
-    .map((product) => {
-      const category = getCategoryBySlug(product.categorySlug);
-      const haystack = normalizeText(
-        [
-          product.brand,
-          product.name,
-          product.displayName,
-          product.query,
-          product.volume,
-          category?.name ?? "",
-          product.summary,
-          product.badge,
-          ...product.tags,
-          ...product.searchTerms,
-          ...(product.aliases ?? []),
-        ].join(" ")
-      );
-
-      let score = 0;
-
-      if (normalizeText(product.displayName).includes(normalizedQuery)) {
-        score += 8;
-      }
-
-      if (normalizeText(product.query).includes(normalizedQuery)) {
-        score += 10;
-      }
-
-      if (haystack.includes(normalizedQuery)) {
-        score += 3;
-      }
-
-      score += tokens.reduce((total, token) => {
-        if (normalizeText(product.brand).includes(token)) {
-          return total + 3;
-        }
-
-        if (haystack.includes(token)) {
-          return total + 1;
-        }
-
-        return total;
-      }, 0);
-
-      return { product, score };
-    })
-    .filter((item) => item.score > 0)
-    .sort((left, right) => right.score - left.score);
 }
 
 export function getStatusLabel(status: OfferStatus) {

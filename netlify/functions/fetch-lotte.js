@@ -1,5 +1,5 @@
 import { fetchLottePrices } from "../../scripts/lotte-fetcher.mjs";
-import { searchProducts } from "../../src/lib/site-data";
+import { findKnownProduct } from "../../src/lib/catalog-query";
 
 const handler = async (req) => {
   if (req.method !== "POST") {
@@ -18,7 +18,7 @@ const handler = async (req) => {
 
   const payload = await req.json().catch(() => null);
   const query = payload?.query?.trim() ?? "";
-  const product = searchProducts(query)[0]?.product;
+  const product = findKnownProduct(query);
   const result = await fetchLottePrices(query, { product });
 
   return Response.json(result, {

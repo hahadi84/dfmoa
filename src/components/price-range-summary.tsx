@@ -1,13 +1,13 @@
 import { getPriceDisplay } from "@/lib/price-display";
 import { formatKrw, formatUsd, getStoreById } from "@/lib/site-data";
-import type { LiveOffer, SearchPriceRangeSummary } from "@/lib/search-types";
+import type { LiveOffer } from "@/lib/search-types";
 
 type PriceRangeSummaryProps = {
   offers: LiveOffer[];
-  summary: SearchPriceRangeSummary;
+  pilot?: boolean;
 };
 
-export function PriceRangeSummary({ summary, offers }: PriceRangeSummaryProps) {
+export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
   const { storeCount, representative } = getPriceDisplay(offers);
   if (storeCount === 1) {
     const store = getStoreById(representative.storeId);
@@ -17,50 +17,50 @@ export function PriceRangeSummary({ summary, offers }: PriceRangeSummaryProps) {
         <p className="metric-value">{formatKrw(representative.krwPrice)}</p>
         <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 {representative.updatedAt}</p>
         {representative.conditionalPriceKrw && <p className="metric-copy">조건부 할인가 {formatKrw(representative.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
-        <p className="metric-copy">공개가를 확인한 면세점 1곳</p>
+        <p className="metric-copy">공개가를 확인한 면세점 1곳{pilot && " · " + representative.note}</p>
       </div>
     );
   }
 
-  if (!storeCount || !summary.offerCount || !summary.lowestOffer || !summary.highestOffer) {
-    return null;
-  }
-
-  const lowestStore = getStoreById(summary.lowestOffer.storeId);
-  const highestStore = getStoreById(summary.highestOffer.storeId);
-
+  if (storeCount < 2) return null;
+  const sorted = [...offers].sort((left, right) => left.krwPrice - right.krwPrice);
+  const lowest = sorted[0];
+  const highest = sorted[sorted.length - 1];
+  const lowestStore = getStoreById(lowest.storeId);
+  const highestStore = getStoreById(highest.storeId);
+  const dollars = offers.map(offer => offer.usdPrice);
   return (
     <>
       <div className="price-range-grid">
         <div className="metric-card">
-          <p className="metric-title">현재 최저가</p>
+          <p className="metric-title">최저 확인가</p>
           <p className="metric-value" style={{ fontSize: "1.2rem" }}>
-            {formatKrw(summary.lowestOffer.krwPrice)}
+            {formatKrw(lowest.krwPrice)}
           </p>
           <p className="metric-copy">
-            {lowestStore?.name ?? summary.lowestOffer.storeId} · {formatUsd(summary.lowestOffer.usdPrice)}
+            {lowestStore?.name ?? lowest.storeId} · {formatUsd(lowest.usdPrice)}<br />{lowest.updatedAt} KST
           </p>
         </div>
 
         <div className="metric-card">
           <p className="metric-title">최고 확인가</p>
           <p className="metric-value" style={{ fontSize: "1.2rem" }}>
-            {formatKrw(summary.highestOffer.krwPrice)}
+            {formatKrw(highest.krwPrice)}
           </p>
           <p className="metric-copy">
-            {highestStore?.name ?? summary.highestOffer.storeId} · {formatUsd(summary.highestOffer.usdPrice)}
+            {highestStore?.name ?? highest.storeId} · {formatUsd(highest.usdPrice)}<br />{highest.updatedAt} KST
           </p>
         </div>
 
         <div className="metric-card">
           <p className="metric-title">가격 차이</p>
           <p className="metric-value" style={{ fontSize: "1.2rem" }}>
-            {summary.spreadKrwPrice !== null ? formatKrw(summary.spreadKrwPrice) : "확인 필요"}
+            {formatKrw(highest.krwPrice - lowest.krwPrice)}
           </p>
-          <p className="metric-copy">{storeCount}개 운영사 기준</p>
+          <p className="metric-copy">{pilot ? "달러 표시가 차이 " + formatUsd(Math.max(...dollars) - Math.min(...dollars)) : storeCount + "개 운영사 기준"}</p>
         </div>
       </div>
-      <p className="price-range-note">최근 확인 공개가 기준입니다. 최종 결제가는 면세점 원본에서 확인하세요.</p>
+      <p className="price-range-note">{pilot ? "같은 규격을 최근 72시간 안에 확인했고, 두 판매처의 확인 시각 차이가 24시간 이내입니다. 가격 차이는 각 면세점이 표시한 원화 기준입니다." : "최근 확인 공개가 기준입니다."} 최종 결제가는 면세점 원본에서 확인하세요.</p>
     </>
   );
 }
