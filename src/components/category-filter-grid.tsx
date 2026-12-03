@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { trackEvent } from "@/lib/analytics";
+import { getSnapshotBestItem } from "@/lib/price-snapshot-view";
 import { hasSnapshotPrice } from "@/lib/snapshot-summaries";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
 import type { Product } from "@/lib/site-data";
@@ -11,13 +12,14 @@ import type { Product } from "@/lib/site-data";
 type CategoryFilterGridProps = {
   priceSnapshotsByProductId: Record<string, ProductPriceSnapshot | null>;
   products: Product[];
+  sortByObservationTime: boolean;
 };
 
 function unique(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((left, right) => left.localeCompare(right));
 }
 
-export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: CategoryFilterGridProps) {
+export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortByObservationTime }: CategoryFilterGridProps) {
 
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -39,6 +41,13 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
       return true;
     });
 
+    if (sort === "recent" && sortByObservationTime) {
+      return filtered.map(product => {
+        const price = getSnapshotBestItem(priceSnapshotsByProductId[product.id]);
+        return { product, time: price?.observedAt ? Date.parse(price.observedAt) : 0 };
+      }).sort((left, right) => right.time - left.time).map(entry => entry.product);
+    }
+
     return [...filtered].sort((left, right) => {
       if (sort === "brand") {
         return left.brand.localeCompare(right.brand);
@@ -54,7 +63,7 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
 
       return 0;
     });
-  }, [brand, products, size, sort]);
+  }, [brand, products, size, sort, sortByObservationTime, priceSnapshotsByProductId]);
   const pricedCount = filteredProducts.filter((product) => hasSnapshotPrice(priceSnapshotsByProductId[product.id])).length;
   const pendingEvent = useRef<{ query: string; key: string; hasValue: boolean } | null>(null);
   const query = searchParams.toString();
@@ -128,7 +137,7 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products }: Cate
             정렬
             <select value={sort} onChange={(event) => updateFilter("sort", event.target.value)}>
               <option value="popular">인기순</option>
-              <option value="recent">최근 업데이트순</option>
+              <option value="recent">{sortByObservationTime ? "최근 가격 확인순" : "최근 업데이트순"}</option>
               <option value="brand">브랜드명순</option>
               <option value="name">상품명순</option>
             </select>

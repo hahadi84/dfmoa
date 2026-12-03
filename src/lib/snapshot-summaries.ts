@@ -26,14 +26,14 @@ export function getLowestPriceSummary(product: Product, snapshot?: ProductPriceS
   }
 
   const store = getStoreById(bestItem.sourceId as StoreId);
-  const observedAt = bestItem.source.fetchedAt ?? bestItem.item.fetchedAt;
+  const observedAt = bestItem.observedAt;
   const timestamp = formatSnapshotTimestamp(observedAt);
 
   return {
     product,
     storeName: store?.shortName ?? bestItem.sourceId,
     priceKrw,
-    priceLabel: `${formatKrw(priceKrw)}${observationState(bestItem.source.fetchedAt ?? bestItem.item.fetchedAt) === 'historical' ? ' · 과거 관측가' : ''}`,
+    priceLabel: `${formatKrw(priceKrw)}${observationState(observedAt) === 'historical' ? ' · 과거 관측가' : ''}`,
     imageUrl: bestItem.item.imageUrl ?? null,
     timestamp,
     observedAt,

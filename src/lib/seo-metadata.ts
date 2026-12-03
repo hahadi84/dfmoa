@@ -78,7 +78,7 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
 
   const store = getStoreById(best.sourceId);
   const priceKrw = Number(best.item.priceKrw ?? 0);
-  const fetchedAt = best.source.fetchedAt ?? best.item.fetchedAt ?? snapshot?.fetchedAt ?? "";
+  const fetchedAt = best.observedAt;
   const dateLabel = formatSnapshotTimestamp(fetchedAt).slice(0, 10) || "최근";
   const storeName = store?.shortName ?? best.sourceId;
 

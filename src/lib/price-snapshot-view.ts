@@ -57,9 +57,10 @@ export function getSnapshotBestItem(snapshot?: ProductPriceSnapshot | null) {
         sourceId: sourceId as StoreId,
         source,
         item,
+        observedAt: item.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : null),
       }))
     )
-    .filter(({ item, source }) => Number(item.priceKrw) > 0 && observationState(source.fetchedAt ?? item.fetchedAt) !== 'unknown')
+    .filter(({ item, observedAt }) => Number(item.priceKrw) > 0 && observationState(observedAt) !== 'unknown')
     .sort((left, right) => (left.item.priceKrw ?? Number.MAX_SAFE_INTEGER) - (right.item.priceKrw ?? Number.MAX_SAFE_INTEGER))[0];
 }
 
@@ -230,14 +231,14 @@ export function getSnapshotPriceLine(snapshot?: ProductPriceSnapshot | null) {
   }
 
   const store = getStoreById(best.sourceId);
-  const timestamp = formatSnapshotTimestamp(best.source.fetchedAt ?? best.item.fetchedAt);
-  const stale = isSnapshotStale(best.source.fetchedAt ?? best.item.fetchedAt);
+  const timestamp = formatSnapshotTimestamp(best.observedAt);
+  const stale = isSnapshotStale(best.observedAt);
   const priceText = best.item.priceKrw ? formatKrw(best.item.priceKrw) : formatUsd(best.item.priceUsd ?? 0);
 
   return {
     text: `${store?.shortName ?? best.sourceId} ${priceText} · ${timestamp} KST 관측${stale ? " · 과거 관측 가격" : ""}`,
     isStale: stale,
-    imageUrl: isSnapshotImageFresh(best.source.fetchedAt ?? best.item.fetchedAt) ? best.item.imageUrl ?? null : null,
+    imageUrl: isSnapshotImageFresh(best.observedAt) ? best.item.imageUrl ?? null : null,
   };
 }
 

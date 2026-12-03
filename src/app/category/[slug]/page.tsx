@@ -94,7 +94,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
 
         <Suspense fallback={<p className="section-copy">카테고리 상품을 정리하는 중입니다.</p>}>
-          <CategoryFilterGrid products={categoryProducts} priceSnapshotsByProductId={priceSnapshotsByProductId} />
+          <CategoryFilterGrid sortByObservationTime={category.slug === "liquor"} products={categoryProducts} priceSnapshotsByProductId={priceSnapshotsByProductId} />
         </Suspense>
 
         <div className="split-grid" style={{ marginTop: 12 }}>
