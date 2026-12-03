@@ -91,7 +91,8 @@ function getBenefitKinds(offer: LiveOffer) {
   }
 
   for (const badge of offer.eventBadges) {
-    kinds.add(classifyBadge(badge));
+    const kind = classifyBadge(badge);
+    if (kind !== "sale" || !offer.conditionalPriceKrw) kinds.add(kind);
   }
 
   return Array.from(kinds);
@@ -156,8 +157,8 @@ export function BenefitApplicationPanel({ offers, productSlug = "search" }: Bene
                 <span>{formatKrw(offer.krwPrice)}</span>
               </div>
               <div className="benefit-application-row">
-                <span>가격 할인</span>
-                <strong>{publicDiscountKrw > 0 ? `${formatKrw(publicDiscountKrw)} 반영` : "공개가"}</strong>
+                <span>{offer.conditionalPriceKrw ? "조건부 할인가" : "가격 할인"}</span>
+                <strong>{offer.conditionalPriceKrw ? `${formatKrw(offer.conditionalPriceKrw)} · 로그인 후 확인` : publicDiscountKrw > 0 ? `${formatKrw(publicDiscountKrw)} 반영` : "공개가"}</strong>
               </div>
               <div className="benefit-chip-list">
                 {kinds.length ? (

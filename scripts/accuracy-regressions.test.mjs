@@ -32,7 +32,7 @@ test('official product identity requires the exact retailer ID, brand and full t
 });
 test('history uses verified KRW observations and their actual source time; USD is never guessed', () => {
   const product={id:'p1',volume:'50ml'};
-  const source={fetchedAt:'2026-10-28T09:00:00Z',searchUrl:'https://www.shilladfs.com/',items:[{id:'a',title:'AVENTUS 50ml',priceUsd:100}]};
+  const source={fetchedAt:'2026-10-28T09:00:00Z',searchUrl:'https://www.shilladfs.com/',items:[{id:'a',title:'AVENTUS 50ml',priceBasis:'guest',priceUsd:100}]};
   assert.equal(buildVerifiedHistoryRecord(product,{sources:{shilla:source}}),null);
   const raw={sources:{shilla:{...source,items:[{...source.items[0],priceKrw:123456}]}}};
   const row=buildVerifiedHistoryRecord(product,raw);

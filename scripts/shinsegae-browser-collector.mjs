@@ -3,11 +3,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { conditionalPricePattern } from "../src/lib/guest-price.mjs";
 import { chromium } from "playwright";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
 
 const DEFAULT_SYNC_URL = `${SITE_SERVICE_URL}/api/external-store-snapshot`;
-const DEFAULT_USER_DATA_DIR = path.resolve(".collector", "shinsegae-profile");
 const DEFAULT_OUTPUT_DIR = path.resolve(".collector");
 const DEFAULT_WAIT_MS = Number(process.env.SHINSEGAE_WAIT_MS || "6000");
 
@@ -48,19 +48,6 @@ function getSearchUrl(query) {
   )}`;
 }
 
-async function waitForEnter(message) {
-  if (!process.stdin.isTTY) {
-    return;
-  }
-
-  process.stdout.write(`${message}\n`);
-  process.stdin.resume();
-
-  await new Promise((resolve) => {
-    process.stdin.once("data", () => resolve());
-  });
-}
-
 async function saveDebugHtml(outputDir, html) {
   await mkdir(outputDir, { recursive: true });
   const filePath = path.join(outputDir, "shinsegae-last.html");
@@ -69,7 +56,11 @@ async function saveDebugHtml(outputDir, html) {
 }
 
 async function scrapeOffers(page, fallbackBrand) {
-  return page.evaluate(({ fallbackBrand: brandHint }) => {
+  const login = page.getByText("로그인", { exact: true });
+  const visibleLogin = await Promise.all((await login.all()).map(node => node.isVisible()));
+  if (!visibleLogin.some(Boolean)) return [];
+  return page.evaluate(({ fallbackBrand: brandHint, conditionalPattern }) => {
+    const conditionalPrice = new RegExp(conditionalPattern, "i");
     const clean = (value) => (value ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
     const normalizeBadge = (value) => {
       const text = clean(value);
@@ -198,7 +189,8 @@ async function scrapeOffers(page, fallbackBrand) {
       .map((root, index) => {
         const anchor = root.querySelector("a[href*='/kr/goos/view/']");
         const href = anchor?.href ?? "";
-        const fullText = clean(root.textContent);
+        const fullText = clean(root.innerText);
+        if (!fullText || conditionalPrice.test(fullText)) return null;
         const usdPrices = parseUsdPrices(fullText);
         const krwPrices = parseKrwPrices(fullText);
         const title =
@@ -212,7 +204,7 @@ async function scrapeOffers(page, fallbackBrand) {
         const brand =
           pickText(root, ["[class*='brand']", ".brand", ".brandNm", ".txtBrand"]) || brandHint;
 
-        if (!href || !title || !brand || !usdPrices[0] || !krwPrices[0]) {
+        if (!href || !title || !brand || new Set(usdPrices).size !== 1 || new Set(krwPrices).size !== 1 || !usdPrices[0] || !krwPrices[0]) {
           return null;
         }
 
@@ -221,7 +213,7 @@ async function scrapeOffers(page, fallbackBrand) {
           title,
           brand,
           usdPrice: usdPrices[0],
-          regularUsdPrice: usdPrices[1],
+          priceBasis: "guest",
           krwPrice: krwPrices[0],
           imageUrl: pickImageUrl(root) || undefined,
           sourceUrl: href,
@@ -231,7 +223,7 @@ async function scrapeOffers(page, fallbackBrand) {
       })
       .filter(Boolean)
       .slice(0, 30);
-  }, { fallbackBrand });
+  }, { fallbackBrand, conditionalPattern: conditionalPricePattern.source });
 }
 
 async function submitSnapshot(payload) {
@@ -256,7 +248,7 @@ async function submitSnapshot(payload) {
   return responseText;
 }
 
-async function launchContext(userDataDir, headless) {
+async function launchContext(headless) {
   const launchOptions = [
     { channel: "msedge" },
     { channel: "chrome" },
@@ -265,7 +257,7 @@ async function launchContext(userDataDir, headless) {
 
   for (const option of launchOptions) {
     try {
-      return await chromium.launchPersistentContext(userDataDir, {
+      return await chromium.launchPersistentContext("", {
         headless,
         locale: "ko-KR",
         ...option,
@@ -284,7 +276,7 @@ async function main() {
   }
 
   const outputDir = DEFAULT_OUTPUT_DIR;
-  const context = await launchContext(DEFAULT_USER_DATA_DIR, headless);
+  const context = await launchContext(headless);
   const page = context.pages()[0] ?? (await context.newPage());
   const fallbackBrand = query.split(" ")[0] || "신세계";
 
@@ -302,20 +294,7 @@ async function main() {
     });
     await page.waitForTimeout(DEFAULT_WAIT_MS);
 
-    let bodyText = cleanText(await page.textContent("body"));
-
-    if (bodyText.includes("잠시 연결에 문제가 발생했습니다")) {
-      await waitForEnter(
-        "신세계 탭에서 로그인 또는 인증을 완료한 뒤 Enter를 눌러 다시 시도합니다."
-      );
-      await page.goto(searchUrl, {
-        waitUntil: "domcontentloaded",
-        timeout: 120000,
-      });
-      await page.waitForTimeout(DEFAULT_WAIT_MS);
-      bodyText = cleanText(await page.textContent("body"));
-    }
-
+    const bodyText = cleanText(await page.textContent("body"));
     if (bodyText.includes("잠시 연결에 문제가 발생했습니다")) {
       const debugFile = await saveDebugHtml(outputDir, await page.content());
       throw new Error(`Search page is still blocked. Saved HTML to ${debugFile}`);
@@ -333,7 +312,7 @@ async function main() {
       query,
       searchUrl: page.url(),
       collectedAt: formatTimestamp(),
-      collector: "persistent-playwright",
+      collector: "guest-playwright",
       note: "외부 브라우저 수집 기준",
       offers,
     };

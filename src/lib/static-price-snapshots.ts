@@ -35,6 +35,7 @@ export type SearchObservation = {
   storeId: StoreId;
   title: string;
   priceKrw: number;
+  conditionalPriceKrw?: number;
   observedAt: string;
 };
 
@@ -58,7 +59,7 @@ export function readSearchObservations() {
         const time = Date.parse(observedAt);
         const previousTime = latest ? Date.parse(latest.observedAt) : -Infinity;
         if (!latest || time > previousTime || (time === previousTime && priceKrw < latest.priceKrw)) {
-          latest = { storeId: store.id, title: item.title, priceKrw, observedAt };
+          latest = { storeId: store.id, title: item.title, priceKrw, conditionalPriceKrw: item.conditionalPriceKrw, observedAt };
         }
       }
       if (latest) (byProduct[product.id] ??= []).push(latest);

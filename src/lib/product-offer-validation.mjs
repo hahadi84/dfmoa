@@ -1,3 +1,4 @@
+import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 export const OFFER_VALIDATION_VERSION = 'exact-product-v2';
 const brands = {
@@ -84,7 +85,8 @@ export function filterVerifiedSnapshot(product, snapshot) {
  if (!snapshot || typeof snapshot !== 'object' || !('sources' in snapshot)) return snapshot;
  const value = /** @type {{sources:Record<string,any>}} */ (snapshot);
  const sources = Object.fromEntries(Object.entries(value.sources).map(([id,source]) => {
-  const items = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item));
+  const verified = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item));
+  const items = id === 'shilla' ? verified.map(normalizeShillaSnapshotItem).filter(Boolean) : verified.filter(item => item.priceBasis === "guest");
   return [id,{...source,items,...(source.items?.length && !items.length ? {status:'error',error:'product_match_failed'} : {})}];
  }));
  return /** @type {T} */ ({...snapshot,sources});

@@ -1,3 +1,4 @@
+import { conditionalPricePattern, removeHiddenPriceNodes } from "../src/lib/guest-price.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
@@ -293,10 +294,15 @@ export function parseShinsegaeSearchHtml(html, query, product, fetchedAt, matche
   const $ = load(html);
   const items = [];
 
+  removeHiddenPriceNodes($);
   $("a[href*='/kr/goos/view/']").each((index, element) => {
     const anchor = $(element);
-    const root = anchor.closest("li, article, section, div");
-    const fullText = cleanText(root.text());
+    const card = anchor.closest("li, article");
+    const root = card.length ? card : anchor.closest("section, div");
+    if (conditionalPricePattern.test(root.text())) return;
+    const spacedCard = root.clone();
+    spacedCard.find("*").append(" ");
+    const fullText = cleanText(spacedCard.text());
     const title =
       cleanText(root.find("[class*='name'], [class*='tit'], .goosNm, .productName, strong").first().text()) ||
       cleanText(anchor.text());
@@ -318,6 +324,7 @@ export function parseShinsegaeSearchHtml(html, query, product, fetchedAt, matche
       id: `shinsegae-${index + 1}`,
       title,
       brand,
+      priceBasis: "guest",
       priceKrw: priceKrw ?? null,
       priceUsd: priceUsd ?? null,
       regularUsdPrice: null,

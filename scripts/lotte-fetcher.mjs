@@ -1,3 +1,4 @@
+import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "../src/lib/guest-price.mjs";
 import { load } from "cheerio";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
 
@@ -215,12 +216,6 @@ function parseCurrencyNumber(value) {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function parseKrw(value) {
-  const numeric = cleanText(value).replace(/[^0-9]/g, "");
-  const parsed = Number(numeric);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-}
-
 function resolveUrl(url) {
   const cleaned = cleanText(url);
 
@@ -326,15 +321,17 @@ export function parseLotteSearchHtml(html, query, product, fetchedAt, matchedVia
   const $ = load(html);
   const items = [];
 
+  removeHiddenPriceNodes($);
   $("#unitStyleList li").each((_, element) => {
     const root = $(element);
+    if (conditionalPricePattern.test(root.text())) return;
     const link = root.find("a.unit_link").first();
     const prdNo = cleanText(link.attr("data-prdno") ?? link.attr("data-prdNo"));
     const title = cleanText(root.find(".unit_info .name").first().text() || root.find(".unit_img img").first().attr("alt"));
     const brand = cleanText(root.find(".unit_info .brand .kor").first().text() || root.find(".unit_info .brand").first().text());
-    const priceUsd = parseCurrencyNumber(root.find(".unit_price .price02").first().text());
-    const regularUsdPrice = parseCurrencyNumber(root.find(".unit_price .price01").first().text()) ?? priceUsd;
-    const priceKrw = parseKrw(root.find(".unit_price .price03").first().text());
+    const priceUsd = parseGuestAmount(root.find(".unit_price .price02").first().text());
+    const regularUsdPrice = parseGuestAmount(root.find(".unit_price .price01").first().text()) ?? priceUsd;
+    const priceKrw = parseGuestAmount(root.find(".unit_price .price03").first().text());
     const discountRate = parseCurrencyNumber(root.find(".unit_price .sale").first().text());
     const imageUrl = resolveUrl(root.find(".unit_img img").first().attr("src"));
 
@@ -346,6 +343,7 @@ export function parseLotteSearchHtml(html, query, product, fetchedAt, matchedVia
       id: `lotte-${prdNo}`,
       title,
       brand,
+      priceBasis: "guest",
       priceKrw: priceKrw ?? null,
       priceUsd: priceUsd ?? null,
       regularUsdPrice: regularUsdPrice ?? null,

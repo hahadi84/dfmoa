@@ -83,6 +83,7 @@ export function OfferTable({ offers, productSlug, showAd = false, relatedCandida
                 <td>
                   <div className="table-price">
                     <strong>{formatKrw(offer.krwPrice)}</strong>
+                    {offer.conditionalPriceKrw && <small>조건부 할인가 {formatKrw(offer.conditionalPriceKrw)} · 로그인 후 확인</small>}
                     <span>{offer.updatedAt}</span>
                     <span className="status-chip is-available offer-price-state">최근 확인가</span>
                   </div>

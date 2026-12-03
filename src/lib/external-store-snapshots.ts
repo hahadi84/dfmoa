@@ -12,6 +12,7 @@ export type ExternalCollectorOfferInput = {
   brand: string;
   usdPrice: number;
   krwPrice: number;
+  priceBasis?: "guest";
   regularUsdPrice?: number;
   discountRate?: number;
   imageUrl?: string;
@@ -125,6 +126,7 @@ function sanitizeOffer(input: ExternalCollectorOfferInput, index: number): Exter
 
   return {
     id: cleanText(input.id) || undefined,
+    priceBasis: input.priceBasis === "guest" ? "guest" : undefined,
     title,
     brand,
     usdPrice,
@@ -194,7 +196,7 @@ export async function saveExternalStoreSnapshot(input: ExternalStoreSnapshotInpu
 export function buildLiveOffersFromExternalSnapshot(snapshot: ExternalStoreSnapshotRecord): LiveOffer[] {
   const store = getStoreById(snapshot.storeId);
 
-  return snapshot.offers.map((offer, index) => ({
+  return snapshot.offers.filter(offer => offer.priceBasis === "guest").map((offer, index) => ({
     id: offer.id ?? `${snapshot.storeId}-external-${index + 1}`,
     storeId: snapshot.storeId,
     title: offer.title,

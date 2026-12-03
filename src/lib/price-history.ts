@@ -76,7 +76,8 @@ function getHistorySubject(
 }
 
 function getHistoryKey(subject: HistorySubject) {
-  return `${subject.type}/${subject.key}`;
+  // Older search records mixed conditional and guest prices in the same trend.
+  return `guest-prices/${subject.type}/${subject.key}`;
 }
 
 function getHistoryStore() {

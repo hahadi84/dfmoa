@@ -81,6 +81,7 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
     usdPrice: priceUsd,
     regularUsdPrice: item.regularUsdPrice ?? undefined,
     krwPrice: priceKrw,
+    conditionalPriceKrw: item.conditionalPriceKrw,
     discountRate: item.discountRate ?? undefined,
     imageUrl: item.imageUrl ?? undefined,
     status: "check",

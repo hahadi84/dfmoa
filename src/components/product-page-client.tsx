@@ -380,7 +380,7 @@ export function ProductPageClient({
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
           </div>
-          <p className="meta-kicker">{storeCount > 1 ? "최저 확인가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
+          <p className="meta-kicker">{storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
             {lowestOffer ? formatKrw(lowestOffer.krwPrice) : aggregateCopy.title}
           </p>

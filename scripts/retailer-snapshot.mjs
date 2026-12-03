@@ -1,3 +1,4 @@
+import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "../src/lib/guest-price.mjs";
 import { load } from "cheerio";
 import robotsParser from "robots-parser";
 import { parseLotteSearchHtml } from "./lotte-fetcher.mjs";
@@ -7,22 +8,20 @@ import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
 function parseHyundai(html, query, product, fetchedAt) {
   const $ = load(html);
   const items = [];
-  const amount = (text) => {
-    const match = String(text ?? "").trim().match(/^[$₩]?\s*([\d,]+(?:\.\d+)?)\s*(?:원)?$/);
-    return match ? Number(match[1].replaceAll(",", "")) || null : null;
-  };
+  removeHiddenPriceNodes($);
   $(".prd_tit2[data-gooscd]").each((_, element) => {
     const card = $(element);
+    if (conditionalPricePattern.test(card.closest("li").text() || card.text())) return;
     const sale = card.find(".sale").first();
     const won = card.find(".won").first();
-    const priceUsd = amount(sale.attr("data-price") || sale.text());
-    const priceKrw = amount(won.attr("data-price") || won.text());
+    const priceUsd = parseGuestAmount(sale.text());
+    const priceKrw = parseGuestAmount(won.text());
     const href = card.find("a[href]").first().attr("href");
     if ((!priceUsd && !priceKrw) || !href) return;
     const url = new URL(href, "https://m.hddfs.com");
     if (url.origin !== "https://m.hddfs.com") return;
     items.push({ id: "hyundai-" + card.attr("data-gooscd"), title: card.attr("data-goosnm") || card.find(".goosNm").text(),
-      brand: card.attr("data-brannm") || card.find(".brand").text(), priceUsd, priceKrw, url: url.href, fetchedAt });
+      brand: card.attr("data-brannm") || card.find(".brand").text(), priceUsd, priceKrw, priceBasis: "guest", url: url.href, fetchedAt });
   });
   return items;
 }

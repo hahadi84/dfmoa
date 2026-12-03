@@ -277,7 +277,8 @@ export function SearchPageClient({ observations }: { observations: Record<string
               {recordedPrices.map(row => (
                 <li key={row.storeId} className="list-item">
                   <div className="list-copy">
-                    <p><strong>{getStoreById(row.storeId)?.name} · {formatKrw(row.priceKrw)}</strong></p>
+                    <p><strong>{getStoreById(row.storeId)?.name} {row.conditionalPriceKrw ? "로그인 전 표시가" : ""} · {formatKrw(row.priceKrw)}</strong></p>
+                    {row.conditionalPriceKrw && <p>조건부 할인가 {formatKrw(row.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
                     <p>{row.title}</p>
                     <p><small>{observationState(row.observedAt) === "historical" ? "과거 관측" : "확인 시각"} · <time dateTime={row.observedAt}>{formatObservationTime(row.observedAt)} KST</time></small></p>
                     <a className="text-link" href={buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer">공식몰에서 확인</a>

@@ -1,3 +1,4 @@
+import { shillaGuestPrice } from "../src/lib/guest-price.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
@@ -281,14 +282,6 @@ function buildImageMap(html) {
   return imageMap;
 }
 
-function computeDiscountRate(regularUsdPrice, usdPrice) {
-  if (!regularUsdPrice || regularUsdPrice <= usdPrice) {
-    return undefined;
-  }
-
-  return Math.round(((regularUsdPrice - usdPrice) / regularUsdPrice) * 100);
-}
-
 function buildMatchText(product, query) {
   if (!product) {
     return query;
@@ -485,10 +478,8 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt)
       item.brandCategory?.brandName ??
       item.brandCategory?.enName
   );
-  const regularUsdPrice = Number(item.userPrice?.salePrice ?? item.userPrice?.guestPrice ?? 0) || undefined;
-  const priceUsd = Number(item.discountPrice ?? item.userPrice?.discountPrice ?? regularUsdPrice ?? 0) || undefined;
-
-  if (!skuNo || !title || !brand || !priceUsd) {
+  const prices = shillaGuestPrice(item, exchangeRate);
+  if (!skuNo || !title || !brand || !prices) {
     return null;
   }
 
@@ -496,12 +487,7 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt)
     id: `shilla-${skuNo}`,
     title,
     brand,
-    priceKrw: Math.round(priceUsd * exchangeRate),
-    priceUsd,
-    regularUsdPrice,
-    discountRate:
-      Number(item.discountRate ?? item.userPrice?.discountRate ?? 0) ||
-      (computeDiscountRate(regularUsdPrice, priceUsd) ?? null),
+    ...prices,
     url: code
       ? `${SHILLA_BASE_URL}/estore/kr/ko/search?text=${encodeURIComponent(title)}`
       : getSearchUrl(query),

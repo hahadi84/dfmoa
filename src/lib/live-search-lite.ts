@@ -1,3 +1,4 @@
+import { shillaGuestPrice, conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "./guest-price.mjs";
 import { findKnownProduct } from "./catalog-query";
 import { load } from "cheerio";
 import { isVerifiedProductOffer } from "./product-offer-validation.mjs";
@@ -845,14 +846,16 @@ async function crawlLotte(query: string): Promise<StoreCrawlerResult> {
   const updatedAt = formatTimestamp();
   const offers: LiveOffer[] = [];
 
+  removeHiddenPriceNodes($);
   $("a.unit_link.js-contextmenu[data-prdno]").each((_, element) => {
     const card = $(element);
     const prdNo = card.attr("data-prdno");
     const title = cleanText(card.find(".unit_info .name").first().text());
     const brand = cleanText(card.find(".unit_info .brand").first().text());
-    const regularUsdPrice = parseNumber(card.find(".price01").first().text());
-    const usdPrice = parseNumber(card.find(".price02").first().text()) ?? regularUsdPrice;
-    const krwPrice = parseNumber(card.find(".price03").first().text());
+    if (conditionalPricePattern.test(card.closest("li").text() || card.text())) return;
+    const regularUsdPrice = parseGuestAmount(card.find(".price01").first().text());
+    const usdPrice = parseGuestAmount(card.find(".price02").first().text());
+    const krwPrice = parseGuestAmount(card.find(".price03").first().text());
     const discountRate =
       parsePercent(card.find(".sale").first().text()) ??
       (usdPrice ? computeDiscountRate(regularUsdPrice, usdPrice) : undefined);
@@ -898,20 +901,17 @@ async function crawlHyundai(query: string): Promise<StoreCrawlerResult> {
   const updatedAt = formatTimestamp();
   const offers: LiveOffer[] = [];
 
+  removeHiddenPriceNodes($);
   $(".prd_tit2[data-gooscd]").each((_, element) => {
     const card = $(element);
     const root = card.closest("li");
+    if (conditionalPricePattern.test(card.closest("li").text() || card.text())) return;
     const goosCd = card.attr("data-gooscd");
     const title = cleanText(card.attr("data-goosnm") ?? card.find(".goosNm").first().text());
     const brand = cleanText(card.attr("data-brannm") ?? card.find(".brand").first().text());
-    const regularUsdPrice = parseNumber(card.find(".be").first().text());
-    const usdPrice =
-      parseNumber(card.find(".sale").first().attr("data-price")) ??
-      parseNumber(card.find(".sale").first().text()) ??
-      regularUsdPrice;
-    const krwPrice =
-      parseNumber(card.find(".won").first().attr("data-price")) ??
-      parseNumber(card.find(".won").first().text());
+    const regularUsdPrice = parseGuestAmount(card.find(".be").first().text());
+    const usdPrice = parseGuestAmount(card.find(".sale").first().text());
+    const krwPrice = parseGuestAmount(card.find(".won").first().text());
     const discountRate =
       parsePercent(card.find(".be_per").first().text()) ??
       (usdPrice ? computeDiscountRate(regularUsdPrice, usdPrice) : undefined);
@@ -1016,12 +1016,8 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
     const code = cleanText(item.code);
     const title = cleanText(item.productNameForDisp ?? item.name);
     const brand = cleanText(item.brandDisplayName ?? item.brandName);
-    const regularUsdPrice =
-      Number(item.userPrice?.salePrice ?? item.userPrice?.guestPrice ?? 0) || undefined;
-    const usdPrice =
-      Number(item.discountPrice ?? item.userPrice?.discountPrice ?? regularUsdPrice ?? 0) || undefined;
-
-    if (!skuNo || !title || !brand || !usdPrice) {
+    const prices = shillaGuestPrice(item, exchangeRate);
+    if (!skuNo || !title || !brand || !prices) {
       continue;
     }
 
@@ -1030,12 +1026,9 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
       storeId: "shilla",
       title,
       brand,
-      usdPrice,
-      regularUsdPrice,
-      krwPrice: Math.round(usdPrice * exchangeRate),
-      discountRate:
-        Number(item.discountRate ?? item.userPrice?.discountRate ?? 0) ||
-        computeDiscountRate(regularUsdPrice, usdPrice),
+      usdPrice: prices.priceUsd,
+      krwPrice: prices.priceKrw,
+      conditionalPriceKrw: prices.conditionalPriceKrw,
       imageUrl:
         extractShillaGalleryImageUrl(item) ??
         shillaImageMap.get(code) ??
@@ -1067,6 +1060,7 @@ function parseShinsegaeSourceOffers(
   const seenIds = new Set<string>();
   const offers: LiveOffer[] = [];
 
+  removeHiddenPriceNodes($);
   $(".prodCont").each((_, element) => {
     const root = $(element);
     const onclick =
@@ -1076,7 +1070,8 @@ function parseShinsegaeSourceOffers(
     const title = cleanText(root.find(".prodName").first().text());
     const brand =
       cleanText(root.find(".brandName").first().text()) || extractShinsegaeDetailParam(onclick, "bran_nm");
-    const usdPrice = parseNumber(root.find(".saleDollar").first().text());
+    if (conditionalPricePattern.test(root.text())) return;
+    const usdPrice = parseGuestAmount(root.find(".saleDollar").first().text());
     const discountRate = parsePercent(root.find(".saleNum").first().text());
     const isDailyPick = Boolean(cleanText(root.find(".dailyPicks").first().text()));
 
@@ -1169,12 +1164,13 @@ async function crawlShinsegaeOfficialPages(query: string, readPages: ReadShinseg
 async function crawlShinsegae(query: string, readPages: ReadShinsegaePages): Promise<StoreCrawlerResult> {
   const snapshot = await readExternalStoreSnapshot(query, "shinsegae");
 
-  if (snapshot && isExternalSnapshotFresh(snapshot)) {
+  const guestOffers = snapshot && isExternalSnapshotFresh(snapshot) ? buildLiveOffersFromExternalSnapshot(snapshot) : [];
+  if (snapshot && guestOffers.length) {
     return finalizeStoreResult(
       query,
       "shinsegae",
       snapshot.searchUrl,
-      buildLiveOffersFromExternalSnapshot(snapshot),
+      guestOffers,
       "외부 브라우저 수집"
     );
   }
@@ -1182,7 +1178,7 @@ async function crawlShinsegae(query: string, readPages: ReadShinsegaePages): Pro
   try {
     return await crawlShinsegaeOfficialPages(query, readPages);
   } catch {
-    if (snapshot) {
+    if (snapshot && !isExternalSnapshotFresh(snapshot)) {
       return getBlockedStatus(
         "shinsegae",
         query,

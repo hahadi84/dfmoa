@@ -32,6 +32,7 @@ export type LiveOffer = {
   usdPrice: number;
   krwPrice: number;
   regularUsdPrice?: number;
+  conditionalPriceKrw?: number;
   discountRate?: number;
   imageUrl?: string;
   status: OfferStatus;

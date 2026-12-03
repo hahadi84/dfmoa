@@ -13,9 +13,10 @@ export function PriceRangeSummary({ summary, offers }: PriceRangeSummaryProps) {
     const store = getStoreById(representative.storeId);
     return (
       <div className="metric-card">
-        <p className="metric-title">{store?.name ?? representative.storeId} 최근 확인가</p>
+        <p className="metric-title">{store?.name ?? representative.storeId} {representative.conditionalPriceKrw ? "최근 확인가 (로그인 전 표시가)" : "최근 확인가"}</p>
         <p className="metric-value">{formatKrw(representative.krwPrice)}</p>
         <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 {representative.updatedAt}</p>
+        {representative.conditionalPriceKrw && <p className="metric-copy">조건부 할인가 {formatKrw(representative.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
         <p className="metric-copy">공개가를 확인한 면세점 1곳</p>
       </div>
     );
