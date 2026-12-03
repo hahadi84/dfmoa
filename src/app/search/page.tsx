@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SearchPageClient } from "@/components/search-page-client";
+import { readSearchObservations } from "@/lib/static-price-snapshots";
 
 export const metadata: Metadata = {
   title: "면세가 비교",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <Suspense fallback={null}>
-      <SearchPageClient />
+      <SearchPageClient observations={readSearchObservations()} />
     </Suspense>
   );
 }

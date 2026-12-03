@@ -9,7 +9,7 @@ import {
 } from "./external-store-snapshots";
 import { getStoreById, type OfferStatus, type StoreId } from "./site-data";
 import { createEmptyPriceRangeSummary, type DutyFreeSearchResult, type LiveOffer, type StoreSearchStatus } from "./search-types";
-import { buildSourceHealth } from "./source-policy";
+import { buildOfficialSearchUrl, buildSourceHealth } from "./source-policy";
 
 type StoreCrawlerResult = {
   offers: LiveOffer[];
@@ -608,8 +608,8 @@ function getShillaSearchUrl(query: string) {
   return `https://www.shilladfs.com/estore/kr/ko/search?text=${encodeURIComponent(query)}`;
 }
 
-function getShinsegaeSearchUrl() {
-  return "https://www.ssgdfs.com/kr/main/initMain";
+function getShinsegaeSearchUrl(query: string) {
+  return buildOfficialSearchUrl("shinsegae", query) ?? "https://www.ssgdfs.com/kr/main/initMain";
 }
 
 const SHINSEGAE_SOURCE_PAGES = [
@@ -1118,7 +1118,7 @@ function parseShinsegaeSourceOffers(
   return offers;
 }
 
-async function crawlShinsegaeOfficialPages(query: string): Promise<StoreCrawlerResult> {
+async function readShinsegaeOfficialPages() {
   const settledPages = await Promise.allSettled(
     SHINSEGAE_SOURCE_PAGES.map(async (source) => ({
       source,
@@ -1138,6 +1138,13 @@ async function crawlShinsegaeOfficialPages(query: string): Promise<StoreCrawlerR
     throw new Error("No accessible Shinsegae source pages");
   }
 
+  return { successfulPages, exchangeRate };
+}
+
+type ReadShinsegaePages = typeof readShinsegaeOfficialPages;
+
+async function crawlShinsegaeOfficialPages(query: string, readPages: ReadShinsegaePages): Promise<StoreCrawlerResult> {
+  const { successfulPages, exchangeRate } = await readPages();
   const offerMap = new Map<string, LiveOffer>();
 
   for (const page of successfulPages) {
@@ -1153,13 +1160,13 @@ async function crawlShinsegaeOfficialPages(query: string): Promise<StoreCrawlerR
   return finalizeStoreResult(
     query,
     "shinsegae",
-    getShinsegaeSearchUrl(),
+    getShinsegaeSearchUrl(query),
     [...offerMap.values()],
     "공식 노출 상품"
   );
 }
 
-async function crawlShinsegae(query: string): Promise<StoreCrawlerResult> {
+async function crawlShinsegae(query: string, readPages: ReadShinsegaePages): Promise<StoreCrawlerResult> {
   const snapshot = await readExternalStoreSnapshot(query, "shinsegae");
 
   if (snapshot && isExternalSnapshotFresh(snapshot)) {
@@ -1173,7 +1180,7 @@ async function crawlShinsegae(query: string): Promise<StoreCrawlerResult> {
   }
 
   try {
-    return await crawlShinsegaeOfficialPages(query);
+    return await crawlShinsegaeOfficialPages(query, readPages);
   } catch {
     if (snapshot) {
       return getBlockedStatus(
@@ -1192,7 +1199,7 @@ function getBlockedStatus(storeId: StoreId, query: string, message: string): Sto
     storeId === "shilla"
       ? getShillaSearchUrl(query)
       : storeId === "shinsegae"
-        ? getShinsegaeSearchUrl()
+        ? getShinsegaeSearchUrl(query)
         : storeId === "lotte"
           ? getLotteSearchUrl(query)
           : getHyundaiSearchUrl(query);
@@ -1224,6 +1231,9 @@ async function safelyRunCrawler(
 async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onStore?: (result: StoreCrawlerResult) => void) {
   const primaryQuery = searchQueries[0] ?? "";
   const product = findKnownProduct(primaryQuery);
+  // Alias retries search the same official pages. Share them only within this request.
+  let shinsegaePages: ReturnType<ReadShinsegaePages> | undefined;
+  const readPages = () => shinsegaePages ??= readShinsegaeOfficialPages();
   const crawlerFactories = [
     {
       storeId: "lotte" as const,
@@ -1242,7 +1252,7 @@ async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onSto
     },
     {
       storeId: "shinsegae" as const,
-      run: crawlShinsegae,
+      run: (query: string) => crawlShinsegae(query, readPages),
       fallbackMessage: "신세계면세점 데이터를 불러오지 못했습니다.",
     },
   ];

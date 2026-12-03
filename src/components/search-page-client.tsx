@@ -14,12 +14,13 @@ import { OfficialSourceLinks, SourcePriceStatusPanel } from "@/components/source
 import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { categories, featureSearches, getStoreById, products, searchProducts, stores } from "@/lib/site-data";
+import { categories, featureSearches, formatKrw, getStoreById, products, searchProducts, stores } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct } from "@/lib/catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
 import {
+  buildOfficialSearchUrl,
   buildSourcePrices,
   getAggregatePriceCopy,
   getAggregatePriceStatus,
@@ -28,6 +29,9 @@ import {
   getPriceStatusTone,
 } from "@/lib/source-policy";
 import type { SearchApiResponse } from "@/lib/search-types";
+
+import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
+import type { SearchObservation } from "@/lib/static-price-snapshots";
 
 function getSearchErrorMessage() {
   if (typeof window !== "undefined" && window.location.hostname === "localhost") {
@@ -41,7 +45,7 @@ function searchKey(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 }
 
-export function SearchPageClient() {
+export function SearchPageClient({ observations }: { observations: Record<string, SearchObservation[]> }) {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
   const [state, setState] = useState<{
@@ -203,7 +207,7 @@ export function SearchPageClient() {
         | "blocked"
         | "error",
       message: isIdle ? "검색 전" : isLoading ? "가격 확인 중" : store.supportNote,
-      searchUrl: store.siteUrl,
+      searchUrl: buildOfficialSearchUrl(store.id, query) ?? store.siteUrl,
       offerCount: 0,
       eventBadges: [],
     };
@@ -236,6 +240,8 @@ export function SearchPageClient() {
   const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
   const key = searchKey(query);
   const catalogMatch = findKnownProduct(query);
+  const recordedPrices = (catalogMatch ? observations[catalogMatch.id] ?? [] : []).filter(row =>
+    !liveOffers.some(offer => offer.storeId === row.storeId) && observationState(row.observedAt) !== "unknown");
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
     : [];
@@ -264,6 +270,24 @@ export function SearchPageClient() {
 
         <SearchForm defaultValue={query} compact />
 
+        {recordedPrices.length > 0 && catalogMatch && (
+          <section className="surface-card" aria-label="정기 수집 확인가">
+            <h2 className="card-title">정기 수집 확인가</h2>
+            <ul className="subgrid">
+              {recordedPrices.map(row => (
+                <li key={row.storeId} className="list-item">
+                  <div className="list-copy">
+                    <p><strong>{getStoreById(row.storeId)?.name} · {formatKrw(row.priceKrw)}</strong></p>
+                    <p>{row.title}</p>
+                    <p><small>{observationState(row.observedAt) === "historical" ? "과거 관측" : "확인 시각"} · <time dateTime={row.observedAt}>{formatObservationTime(row.observedAt)} KST</time></small></p>
+                    <a className="text-link" href={buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer">공식몰에서 확인</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {suggestedProducts.length > 0 && <section className="surface-card" aria-label="비교할 상품 선택">
           <h2 className="card-title">어떤 상품을 찾으세요?</h2>
           <div className="chip-row">
@@ -272,7 +296,7 @@ export function SearchPageClient() {
           </div>
         </section>}
 
-        {needsNextStep && !suggestedProducts.length && <section className="surface-card" aria-label="검색 결과 안내">
+        {needsNextStep && !recordedPrices.length && !suggestedProducts.length && <section className="surface-card" aria-label="검색 결과 안내">
           <h2 className="card-title">{catalogMatch ? "등록된 상품이지만 비교할 공개가가 없습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
           {catalogMatch ? <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link> : <>
             <p className="section-copy">위 검색창에서 상품명이나 용량을 바꿔 보세요.</p>
@@ -304,7 +328,7 @@ export function SearchPageClient() {
                 <p className="metric-copy">브랜드 + 상품명 + 용량</p>
               </div>
               <div className="metric-card">
-                <p className="metric-title">운영사</p>
+                <p className="metric-title">실시간 가격 확인 면세점</p>
                 <p className="metric-value">{comparableStoreCount}</p>
                 <p className="metric-copy">{isLoading ? "확인 중" : "비교 가능 결과"}</p>
               </div>
@@ -326,7 +350,7 @@ export function SearchPageClient() {
           </div>
 
           <aside className="feature-panel status-panel">
-            <p className="panel-title">연결 상태</p>
+            <p className="panel-title">실시간 조회 상태</p>
             <div style={{ marginTop: 5 }}>
               {isLoading && <p role="status">{stores.filter(store => !result?.statuses.some(status => status.storeId === store.id)).map(store => store.name).join(" · ") || "최종 결과"} 확인 중</p>}
               {(!isLoading || result) && <StoreStatusList items={storeCards} />}
@@ -370,7 +394,7 @@ export function SearchPageClient() {
             </article>
           ) : null}
 
-          {query && !isLoading && !error && liveOffers.length === 0 ? (
+          {query && !isLoading && !error && liveOffers.length === 0 && !recordedPrices.length ? (
             <article className="surface-card search-state-card">
               <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
                 {relatedLiveOffers.length ? "정확히 일치하는 상품은 없습니다." : "검색 결과를 찾지 못했습니다."}
