@@ -42,6 +42,7 @@ export const manualAliases: SearchAlias[] = [
 export function normalizeCatalogText(text: string) {
   return text.normalize("NFKC").toLowerCase()
     .replace(/(\d)\s*(?:밀리리터|미리리터|미리|밀리|ml)(?![a-z])/gu, "$1ml")
+    .replace(/(\d)\s*년산/gu, "$1년")
     .replace(/(\d)\s*그램/gu, "$1g")
     .replace(/(?<=\d)\.(?=\d)/g, "∙")
     .replace(/[^\p{L}\p{N}∙+×]+/gu, " ").trim();
@@ -66,7 +67,7 @@ for (const product of products) {
   const measured = /^\d+(?:∙\d+)?(?:ml|g|정|개|매|캡슐)$/.test(volume);
   const directoryBrand = directoryBrands.find(entry => brandNameKey(entry.nameEn) === brandNameKey(product.brand));
   const brands = [product.brand, directoryBrand?.nameKo].filter((name): name is string => Boolean(name));
-  const brandKeys = new Set(brands.flatMap(name => [keysFor(name)[0], keysFor(name + volume)[0]]));
+  const brandKeys = new Set(brands.flatMap(name => measured ? [keysFor(name)[0], keysFor(name + volume)[0]] : [keysFor(name)[0]]));
   const names = [
     product.query, product.displayName, product.name,
     [product.brand, product.name, product.volume].join(" "),
@@ -76,7 +77,7 @@ for (const product of products) {
   ];
   for (const name of names) {
     const key = keysFor(name)[0];
-    if (!key || brandKeys.has(key) || (measured && key === volume)) continue;
+    if (!key || /^\d+(?:년|yo)?$/.test(key) || brandKeys.has(key) || (measured && key === volume)) continue;
     indexName(name, product);
     if (measured && !key.includes(volume)) {
       indexName(name + " " + volume, product);

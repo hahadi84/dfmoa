@@ -393,7 +393,7 @@ export const products: Product[] = [
     summary: "영문·국문 표기가 섞여 브랜드 정규화가 중요한 상품입니다.",
     badge: "검색 빈도 높음",
     tags: ["르라보", "상탈33", "50ml"],
-    searchTerms: ["le labo", "santal 33", "상탈", "산탈"],
+    searchTerms: ["le labo", "santal 33", "상탈 33", "산탈 33", "상탈", "산탈"],
     aliases: ["Le Labo Santal 33 50ml", "Le Labo Santal 33 EDP 50ml", "르라보상탈33 50ml"],
   },
   {

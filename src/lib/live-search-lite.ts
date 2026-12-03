@@ -1223,6 +1223,7 @@ async function safelyRunCrawler(
 
 async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onStore?: (result: StoreCrawlerResult) => void) {
   const primaryQuery = searchQueries[0] ?? "";
+  const product = findKnownProduct(primaryQuery);
   const crawlerFactories = [
     {
       storeId: "lotte" as const,
@@ -1259,7 +1260,19 @@ async function runStoreCrawlersWithQueryFallbacks(searchQueries: string[], onSto
 
         latestResult = result;
 
-        if (result.offers.length > 0) {
+        if (product) {
+          const candidates = dedupeOffers([...result.offers, ...(result.candidates ?? [])]);
+          const verified = candidates.filter(offer =>
+            offer.krwPrice > 0 && !hasKnownVariantMismatch(primaryQuery, offer) && isVerifiedProductOffer(product, offer)
+          ).sort((a, b) => a.krwPrice - b.krwPrice);
+          if (verified.length) {
+            return {
+              ...result, candidates,
+              offers: [{ ...verified[0], note: "동일 상품으로 확인된 공개가" }],
+              status: { ...result.status, state: "live" as const, offerCount: 1, message: "동일 상품 공개가 확인" },
+            };
+          }
+        } else if (result.offers.length > 0) {
           return result;
         }
 

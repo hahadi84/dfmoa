@@ -38,3 +38,24 @@ test('filtering a transient-failure snapshot does not reintroduce an old bad mat
  assert.equal(clean.sources.shilla.items.length,0);assert.equal(raw.sources.shilla.items.length,1);
  assert.equal(clean.sources.shilla.error,'product_match_failed');
 });
+
+test('store titles distinguish Sony headphones, earphones and accessories', () => {
+  const earphones = { id: 'p101', brand: 'Sony', volume: 'WF-1000XM5' };
+  for (const title of ['WF1000XM5/B', '노이즈캔슬링 무선 이어폰 플래티넘 실버 WF-1000XM5/S']) {
+    assert.equal(isVerifiedProductOffer(earphones, { brand: '소니', title }), true, title);
+  }
+  for (const title of ['WH-1000XM5/S', 'WF1000XM5/B 보호 케이스', 'WF1000XM6/B']) {
+    assert.equal(isVerifiedProductOffer(earphones, { brand: '소니', title }), false, title);
+  }
+});
+
+test('different whisky editions, ages and perfume flankers stay out of exact results', () => {
+  for (const [id, volume, title] of [
+    ['p6', '700ml', '산토리 히비키 마스터즈 셀렉트 스페셜 에디션 700ml'],
+    ['p27', '700ml', '맥캘란 더블 캐스크 15년 700ml'],
+    ['p27', '700ml', '맥캘란 컬러컬렉션 12년 700ml'],
+    ['p10', '100ml', 'Blanche Absolu EDP 100ML'],
+  ]) assert.equal(isVerifiedProductOffer({ id, volume }, { title }), false, title);
+  assert.equal(isVerifiedProductOffer({ id: 'p6', brand: 'Hibiki', volume: '700ml' },
+    { brand: '산토리', title: 'Hibiki Japanese Harmony 700ml' }), true);
+});
