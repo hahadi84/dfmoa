@@ -59,3 +59,13 @@ test('different whisky editions, ages and perfume flankers stay out of exact res
   assert.equal(isVerifiedProductOffer({ id: 'p6', brand: 'Hibiki', volume: '700ml' },
     { brand: '산토리', title: 'Hibiki Japanese Harmony 700ml' }), true);
 });
+
+test('uses the full capacity and separates standard Blue Label from editions', () => {
+  const perfume = { id: 'p1', brand: 'CREED', volume: '50ml' };
+  for (const title of ['Aventus 0.50ml', 'Aventus .50ml', 'Aventus 1,050ml', 'Aventus 150ml', 'Aventus 50ml & 10ml']) {
+    assert.equal(isVerifiedProductOffer(perfume, { brand: 'CREED', title }), false, title);
+  }
+  assert.equal(isVerifiedProductOffer(perfume, { brand: 'CREED', title: 'Aventus 50.0 mL' }), true);
+  const whisky = { id: 'p26', brand: 'Johnnie Walker', volume: '750ml' };
+  assert.equal(isVerifiedProductOffer(whisky, { brand: '조니워커', title: '조니워커 블루 라벨 양띠 에디션 750ml' }), false);
+});

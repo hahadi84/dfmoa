@@ -15,6 +15,7 @@ import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
 import { categories, featureSearches, getStoreById, products, searchProducts, stores } from "@/lib/site-data";
+import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct } from "@/lib/catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
@@ -234,7 +235,10 @@ export function SearchPageClient() {
   const comparablePrices = getComparableSourcePrices(sourcePrices);
   const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
   const key = searchKey(query);
-  const catalogMatch = needsNextStep && findKnownProduct(query);
+  const catalogMatch = findKnownProduct(query);
+  const suggestedProducts = query && !catalogMatch
+    ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
+    : [];
   const matchingBrands = needsNextStep && !catalogMatch ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;
@@ -260,7 +264,15 @@ export function SearchPageClient() {
 
         <SearchForm defaultValue={query} compact />
 
-        {needsNextStep && <section className="surface-card" aria-label="검색 결과 안내">
+        {suggestedProducts.length > 0 && <section className="surface-card" aria-label="비교할 상품 선택">
+          <h2 className="card-title">어떤 상품을 찾으세요?</h2>
+          <div className="chip-row">
+            {suggestedProducts.map(item =>
+              <Link className="chip is-soft" key={item.slug} href={`/product/${item.slug}`}>{item.value}</Link>)}
+          </div>
+        </section>}
+
+        {needsNextStep && !suggestedProducts.length && <section className="surface-card" aria-label="검색 결과 안내">
           <h2 className="card-title">{catalogMatch ? "등록된 상품이지만 비교할 공개가가 없습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
           {catalogMatch ? <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link> : <>
             <p className="section-copy">위 검색창에서 상품명이나 용량을 바꿔 보세요.</p>

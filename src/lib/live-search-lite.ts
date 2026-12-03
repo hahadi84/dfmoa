@@ -392,12 +392,12 @@ function hasRelatedQuerySignal(query: string, offer: Pick<LiveOffer, "title" | "
   const haystack = normalizeText(`${offer.brand} ${offer.title}`);
   const rawHaystack = cleanText(`${offer.brand} ${offer.title}`).normalize("NFKC").toLowerCase();
   const volumeTokens = new Set(getVolumeTokens(query));
-  const textTokens = getTokens(query).filter((token) => token.length > 1 && !volumeTokens.has(token));
+  const textTokens = getTokens(query).filter((token) => token.length > 1 && /\p{L}/u.test(token) && !volumeTokens.has(token));
   const rawTextTokens = cleanText(query)
     .normalize("NFKC")
     .toLowerCase()
     .split(/\s+/)
-    .filter((token) => token.length > 1 && !getVolumeTokens(token).length);
+    .filter((token) => token.length > 1 && /\p{L}/u.test(token) && !getVolumeTokens(token).length);
   const matchedVolumeCount = Array.from(volumeTokens).filter((token) => haystack.includes(token)).length;
   const matchedTextCount = textTokens.filter((token) => includesSearchToken(haystack, token)).length;
   const matchedRawTextCount = rawTextTokens.filter((token) => includesSearchToken(rawHaystack, token)).length;

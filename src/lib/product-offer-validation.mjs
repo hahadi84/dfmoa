@@ -8,7 +8,7 @@ const brands = {
  p26:['Johnnie Walker','조니워커'],p27:['Macallan','The Macallan','맥캘란'],p28:['Yamazaki','야마자키'],p29:['Royal Salute','로얄살루트'],p30:['Glenmorangie','글렌모렌지'],p31:['Hennessy','헤네시'],p32:['Don Julio','돈훌리오'],
  p71:['KGC','정관장'],p74:['Solgar','솔가'],p92:['Sony','소니'],p101:['Sony','소니'],p102:['Sony','소니'],p103:['GNC'],
 };
-const normalizeBrand = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+const normalizeBrand = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/\p{Script=Latin}/gu, letter => letter.normalize('NFD').replace(/\p{M}/gu, '')).replace(/[^a-z0-9가-힣]/g, '');
 // One fail-closed matching policy for exported pages, live results and daily snapshots.
 const rules = {
  p1: { name: /aventus|어벤투스/i, reject: /cologne|코롱|for\s*her|포\s*허/i },
@@ -26,15 +26,15 @@ const rules = {
  p15: { name: /lazy\s*sunday\s*morning|레이지\s*선데이\s*모닝/i },
  p16: { name: /halfeti|할페티/i },
  p17: { name: /advanced\s*night\s*repair|나이트\s*리페어|\bANR\b/i },
- p18: { name: /genifique|제니피끄/i },
- p19: { name: /black\s*cushion|블랙\s*쿠션/i },
+ p18: { name: /genifique|제니피끄/i, reject: /ultimate|얼티미트|얼티메이트/i },
+ p19: { name: /black\s*cushion|블랙\s*쿠션/i, reject: /톤\s*업|선\s*파운데이션|tone.?up|sun\s*foundation/i },
  p20: { name: /ultra\s*facial.*cream|울트라\s*훼이셜.*크림/i, reject: /oil.?free|오일.?프리/i },
  p21: { name: /moisturizing\s*cream|모이스춰라이징\s*크림/i },
  p22: { name: /ultimune|얼티뮨/i },
  p23: { name: /life\s*plankton|라이프\s*플랑크톤/i },
  p24: { name: /resurrection|레저렉션/i, require: /hand\s*balm|핸드\s*밤/i },
  p25: { name: /ballantine|발렌타인/i, require: /21\s*(?:year|yo|년)/i, reject: /edition|에디션|말본|malbon|아티스트|glenburgie|글렌버기|single\s*malt|싱글\s*몰트/i },
- p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /blue\s*label|블루\s*라벨/i },
+ p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /blue\s*label|블루\s*라벨/i, reject: /edition|에디션|xordinaire|엑스오디네어/i },
  p27: { name: /macallan|맥캘란/i, require: /(?=.*(?:double\s*cask|더블\s*캐스크))(?=.*(?:^|[^\d])12\s*(?:년|yo|year))/i },
  p28: { name: /yamazaki|야마자키/i, require: /12\s*(?:year|yo|년)/i },
  p29: { name: /royal\s*salute|로얄\s*살루트/i, require: /21\s*(?:year|yo|년)/i, reject: /vintage|빈티지|edition|에디션|루나|뉴이어/i },
@@ -50,7 +50,10 @@ const rules = {
 };
 /** @param {{id:string,volume:string}} product @param {{title?:string,priceKrw?:number|null,priceUsd?:number|null}} item */
 export function getOfferMatchReason(product, item) {
- const title = (item.title ?? '').normalize('NFKC');
+ const sourceTitle = (item.title ?? '').normalize('NFKC');
+ const title = product.id === 'p71'
+   ? sourceTitle.replace(/^\[BEST\]\s*/i, '').replace(/\(10ml\s*[*×x]\s*30포\)/i, '(30포)')
+   : sourceTitle;
  // Guard product kind before matching the model: model names also occur on accessories.
  if (/이어\s*패드|교체용|보호\s*케이스|케이스\s*단품|충전\s*케이스\s*단품|\b(?:earpads?|replacement|accessor(?:y|ies)|shower\s*gel|body\s*(?:wash|lotion|cream|mist))\b|샤워\s*젤|샤워\s*겔|바디\s*(?:워시|로션|크림|미스트)/i.test(title)) return 'different_product_kind';
  if (/\b(?:duo|trio|set|refill|discovery|pack\s*of\s*[2-9]|[2-9]\s*pack)\b|리필|듀오|세트|디스커버리|묶음|[+]|[x×*]\s*\d|(?:^|[^\d])(?:[2-9]|\d{2,})\s*(?:개입|개\s*묶음|개\s*세트|팩|박스|병|개)(?![가-힣\d])/i.test(title)) return 'bundle_or_refill';
@@ -64,13 +67,13 @@ export function getOfferMatchReason(product, item) {
  if (!rule) return 'model_not_verified';
  if (product.brand && !(brands[product.id] ?? [product.brand]).some(brand => normalizeBrand(brand) === normalizeBrand(item.brand))) return 'brand_not_verified';
  if (!title || !rule.name.test(title) || (rule.require && !rule.require.test(title)) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
- const capacities = title.match(/\d+(?:\.\d+)?\s*(?:ml|g)\b/gi) ?? [];
+ const capacities = title.match(/[\d.,]*\d\s*(?:ml|g)(?![a-z])/gi) ?? [];
  if (capacities.length > 1) return 'multiple_sizes';
  if (!rule.modelOnly) {
   const volume = product.volume.match(/^(\d+(?:\.\d+)?)\s*(ml|g)$/i);
   if (!volume) return 'size_not_verified';
-  const expected = new RegExp(`(?:^|[^\\d])${volume[1].replace('.', '\\.')}\\s*${volume[2]}(?![a-z])`, 'i');
-  if (!expected.test(title)) return 'size_not_verified';
+  const observed = capacities[0]?.match(/^([\d.]+)\s*(ml|g)$/i);
+  if (!observed || Number(observed[1]) !== Number(volume[1]) || observed[2].toLowerCase() !== volume[2].toLowerCase()) return 'size_not_verified';
  }
  return null;
 }

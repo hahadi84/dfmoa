@@ -41,6 +41,7 @@ export const manualAliases: SearchAlias[] = [
 
 export function normalizeCatalogText(text: string) {
   return text.normalize("NFKC").toLowerCase()
+    .replace(/\p{Script=Latin}/gu, letter => letter.normalize("NFD").replace(/\p{M}/gu, ""))
     .replace(/(\d)\s*(?:밀리리터|미리리터|미리|밀리|ml)(?![a-z])/gu, "$1ml")
     .replace(/(\d)\s*년산/gu, "$1년")
     .replace(/(\d)\s*그램/gu, "$1g")
@@ -52,6 +53,13 @@ function keysFor(text: string) {
   const words = normalizeCatalogText(text).split(/\s+/);
   return [words.join(""), words.sort().join("|")];
 }
+
+// These catalog keywords describe a type, colour or style shared by multiple products.
+const discoveryTerms = new Set([
+  "핸드밤", "수분크림", "세럼", "에센스", "크렘", "선글라스", "아이웨어", "편광",
+  "블루", "black", "우드", "위스키", "일본위스키", "코냑", "tequila", "original",
+  "오드뚜왈렛", "xo",
+]);
 
 const lookup = new Map<string, Product | null>();
 function indexName(name: string, product: Product) {
@@ -77,7 +85,7 @@ for (const product of products) {
   ];
   for (const name of names) {
     const key = keysFor(name)[0];
-    if (!key || /^\d+(?:년|yo)?$/.test(key) || brandKeys.has(key) || (measured && key === volume)) continue;
+    if (!key || discoveryTerms.has(key) || /^\d+(?:년|yo)?$/.test(key) || brandKeys.has(key) || (measured && key === volume)) continue;
     indexName(name, product);
     if (measured && !key.includes(volume)) {
       indexName(name + " " + volume, product);

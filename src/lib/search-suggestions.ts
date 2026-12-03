@@ -85,7 +85,11 @@ function oneLetterOff(a: string, b: string) {
 }
 
 export function getSearchSuggestions(input: string, limit = 8) {
-  const key = normalizeCatalogText(input).replaceAll(" ", "");
+  const normalized = normalizeCatalogText(input);
+  const key = normalized.replaceAll(" ", "");
+  const words = normalized.split(" ");
+  const size = words.find(word => /^\d+(?:∙\d+)?(?:ml|g|정|포|개)$/.test(word));
+  const description = words.filter(word => word !== size).join("");
   if (!key) return suggestionIndex.map(entry => entry.suggestion)
     .filter(item => item.type === "popular_query" || item.type === "brand").slice(0, limit);
   const product = findKnownProduct(input);
@@ -97,6 +101,9 @@ export function getSearchSuggestions(input: string, limit = 8) {
     else if (keys.includes(key)) score = suggestion.type === "brand" || suggestion.type === "category" ? 115 : 100;
     else if (keys.some(name => name.startsWith(key))) score = 70;
     else if (keys.some(name => name.includes(key))) score = 40;
+    else if (suggestion.type === "product" && words.length > 1 &&
+      (words.every(word => keys.includes(word)) ||
+        (size && normalizeCatalogText(suggestion.volume ?? "") === size && keys.includes(description)))) score = 38;
     else if (initialsQuery && initials.some(name => name.includes(consonants))) score = 35;
     else if (keys.some(name => oneLetterOff(key, name))) score = 20;
     return { suggestion, score };
