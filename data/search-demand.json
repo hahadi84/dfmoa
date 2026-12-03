@@ -1,10 +1,14 @@
 {
-  "generatedAt": "2026-12-02T17:18:22.344Z",
+  "generatedAt": "2026-12-03T21:24:11.187Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
+      "count": 5
+    },
+    {
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
       "count": 3
     },
     {
@@ -21,10 +25,6 @@
     },
     {
       "productSlug": "ballantines-21-700ml",
-      "count": 2
-    },
-    {
-      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 2
     },
     {
@@ -56,10 +56,6 @@
       "count": 2
     },
     {
-      "productSlug": "aesop-resurrection-hand-balm-75ml",
-      "count": 1
-    },
-    {
       "productSlug": "gentle-monster-dear-01",
       "count": 1
     },
@@ -73,10 +69,6 @@
     },
     {
       "productSlug": "seiko-presage-cocktail-time",
-      "count": 1
-    },
-    {
-      "productSlug": "sk2-pitera-essence-230ml",
       "count": 1
     },
     {

@@ -3,15 +3,15 @@
   "productSlug": "byredo-blanche-100ml",
   "categorySlug": "perfume",
   "query": "바이레도 블랑쉬 100ml",
-  "fetchedAt": "2026-12-03T02:25:02+09:00",
-  "updatedAtLabel": "2026-12-03 02:25 기준",
+  "fetchedAt": "2026-12-04T06:28:00+09:00",
+  "updatedAtLabel": "2026-12-04 06:28 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-03T02:25:02+09:00",
+      "fetchedAt": "2026-12-04T06:28:00+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -22,14 +22,17 @@
           "id": "shilla-163113000265",
           "title": "Blanche EDP 100ML",
           "brand": "바이레도",
-          "priceKrw": 284877,
-          "priceUsd": 215.05,
+          "priceUsd": 253,
+          "priceKrw": 335503,
           "regularUsdPrice": 253,
-          "discountRate": 15,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 215.05,
+          "conditionalPriceKrw": 285178,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Blanche%20EDP%20100ML",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/11/163113000265_20261111_08231503_12_163113000265_9.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-03T02:25:02+09:00"
+          "fetchedAt": "2026-12-04T06:28:00+09:00"
         }
       ],
       "error": null
@@ -39,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-02T17:25:04.408Z",
+      "fetchedAt": "2026-12-03T21:28:02.059Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-02T17:25:04.408Z",
+      "fetchedAt": "2026-12-03T21:28:02.059Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -63,15 +66,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-02T17:25:04.408Z",
+      "fetchedAt": "2026-12-03T21:28:02.059Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

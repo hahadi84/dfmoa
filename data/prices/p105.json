@@ -3,15 +3,15 @@
   "productSlug": "sandro-sd6083-001-54",
   "categorySlug": "eyewear",
   "query": "SD6083-1 001 54",
-  "fetchedAt": "2026-12-03T02:31:14+09:00",
-  "updatedAtLabel": "2026-12-03 02:31 기준",
+  "fetchedAt": "2026-12-04T06:32:07+09:00",
+  "updatedAtLabel": "2026-12-04 06:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-03T02:31:14+09:00",
+      "fetchedAt": "2026-12-04T06:32:07+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -22,14 +22,15 @@
           "id": "shilla-256225000017",
           "title": "SD6083-1 001",
           "brand": "산드로 아이웨어",
-          "priceKrw": 206653,
           "priceUsd": 156,
-          "regularUsdPrice": 195,
-          "discountRate": 20,
+          "priceKrw": 206872,
+          "regularUsdPrice": 156,
+          "discountRate": null,
+          "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/10/19/256225000078_20261019_16321426_12_256225000078_16.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-12-03T02:31:14+09:00"
+          "fetchedAt": "2026-12-04T06:32:07+09:00"
         }
       ],
       "error": null
@@ -39,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-02T17:31:16.051Z",
+      "fetchedAt": "2026-12-03T21:32:09.649Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-02T17:31:16.051Z",
+      "fetchedAt": "2026-12-03T21:32:09.649Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -63,15 +64,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-02T17:31:16.051Z",
+      "fetchedAt": "2026-12-03T21:32:09.649Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

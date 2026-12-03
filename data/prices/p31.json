@@ -9,13 +9,15 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "ok",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-12-03T02:28:43+09:00",
+      "fetchedAt": "2026-12-04T06:30:58+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_en",
       "attempted_queries": [
-        "헤네시 XO 700ml"
+        "헤네시 XO 700ml",
+        "헤네시xo700ml",
+        "헤네시 XO"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -25,7 +27,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-12-02T17:28:45.254Z",
+      "fetchedAt": "2026-12-03T21:31:00.403Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-12-02T17:28:45.254Z",
+      "fetchedAt": "2026-12-03T21:31:00.403Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -49,15 +51,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-12-02T17:28:45.254Z",
+      "fetchedAt": "2026-12-03T21:31:00.403Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

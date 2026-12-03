@@ -3,15 +3,15 @@
   "productSlug": "le-labo-santal-33-50ml",
   "categorySlug": "perfume",
   "query": "르라보 상탈 33 50ml",
-  "fetchedAt": "2026-12-03T02:20:23+09:00",
-  "updatedAtLabel": "2026-12-03 02:20 기준",
+  "fetchedAt": "2026-12-04T06:25:21+09:00",
+  "updatedAtLabel": "2026-12-04 06:25 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A5%B4%EB%9D%BC%EB%B3%B4%20%EC%83%81%ED%83%88%2033%2050ml",
-      "fetchedAt": "2026-12-03T02:20:23+09:00",
+      "fetchedAt": "2026-12-04T06:25:21+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -22,14 +22,17 @@
           "id": "shilla-161213000242",
           "title": "상탈 33 EDP 50ml",
           "brand": "르 라보",
-          "priceKrw": 261761,
-          "priceUsd": 197.6,
+          "priceUsd": 208,
+          "priceKrw": 275829,
           "regularUsdPrice": 208,
-          "discountRate": 5,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 197.6,
+          "conditionalPriceKrw": 262037,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%83%81%ED%83%88%2033%20EDP%2050ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/08/10/161213000242_20260810_15583130_12_161213000242_3.JPG",
           "matchScore": 99,
-          "fetchedAt": "2026-12-03T02:20:23+09:00"
+          "fetchedAt": "2026-12-04T06:25:21+09:00"
         }
       ],
       "error": null
@@ -39,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A5%B4%EB%9D%BC%EB%B3%B4%20%EC%83%81%ED%83%88%2033%2050ml",
-      "fetchedAt": "2026-12-02T17:20:25.111Z",
+      "fetchedAt": "2026-12-03T21:25:23.606Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A5%B4%EB%9D%BC%EB%B3%B4%20%EC%83%81%ED%83%88%2033%2050ml",
-      "fetchedAt": "2026-12-02T17:20:25.111Z",
+      "fetchedAt": "2026-12-03T21:25:23.606Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -63,15 +66,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A5%B4%EB%9D%BC%EB%B3%B4%20%EC%83%81%ED%83%88%2033%2050ml",
-      "fetchedAt": "2026-12-02T17:20:25.111Z",
+      "fetchedAt": "2026-12-03T21:25:23.606Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

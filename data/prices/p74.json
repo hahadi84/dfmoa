@@ -3,15 +3,15 @@
   "productSlug": "solgar-vitamin-d3",
   "categorySlug": "health",
   "query": "솔가 비타민D3 1000 90정",
-  "fetchedAt": "2026-12-03T02:21:09+09:00",
-  "updatedAtLabel": "2026-12-03 02:21 기준",
+  "fetchedAt": "2026-12-04T06:25:44+09:00",
+  "updatedAtLabel": "2026-12-04 06:25 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BC%20D3",
-      "fetchedAt": "2026-12-03T02:21:09+09:00",
+      "fetchedAt": "2026-12-04T06:25:44+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -22,14 +22,15 @@
           "id": "shilla-286928000007",
           "title": "솔가 비타민D3 1000 90정",
           "brand": "솔가",
-          "priceKrw": 20533,
           "priceUsd": 15.5,
-          "regularUsdPrice": 25,
-          "discountRate": 38,
+          "priceKrw": 20555,
+          "regularUsdPrice": 15.5,
+          "discountRate": null,
+          "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/02/25/286928000007_20250225_14485448_12_286928000007_1.JPG",
           "matchScore": 67,
-          "fetchedAt": "2026-12-03T02:21:09+09:00"
+          "fetchedAt": "2026-12-04T06:25:44+09:00"
         }
       ],
       "error": null
@@ -39,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-02T17:21:12.032Z",
+      "fetchedAt": "2026-12-03T21:25:46.396Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-02T17:21:12.032Z",
+      "fetchedAt": "2026-12-03T21:25:46.396Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -63,15 +64,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-02T17:21:12.032Z",
+      "fetchedAt": "2026-12-03T21:25:46.396Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

@@ -9,13 +9,15 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "ok",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-03T02:20:07+09:00",
+      "fetchedAt": "2026-12-04T06:25:14+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "헤라 블랙 쿠션 15g"
+        "헤라 블랙 쿠션 15g",
+        "헤라블랙쿠션15g",
+        "헤라 블랙 쿠션"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -25,7 +27,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-02T17:20:10.241Z",
+      "fetchedAt": "2026-12-03T21:25:16.597Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-02T17:20:10.241Z",
+      "fetchedAt": "2026-12-03T21:25:16.597Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -49,15 +51,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-02T17:20:10.241Z",
+      "fetchedAt": "2026-12-03T21:25:16.597Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

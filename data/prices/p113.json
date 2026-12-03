@@ -3,31 +3,46 @@
   "productSlug": "swarovski-connexus-5690042",
   "categorySlug": "jewelry",
   "query": "5690042",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-04T06:32:41+09:00",
+  "updatedAtLabel": "2026-12-04 06:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5690042",
-      "fetchedAt": "2026-12-03T02:37:29+09:00",
+      "fetchedAt": "2026-12-04T06:32:41+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "5690042",
-        "CONNEXUS:PEND RONDEL BLU/RHS",
-        "connexuspendrondelblurhs"
+        "5690042"
       ],
-      "items": [],
-      "error": "product_match_failed"
+      "items": [
+        {
+          "id": "shilla-010723013759",
+          "title": "CONNEXUS:PEND RONDEL BLU/RHS",
+          "brand": "스와로브스키",
+          "priceUsd": 159,
+          "priceKrw": 210850,
+          "regularUsdPrice": 159,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 96.99,
+          "conditionalPriceKrw": 128618,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/14/010723013759_20250114_16361630_12_010723013759_1.JPG",
+          "matchScore": 0,
+          "fetchedAt": "2026-12-04T06:32:41+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5690042",
-      "fetchedAt": "2026-12-02T17:37:30.408Z",
+      "fetchedAt": "2026-12-03T21:32:42.755Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5690042",
-      "fetchedAt": "2026-12-02T17:37:30.408Z",
+      "fetchedAt": "2026-12-03T21:32:42.755Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -51,15 +66,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5690042",
-      "fetchedAt": "2026-12-02T17:37:30.408Z",
+      "fetchedAt": "2026-12-03T21:32:42.755Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

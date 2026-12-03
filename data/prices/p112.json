@@ -3,31 +3,46 @@
   "productSlug": "swarovski-stilla-5636712",
   "categorySlug": "jewelry",
   "query": "5636712",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-04T06:32:34+09:00",
+  "updatedAtLabel": "2026-12-04 06:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5636712",
-      "fetchedAt": "2026-12-03T02:37:09+09:00",
+      "fetchedAt": "2026-12-04T06:32:34+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "5636712",
-        "STILLA:PE ROUND WHITE/RHS",
-        "stillaperoundwhiterhs"
+        "5636712"
       ],
-      "items": [],
-      "error": "product_match_failed"
+      "items": [
+        {
+          "id": "shilla-010723012770",
+          "title": "STILLA:PE ROUND WHITE/RHS",
+          "brand": "스와로브스키",
+          "priceUsd": 89,
+          "priceKrw": 118023,
+          "regularUsdPrice": 89,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 54.29,
+          "conditionalPriceKrw": 71994,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=STILLA%3APE%20ROUND%20WHITE%2FRHS",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2023/09/27/010723012770_20230927_11062388_12_010723012770_1.JPG",
+          "matchScore": 0,
+          "fetchedAt": "2026-12-04T06:32:34+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5636712",
-      "fetchedAt": "2026-12-02T17:37:12.429Z",
+      "fetchedAt": "2026-12-03T21:32:36.329Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5636712",
-      "fetchedAt": "2026-12-02T17:37:12.429Z",
+      "fetchedAt": "2026-12-03T21:32:36.329Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -51,15 +66,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5636712",
-      "fetchedAt": "2026-12-02T17:37:12.429Z",
+      "fetchedAt": "2026-12-03T21:32:36.329Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

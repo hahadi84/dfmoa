@@ -9,16 +9,22 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%EC%95%A4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84",
-      "fetchedAt": "2026-12-03T02:23:02+09:00",
+      "source_status": "error",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
+      "fetchedAt": "2026-12-04T06:26:57+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "조말론 잉글리쉬 페어 프리지아 100ml",
         "Jo Malone English Pear Freesia",
         "Jo Malone London English Pear",
-        "잉글리쉬 페어 앤 프리지아"
+        "잉글리쉬 페어 앤 프리지아",
+        "조말론 페어 프리지아 100ml",
+        "조말론잉글리쉬페어프리지아100ml",
+        "jomaloneenglishpearfreesia",
+        "jomalonelondonenglishpear",
+        "잉글리쉬페어앤프리지아",
+        "조말론페어프리지아100ml"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -28,7 +34,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-02T17:23:05.047Z",
+      "fetchedAt": "2026-12-03T21:26:58.743Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -40,7 +46,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-02T17:23:05.047Z",
+      "fetchedAt": "2026-12-03T21:26:58.743Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -52,15 +58,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-02T17:23:05.047Z",
+      "fetchedAt": "2026-12-03T21:26:58.743Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

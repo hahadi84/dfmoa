@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T17:08:37.731Z",
+  "checkedAt": "2026-12-03T21:33:53.016Z",
   "products": {
     "p25": [
       {
@@ -11,7 +11,7 @@
         "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/b/ballantine",
         "krwPrice": 142025,
         "usdPrice": 107.1,
-        "observedAt": "2026-12-04T01:57:16+09:00",
+        "observedAt": "2026-12-04T06:24:11+09:00",
         "confirmed": true
       },
       {
@@ -24,7 +24,7 @@
         "krwPrice": 129400,
         "usdPrice": 97.58,
         "observedAt": "2026-12-03T16:57:19.721Z",
-        "confirmed": true
+        "confirmed": false
       }
     ],
     "p26": [
@@ -37,7 +37,7 @@
         "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/b/johnniewalker",
         "krwPrice": 210763,
         "usdPrice": 158.93,
-        "observedAt": "2026-12-04T00:44:49+09:00",
+        "observedAt": "2026-12-04T06:24:20+09:00",
         "confirmed": true
       },
       {
@@ -50,7 +50,7 @@
         "krwPrice": 210717,
         "usdPrice": 158.9,
         "observedAt": "2026-12-03T15:51:09.011Z",
-        "confirmed": true
+        "confirmed": false
       }
     ]
   }
