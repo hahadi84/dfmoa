@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
+import { crossesAdChannel } from "@/lib/adsense-browser";
 import { getSearchSuggestions, type SearchSuggestion } from "@/lib/search-suggestions";
 
 type SearchFormProps = {
@@ -58,6 +59,11 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
     setInputState({ defaultValue, value });
   }
 
+  function navigate(href: string) {
+    if (crossesAdChannel(new URL(href, window.location.href).pathname)) window.location.assign(href);
+    else router.push(href);
+  }
+
   function goToSearch(value: string, suggestion?: SearchSuggestion) {
     const nextQuery = value.trim();
 
@@ -73,7 +79,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
       });
       if ((suggestion.type === "brand" || suggestion.type === "category") && suggestion.slug) {
         setIsOpen(false);
-        router.push(`/${suggestion.type}/${suggestion.slug}`);
+        navigate(`/${suggestion.type}/${suggestion.slug}`);
         return;
       }
       if (fromPriceCompare && suggestion.type === "product" && suggestion.slug) {
@@ -82,7 +88,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
           product_slug: suggestion.slug,
         });
         setIsOpen(false);
-        router.push(`/product/${suggestion.slug}`);
+        navigate(`/product/${suggestion.slug}`);
         return;
       }
     }
@@ -91,7 +97,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
       query: nextQuery,
     });
 
-    router.push(`/search?q=${encodeURIComponent(nextQuery)}`);
+    navigate(`/search?q=${encodeURIComponent(nextQuery)}`);
     setIsOpen(false);
   }
 

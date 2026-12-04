@@ -4,16 +4,27 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import * as policy from '../src/lib/adsense-policy.mjs';
-function loader(host){
+function loader(host,pathname="/"){
  const appended=[];const exports={};
- const document={querySelector:()=>null,createElement:()=>({}),head:{appendChild:s=>{appended.push(s);s.onload();}}};
+ const document={querySelector:()=>null,createElement:()=>({setAttribute(name,value){this[name]=value;}}),head:{appendChild:s=>{appended.push(s);s.onload();}}};
  const code=ts.transpileModule(fs.readFileSync('src/lib/adsense-browser.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
- vm.runInNewContext(code,{exports,require:()=>policy,window:{location:{hostname:host}},document,Promise,Error});
- return {load:exports.loadAdSense,appended};
+ vm.runInNewContext(code,{exports,require:()=>policy,window:{location:{hostname:host,pathname}},document,Promise,Error});
+ return {load:exports.loadAdSense,crosses:exports.crossesAdChannel,appended};
 }
 test('preview loader never creates a script; production callers share one script',async()=>{
  for(const host of ['localhost','127.0.0.1','preview--dfmoa.netlify.app']){const x=loader(host);await assert.rejects(x.load());assert.equal(x.appended.length,0);}
  const x=loader('www.dfmoa.com');await Promise.all([x.load(),x.load(),x.load()]);assert.equal(x.appended.length,1);assert.match(x.appended[0].src,/ca-pub-2271072565444318/);
+});
+test('only the Korean root tags Auto ads and crossing its boundary needs a new document',async()=>{
+ const home=loader('www.dfmoa.com');await home.load();
+ assert.equal(home.appended[0]['data-ad-channel'],'6494919170');
+ assert.equal(home.crosses('/'),false);
+ for(const path of ['/en','/ja','/zh','/search','/product/test']){
+   assert.equal(home.crosses(path),true);
+   const other=loader('www.dfmoa.com',path);await other.load();
+   assert.equal(other.appended[0]['data-ad-channel'],undefined);
+   assert.equal(other.crosses('/'),true);assert.equal(other.crosses('/category'),false);
+ }
 });
 test('export retains the exact authorized ads.txt publisher record',()=>{
  const expected='google.com, pub-2271072565444318, DIRECT, f08c47fec0942fa0';

@@ -1,5 +1,6 @@
 export const ADSENSE_PUBLISHER = "ca-pub-2271072565444318";
 export const ADSENSE_SLOTS = { top: "9746388185", results: "2607098911" };
+export function adChannelForPath(pathname) { return pathname === "/" ? "6494919170" : undefined; }
 export function isAdSenseHost(hostname) { return hostname === "dfmoa.com" || hostname === "www.dfmoa.com"; }
 export function isAdContentPath(pathname) {
  const path = pathname.replace(/^\/(en|ja|zh)(?=\/|$)/, "").replace(/\/+$/, "") || "/";

@@ -1,13 +1,30 @@
+"use client";
+
 import NextLink, { type LinkProps } from "next/link";
-import type { AnchorHTMLAttributes, PropsWithChildren } from "react";
+import { useRef, type AnchorHTMLAttributes, type PropsWithChildren } from "react";
+import { crossesAdChannel } from "@/lib/adsense-browser";
 
 type AppLinkProps = PropsWithChildren<
   LinkProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>
 >;
 
-export default function Link({ children, ...props }: AppLinkProps) {
+export default function Link({ children, onNavigate, ...props }: AppLinkProps) {
+  const anchor = useRef<HTMLAnchorElement>(null);
   return (
-    <NextLink prefetch={false} {...props}>
+    <NextLink prefetch={false} {...props} ref={anchor} onNavigate={event => {
+      const destination = anchor.current;
+      if (!destination || destination.origin !== window.location.origin || !crossesAdChannel(destination.pathname)) {
+        onNavigate?.(event);
+        return;
+      }
+      event.preventDefault();
+      let cancelled = false;
+      onNavigate?.({ preventDefault: () => { cancelled = true; } });
+      if (!cancelled) {
+        if (props.replace) window.location.replace(destination.href);
+        else window.location.assign(destination.href);
+      }
+    }}>
       {children}
     </NextLink>
   );
