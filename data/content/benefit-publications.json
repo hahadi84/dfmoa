@@ -266,7 +266,7 @@
           "endDate": "2026-12-08",
           "checkedAt": "2026-12-04",
           "linkType": "detail",
-          "description": "최대 8% 결제일할인 혜택"
+          "description": "최대 8만원 결제일할인 혜택"
         },
         {
           "id": "lotte:1056784",
@@ -1781,6 +1781,18 @@
           "description": "최대 90% 환율 우대 혜택!"
         },
         {
+          "id": "shilla:E76618",
+          "storeId": "shilla",
+          "title": "[카카오페이손해보험] 해외여행보험",
+          "category": "여행·제휴",
+          "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903533",
+          "startDate": "2026-04-24",
+          "endDate": "2026-12-31",
+          "checkedAt": "2026-12-04",
+          "linkType": "detail",
+          "description": "안전 귀국 시 보험료 10% 환급! (최대 3만원 한도)"
+        },
+        {
           "id": "shilla:E78785",
           "storeId": "shilla",
           "title": "신라면세점 X 카카오톡 톡학생증",
@@ -1923,18 +1935,6 @@
           "checkedAt": "2026-12-04",
           "linkType": "detail",
           "description": "첫 쇼핑의 설렘을 채워줄 특별 웰컴 선물"
-        },
-        {
-          "id": "shilla:E76618",
-          "storeId": "shilla",
-          "title": "[카카오페이손해보험] 해외여행보험",
-          "category": "여행·제휴",
-          "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903533",
-          "startDate": "2026-04-24",
-          "endDate": "2027-04-23",
-          "checkedAt": "2026-12-04",
-          "linkType": "detail",
-          "description": "안전 귀국 시 보험료 10% 환급! (최대 3만원 한도)"
         },
         {
           "id": "shilla:E82728",

@@ -3,15 +3,15 @@
   "productSlug": "sony-wh-ch720n",
   "categorySlug": "electronics",
   "query": "소니 WH-CH720N",
-  "fetchedAt": "2026-12-04T06:31:26+09:00",
-  "updatedAtLabel": "2026-12-04 06:31 기준",
+  "fetchedAt": "2026-12-04T20:06:01+09:00",
+  "updatedAtLabel": "2026-12-04 20:06 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-04T06:31:26+09:00",
+      "fetchedAt": "2026-12-04T20:06:01+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -30,7 +30,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=WH-CH720N%2FW",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/02/03/284429000023_20250203_18551665_12_284429000023_1.JPG",
           "matchScore": 51,
-          "fetchedAt": "2026-12-04T06:31:26+09:00"
+          "fetchedAt": "2026-12-04T20:06:01+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-03T21:31:28.165Z",
+      "fetchedAt": "2026-12-04T11:06:03.270Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-03T21:31:28.165Z",
+      "fetchedAt": "2026-12-04T11:06:03.270Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-03T21:31:28.165Z",
+      "fetchedAt": "2026-12-04T11:06:03.270Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

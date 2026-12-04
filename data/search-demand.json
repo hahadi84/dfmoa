@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T21:24:11.187Z",
+  "generatedAt": "2026-12-04T10:58:21.519Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -8,7 +8,15 @@
       "count": 5
     },
     {
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "count": 4
+    },
+    {
       "productSlug": "aesop-resurrection-hand-balm-75ml",
+      "count": 3
+    },
+    {
+      "productSlug": "ballantines-21-700ml",
       "count": 3
     },
     {
@@ -20,12 +28,12 @@
       "count": 3
     },
     {
-      "productSlug": "royal-salute-21-700ml",
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 3
     },
     {
-      "productSlug": "ballantines-21-700ml",
-      "count": 2
+      "productSlug": "royal-salute-21-700ml",
+      "count": 3
     },
     {
       "productSlug": "glenfiddich-15-700ml",
@@ -33,10 +41,6 @@
     },
     {
       "productSlug": "hera-black-cushion-15g",
-      "count": 2
-    },
-    {
-      "productSlug": "le-labo-santal-33-50ml",
       "count": 2
     },
     {
@@ -49,10 +53,6 @@
     },
     {
       "productSlug": "solgar-vitamin-d3",
-      "count": 2
-    },
-    {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 2
     },
     {

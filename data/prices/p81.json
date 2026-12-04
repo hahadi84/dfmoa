@@ -3,15 +3,15 @@
   "productSlug": "godiva-gold-collection",
   "categorySlug": "food",
   "query": "고디바 골드 컬렉션 15조각",
-  "fetchedAt": "2026-12-04T06:33:45+09:00",
-  "updatedAtLabel": "2026-12-04 06:33 기준",
+  "fetchedAt": "2026-12-04T20:08:22+09:00",
+  "updatedAtLabel": "2026-12-04 20:08 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-04T06:33:45+09:00",
+      "fetchedAt": "2026-12-04T20:08:22+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -30,7 +30,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2026/01/29/056427000460_20260129_16324624_12_056427000460_1.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-12-04T06:33:45+09:00"
+          "fetchedAt": "2026-12-04T20:08:22+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-03T21:33:47.160Z",
+      "fetchedAt": "2026-12-04T11:08:25.191Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-03T21:33:47.160Z",
+      "fetchedAt": "2026-12-04T11:08:25.191Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-03T21:33:47.160Z",
+      "fetchedAt": "2026-12-04T11:08:25.191Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
