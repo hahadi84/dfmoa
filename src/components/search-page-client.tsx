@@ -6,6 +6,7 @@ import { BenefitApplicationPanel } from "@/components/benefit-application-panel"
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
+import { RelatedOfferList } from "@/components/related-offer-list";
 import { selectPilotPrices } from "@/lib/price-display";
 import { pilotBottle } from "@/lib/whisky-pilot.mjs";
 import { useObservationClock } from "./use-observation-clock";
@@ -54,6 +55,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const [state, setState] = useState<{
     query: string;
     done?: boolean;
+    receivedAt?: number;
     result: SearchApiResponse | null;
     error: string | null;
   }>({
@@ -91,7 +93,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
 
         if (response.headers.get("content-type")?.includes("application/json")) {
           const data: SearchApiResponse = await response.json();
-          if (!cancelled) setState({ query, result: data, done: true, error: null });
+          if (!cancelled) setState({ query, result: data, receivedAt: Date.now(), done: true, error: null });
           return;
         }
         if (!response.body) throw new Error("Missing search response");
@@ -107,7 +109,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             const frame = JSON.parse(buffer.slice(0, boundary)) as { result: SearchApiResponse; done: boolean };
             buffer = buffer.slice(boundary + 1);
             done = frame.done;
-            if (!cancelled) setState({ query, result: frame.result, done, error: null });
+            if (!cancelled) setState({ query, result: frame.result, receivedAt: Date.now(), done, error: null });
           }
         }
       })
@@ -121,6 +123,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             query,
             done: true,
             result: previous.query === query ? previous.result : null,
+            receivedAt: previous.query === query ? previous.receivedAt : undefined,
             error: getSearchErrorMessage(),
           }));
         });
@@ -201,7 +204,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const now = useObservationClock(initialTime, pilot);
   const records = catalogMatch ? observations[catalogMatch.id] ?? [] : [];
   const liveOffers = pilot && catalogMatch ? selectPilotPrices(catalogMatch.id,
-    [...records.flatMap(row => row.offer ? [row.offer] : []), ...(result?.offers ?? [])], result ? Math.max(now, Date.now()) : now) : result?.offers ?? [];
+    [...records.flatMap(row => row.offer ? [row.offer] : []), ...(result?.offers ?? [])], result ? Math.max(now, state.receivedAt ?? now) : now) : result?.offers ?? [];
   const relatedLiveOffers = result?.relatedOffers ?? [];
   const relatedProducts = query ? searchProducts(query).slice(0, 3) : [];
   const comparableStoreCount = new Set(liveOffers.map((offer) => offer.storeId)).size;
@@ -245,7 +248,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const aggregateStatus = getAggregatePriceStatus(sourcePrices);
   const aggregateCopy = getAggregatePriceCopy(sourcePrices);
   const comparablePrices = getComparableSourcePrices(sourcePrices);
-  const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length);
+  const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length && !relatedLiveOffers.length);
   const key = searchKey(query);
   const recordedPrices = records.filter(row =>
     !liveOffers.some(offer => offer.storeId === row.storeId) && observationState(row.observedAt) !== "unknown");
@@ -402,10 +405,10 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             </article>
           ) : null}
 
-          {query && !isLoading && !error && liveOffers.length === 0 && !recordedPrices.length ? (
+          {query && !isLoading && !error && !liveOffers.length && !relatedLiveOffers.length && !recordedPrices.length ? (
             <article className="surface-card search-state-card">
               <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
-                {relatedLiveOffers.length ? "정확히 일치하는 상품은 없습니다." : "검색 결과를 찾지 못했습니다."}
+                검색 결과를 찾지 못했습니다.
               </h2>
               <p className="section-copy">
                 브랜드명, 상품명, 용량을 줄여 다시 검색하거나 공식 면세점 링크에서 확인해 보세요.
@@ -423,23 +426,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 ))}
               </div>
               <OfficialSourceLinks query={query} />
-            </article>
-          ) : null}
-
-          {query && liveOffers.length === 0 && relatedLiveOffers.length > 0 ? (
-            <article className="surface-card">
-              <div className="section-head">
-                <div>
-                  <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                    관련 후보
-                  </h2>
-                  <p className="section-copy" style={{ marginTop: 6 }}>
-                    같은 상품으로 확정하지 않아 비교가에는 넣지 않았습니다. 원본에서 상품명을 확인해 주세요.
-                  </p>
-                </div>
-              </div>
-
-              <OfferTable offers={relatedLiveOffers} relatedCandidates />
             </article>
           ) : null}
 
@@ -465,6 +451,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <OfferTable offers={liveOffers} showAd />
             </article>
           ) : null}
+
+          {query && <RelatedOfferList key={query} offers={relatedLiveOffers} />}
 
           {query && !isLoading && !error ? (
             <DomesticPricePanel

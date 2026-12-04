@@ -5635,6 +5635,29 @@ textarea:focus,
   line-height: 1.4;
 }
 
+.candidate-volume-filter {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+}
+
+.candidate-volume-filter .chip-row { gap: 6px; }
+.candidate-volume-filter .chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.candidate-volume-filter [aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .search-results-page .offer-table {
     display: block;
