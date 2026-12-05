@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-03T02:34:30+09:00",
+      "fetchedAt": "2026-12-05T12:36:28+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -24,14 +24,14 @@
         "mauijimb202"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-02T17:34:32.058Z",
+      "fetchedAt": "2026-12-05T03:36:29.005Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -43,7 +43,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-02T17:34:32.058Z",
+      "fetchedAt": "2026-12-05T03:36:29.005Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -55,15 +55,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-02T17:34:32.058Z",
+      "fetchedAt": "2026-12-05T03:36:29.005Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

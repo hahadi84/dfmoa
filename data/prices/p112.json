@@ -3,19 +3,20 @@
   "productSlug": "swarovski-stilla-5636712",
   "categorySlug": "jewelry",
   "query": "5636712",
-  "fetchedAt": "2026-12-04T20:07:10+09:00",
-  "updatedAtLabel": "2026-12-04 20:07 기준",
+  "fetchedAt": "2026-12-05T12:37:07+09:00",
+  "updatedAtLabel": "2026-12-05 12:37 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5636712",
-      "fetchedAt": "2026-12-04T20:07:10+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=STILLA%3APE%20ROUND%20WHITE%2FRHS",
+      "fetchedAt": "2026-12-05T12:37:07+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_en",
       "attempted_queries": [
-        "5636712"
+        "5636712",
+        "STILLA:PE ROUND WHITE/RHS"
       ],
       "items": [
         {
@@ -23,16 +24,16 @@
           "title": "STILLA:PE ROUND WHITE/RHS",
           "brand": "스와로브스키",
           "priceUsd": 89,
-          "priceKrw": 118023,
+          "priceKrw": 117569,
           "regularUsdPrice": 89,
           "discountRate": null,
           "priceBasis": "guest",
-          "conditionalPriceUsd": 54.29,
-          "conditionalPriceKrw": 71994,
+          "conditionalPriceUsd": 63.19,
+          "conditionalPriceKrw": 83474,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=STILLA%3APE%20ROUND%20WHITE%2FRHS",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2023/09/27/010723012770_20230927_11062388_12_010723012770_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-04T20:07:10+09:00"
+          "fetchedAt": "2026-12-05T12:37:07+09:00"
         }
       ],
       "error": null
@@ -42,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5636712",
-      "fetchedAt": "2026-12-04T11:07:11.697Z",
+      "fetchedAt": "2026-12-05T03:37:09.735Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -54,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5636712",
-      "fetchedAt": "2026-12-04T11:07:11.697Z",
+      "fetchedAt": "2026-12-05T03:37:09.735Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -69,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5636712",
-      "fetchedAt": "2026-12-04T11:07:11.697Z",
+      "fetchedAt": "2026-12-05T03:37:09.735Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

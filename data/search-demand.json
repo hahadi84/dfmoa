@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T10:58:21.519Z",
+  "generatedAt": "2026-12-05T03:26:48.166Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 5
+      "count": 6
     },
     {
       "productSlug": "sulwhasoo-first-care-serum-90ml",
@@ -16,31 +16,23 @@
       "count": 3
     },
     {
-      "productSlug": "ballantines-21-700ml",
-      "count": 3
-    },
-    {
-      "productSlug": "estee-lauder-anr-100ml",
-      "count": 3
-    },
-    {
       "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 3
     },
     {
-      "productSlug": "le-labo-santal-33-50ml",
-      "count": 3
+      "productSlug": "ballantines-21-700ml",
+      "count": 2
     },
     {
-      "productSlug": "royal-salute-21-700ml",
-      "count": 3
+      "productSlug": "estee-lauder-anr-100ml",
+      "count": 2
     },
     {
       "productSlug": "glenfiddich-15-700ml",
       "count": 2
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 2
     },
     {
@@ -52,11 +44,23 @@
       "count": 2
     },
     {
+      "productSlug": "royal-salute-21-700ml",
+      "count": 2
+    },
+    {
       "productSlug": "solgar-vitamin-d3",
       "count": 2
     },
     {
+      "productSlug": "diptyque-do-son-75ml",
+      "count": 1
+    },
+    {
       "productSlug": "gentle-monster-dear-01",
+      "count": 1
+    },
+    {
+      "productSlug": "hera-black-cushion-15g",
       "count": 1
     },
     {
@@ -69,10 +73,6 @@
     },
     {
       "productSlug": "seiko-presage-cocktail-time",
-      "count": 1
-    },
-    {
-      "productSlug": "tiffany-return-to-tiffany-bracelet",
       "count": 1
     },
     {
