@@ -1,6 +1,13 @@
 export const ADSENSE_PUBLISHER = "ca-pub-2271072565444318";
 export const ADSENSE_SLOTS = { top: "9746388185", results: "2607098911" };
-export function adChannelForPath(pathname) { return pathname === "/" ? "6494919170" : undefined; }
+// Each eligible home document uses one channel for both its manual units and Auto ads.
+/** @param {string} pathname @param {string} [homeAdHeight] */
+export function adChannelForPath(pathname, homeAdHeight) {
+ if (pathname !== "/") return undefined;
+ if (homeAdHeight === "90") return "6493853511";
+ if (homeAdHeight === "250") return "5180771847";
+ return "6494919170";
+}
 export function isAdSenseHost(hostname) { return hostname === "dfmoa.com" || hostname === "www.dfmoa.com"; }
 export function isAdContentPath(pathname) {
  const path = pathname.replace(/^\/(en|ja|zh)(?=\/|$)/, "").replace(/\/+$/, "") || "/";

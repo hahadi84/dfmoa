@@ -173,7 +173,7 @@ export default function Home() {
         </section>
       ) : null}
 
-      <div className="container"><AdBanner placement="results" compact /></div>
+      <div className="container home-recent-price-ad"><AdBanner placement="results" compact /></div>
 
       <section className="page-section is-compact">
         <div className="container">

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFMOA · PC 홈 광고 높이 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:40px auto;padding:0 20px;max-width:840px;font:16px/1.6 "Malgun Gothic",sans-serif;color:#172a39}
+h1{font-size:1.65rem}h2{font-size:1.1rem;margin:24px 0 8px}p{margin:8px 0}a{color:#155e85}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px;text-align:right;border-bottom:1px solid #ccd5db}th:first-child{text-align:left}input[type=number]{font:inherit;text-align:right;width:100%;max-width:145px;border:1px solid #899aa5;border-radius:4px;padding:5px}
+thead{background:#edf2f5}output{font-weight:bold}small{display:block;color:#475a66}label{display:block;margin:10px 0}input[type=file]{max-width:100%}#status{min-height:1.6em}code{overflow-wrap:anywhere}
+</style>
+<h1>PC 홈 광고 높이 비교</h1>
+<p>두 보고서에서 운영 반영 이후 같은 기간을 선택하세요. 한국 시간 기준으로 집계가 끝난 날짜를 쓰세요.</p>
+<h2>보고서 가져오기</h2>
+<p><a href="https://adsense.google.com/adsense/u/0/pub-2271072565444318/reporting/?rt=q&amp;ag=channel&amp;gm=earnings&amp;m=earnings%2CmonetizableImpressions%2CmonetizableImpressionsRpm%2CactiveViewViewability%2Cclicks&amp;oc=earnings&amp;oo=descending&amp;ct=b">애드센스 보고서</a>에서 ‘맞춤 채널’ 하나로 분류하고 두 실험 채널의 예상 수입을 USD로 조회하세요. 실험에 참여한 PC 홈의 수동·자동 광고 수입을 합산합니다. 기존 한국어 홈 채널에는 실험 외 방문이 집계됩니다.</p>
+<p><a href="https://analytics.google.com/analytics/web/#/a159549163p533927864/reports/explorer?ruid=top-events,business-objectives,examine-user-behavior&amp;r=top-events&amp;params=_r.explorerCard..filterTerm%3Dhome_ad_v1_%26_r.explorerCard..startRow%3D0">DFMOA GA4</a>의 이벤트 보고서에서 <code>home_ad_v1_</code>을 검색하세요. <code>_view</code> 행의 이벤트 수와 총 사용자 수, <code>_explore</code> 행의 총 사용자 수를 사용합니다.</p>
+<label>애드센스 맞춤 채널 CSV <input type="file" accept=".csv,text/csv" id="ads-file"></label>
+<label>GA4 이벤트 CSV <input type="file" accept=".csv,text/csv" id="ga-file"></label>
+<p id="status" role="status"></p>
+<h2>그룹별 실적</h2>
+<p>CSV 대신 표에 직접 입력할 수도 있습니다. 빈 칸은 미확인 값입니다. 보고서에서 0건을 확인한 경우에만 0을 입력하세요. 입력한 수치는 이 브라우저 화면에서 계산합니다.</p>
+<table><thead><tr><th>지표</th><th>90px 기본</th><th>250px 확대</th></tr></thead><tbody id="inputs"></tbody><tbody id="results"></tbody></table>
+<p><output id="delta"></output></p>
+<small>홈 1,000조회당 수익 = 애드센스 채널 예상 수입 ÷ GA4 그룹 홈 조회 × 1,000. 두 서비스의 측정 범위가 달라 애드센스 페이지 RPM과 차이가 날 수 있습니다.</small>
+<small>상품 탐색률 = 홈에서 검색어를 제출하거나 상품 상세 링크를 선택한 사용자 ÷ 그룹 홈 사용자. 같은 기간에 한 사용자가 여러 번 탐색해도 GA4 총 사용자 수로 한 번 집계합니다.</small>
+<script>
+const variants = [90, 250];
+const fields = {revenue:"예상 광고 수입 (USD)", views:"홈 조회", users:"홈 사용자", explorers:"상품 탐색 사용자"};
+for (const [key,label] of Object.entries(fields)) {
+  const row = document.querySelector("#inputs").insertRow();
+  const header = document.createElement("th"); header.scope = "row"; header.textContent = label; row.append(header);
+  for (const height of variants) {
+    const input = document.createElement("input"); input.type = "number"; input.min = "0"; input.step = key === "revenue" ? "any" : "1";
+    input.id = key + height; input.setAttribute("aria-label", height + "px " + label); row.insertCell().append(input);
+  }
+}
+for (const [key,label] of [["rpm","홈 1,000조회당 수익 (USD)"],["rate","상품 탐색률"]]) {
+  const row = document.querySelector("#results").insertRow();
+  const header = document.createElement("th"); header.scope = "row"; header.textContent = label; row.append(header);
+  for (const height of variants) row.insertCell().id = key + height;
+}
+const field = (key,h) => document.getElementById(key + h);
+function read(key,h) {
+  const el = field(key,h);
+  return el.validity.valid && Number.isFinite(el.valueAsNumber) ? el.valueAsNumber : null;
+}
+function compute() {
+  const groups = variants.map(h => {
+    const revenue = read("revenue",h), views = read("views",h), users = read("users",h), explorers = read("explorers",h);
+    const rpm = revenue !== null && views > 0 ? revenue / views * 1000 : null;
+    const rate = explorers !== null && users > 0 && explorers <= users ? explorers / users * 100 : null;
+    field("rpm",h).textContent = rpm === null ? "—" : "$" + rpm.toFixed(3);
+    field("rate",h).textContent = rate === null ? "—" : rate.toFixed(2) + "%";
+    return {rpm,rate};
+  });
+  const diff = (key,unit,digits) => {
+    if (groups.some(g => g[key] === null)) return "";
+    const n = groups[1][key] - groups[0][key]; return (n >= 0 ? "+" : "") + n.toFixed(digits) + unit;
+  };
+  const changes = [diff("rpm"," USD",3),diff("rate","%p",2)];
+  document.querySelector("#delta").textContent = [changes[0] && "확대 시 1,000조회당 수익 차이 " + changes[0], changes[1] && "탐색률 차이 " + changes[1]].filter(Boolean).join(" · ");
+}
+document.querySelector("#inputs").addEventListener("input", compute);
+compute();
+// Parse quoted commas, escaped quotes and multiline cells in Google report exports.
+function csv(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i+1] === '"') { cell += '"'; i++; } else quoted = !quoted;
+    } else if (!quoted && c === ",") { row.push(cell.trim()); cell = ""; }
+    else if (!quoted && (c === "\n" || c === "\r")) {
+      if (c === "\r" && text[i+1] === "\n") i++;
+      row.push(cell.trim()); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (quoted) throw Error("CSV 따옴표 형식을 확인하세요.");
+  row.push(cell.trim()); rows.push(row); return rows;
+}
+function importCsv(text, ads) {
+  const rows = csv(text.replace(/^\uFEFF/, ""));
+  const dim = ads ? /^(맞춤 채널(?: 이름)?|Custom channel(?: name)?)$/i : /^(이벤트 이름|Event name)$/i;
+  const start = rows.findIndex(r => r.some(x => dim.test(x)));
+  if (start < 0) throw Error("맞춤 채널 또는 이벤트 이름 열이 있는 CSV가 필요합니다.");
+  const headers = rows[start], name = headers.findIndex(x => dim.test(x));
+  const columns = ads ? {revenue:/^(예상 수입|예상 수익|Estimated earnings)(?:\s*\(USD\))?$/i} :
+    {views:/^(이벤트 수|Event count)$/i, users:/^(총 사용자(?: 수)?|Total users)$/i};
+  const indices = Object.fromEntries(Object.entries(columns).map(([key,pattern]) => [key, headers.findIndex(x => pattern.test(x))]));
+  if (Object.values(indices).includes(-1)) throw Error("예상 수입(USD) 또는 이벤트 수·총 사용자 열을 확인하세요.");
+  const values = new Map();
+  function add(key,h,raw) {
+    if (values.has(key+h)) throw Error("그룹별 행이 여러 개입니다. 날짜·기기 등 추가 분류를 해제하고 다시 내보내세요.");
+    const n = (raw || "").replace(/^\$|,/g, "");
+    if (!/^\d+(?:\.\d+)?$/.test(n) || (key !== "revenue" && !Number.isInteger(Number(n)))) throw Error("금액 또는 사용자 수의 표시 형식을 확인하세요.");
+    values.set(key+h,n);
+  }
+  for (const r of rows.slice(start+1)) for (const h of variants) {
+    if (ads && r[name] === "DFMOA_KO_HOME_PC_V1_"+h) add("revenue",h,r[indices.revenue]);
+    if (!ads && r[name] === "home_ad_v1_"+h+"_view") { add("views",h,r[indices.views]); add("users",h,r[indices.users]); }
+    if (!ads && r[name] === "home_ad_v1_"+h+"_explore") add("explorers",h,r[indices.users]);
+  }
+  for (const h of variants) for (const key of (ads?["revenue"]:["views","users","explorers"])) field(key,h).value = values.get(key+h) ?? "";
+  compute();
+  return values.size;
+}
+for (const [id,ads] of [["ads-file",true],["ga-file",false]]) {
+  document.getElementById(id).addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const n = importCsv(await file.text(),ads);
+      document.querySelector("#status").textContent = file.name + " · " + n + "개 값을 반영했습니다. 누락된 행은 빈 칸으로 표시합니다.";
+    } catch (error) { document.querySelector("#status").textContent = error.message; }
+  });
+}
+</script></html>

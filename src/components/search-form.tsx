@@ -60,6 +60,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
   }
 
   function navigate(href: string) {
+    window.__dfmoaHomeExplore?.(href);
     if (crossesAdChannel(new URL(href, window.location.href).pathname)) window.location.assign(href);
     else router.push(href);
   }

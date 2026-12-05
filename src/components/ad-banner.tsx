@@ -44,7 +44,7 @@ export function AdBanner({placement="results",slot,compact=false}:{compact?:bool
  },[mode,eligible,adSlot,placement]);
  if(!eligible)return null;
  return <aside className={`ad-banner ad-banner--${placement}${compact ? " ad-banner--compact" : ""}`} aria-label={copy.label} lang={language==="zh"?"zh-Hans":language} data-ad-state={mode==='preview'?'preview-blocked':diagnostic}><span className="ad-banner__label">{copy.label}</span><div ref={box} className="ad-banner__space">
- {mode==="production" && adSlot ? <ins ref={element} className="adsbygoogle dfmoa-manual-ad" style={{display:"block",width:"100%",height:compact ? "100%" : dimensions.height,minHeight:compact ? 0 : placement==="top"?90:280}} data-ad-client={ADSENSE_PUBLISHER} data-ad-slot={adSlot} data-ad-channel={adChannelForPath(pathname)}/> : mode==="preview" ? <div className="ad-banner__placeholder">{copy.preview} ({dimensions.width||"—"}×{dimensions.height})</div> : null}
+ {mode==="production" && adSlot ? <ins ref={element} className="adsbygoogle dfmoa-manual-ad" style={{display:"block",width:"100%",height:compact ? "100%" : dimensions.height,minHeight:compact ? 0 : placement==="top"?90:280}} data-ad-client={ADSENSE_PUBLISHER} data-ad-slot={adSlot} data-ad-channel={adChannelForPath(pathname, document.documentElement.dataset.homeAdV1)}/> : mode==="preview" ? <div className="ad-banner__placeholder">{copy.preview} ({dimensions.width||"—"}×{dimensions.height})</div> : null}
  </div></aside>;
 }
 export function TopAdBanner() {

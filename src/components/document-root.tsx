@@ -12,5 +12,6 @@ const routeLanguages: Record<string, string> = {
 export function DocumentRoot({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const locale = pathname?.split("/")[1] ?? "";
-  return <html lang={routeLanguages[locale] ?? "ko"}>{children}</html>;
+  // The desktop home experiment reserves its ad height on <html> before hydration.
+  return <html suppressHydrationWarning lang={routeLanguages[locale] ?? "ko"}>{children}</html>;
 }

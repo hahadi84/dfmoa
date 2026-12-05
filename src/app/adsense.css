@@ -13,6 +13,9 @@
 .ad-banner--compact { margin-block: 12px; }
 .ad-banner--compact .ad-banner__label { margin-bottom: 4px; }
 .ad-banner--compact .ad-banner__space { height: 90px; min-height: 0; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html[data-home-ad-v1="250"] .home-recent-price-ad .ad-banner__space { height: 250px; }
+}
 @media (max-width: 640px) {
   .ad-banner--compact .ad-banner__space { height: 50px; }
 }

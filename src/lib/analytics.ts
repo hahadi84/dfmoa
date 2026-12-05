@@ -54,6 +54,7 @@ export type GAEvent =
 declare global {
   interface Window {
     __dfmoaPageViewLocation?: string;
+    __dfmoaHomeExplore?: (href: string) => void;
     dataLayer?: unknown[];
     gtag?: (
       command: "config" | "event" | "js",
