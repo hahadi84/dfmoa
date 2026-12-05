@@ -95,3 +95,32 @@ test("the comparison uses independent retailers, the newest observation per reta
   assert.deepEqual(pick({...shilla,observedAt:at(49),krwPrice:100},shilla), [211000]);
   assert.deepEqual(pick({...ssg,priceEvidenceUrl:undefined},{...shilla,observedAt:at(-1)}), []);
 });
+
+test("the collected snapshot returns the same eligible stores in offers, summary and store status", () => {
+  const display = loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices }});
+  const stores = ["shilla", "shinsegae"].map(id => ({id, shortName: id, pickupAirports: []}));
+  const view = loadModule("price-snapshot-view", {
+    "./price-display": display, "./whisky-pilot.mjs": {pilotBottle: () => true},
+    "@/lib/source-policy": {buildOfficialSearchUrl: () => ""},
+    "@/lib/site-data": {stores, getStoreById: id => stores.find(store => store.id === id)},
+    "@/lib/search-types": types, "./observation-policy.mjs": time,
+  });
+  const at = hours => new Date(Date.now() - hours * 3600000).toISOString();
+  const observed = (store, hours) => {
+    const shilla = store === "shilla";
+    const fetchedAt = at(hours);
+    return {status: shilla ? "ok" : "error", lastCheckedAt: at(1), fetchedAt,
+      items: [{id: shilla ? offer.id : "shinsegae-102447200008", fetchedAt,
+        priceEvidenceUrl: shilla ? offer.priceEvidenceUrl : "https://www.ssgdfs.com/kr/main/initMain",
+        priceUsd: shilla ? 158.93 : 158.90, priceKrw: shilla ? 209952 : 210717}]};
+  };
+  for (const [hours, count] of [[17, 2], [35, 1]]) {
+    const snapshot = {sources: {shilla: observed("shilla", 1), shinsegae: observed("shinsegae", hours)}};
+    const result = view.buildSearchResultFromSnapshot(product, snapshot);
+    assert.equal(result.offers.length, count);
+    assert.equal(result.summary.offerCount, count);
+    assert.equal(result.summary.spreadKrwPrice, count === 2 ? 765 : 0);
+    assert.equal(result.statuses.find(row => row.storeId === "shinsegae").offerCount, count - 1);
+  }
+  assert.equal(view.buildSearchResultFromSnapshot(product, null).offers.length, 0);
+});

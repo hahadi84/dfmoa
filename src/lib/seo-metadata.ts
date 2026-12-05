@@ -1,3 +1,4 @@
+import { pilotBottle } from "./whisky-pilot.mjs";
 import type { Metadata } from "next";
 import { internationalProductIds } from "@/lib/international";
 import { getSnapshotBestItem, formatSnapshotTimestamp } from "@/lib/price-snapshot-view";
@@ -66,6 +67,15 @@ export function buildSeoMetadata({
 
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
+
+  if (pilotBottle(product.id)) {
+    return {
+      title: `${product.query} 면세점 가격 비교`,
+      description: `${product.query} 한 병의 면세점별 정기 수집 확인가와 확인 시각을 확인하세요. 두 곳 이상의 가격을 비교할 수 있을 때 원화 차액을 표시합니다.`,
+      imagePath: `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
 
   if (!best) {
     return {

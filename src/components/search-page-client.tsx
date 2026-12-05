@@ -35,7 +35,9 @@ import {
 import type { SearchApiResponse } from "@/lib/search-types";
 
 import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
-import type { SearchObservation } from "@/lib/static-price-snapshots";
+import { getSearchObservations, type SearchObservation } from "@/lib/search-observations";
+import { useCollectedPrices } from "./use-collected-prices";
+import { LivePriceUpdates } from "./live-price-updates";
 
 function getSearchErrorMessage() {
   if (typeof window !== "undefined" && window.location.hostname === "localhost") {
@@ -55,7 +57,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const [state, setState] = useState<{
     query: string;
     done?: boolean;
-    receivedAt?: number;
     result: SearchApiResponse | null;
     error: string | null;
   }>({
@@ -93,7 +94,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
 
         if (response.headers.get("content-type")?.includes("application/json")) {
           const data: SearchApiResponse = await response.json();
-          if (!cancelled) setState({ query, result: data, receivedAt: Date.now(), done: true, error: null });
+          if (!cancelled) setState({ query, result: data, done: true, error: null });
           return;
         }
         if (!response.body) throw new Error("Missing search response");
@@ -109,7 +110,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             const frame = JSON.parse(buffer.slice(0, boundary)) as { result: SearchApiResponse; done: boolean };
             buffer = buffer.slice(boundary + 1);
             done = frame.done;
-            if (!cancelled) setState({ query, result: frame.result, receivedAt: Date.now(), done, error: null });
+            if (!cancelled) setState({ query, result: frame.result, done, error: null });
           }
         }
       })
@@ -123,7 +124,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             query,
             done: true,
             result: previous.query === query ? previous.result : null,
-            receivedAt: previous.query === query ? previous.receivedAt : undefined,
             error: getSearchErrorMessage(),
           }));
         });
@@ -202,9 +202,12 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const catalogMatch = findKnownProduct(query);
   const pilot = Boolean(pilotBottle(catalogMatch?.id));
   const now = useObservationClock(initialTime, pilot);
-  const records = catalogMatch ? observations[catalogMatch.id] ?? [] : [];
-  const liveOffers = pilot && catalogMatch ? selectPilotPrices(catalogMatch.id,
-    [...records.flatMap(row => row.offer ? [row.offer] : []), ...(result?.offers ?? [])], result ? Math.max(now, state.receivedAt ?? now) : now) : result?.offers ?? [];
+  const collection = useCollectedPrices(catalogMatch?.id);
+  const records = collection?.result ? getSearchObservations(collection.result.offers) : (catalogMatch && observations[catalogMatch.id]) || [];
+  const collectedOffers = collection?.result?.offers ?? records.flatMap(row => row.offer ? [row.offer] : []);
+  const liveOffers = pilot && catalogMatch
+    ? selectPilotPrices(catalogMatch.id, collectedOffers, now)
+    : result?.offers ?? [];
   const relatedLiveOffers = result?.relatedOffers ?? [];
   const relatedProducts = query ? searchProducts(query).slice(0, 3) : [];
   const comparableStoreCount = new Set(liveOffers.map((offer) => offer.storeId)).size;
@@ -242,16 +245,16 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   });
   const sourcePrices = buildSourcePrices({
     offers: liveOffers,
-    statuses: query ? result?.statuses ?? fallbackStatuses : fallbackStatuses,
+    statuses: (pilot ? collection?.result?.statuses : undefined) ?? result?.statuses ?? fallbackStatuses,
     query,
   });
   const aggregateStatus = getAggregatePriceStatus(sourcePrices);
   const aggregateCopy = getAggregatePriceCopy(sourcePrices);
   const comparablePrices = getComparableSourcePrices(sourcePrices);
-  const needsNextStep = Boolean(query && result && !isLoading && !error && !comparablePrices.length && !relatedLiveOffers.length);
+  const collectionPending = Boolean(catalogMatch && !collection);
+  const needsNextStep = Boolean(!collectionPending && query && result && !isLoading && !error && !comparablePrices.length && !relatedLiveOffers.length);
   const key = searchKey(query);
-  const recordedPrices = records.filter(row =>
-    !liveOffers.some(offer => offer.storeId === row.storeId) && observationState(row.observedAt) !== "unknown");
+  const recordedPrices = pilot ? [] : records;
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
     : [];
@@ -279,6 +282,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         {query ? <AdBanner placement="top" /> : null}
 
         <SearchForm defaultValue={query} compact />
+
+        {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
 
         {recordedPrices.length > 0 && catalogMatch && (
           <section className="surface-card" aria-label="정기 수집 확인가">
@@ -308,7 +313,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         </section>}
 
         {needsNextStep && !recordedPrices.length && !suggestedProducts.length && <section className="surface-card" aria-label="검색 결과 안내">
-          <h2 className="card-title">{catalogMatch ? "등록된 상품이지만 비교할 공개가가 없습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
+          <h2 className="card-title">{pilot ? "정기 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록된 상품이지만 비교할 공개가가 없습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
           {catalogMatch ? <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link> : <>
             <p className="section-copy">위 검색창에서 상품명이나 용량을 바꿔 보세요.</p>
             {brand ? <div className="chip-row">
@@ -341,7 +346,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <div className="metric-card">
                 <p className="metric-title">{pilot ? "최근 공개가 확인 면세점" : "실시간 가격 확인 면세점"}</p>
                 <p className="metric-value">{comparableStoreCount}</p>
-                <p className="metric-copy">{pilot ? "실시간 조회 및 정기 수집 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
+                <p className="metric-copy">{pilot ? "정기 수집 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
               </div>
               <div className="metric-card">
                 <p className="metric-title">조회 시각</p>
@@ -405,7 +410,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             </article>
           ) : null}
 
-          {query && !isLoading && !error && !liveOffers.length && !relatedLiveOffers.length && !recordedPrices.length ? (
+          {query && !pilot && !collectionPending && !isLoading && !error && !liveOffers.length && !relatedLiveOffers.length && !recordedPrices.length ? (
             <article className="surface-card search-state-card">
               <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
                 검색 결과를 찾지 못했습니다.
@@ -434,10 +439,10 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <div className="section-head">
                 <div>
                   <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                    최근 확인 공개가
+                    {pilot ? "정기 수집 확인가" : "공식 검색 확인가"}
                   </h2>
                   <p className="section-copy" style={{ marginTop: 6 }}>
-                    {aggregateCopy.description}
+                    {pilot && collectionPending ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : aggregateCopy.description}
                   </p>
                 </div>
                 <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
@@ -451,6 +456,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <OfferTable offers={liveOffers} showAd />
             </article>
           ) : null}
+
+          {pilot && catalogMatch && <LivePriceUpdates productId={catalogMatch.id} collected={collectedOffers} live={result?.offers ?? []} now={now} />}
 
           {query && <RelatedOfferList key={query} offers={relatedLiveOffers} />}
 

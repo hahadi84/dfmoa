@@ -1,4 +1,4 @@
-import { buildPriceRangeSummary } from "./price-display";
+import { buildPriceRangeSummary, selectPilotPrices } from "./price-display";
 import { pilotBottle } from "./whisky-pilot.mjs";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import { formatKrw, formatUsd, getStoreById, stores, type Product, type StoreId } from "@/lib/site-data";
@@ -69,10 +69,11 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
   const store = getStoreById(sourceId);
   const priceUsd = Number(item?.priceUsd ?? 0);
   const priceKrw = Number(item?.priceKrw ?? 0);
-  const observedAt = item?.fetchedAt ?? source.fetchedAt ?? undefined;
+  const observedAt = item?.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : null) ?? undefined;
   const updatedAt = formatSnapshotTimestamp(observedAt);
 
-  if (!item || !(priceKrw > 0) || !store) {
+  if (!item || !Number.isFinite(priceKrw) || !(priceKrw > 0) || !store || observationState(observedAt) === "unknown" ||
+      (source.status !== "ok" && !(source.status === "error" && source.lastCheckedAt))) {
     return null;
   }
 
@@ -181,14 +182,15 @@ function buildSnapshotSourceHealth(
 
 export function buildSearchResultFromSnapshot(product: Product, snapshot?: ProductPriceSnapshot | null): SearchApiResponse {
   const sourceEntries = getSourceEntries(snapshot);
-  const offers = sourceEntries
+  const observed = sourceEntries
     .flatMap(([sourceId, source]) => source.items.map((_, index) => buildOffer(sourceId as StoreId, source, product, index)))
     .filter((offer): offer is LiveOffer => Boolean(offer))
     .sort((left, right) => left.krwPrice - right.krwPrice);
+  const offers = pilotBottle(product.id) ? selectPilotPrices(product.id, observed, Date.now()) : observed;
   const firstFetchedAt = offers[0]?.updatedAt || formatSnapshotTimestamp(snapshot?.fetchedAt) || "";
   const statuses: StoreSearchStatus[] = stores.map((store) => {
     const source = snapshot?.sources?.[store.id];
-    const offerCount = source?.items?.length ?? 0;
+    const offerCount = offers.filter(offer => offer.storeId === store.id).length;
 
     if (offerCount > 0) {
       return {
@@ -201,7 +203,11 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
       };
     }
 
-    return getEmptySnapshotStatus(store, source, product.query);
+    const status = getEmptySnapshotStatus(store, source, product.query);
+    if (observed.some(offer => offer.storeId === store.id)) {
+      return { ...status, state: "empty", message: "비교 기간에 해당하는 공개가가 없습니다." };
+    }
+    return status;
   });
   const sourceHealth: SourceHealth[] = statuses.map((status) =>
     buildSnapshotSourceHealth(status, snapshot?.sources?.[status.storeId], product)

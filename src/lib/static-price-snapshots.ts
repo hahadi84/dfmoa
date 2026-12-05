@@ -1,11 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { products, stores, type StoreId } from "@/lib/site-data";
+import { products } from "@/lib/site-data";
 import { filterVerifiedSnapshot } from "@/lib/product-offer-validation.mjs";
 import { pilotBottle } from "./whisky-pilot.mjs";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
-import type { LiveOffer } from "./search-types";
-import { observationState } from "./observation-policy.mjs";
+import { getSearchObservations, type SearchObservation } from "./search-observations";
 import type { Product } from "@/lib/site-data";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
 import { scheduledHistoryPoints, summarizeHistory, type ScheduledHistoryRecord } from "./history-points";
@@ -52,42 +51,13 @@ export function readPriceSnapshotsByProductId(products: Product[]) {
   }, {});
 }
 
-export type SearchObservation = {
-  storeId: StoreId;
-  title: string;
-  priceKrw: number;
-  conditionalPriceKrw?: number;
-  observedAt: string;
-  offer?: LiveOffer;
-};
-
 export function readSearchObservations() {
   const byProduct: Record<string, SearchObservation[]> = {};
   for (const product of products) {
     const snapshot = readProductPriceSnapshot(product.id);
     if (!snapshot || snapshot.productId !== product.id || snapshot.productSlug !== product.slug) continue;
-
-    const pilotOffers = pilotBottle(product.id) ? buildSearchResultFromSnapshot(product, snapshot).offers : [];
-    for (const store of stores) {
-      const source = snapshot.sources[store.id];
-      if (!source || (source.status !== "ok" && !(source.lastCheckedAt && source.items?.length))) continue;
-
-      let latest: SearchObservation | undefined;
-      for (const item of source.items) {
-        const priceKrw = item.priceKrw;
-        const observedAt = item.fetchedAt ?? source.fetchedAt;
-        if (!observedAt || observationState(observedAt) === "unknown" ||
-            typeof priceKrw !== "number" || !Number.isFinite(priceKrw) || priceKrw <= 0) continue;
-
-        const time = Date.parse(observedAt);
-        const previousTime = latest ? Date.parse(latest.observedAt) : -Infinity;
-        if (!latest || time > previousTime || (time === previousTime && priceKrw < latest.priceKrw)) {
-          latest = { storeId: store.id, title: item.title, priceKrw, conditionalPriceKrw: item.conditionalPriceKrw, observedAt,
-            offer: pilotOffers.find(offer => offer.storeId === store.id && offer.id === item.id) };
-        }
-      }
-      if (latest) (byProduct[product.id] ??= []).push(latest);
-    }
+    const rows = getSearchObservations(buildSearchResultFromSnapshot(product, snapshot).offers, Boolean(pilotBottle(product.id)));
+    if (rows.length) byProduct[product.id] = rows;
   }
   return byProduct;
 }

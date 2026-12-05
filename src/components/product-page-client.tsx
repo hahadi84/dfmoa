@@ -12,6 +12,8 @@ import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
 import { PriceHistoryPanel } from "@/components/price-history-panel";
 import { pilotBottle } from "@/lib/whisky-pilot.mjs";
+import { useCollectedPrices } from "./use-collected-prices";
+import { LivePriceUpdates } from "./live-price-updates";
 import { useObservationClock } from "./use-observation-clock";
 import { PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
@@ -175,18 +177,16 @@ export function ProductPageClient({
   }, [product.query, product.slug]);
 
   const now = useObservationClock(initialTime, pilot);
-  const refreshed = result && result !== initialResult;
-  const rawOffers = result?.offers ?? [];
-  const offers = pilot ? selectPilotPrices(product.id,
-    refreshed ? [...(initialResult?.offers ?? []), ...rawOffers] : rawOffers,
-    refreshed ? Math.max(now, Date.now()) : now) : rawOffers;
-  const blockingError = error && !initialResult;
-  const statuses = (result?.statuses ?? []).map(status => {
+  const collection = useCollectedPrices(product.id);
+  const daily = collection?.result ?? initialResult;
+  const live = result && result !== initialResult ? result : null;
+  const priceResult = daily ?? live;
+  const collectedOffers = daily?.offers ?? [];
+  const offers = pilot ? selectPilotPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
+  const blockingError = error && !daily;
+  const statuses = (priceResult?.statuses ?? []).map(status => {
     if (!pilot) return status;
     const offer = offers.find(row => row.storeId === status.storeId);
-    if (refreshed && offer?.note === "정기 수집 확인가") {
-      return { ...status, offerCount: 1, message: "정기 수집에서 확인한 공개가" };
-    }
     return status.offerCount && !offer
       ? { ...status, offerCount: 0, state: "empty" as const, message: "비교 기간에 해당하는 공개가가 없습니다." } : status;
   });
@@ -233,7 +233,6 @@ export function ProductPageClient({
         <h1 className={isChanelEdp ? "fragrance-heading" : "page-title"}>{product.query}{product.slug === "estee-lauder-anr-100ml" ? " 면세점 가격 비교" : " 면세 가격"}</h1>
         <p className="section-copy">{product.displayName}</p>
         {!isChanelEdp && <p className="page-description">{product.summary}</p>}
-        {reviewedComparison}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
             <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
@@ -286,20 +285,21 @@ export function ProductPageClient({
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {reviewedComparison && !pilot ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
+                {pilot ? "정기 수집 확인가" : reviewedComparison ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
-                최종 결제가는 면세점 원본에서 확인해 주세요.
+                {pilot && !collection ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : "최종 결제가는 면세점 원본에서 확인해 주세요."}
               </p>
             </div>
           </div>
 
           <p className="section-copy" style={{ marginTop: 4 }}>
-            가격 기준 시각: {(pilot ? lowestOffer?.updatedAt : result?.searchedAt) ?? "최근 확인 시각 없음"}
+            가격 기준 시각: {(pilot ? lowestOffer?.updatedAt : priceResult?.searchedAt) ?? "최근 확인 시각 없음"}
           </p>
 
           {isLoading ? <PriceLoadingCard description="면세점별 공개가와 혜택 태그를 확인하고 있습니다." /> : null}
-          {error && initialResult && <p className="section-copy">실시간 조회에 실패했습니다. 정기 수집 기록을 기준으로 표시합니다.</p>}
+          {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
+          {error && daily && <p className="section-copy">실시간 조회에 실패했습니다. 정기 수집 기록을 기준으로 표시합니다.</p>}
           {blockingError ? (
             <div className="empty-state search-state-card">
               <strong>{error}</strong>
@@ -317,6 +317,9 @@ export function ProductPageClient({
             </>
           ) : null}
         </div>
+
+        {pilot && <LivePriceUpdates productId={product.id} collected={collectedOffers} live={live?.offers ?? []} now={now} />}
+        {reviewedComparison}
 
         {product.slug === "royal-salute-21-700ml" && (
           <section className="surface-card">
@@ -380,7 +383,7 @@ export function ProductPageClient({
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <CategoryTravelNotice categorySlug={product.categorySlug} />
-          {!isLoading && !blockingError ? <SourceHealthPanel sourceHealth={result?.sourceHealth ?? []} /> : null}
+          {!isLoading && !blockingError ? <SourceHealthPanel sourceHealth={priceResult?.sourceHealth ?? []} /> : null}
         </div>
         <ProductFeedback key={product.slug} slug={product.slug} />
       </div>
