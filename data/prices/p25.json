@@ -3,15 +3,15 @@
   "productSlug": "ballantines-21-700ml",
   "categorySlug": "liquor",
   "query": "발렌타인 21년 700ml",
-  "fetchedAt": "2026-12-05T12:26:48+09:00",
-  "updatedAtLabel": "2026-12-05 12:26 기준",
+  "fetchedAt": "2026-12-06T12:02:57+09:00",
+  "updatedAtLabel": "2026-12-06 12:02 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T12:26:48+09:00",
+      "fetchedAt": "2026-12-06T12:02:57+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -31,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/07/22/046131000043_20260722_16361779_12_046131000043_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-05T12:26:48+09:00"
+          "fetchedAt": "2026-12-06T12:02:57+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T03:26:51.756Z",
+      "fetchedAt": "2026-12-06T03:03:00.868Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -76,14 +76,14 @@
         }
       ],
       "error": "listing_not_featured",
-      "lastCheckedAt": "2026-12-05T03:26:52.942Z"
+      "lastCheckedAt": "2026-12-06T03:03:02.489Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T03:26:51.759Z",
+      "fetchedAt": "2026-12-06T03:03:00.870Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

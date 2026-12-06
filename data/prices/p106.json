@@ -3,15 +3,15 @@
   "productSlug": "tomford-tf891k-5901a",
   "categorySlug": "eyewear",
   "query": "TF-891-K-5901A",
-  "fetchedAt": "2026-12-05T12:29:50+09:00",
-  "updatedAtLabel": "2026-12-05 12:29 기준",
+  "fetchedAt": "2026-12-06T12:05:38+09:00",
+  "updatedAtLabel": "2026-12-06 12:05 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
-      "fetchedAt": "2026-12-05T12:29:50+09:00",
+      "fetchedAt": "2026-12-06T12:05:38+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -32,7 +32,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2023/05/10/052525001584_20230510_10101829_12_052525001584_1.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-12-05T12:29:50+09:00"
+          "fetchedAt": "2026-12-06T12:05:38+09:00"
         }
       ],
       "error": null
@@ -42,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=TF-891-K-5901A",
-      "fetchedAt": "2026-12-05T03:29:52.464Z",
+      "fetchedAt": "2026-12-06T03:05:40.481Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -54,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=TF-891-K-5901A",
-      "fetchedAt": "2026-12-05T03:29:52.464Z",
+      "fetchedAt": "2026-12-06T03:05:40.481Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -69,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=TF-891-K-5901A",
-      "fetchedAt": "2026-12-05T03:29:52.464Z",
+      "fetchedAt": "2026-12-06T03:05:40.481Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

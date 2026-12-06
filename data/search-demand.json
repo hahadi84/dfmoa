@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T03:26:48.166Z",
+  "generatedAt": "2026-12-06T03:02:57.526Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 6
+      "count": 5
     },
     {
       "productSlug": "sulwhasoo-first-care-serum-90ml",
@@ -13,10 +13,6 @@
     },
     {
       "productSlug": "aesop-resurrection-hand-balm-75ml",
-      "count": 3
-    },
-    {
-      "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 3
     },
     {
@@ -32,7 +28,7 @@
       "count": 2
     },
     {
-      "productSlug": "le-labo-santal-33-50ml",
+      "productSlug": "hibiki-harmony-700ml",
       "count": 2
     },
     {
@@ -48,15 +44,7 @@
       "count": 2
     },
     {
-      "productSlug": "solgar-vitamin-d3",
-      "count": 2
-    },
-    {
       "productSlug": "diptyque-do-son-75ml",
-      "count": 1
-    },
-    {
-      "productSlug": "gentle-monster-dear-01",
       "count": 1
     },
     {
@@ -64,15 +52,15 @@
       "count": 1
     },
     {
-      "productSlug": "hibiki-harmony-700ml",
+      "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 1
     },
     {
-      "productSlug": "jo-malone-english-pear-100ml",
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 1
     },
     {
-      "productSlug": "seiko-presage-cocktail-time",
+      "productSlug": "macallan-12-double-cask-700ml",
       "count": 1
     },
     {
@@ -81,6 +69,10 @@
     },
     {
       "productSlug": "tumi-alpha-bravo-backpack",
+      "count": 1
+    },
+    {
+      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]

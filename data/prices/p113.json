@@ -3,20 +3,19 @@
   "productSlug": "swarovski-connexus-5690042",
   "categorySlug": "jewelry",
   "query": "5690042",
-  "fetchedAt": "2026-12-05T12:37:15+09:00",
-  "updatedAtLabel": "2026-12-05 12:37 기준",
+  "fetchedAt": "2026-12-06T12:11:18+09:00",
+  "updatedAtLabel": "2026-12-06 12:11 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
-      "fetchedAt": "2026-12-05T12:37:15+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5690042",
+      "fetchedAt": "2026-12-06T12:11:18+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_en",
+      "matched_via": "original",
       "attempted_queries": [
-        "5690042",
-        "CONNEXUS:PEND RONDEL BLU/RHS"
+        "5690042"
       ],
       "items": [
         {
@@ -33,7 +32,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/14/010723013759_20250114_16361630_12_010723013759_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-05T12:37:15+09:00"
+          "fetchedAt": "2026-12-06T12:11:18+09:00"
         }
       ],
       "error": null
@@ -43,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5690042",
-      "fetchedAt": "2026-12-05T03:37:16.487Z",
+      "fetchedAt": "2026-12-06T03:11:19.781Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5690042",
-      "fetchedAt": "2026-12-05T03:37:16.487Z",
+      "fetchedAt": "2026-12-06T03:11:19.781Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -70,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5690042",
-      "fetchedAt": "2026-12-05T03:37:16.487Z",
+      "fetchedAt": "2026-12-06T03:11:19.781Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

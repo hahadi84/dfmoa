@@ -3,15 +3,15 @@
   "productSlug": "stscott-brenta-st5088rrbr",
   "categorySlug": "watch",
   "query": "ST5088RRBR",
-  "fetchedAt": "2026-12-05T12:36:47+09:00",
-  "updatedAtLabel": "2026-12-05 12:36 기준",
+  "fetchedAt": "2026-12-06T12:10:51+09:00",
+  "updatedAtLabel": "2026-12-06 12:10 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST5088RRBR",
-      "fetchedAt": "2026-12-05T12:36:47+09:00",
+      "fetchedAt": "2026-12-06T12:10:51+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -30,7 +30,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%23Rose%20%2F%20BRENTA%20LEATHER%20WATCH",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000002_20251028_16244925_12_930722000002_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-05T12:36:47+09:00"
+          "fetchedAt": "2026-12-06T12:10:51+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST5088RRBR",
-      "fetchedAt": "2026-12-05T03:36:48.459Z",
+      "fetchedAt": "2026-12-06T03:10:52.606Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST5088RRBR",
-      "fetchedAt": "2026-12-05T03:36:48.459Z",
+      "fetchedAt": "2026-12-06T03:10:52.606Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST5088RRBR",
-      "fetchedAt": "2026-12-05T03:36:48.459Z",
+      "fetchedAt": "2026-12-06T03:10:52.606Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

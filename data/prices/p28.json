@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%95%BC%EB%A7%88%EC%9E%90%ED%82%A4%2012%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T12:32:34+09:00",
+      "fetchedAt": "2026-12-06T12:06:05+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -27,14 +27,14 @@
         "suntoryyamazaki12"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%95%BC%EB%A7%88%EC%9E%90%ED%82%A4%2012%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T03:32:36.073Z",
+      "fetchedAt": "2026-12-06T03:06:05.132Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -46,7 +46,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%95%BC%EB%A7%88%EC%9E%90%ED%82%A4%2012%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T03:32:36.074Z",
+      "fetchedAt": "2026-12-06T03:06:05.132Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -61,7 +61,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%95%BC%EB%A7%88%EC%9E%90%ED%82%A4%2012%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-05T03:32:36.074Z",
+      "fetchedAt": "2026-12-06T03:06:05.132Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

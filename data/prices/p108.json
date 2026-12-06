@@ -3,15 +3,15 @@
   "productSlug": "stscott-fribourg-st7120-sss",
   "categorySlug": "watch",
   "query": "ST7120-SSS",
-  "fetchedAt": "2026-12-05T12:36:53+09:00",
-  "updatedAtLabel": "2026-12-05 12:36 기준",
+  "fetchedAt": "2026-12-06T12:10:58+09:00",
+  "updatedAtLabel": "2026-12-06 12:10 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST7120-SSS",
-      "fetchedAt": "2026-12-05T12:36:53+09:00",
+      "fetchedAt": "2026-12-06T12:10:58+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -30,7 +30,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Fribourg%20Diamond%20WATCH",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000005_20251028_16242833_12_930722000005_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-05T12:36:53+09:00"
+          "fetchedAt": "2026-12-06T12:10:58+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST7120-SSS",
-      "fetchedAt": "2026-12-05T03:36:55.004Z",
+      "fetchedAt": "2026-12-06T03:10:59.785Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST7120-SSS",
-      "fetchedAt": "2026-12-05T03:36:55.004Z",
+      "fetchedAt": "2026-12-06T03:10:59.785Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST7120-SSS",
-      "fetchedAt": "2026-12-05T03:36:55.004Z",
+      "fetchedAt": "2026-12-06T03:10:59.785Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
