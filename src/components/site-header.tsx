@@ -7,11 +7,14 @@ import { usePathname } from "next/navigation";
 import { TravelerHeader, LanguageLinks } from "@/components/traveler-chrome";
 import Link from "@/components/app-link";
 
-export function SiteHeader() {
+export function SiteHeader({ translatedProductSlugs }: { translatedProductSlugs: readonly string[] }) {
   const path = usePathname();
   if (path === "/ja" || path.startsWith("/ja/")) return <TravelerHeader locale="ja" path={path}/>;
   if (path === "/zh" || path.startsWith("/zh/")) return <TravelerHeader locale="zh" path={path}/>;
   if (path === "/en" || path.startsWith("/en/")) return <header className="topbar" lang="en"><div className="container topbar-inner"><Link className="brand" href="/en"><BrandMark/><span className="brand-copy"><strong>DFMOA</strong><span>Korea duty-free comparison</span></span></Link><AirportNavigation label="Main navigation" menuLabel="Menu"><Link href="/en/guide/korea-duty-free-shopping-list">What to buy in Korea</Link><Link href="/en">Shopping home</Link><Link href="/en/guide/incheon-duty-free-pickup">Airport pickup</Link><Link href="/en/compare">Duty free vs tax refund</Link><LanguageLinks path={path}/></AirportNavigation></div></header>;
+
+  const productSlug = path.match(/^\/product\/([^/]+)\/?$/)?.[1];
+  const productPath = productSlug && translatedProductSlugs.includes(productSlug) ? `/product/${productSlug}` : "";
 
   return (
     <header className="topbar korean-header">
@@ -38,9 +41,9 @@ export function SiteHeader() {
           </details>
         </AirportNavigation>
         <nav className="header-languages" aria-label="언어 선택">
-          <Link href="/en" lang="en">English</Link>
-          <Link href="/ja" lang="ja">日本語</Link>
-          <Link href="/zh" lang="zh-Hans">简体中文</Link>
+          <Link href={`/en${productPath}`} lang="en">English</Link>
+          <Link href={`/ja${productPath}`} lang="ja">日本語</Link>
+          <Link href={`/zh${productPath}`} lang="zh-Hans">简体中文</Link>
         </nav>
       </div>
     </header>

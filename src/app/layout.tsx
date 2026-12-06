@@ -10,10 +10,16 @@ import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { internationalProductIds } from "@/lib/international";
+import { products } from "@/lib/site-data";
 import { homeAdExperimentBootstrap } from "@/lib/home-ad-experiment";
 import { analyticsBootstrap } from "@/lib/analytics-bootstrap";
 import { absoluteSiteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo-metadata";
 import { SITE_OPERATOR } from "@/lib/site-operator";
+
+const translatedProductSlugs = products
+  .filter(product => internationalProductIds.includes(product.id))
+  .map(product => product.slug);
 
 const GA_TAG_ID = process.env.NEXT_PUBLIC_GA_TAG_ID ?? SITE_OPERATOR.analyticsTagId;
 const GA_ENABLED = Boolean(GA_TAG_ID && GA_MEASUREMENT_ID);
@@ -86,7 +92,7 @@ export default function RootLayout({
           본문으로 건너뛰기 / Skip to content
         </a>
         <div className="site-shell">
-          <SiteHeader />
+          <SiteHeader translatedProductSlugs={translatedProductSlugs} />
           <TopAdBanner />
           <main id="main-content" tabIndex={-1}>
             {children}

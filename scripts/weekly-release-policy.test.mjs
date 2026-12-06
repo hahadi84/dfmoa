@@ -284,3 +284,25 @@ test('Purchase information release is limited to November 23 KST and one product
   assert.equal(allowWeeklyBuild({...input, now:new Date('2026-11-23T14:59:59Z')}), true);
   for (const override of [{now:new Date('2026-11-22T14:59:59Z')},{now:new Date('2026-11-23T15:00:00Z')},{context:'deploy-preview'},{context:'branch-deploy'},{earlierReleaseThisWeek:true},{previousCommit:input.currentCommit},{previousSubject:input.subject},{previousCommit:undefined},{subject:'fix: ordinary change'}]) assert.equal(allowWeeklyBuild({...input,...override}),false);
 });
+
+test('December 6 product language, prices and ads release is one-day, production-only and nonrepeatable', () => {
+  const input = {
+    subject: 'release(requested-product-language-prices-ads): 2026-12-06',
+    context: 'production',
+    currentCommit: 'a'.repeat(40),
+    previousCommit: 'b'.repeat(40),
+    previousSubject: 'release(requested-search-volume): 2026-12-04',
+    now: new Date('2026-12-06T04:30:00Z'),
+  };
+  assert.equal(allowWeeklyBuild(input), true);
+  for (const override of [
+    { now: new Date('2026-12-05T14:59:59Z') },
+    { now: new Date('2026-12-06T15:00:00Z') },
+    { context: 'deploy-preview' },
+    { context: 'branch-deploy' },
+    { earlierReleaseThisWeek: true },
+    { previousSubject: input.subject },
+    { previousCommit: input.currentCommit },
+    { previousCommit: undefined },
+  ]) assert.equal(allowWeeklyBuild({ ...input, ...override }), false);
+});
