@@ -18,7 +18,7 @@ import { OfficialSourceLinks, SourcePriceStatusPanel } from "@/components/source
 import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { categories, featureSearches, formatKrw, getStoreById, products, stores } from "@/lib/site-data";
+import { featureSearches, formatKrw, getStoreById, stores } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
 import { brandLandings } from "@/lib/seo-content";
@@ -252,13 +252,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const aggregateCopy = getAggregatePriceCopy(sourcePrices);
   const comparablePrices = getComparableSourcePrices(sourcePrices);
   const collectionPending = Boolean(catalogMatch && !collection);
-  const needsNextStep = Boolean(!collectionPending && query && result && !isLoading && !error && !comparablePrices.length && !relatedLiveOffers.length);
   const key = searchKey(query);
   const recordedPrices = pilot ? [] : records;
+  const showPriceNotice = Boolean(query && result && !collectionPending && !isLoading && !error
+    && !comparablePrices.length && !recordedPrices.length);
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
     : [];
-  const matchingBrands = needsNextStep && !catalogMatch ? brandLandings.filter(brand =>
+  const matchingBrands = showPriceNotice && !catalogMatch && !suggestedProducts.length ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;
 
@@ -312,16 +313,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           </div>
         </section>}
 
-        {needsNextStep && !recordedPrices.length && !suggestedProducts.length && <section className="surface-card" aria-label="검색 결과 안내">
-          <h2 className="card-title">{pilot ? "정기 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록된 상품이지만 비교할 공개가가 없습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
-          {catalogMatch ? <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link> : <>
-            <p className="section-copy">위 검색창에서 상품명이나 용량을 바꿔 보세요.</p>
-            {brand ? <div className="chip-row">
-              {products.filter(product => brand.representativeProductIds.includes(product.id)).slice(0, 3).map(product =>
-                <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`}>{product.query}</Link>)}
-              <Link className="text-link" href={`/brand/${brand.slug}`}>{brand.nameKo} 등록 상품 보기</Link>
-            </div> : <Link className="text-link" href="/brand">브랜드별 등록 상품 보기</Link>}
-          </>}
+        {showPriceNotice && <section className="surface-card" aria-label="검색 결과 안내">
+          <h2 className="card-title">{pilot ? "정기 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
+          {catalogMatch && <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link>}
+          <OfficialSourceLinks query={catalogMatch?.query ?? query} compact />
+          {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
+            <Link className="text-link" href={brand ? `/brand/${brand.slug}` : "/brand"}>{brand ? `${brand.nameKo} 등록 상품 보기` : "브랜드별 등록 상품 보기"}</Link>
+            <Link className="text-link" href="/category">카테고리별 상품 보기</Link>
+          </div>}
         </section>}
 
         <div className="chip-row" style={{ marginTop: 16 }}>
@@ -406,30 +405,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 가격 확인 중 문제가 발생했습니다.
               </h2>
               <p className="section-copy">{error} 원본 면세점에서 직접 확인해 주세요.</p>
-              <OfficialSourceLinks query={query} />
-            </article>
-          ) : null}
-
-          {query && !pilot && !collectionPending && !isLoading && !error && !liveOffers.length && !relatedLiveOffers.length && !recordedPrices.length ? (
-            <article className="surface-card search-state-card">
-              <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
-                검색 결과를 찾지 못했습니다.
-              </h2>
-              <p className="section-copy">
-                브랜드명, 상품명, 용량을 줄여 다시 검색하거나 공식 면세점 링크에서 확인해 보세요.
-              </p>
-              <div className="chip-row" style={{ marginTop: 10 }}>
-                {featureSearches.map((searchText) => (
-                  <Link key={searchText} className="chip is-soft" href={`/search?q=${encodeURIComponent(searchText)}`}>
-                    {searchText}
-                  </Link>
-                ))}
-                {categories.slice(0, 4).map((category) => (
-                  <Link key={category.slug} className="chip is-soft" href={`/category/${category.slug}`}>
-                    {category.name}
-                  </Link>
-                ))}
-              </div>
               <OfficialSourceLinks query={query} />
             </article>
           ) : null}

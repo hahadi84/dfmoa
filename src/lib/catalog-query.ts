@@ -1,4 +1,4 @@
-import { catalogKeywords, catalogProductSizes, catalogSizes, matchesCatalogWords, compactCatalogText, normalizeCatalogQuery, normalizeCatalogText } from "./catalog-text.mjs";
+import { catalogKeywords, catalogOptions, catalogProductOptions, catalogSizes, matchesCatalogWords, compactCatalogText, normalizeCatalogQuery, normalizeCatalogText } from "./catalog-text.mjs";
 import { directoryBrands, brandNameKey } from "./brand-directory";
 import { getCategoryBySlug, products, type Product } from "./site-data";
 
@@ -57,7 +57,7 @@ function keysFor(text: string) {
 const discoveryTerms = new Set([
   "핸드밤", "수분크림", "세럼", "에센스", "크렘", "선글라스", "아이웨어", "편광",
   "블루", "black", "우드", "위스키", "일본위스키", "코냑", "tequila", "original",
-  "오드뚜왈렛", "xo",
+  "edt", "edp", "parfum", "extrait", "xo",
 ]);
 
 const lookup = new Map<string, Product | null>();
@@ -107,7 +107,7 @@ const productSearchIndex = products.map(product => ({
   keywords: catalogKeywords([product.brand, product.displayName, product.name, product.query, product.volume,
     getCategoryBySlug(product.categorySlug)?.name ?? "", product.badge, ...product.tags,
     ...product.searchTerms, ...(product.aliases ?? [])]),
-  sizes: catalogProductSizes(product),
+  options: catalogProductOptions(product),
 }));
 
 export function searchProducts(query: string) {
@@ -115,12 +115,12 @@ export function searchProducts(query: string) {
   if (!normalized) return [];
   const key = compactCatalogText(normalized);
   const words = normalized.split(" ");
-  const sizes = catalogSizes(normalized);
+  const requested = catalogOptions(normalized);
   const exact = findKnownProduct(query);
   if (exact) return [{ product: exact, score: 12 }];
 
-  return productSearchIndex.flatMap(({ product, names, keywords, sizes: offeredSizes }) => {
-    if (sizes.some(requested => !offeredSizes.includes(requested))) return [];
+  return productSearchIndex.flatMap(({ product, names, keywords, options }) => {
+    if (requested.some(option => !options.includes(option))) return [];
     let score = 0;
     if (names.includes(key)) score = 10;
     else if (keywords.includes(key)) score = 8;

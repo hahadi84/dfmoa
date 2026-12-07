@@ -1,4 +1,4 @@
-import { catalogKeywords, catalogProductSizes, catalogSizes, compactCatalogText, matchesCatalogWords, matchesRequestedOptions, normalizeCatalogQuery } from "./catalog-text.mjs";
+import { catalogKeywords, catalogOptions, catalogProductOptions, compactCatalogText, matchesCatalogWords, matchesRequestedOptions, normalizeCatalogQuery } from "./catalog-text.mjs";
 import { findKnownProduct, manualAliases } from "./catalog-query";
 import { brandLandings } from "@/lib/seo-content";
 import { categories, featureSearches, products } from "@/lib/site-data";
@@ -73,7 +73,7 @@ const suggestionIndex = buildSearchSuggestions().map(suggestion => {
   const initials = names.map(name => name.replace(/[가-힣]/g, syllable =>
     initialLetters[Math.floor((syllable.charCodeAt(0) - 0xac00) / 588)]).replace(/\s+/g, ""));
   const catalogItem = suggestion.type === "product" ? products.find(product => product.id === suggestion.productId) : undefined;
-  return { suggestion, keys, initials, sizes: catalogItem ? catalogProductSizes(catalogItem) : [] };
+  return { suggestion, keys, initials, options: catalogItem ? catalogProductOptions(catalogItem) : [] };
 });
 
 // A spelling suggestion never establishes a price match.
@@ -90,17 +90,17 @@ export function getSearchSuggestions(input: string, limit = 8) {
   const normalized = normalizeCatalogQuery(input);
   const key = compactCatalogText(normalized);
   const words = normalized.split(" ");
-  const sizes = catalogSizes(normalized);
+  const requested = catalogOptions(normalized);
   if (!key) return input.trim() ? [] : suggestionIndex.map(entry => entry.suggestion)
     .filter(item => item.type === "popular_query" || item.type === "brand").slice(0, limit);
   const product = findKnownProduct(input);
   const consonants = input.trim().replace(/\s+/g, "");
   const initialsQuery = /^[ㄱ-ㅎ]{2,}$/.test(consonants);
-  return suggestionIndex.map(({ suggestion, keys, initials, sizes: offeredSizes }) => {
+  return suggestionIndex.map(({ suggestion, keys, initials, options }) => {
     let score = 0;
     if (suggestion.type === "product" && (
       (product && suggestion.productId !== product.id) ||
-      sizes.some(size => !offeredSizes.includes(size))
+      requested.some(option => !options.includes(option))
     )) return { suggestion, score };
     if (product && suggestion.productId === product.id) score = 120;
     else if (keys.includes(key)) score = suggestion.type === "brand" || suggestion.type === "category" ? 115 : 100;

@@ -1,8 +1,8 @@
-import { compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
+import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
-export const OFFER_VALIDATION_VERSION = 'exact-product-v2';
+export const OFFER_VALIDATION_VERSION = 'exact-product-v3';
 export const SHILLA_BLUE_LABEL_LISTING = whiskyPilot.p26.shillaUrl;
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
@@ -28,16 +28,16 @@ const rules = {
  p2: { name: /english\s*pear.*freesia|잉글리쉬\s*페어.*프리지아/i },
  p3: { name: /first\s*care|윤조/i },
  p4: { name: /facial\s*treatment\s*essence|페이셜\s*트리트먼트\s*에센스|피테라/i, reject: /\bmen\b|맨\s*페이셜/i },
- p5: { name: /glenfiddich|글렌피딕/i, require: /solera|솔레라/i, reject: /perpetual|퍼페추얼|sherry|셰리|쉐리/i },
+ p5: { name: /glenfiddich|글렌피딕/i, variant: '15년', require: /solera|솔레라/i, reject: /perpetual|퍼페추얼|sherry|셰리|쉐리/i },
  p6: { name: /(?:hibiki|히비키)\s*(?:japanese\s*harmony|재패니즈\s*하모니)/i, reject: /master|마스터|blend.er.s?\s*choice|블렌더|edition|에디션|limited|한정/i },
- p9: { name: /do\s*son|도\s*손/i, require: /\bEDT\b|뚜왈렛|투알렛/i },
- p10: { name: /blanche|블랑쉬/i, reject: /absolu|앱솔뤼|압솔뤼|앱솔루/i, require: /\bEDP\b|빠르펭|퍼퓸/i },
- p11: { name: /santal\s*33|상탈\s*33/i, require: /\bEDP\b|빠르펭|퍼퓸/i },
- p12: { name: /bleu|블루\s*드\s*샤넬/i, require: /\bEDP\b|빠르펭|퍼퓸/i },
- p13: { name: /sauvage|소바쥬|소바주/i, require: /\bEDP\b|빠르펭|퍼퓸/i },
- p14: { name: /oud\s*wood|오드\s*우드/i, require: /\bEDP\b|빠르펭|퍼퓸/i },
+ p9: { name: /do\s*son|도\s*손/i, variant: 'edt' },
+ p10: { name: /blanche|블랑쉬/i, variant: 'edp', reject: /absolu|앱솔뤼|압솔뤼|앱솔루/i },
+ p11: { name: /santal\s*33|상탈\s*33/i, variant: 'edp' },
+ p12: { name: /bleu|블루\s*드\s*샤넬/i, variant: 'edp' },
+ p13: { name: /sauvage|소바쥬|소바주/i, variant: 'edp' },
+ p14: { name: /oud\s*wood|오드\s*우드/i, variant: 'edp' },
  p15: { name: /lazy\s*sunday\s*morning|레이지\s*선데이\s*모닝/i },
- p16: { name: /halfeti|할페티/i },
+ p16: { name: /halfeti|할페티/i, variant: 'edp' },
  p17: { name: /advanced\s*night\s*repair|나이트\s*리페어|\bANR\b/i },
  p18: { name: /genifique|제니피끄/i, reject: /ultimate|얼티미트|얼티메이트/i },
  p19: { name: /black\s*cushion|블랙\s*쿠션/i, reject: /톤\s*업|선\s*파운데이션|tone.?up|sun\s*foundation/i },
@@ -46,12 +46,12 @@ const rules = {
  p22: { name: /ultimune|얼티뮨/i },
  p23: { name: /life\s*plankton|라이프\s*플랑크톤/i },
  p24: { name: /resurrection|레저렉션/i, require: /hand\s*balm|핸드\s*밤/i },
- p25: { name: /ballantine|발렌타인/i, require: /21\s*(?:year|yo|년)/i, reject: /edition|에디션|말본|malbon|아티스트|glenburgie|글렌버기|single\s*malt|싱글\s*몰트/i },
+ p25: { name: /ballantine|발렌타인/i, variant: '21년', reject: /edition|에디션|말본|malbon|아티스트|glenburgie|글렌버기|single\s*malt|싱글\s*몰트/i },
  p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /\bblue\b|블루/i, reject: /edition|에디션|xordinaire|엑스오디네어/i },
- p27: { name: /macallan|맥캘란/i, require: /(?=.*(?:double\s*cask|더블\s*캐스크))(?=.*(?:^|[^\d])12\s*(?:년|yo|year))/i },
- p28: { name: /yamazaki|야마자키/i, require: /12\s*(?:year|yo|년)/i },
- p29: { name: /royal\s*salute|로얄\s*살루트/i, require: /21\s*(?:year|yo|년)/i, reject: /vintage|빈티지|edition|에디션|루나|뉴이어/i },
- p30: { name: /glenmorangie|글렌모렌지/i, require: /10\s*(?:year|yo|년)/i },
+ p27: { name: /macallan|맥캘란/i, variant: '12년', require: /double\s*cask|더블\s*캐스크/i },
+ p28: { name: /yamazaki|야마자키/i, variant: '12년' },
+ p29: { name: /royal\s*salute|로얄\s*살루트/i, variant: '21년', reject: /vintage|빈티지|edition|에디션|루나|뉴이어/i },
+ p30: { name: /glenmorangie|글렌모렌지/i, variant: '10년' },
  p31: { name: /hennessy|헤네시/i, require: /\bXO\b|엑스오/i, reject: /paradis|파라디/i },
  p32: { name: /don\s*julio|돈\s*훌리오/i, require: /1942/ },
  p92: { name: /^(?:무선 노이즈 캔슬링 헤드폰 (?:플래티넘 실버|미드나잇 블루|블랙) )?WH[\s-]*1000XM5\/(?:[BSPL]|PME)(?:\s+노이즈캔슬링\s+헤드폰\s+5세대)?$/i, modelOnly: true },
@@ -69,12 +69,19 @@ function matchesBrand(product, item) {
  return !product.brand || (brands[product.id] ?? [product.brand]).some(brand => normalizeBrand(brand) === normalizeBrand(item.brand));
 }
 
+function matchesNamedVariant(rule, title) {
+ if (!rule.name.test(title) || (rule.require && !rule.require.test(title))) return false;
+ if (!rule.variant) return true;
+ const variants = catalogVariants(normalizeCatalogText(title));
+ return variants.length === 1 && variants[0] === rule.variant;
+}
+
 // Related candidates may be special editions, but must still belong to the requested product family.
 export function isRelatedProductOffer(product, item) {
  if (!matchesBrand(product, item)) return false;
  const title = (item.title ?? '').normalize('NFKC');
  const rule = rules[product.id];
- if (rule) return rule.name.test(title) && (!rule.require || rule.require.test(title));
+ if (rule) return matchesNamedVariant(rule, title);
  const identity = verifiedIdentities[product.id];
  if (identity?.offers.some(offer => offer.id === item.id)) return true;
  const name = compactCatalogText(normalizeCatalogText(product.name ?? ''));
@@ -108,7 +115,7 @@ export function getOfferMatchReason(product, item) {
  const rule = rules[product.id];
  if (!rule) return 'model_not_verified';
  if (!matchesBrand(product, item)) return 'brand_not_verified';
- if (!title || !rule.name.test(title) || (rule.require && !rule.require.test(title)) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
+ if (!title || !matchesNamedVariant(rule, title) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
  if (product.id === 'p26' && !isStandardBlueLabel(title)) return 'different_or_unverified_model';
  const bottle = pilotBottle(product.id);
  if (bottle) {

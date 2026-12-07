@@ -15,7 +15,14 @@ export function normalizeLiquidSizes(text) {
 export function normalizeCatalogText(text) {
   return normalizeLiquidSizes(text.normalize("NFKC").toLowerCase())
     .replace(/\p{Script=Latin}/gu, letter => letter.normalize("NFD").replace(/\p{M}/gu, ""))
-    .replace(/(\d)\s*년산/gu, "$1년")
+    .replace(/(?<![a-z0-9])sk[\s-]*(?:ii|2)(?![a-z0-9])|에스\s*케이\s*투/g, "sk2")
+    .replace(/딥디크|디프티크/g, "딥티크")
+    .replace(/(\d+)[\s-]*(?:years?(?:[\s-]+old)?|yrs?|y\.?\s*o\.?)(?![a-z])/g, "$1년")
+    .replace(/(\d)\s*년(?:산)?/g, "$1년")
+    .replace(/(?<![a-z])eau\s+de\s+parfum(?![a-z])|오\s*드\s*(?:빠르[펭팽]|파르[펭팽]|퍼퓸)/g, " edp ")
+    .replace(/(?<![a-z])eau\s+de\s+toilette(?![a-z])|(?:오\s*드\s*)?(?:뚜왈렛|뚜알렛|투알렛|트왈렛)/g, " edt ")
+    .replace(/(?<![a-z])extrait\s+de\s+parfum(?![a-z])/g, " extrait ")
+    .replace(/빠르[펭팽]|파르[펭팽]|퍼퓸/g, " parfum ")
     .replace(/(\d)\s*그램/gu, "$1g")
     .replace(/(?<=\d)\.(?=\d)/g, "∙")
     .replace(/\*/g, "×")
@@ -39,11 +46,21 @@ export function catalogSizes(normalized) {
   return [...normalized.matchAll(/(?<![\d∙])\d+(?:∙\d+)?(?:ml|g)(?![a-z])/g)].map(match => match[0]);
 }
 
-export function catalogProductSizes(product) {
+/** @param {string} normalized */
+export function catalogVariants(normalized) {
+  const variants = normalized.match(/(?<![\d∙])\d{1,2}년|(?<![a-z])(?:edt|edp|extrait|parfum)(?![a-z])/g);
+  return [...new Set(variants ?? [])];
+}
+
+export function catalogOptions(normalized) {
+  return [...catalogSizes(normalized), ...catalogVariants(normalized)];
+}
+
+export function catalogProductOptions(product) {
   // Some catalogue items store a retailer SKU in volume and the size in the title.
   const declared = catalogSizes(normalizeCatalogText(product.volume));
-  if (declared.length) return declared;
-  return catalogSizes(normalizeCatalogText(product.displayName + " " + product.name + " " + product.query));
+  const names = normalizeCatalogText([product.displayName, product.name, product.query].join(" "));
+  return [...(declared.length ? declared : catalogSizes(names)), ...catalogVariants(names)];
 }
 
 export function catalogKeywords(names) {
@@ -61,23 +78,23 @@ function packCount(text) {
   if (/트리오|\btrio\b/i.test(text)) return 3;
 }
 
-function whiskyAges(text) {
-  return [...text.matchAll(/(?<!\d)(\d{1,2})\s*(?:년(?:산)?|y\.?\s*o\.?(?![a-z])|years?\b)/gi)]
-    .map(match => Number(match[1]));
-}
-
 function sonyModelCodes(text) {
   return [...text.matchAll(/(?:wf|wh)[-\s]*\d{4}[-\s]*xm\s*\d+(?!\d)/gi)]
     .map(match => match[0].toLowerCase().replace(/[-\s]/g, ""));
 }
 
 export function matchesRequestedOptions(query, title) {
-  const offeredSizes = catalogSizes(normalizeCatalogText(title));
-  if (!catalogSizes(normalizeCatalogText(query)).every(size => offeredSizes.includes(size))) return false;
+  const requested = normalizeCatalogText(query);
+  const offered = normalizeCatalogText(title);
+  const offeredSizes = catalogSizes(offered);
+  if (!catalogSizes(requested).every(size => offeredSizes.includes(size))) return false;
+  const variants = catalogVariants(requested);
+  if (variants.length) {
+    const offeredVariants = catalogVariants(offered);
+    if (variants.length !== offeredVariants.length || !variants.every(v => offeredVariants.includes(v))) return false;
+  }
   const offeredModels = sonyModelCodes(title);
   if (!sonyModelCodes(query).every(model => offeredModels.includes(model))) return false;
-  const ages = whiskyAges(title);
-  if (!whiskyAges(query).every(age => ages.includes(age))) return false;
   const count = packCount(query);
   if (count !== undefined && (packCount(title) ?? 1) !== count) return false;
   const kinds = [/케이스|\bcase\b/i, /리필|\brefill\b/i, /코롱|\bcologne\b/i];

@@ -57,6 +57,51 @@ test("a shared size or prefix cannot substitute another variant, model, accessor
   }
 });
 
+test("mixed Korean and English labels resolve to the same catalog item on submit and in autocomplete", () => {
+  for (const [query, id] of [
+    ["발렌타인 21YO 70cl", "p25"], ["로얄살루트 21-year-old 0.7L", "p29"],
+    ["디올 소바쥬 EDP 100ml", "p13"], ["블루 드 샤넬 eau de parfum 100ml", "p12"],
+    ["딥티크 도손 EDT 75ml", "p9"], ["디프티크 도손 오드뚜왈렛 75ml", "p9"],
+    ["SK2 피테라 에센스 230ml", "p4"], ["에스케이투 피테라 에센스 230ml", "p4"],
+  ]) {
+    assert.equal(catalog.findKnownProduct(query)?.id, id, query);
+    assert.deepEqual(Array.from(catalog.searchProducts(query), row => row.product.id), [id], query);
+    assert.deepEqual(Array.from(getSearchSuggestions(query)).filter(row => row.type === "product").map(row => row.productId), [id], query);
+  }
+});
+
+test("an explicit age or fragrance concentration must match even for suggestions", () => {
+  for (const query of ["발렌타인 1년 700ml", "발렌타인 1YO 70cl", "Dior Sauvage Parfum 100ml",
+    "디올 소바쥬 퍼퓸 100ml", "디올 소바쥬 EDT 100ml", "딥티크 도손 EDP 75ml", "딥티크 도손 EDT 50ml"]) {
+    assert.equal(catalog.findKnownProduct(query), undefined, query);
+    assert.equal(catalog.searchProducts(query).length, 0, query);
+    assert.equal(getSearchSuggestions(query).filter(row => row.type === "product").length, 0, query);
+  }
+  for (const term of ["SK2", "EDT", "오드뚜왈렛", "21 years old", "100ml"]) {
+    assert.equal(catalog.findKnownProduct(term), undefined, term);
+  }
+  const ballantines = data.products.find(p => p.id === "p25");
+  for (const [title, eligible] of [
+    ["Ballantine's 21-Year-Old 70cl", true], ["발렌타인 1년 700ml", false],
+    ["발렌타인 121년 700ml", false], ["발렌타인 21년 750ml", false],
+  ]) {
+    assert.equal(isVerifiedProductOffer(ballantines, { brand: "발렌타인", title }), eligible, title);
+  }
+});
+
+test("retailer titles must establish the requested concentration before their prices can be compared", () => {
+  const dior = data.products.find(p => p.id === "p13");
+  for (const [title, eligible] of [
+    ["Sauvage Eau de Parfum 100ml", true], ["소바쥬 오드퍼퓸 100ml", true],
+    ["Sauvage Eau de Toilette 100ml", false], ["소바쥬 퍼퓸 100ml", false],
+    ["Sauvage Extrait de Parfum 100ml", false], ["Sauvage 100ml", false],
+    ["Sauvage EDP / EDT 100ml", false],
+  ]) {
+    assert.equal(text.matchesRequestedOptions("디올 소바쥬 EDP 100ml", title), eligible, title);
+    assert.equal(isVerifiedProductOffer(dior, { brand: "Dior", title }), eligible, title);
+  }
+});
+
 test("retailer results respect exact quantities, equivalent units and requested product options", () => {
   const p = data.products.find(product => product.id === "p25");
   for (const [size, match] of [["70cl", true], ["0.7L", true], ["0.75L", false], ["1,700ml", false], ["0.7L + 50ml", false]]) {
