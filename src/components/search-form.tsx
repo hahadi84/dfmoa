@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { crossesAdChannel } from "@/lib/adsense-browser";
 import { getSearchSuggestions, type SearchSuggestion } from "@/lib/search-suggestions";
+import { SuggestionAvailability } from "./suggestion-availability";
 
 type SearchFormProps = {
   defaultValue?: string;
@@ -171,7 +172,11 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
                 onClick={() => goToSearch(suggestion.value, suggestion)}
               >
                 <strong>{suggestion.label}</strong>
-                <span>{getSuggestionMeta(suggestion)}{fromPriceCompare && suggestion.type === "product" && " · 가격 보기"}</span>
+                <span>
+                  {getSuggestionMeta(suggestion)}
+                  {suggestion.productId && <> · <SuggestionAvailability id={suggestion.productId} /></>}
+                  {fromPriceCompare && suggestion.type === "product" && " · 가격 보기"}
+                </span>
               </button>
             ))}
           </div>

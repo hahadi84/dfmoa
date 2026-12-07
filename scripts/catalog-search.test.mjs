@@ -6,6 +6,8 @@ import ts from "typescript";
 import * as text from "../src/lib/catalog-text.mjs";
 import { isRelatedProductOffer, isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { selectShillaItems } from "./shilla-fetcher.mjs";
+import { suggestionAvailability } from "../src/lib/suggestion-availability.mjs";
+import { createHash } from "node:crypto";
 
 function loadCatalogModule(name, dependencies = {}) {
   const source = readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8");
@@ -26,6 +28,63 @@ const catalog = loadCatalogModule("catalog-query", {
 });
 const { getSearchSuggestions } = loadCatalogModule("search-suggestions", {
   "./catalog-query": catalog, "./catalog-text.mjs": text, "@/lib/site-data": data, "@/lib/seo-content": { brandLandings: [] },
+});
+
+const variants = loadCatalogModule("catalog-variants", {
+  "./brand-directory": loadCatalogModule("brand-directory"), "./catalog-query": catalog, "./site-data": data, "./catalog-text.mjs": text,
+});
+
+test("alternative specifications link to the same family and never enter exact search", () => {
+  for (const [q, id] of [
+    ["갈색병 50ml", "p17"], ["에스티로더 갈색병 50ml", "p17"], ["CREED Aventus 100ml", "p1"],
+    ["Dior Sauvage Parfum 100ml", "p13"], ["디올 소바쥬 EDT 50ml", "p13"], ["발렌타인 21년 500ml", "p25"],
+  ]) {
+    assert.equal(catalog.findKnownProduct(q), undefined, q);
+    assert.deepEqual(Array.from(variants.findOtherSpecs(q), p => p.id), [id], q);
+    assert.ok(variants.collectionRequestQuery(q), q);
+  }
+  for (const q of ["갈색병 100ml", "어벤투스 코롱 100ml", "발렌타인 17년 500ml", "크리드 100ml", "갈색병 50ml 2개", "디올 100ml"]) {
+    assert.equal(variants.findOtherSpecs(q).length, 0, q);
+  }
+  for (const q of ["갈색병 100ml", "50ml", "test@example.com 50ml", "010-1234-5678 50ml", "디올 50ml"]) {
+    assert.equal(variants.collectionRequestQuery(q), undefined, q);
+  }
+});
+
+test("autocomplete counts distinct recent public-price stores and dates the observation in Korea", () => {
+  const now = Date.parse("2026-12-07T01:00:00Z");
+  const row = (storeId, observedAt, krwPrice = 100) => ({ storeId, observedAt, krwPrice });
+  const recent = row("shilla", "2026-12-06T23:00:00Z");
+  assert.equal(suggestionAvailability([recent, recent, row("lotte", "2026-12-05T20:00:00Z")], now), "신라 1곳 · 12월 7일 확인");
+  assert.equal(suggestionAvailability([recent, row("shinsegae", "2026-12-06T12:00:00Z")], now), "2곳 가격 비교 가능 · 12월 7일 확인");
+  assert.equal(suggestionAvailability([row("lotte", "2026-12-03T00:00:00Z"), { conditionalPriceKrw: 50 }, row("shilla", recent.observedAt, 0)], now), "최근 확인가 없음");
+});
+
+test("independent requests prioritize a private collection, deduplicate equivalent units and expire", async () => {
+  const values = new Map();
+  const store = {
+    async setJSON(k, v) { if (!values.has(k)) values.set(k, v); },
+    async list({prefix}) { return {blobs: [...values.keys()].filter(k => k.startsWith(prefix)).map(key => ({key}))}; },
+    async get(k) { return values.get(k); },
+  };
+  const queue = loadCatalogModule("variant-demand", {
+    "node:crypto": { createHash }, "./catalog-text.mjs": text, "./catalog-variants": variants,
+    "./search-demand": { kstDay: date => new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 10) },
+  });
+  const today = new Date("2026-12-07T01:00:00Z"), yesterday = new Date(today - 86400000);
+  const vote = (q, browser, date = today) => queue.voteForVariant(q, browser, store, date);
+  const searches = [];
+  const search = async q => { searches.push(q); return {statuses: [], relatedOffers: [{id: "unverified"}]}; };
+  await vote("갈색병 50ml", "a", yesterday);
+  await vote("에스티로더 갈색병 5cl", "a");
+  assert.equal(await queue.collectRequestedVariant(store, search, today), undefined);
+  for (const browser of ["b", "c"]) await vote("Advanced Night Repair 0.05L", browser);
+  for (const browser of ["b", "c"]) await vote("디올 소바쥬 EDT 50ml", browser);
+  await queue.collectRequestedVariant(store, search, today);
+  await queue.collectRequestedVariant(store, search, today);
+  assert.equal(await queue.collectRequestedVariant(store, search, today), undefined);
+  assert.deepEqual(searches, ["에스티로더 갈색병 50ml", "디올 소바쥬 edt 50ml"]);
+  assert.equal(await queue.collectRequestedVariant(store, search, new Date("2026-12-14T01:00:00Z")), undefined);
 });
 
 test("every catalog product resolves from its canonical query, including numeric retailer SKUs", () => {

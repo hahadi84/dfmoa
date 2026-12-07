@@ -60,6 +60,7 @@ export function buildSearchSuggestions(): SearchSuggestion[] {
     type: "popular_query",
     label: searchText,
     value: searchText,
+    productId: findKnownProduct(searchText)?.id,
     aliases: [searchText],
   }));
 
@@ -102,7 +103,7 @@ export function getSearchSuggestions(input: string, limit = 8) {
       (product && suggestion.productId !== product.id) ||
       requested.some(option => !options.includes(option))
     )) return { suggestion, score };
-    if (product && suggestion.productId === product.id) score = 120;
+    if (product && suggestion.type === "product" && suggestion.productId === product.id) score = 120;
     else if (keys.includes(key)) score = suggestion.type === "brand" || suggestion.type === "category" ? 115 : 100;
     else if (keys.some(name => name.startsWith(key))) score = 70;
     else if (keys.some(name => name.includes(key))) score = 40;

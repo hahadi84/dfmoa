@@ -9,7 +9,7 @@ export function kstDay(date = new Date()) {
   return new Date(date.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
 }
 
-function demandStore(production: boolean) {
+export function demandStore(production: boolean) {
   return production
     ? getStore(STORE_NAME, { consistency: "strong" })
     : getDeployStore({ name: STORE_NAME, consistency: "strong" });
@@ -63,11 +63,16 @@ export async function readSearchDemand(production: boolean, now = new Date()) {
 export async function pruneSearchDemand(production: boolean, now = new Date()) {
   const store = demandStore(production);
   const cutoff = kstDay(new Date(now.getTime() - 6 * DAY_MS));
-  const { directories } = await store.list({ prefix: "events/", directories: true });
-  for (const directory of directories) {
-    const day = directory.replace(/\/$/, "").split("/").at(-1) ?? "";
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day >= cutoff) continue;
-    const { blobs } = await store.list({ prefix: directory });
-    for (const blob of blobs) await store.delete(blob.key);
+  for (const prefix of ["events/", "variant-votes/", "variant-checks/"]) {
+    await pruneBefore(prefix);
+  }
+  async function pruneBefore(prefix: string) {
+    const { directories } = await store.list({ prefix, directories: true });
+    for (const directory of directories) {
+      const day = directory.replace(/\/$/, "").split("/").at(-1) ?? "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day >= cutoff) continue;
+      const { blobs } = await store.list({ prefix: directory });
+      for (const blob of blobs) await store.delete(blob.key);
+    }
   }
 }

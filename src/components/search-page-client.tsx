@@ -21,6 +21,8 @@ import type { DomesticPriceResult } from "@/lib/domestic-price-types";
 import { featureSearches, formatKrw, getStoreById, stores } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
+import { collectionRequestQuery, findOtherSpecs } from "@/lib/catalog-variants";
+import { VariantRequestButton } from "./variant-request-button";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
 import {
@@ -259,6 +261,10 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
     : [];
+  const noRecentPrice = !comparablePrices.length && !recordedPrices.some(row => observationState(row.observedAt) === "recent");
+  const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
+  const otherSpecs = showSpecOptions ? findOtherSpecs(query) : [];
+  const requestable = showSpecOptions && !catalogMatch && collectionRequestQuery(query);
   const matchingBrands = showPriceNotice && !catalogMatch && !suggestedProducts.length ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;
@@ -313,6 +319,17 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           </div>
         </section>}
 
+        {otherSpecs.length > 0 && <section className="surface-card" aria-label="같은 상품의 다른 규격">
+          <h2 className="card-title">같은 상품의 다른 규격</h2>
+          <p>규격을 선택하면 해당 상품의 가격을 따로 확인할 수 있습니다.</p>
+          <div className="chip-row">{otherSpecs.map(product =>
+            <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`}>{product.query}</Link>)}</div>
+        </section>}
+        {requestable && <section className="surface-card" aria-label="미등록 규격 수집 요청">
+          <h2 className="card-title">미등록 규격 수집 요청</h2>
+          <p>{query}</p>
+          <VariantRequestButton key={query} query={query} />
+        </section>}
         {showPriceNotice && <section className="surface-card" aria-label="검색 결과 안내">
           <h2 className="card-title">{pilot ? "정기 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
           {catalogMatch && <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link>}
