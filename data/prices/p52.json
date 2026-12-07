@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-03T02:36:05+09:00",
+      "fetchedAt": "2026-12-07T12:13:43+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -19,14 +19,14 @@
         "시티즌츠요사nj015"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-02T17:36:07.270Z",
+      "fetchedAt": "2026-12-07T03:13:43.158Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-02T17:36:07.270Z",
+      "fetchedAt": "2026-12-07T03:13:43.158Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -50,15 +50,15 @@
     },
     "hyundai": {
       "store": "hyundai",
-      "status": "error",
-      "source_status": "error",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-02T17:36:07.270Z",
+      "fetchedAt": "2026-12-07T03:13:43.158Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "The operation was aborted due to timeout"
+      "error": "robots_or_terms_restricted"
     }
   }
 }

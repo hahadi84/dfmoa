@@ -3,15 +3,15 @@
   "productSlug": "ballantines-21-700ml",
   "categorySlug": "liquor",
   "query": "발렌타인 21년 700ml",
-  "fetchedAt": "2026-12-06T12:02:57+09:00",
-  "updatedAtLabel": "2026-12-06 12:02 기준",
+  "fetchedAt": "2026-12-07T12:05:43+09:00",
+  "updatedAtLabel": "2026-12-07 12:05 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T12:02:57+09:00",
+      "fetchedAt": "2026-12-07T12:05:43+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -31,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/07/22/046131000043_20260722_16361779_12_046131000043_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-06T12:02:57+09:00"
+          "fetchedAt": "2026-12-07T12:05:43+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:03:00.868Z",
+      "fetchedAt": "2026-12-07T03:05:46.791Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,37 +53,22 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-03T16:57:19.721Z",
+      "fetchedAt": "2026-12-07T03:05:47.564Z",
       "queryAttempted": true,
       "httpStatus": 200,
       "matched_via": null,
       "attempted_queries": [
         "발렌타인 21년 700ml"
       ],
-      "items": [
-        {
-          "id": "shinsegae-102487200028",
-          "title": "발렌타인 21년 700ml",
-          "brand": "발렌타인",
-          "priceUsd": 97.58,
-          "priceKrw": 129400,
-          "priceBasis": "guest",
-          "regularUsdPrice": 170,
-          "imageUrl": "https://img.ssgdfs.com/upload/C00001/goos/org/114/240628000566114.jpg?RS=500&SF=webp",
-          "url": "https://www.ssgdfs.com/kr/main/initMain",
-          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
-          "fetchedAt": "2026-12-03T16:57:19.721Z"
-        }
-      ],
-      "error": "listing_not_featured",
-      "lastCheckedAt": "2026-12-06T03:03:02.489Z"
+      "items": [],
+      "error": "listing_not_featured"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:03:00.870Z",
+      "fetchedAt": "2026-12-07T03:05:46.794Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

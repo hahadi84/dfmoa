@@ -3,15 +3,15 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-06T12:03:07+09:00",
-  "updatedAtLabel": "2026-12-06 12:03 기준",
+  "fetchedAt": "2026-12-07T12:05:52+09:00",
+  "updatedAtLabel": "2026-12-07 12:05 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-06T12:03:07+09:00",
+      "fetchedAt": "2026-12-07T12:05:52+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -31,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/06/04/046331000002_20260604_09370658_12_046331000002_14.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-06T12:03:07+09:00"
+          "fetchedAt": "2026-12-07T12:05:52+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-06T03:03:12.402Z",
+      "fetchedAt": "2026-12-07T03:05:58.809Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-06T03:03:02.489Z",
+      "fetchedAt": "2026-12-07T03:05:47.564Z",
       "queryAttempted": true,
       "httpStatus": 200,
       "matched_via": null,
@@ -72,7 +72,7 @@
           "imageUrl": "https://img.ssgdfs.com/upload/C00001/goos/org/747/261204001412747.png?RS=500&SF=webp",
           "url": "https://www.ssgdfs.com/kr/main/initMain",
           "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
-          "fetchedAt": "2026-12-06T03:03:02.489Z"
+          "fetchedAt": "2026-12-07T03:05:47.564Z"
         }
       ],
       "error": null
@@ -82,7 +82,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-06T03:03:12.402Z",
+      "fetchedAt": "2026-12-07T03:05:58.809Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

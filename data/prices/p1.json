@@ -3,21 +3,19 @@
   "productSlug": "creed-aventus-50ml",
   "categorySlug": "perfume",
   "query": "크리드 어벤투스 50ml",
-  "fetchedAt": "2026-12-06T12:03:17+09:00",
-  "updatedAtLabel": "2026-12-06 12:03 기준",
+  "fetchedAt": "2026-12-07T12:06:03+09:00",
+  "updatedAtLabel": "2026-12-07 12:06 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4",
-      "fetchedAt": "2026-12-06T12:03:17+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
+      "fetchedAt": "2026-12-07T12:06:03+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "크리드 어벤투스 50ml",
-        "크리드어벤투스50ml",
-        "크리드 어벤투스"
+        "크리드 어벤투스 50ml"
       ],
       "items": [
         {
@@ -34,7 +32,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=AVENTUS%2050ml",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/04/28/162513000012_20250428_21314438_12_162513000012_3.JPG",
           "matchScore": 103,
-          "fetchedAt": "2026-12-06T12:03:17+09:00"
+          "fetchedAt": "2026-12-07T12:06:03+09:00"
         }
       ],
       "error": null
@@ -44,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-06T03:03:19.246Z",
+      "fetchedAt": "2026-12-07T03:06:05.617Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -56,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-06T03:03:19.246Z",
+      "fetchedAt": "2026-12-07T03:06:05.617Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -71,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-06T03:03:19.246Z",
+      "fetchedAt": "2026-12-07T03:06:05.617Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

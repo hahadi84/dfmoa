@@ -9,23 +9,24 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "ok",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A0%EB%A0%A4%EC%9D%80%EB%8B%A8%20%EB%B9%84%ED%83%80%EB%AF%BCC",
-      "fetchedAt": "2026-12-01T19:36:15+09:00",
+      "fetchedAt": "2026-12-07T12:10:55+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "고려은단 비타민C"
+        "고려은단 비타민C",
+        "고려은단비타민c"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B3%A0%EB%A0%A4%EC%9D%80%EB%8B%A8%20%EB%B9%84%ED%83%80%EB%AF%BCC",
-      "fetchedAt": "2026-12-01T10:36:18.320Z",
+      "fetchedAt": "2026-12-07T03:10:55.587Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B3%A0%EB%A0%A4%EC%9D%80%EB%8B%A8%20%EB%B9%84%ED%83%80%EB%AF%BCC",
-      "fetchedAt": "2026-12-01T10:36:18.320Z",
+      "fetchedAt": "2026-12-07T03:10:55.587Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -52,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B3%A0%EB%A0%A4%EC%9D%80%EB%8B%A8%20%EB%B9%84%ED%83%80%EB%AF%BCC",
-      "fetchedAt": "2026-12-01T10:36:18.320Z",
+      "fetchedAt": "2026-12-07T03:10:55.587Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

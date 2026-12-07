@@ -3,58 +3,31 @@
   "productSlug": "royal-salute-21-700ml",
   "categorySlug": "liquor",
   "query": "로얄살루트 21년 700ml",
-  "fetchedAt": "2026-12-06T12:04:23+09:00",
-  "updatedAtLabel": "2026-12-06 12:04 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T12:04:23+09:00",
+      "fetchedAt": "2026-12-07T12:06:38+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "로얄살루트 21년 700ml"
+        "로얄살루트 21년 700ml",
+        "로얄살루트21년700ml",
+        "로얄살루트 21년"
       ],
-      "items": [
-        {
-          "id": "shilla-110231000020",
-          "title": "로얄살루트 21년 700ml",
-          "brand": "로얄살루트",
-          "priceUsd": 110.88,
-          "priceKrw": 146472,
-          "regularUsdPrice": 110.88,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-          "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/01/110231000020_20260801_11171311_12_110231000020_1.JPG",
-          "matchScore": 111,
-          "fetchedAt": "2026-12-06T12:04:23+09:00"
-        },
-        {
-          "id": "shilla-110231000021",
-          "title": "로얄살루트 21년 피티드 블렌드 700ml",
-          "brand": "로얄살루트",
-          "priceUsd": 190,
-          "priceKrw": 250990,
-          "regularUsdPrice": 190,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20%ED%94%BC%ED%8B%B0%EB%93%9C%20%EB%B8%94%EB%A0%8C%EB%93%9C%20700ml",
-          "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/01/110231000021_20260801_11172254_12_110231000021_8.JPG",
-          "matchScore": 111,
-          "fetchedAt": "2026-12-06T12:04:23+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:04:25.715Z",
+      "fetchedAt": "2026-12-07T03:06:38.189Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -66,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:04:25.715Z",
+      "fetchedAt": "2026-12-07T03:06:38.189Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -81,7 +54,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:04:25.715Z",
+      "fetchedAt": "2026-12-07T03:06:38.189Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

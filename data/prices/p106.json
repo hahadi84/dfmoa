@@ -3,46 +3,30 @@
   "productSlug": "tomford-tf891k-5901a",
   "categorySlug": "eyewear",
   "query": "TF-891-K-5901A",
-  "fetchedAt": "2026-12-06T12:05:38+09:00",
-  "updatedAtLabel": "2026-12-06 12:05 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
-      "fetchedAt": "2026-12-06T12:05:38+09:00",
+      "fetchedAt": "2026-12-07T12:07:39+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "TF-891-K-5901A"
+        "TF-891-K-5901A",
+        "tf891k5901a"
       ],
-      "items": [
-        {
-          "id": "shilla-052525001584",
-          "title": "TF-891-K-5901A",
-          "brand": "톰포드 아이웨어",
-          "priceUsd": 345,
-          "priceKrw": 455745,
-          "regularUsdPrice": 345,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "conditionalPriceUsd": 179.4,
-          "conditionalPriceKrw": 236987,
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
-          "imageUrl": "https://image2.shilladfs.com/files/product2/2023/05/10/052525001584_20230510_10101829_12_052525001584_1.JPG",
-          "matchScore": 59,
-          "fetchedAt": "2026-12-06T12:05:38+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=TF-891-K-5901A",
-      "fetchedAt": "2026-12-06T03:05:40.481Z",
+      "fetchedAt": "2026-12-07T03:07:39.992Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -54,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=TF-891-K-5901A",
-      "fetchedAt": "2026-12-06T03:05:40.481Z",
+      "fetchedAt": "2026-12-07T03:07:39.992Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -69,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=TF-891-K-5901A",
-      "fetchedAt": "2026-12-06T03:05:40.481Z",
+      "fetchedAt": "2026-12-07T03:07:39.992Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:02:57.526Z",
+  "generatedAt": "2026-12-07T03:05:42.865Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -16,15 +16,11 @@
       "count": 3
     },
     {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 3
+    },
+    {
       "productSlug": "ballantines-21-700ml",
-      "count": 2
-    },
-    {
-      "productSlug": "estee-lauder-anr-100ml",
-      "count": 2
-    },
-    {
-      "productSlug": "glenfiddich-15-700ml",
       "count": 2
     },
     {
@@ -36,15 +32,23 @@
       "count": 2
     },
     {
-      "productSlug": "polo-ralph-lauren-cap",
-      "count": 2
-    },
-    {
       "productSlug": "royal-salute-21-700ml",
       "count": 2
     },
     {
+      "productSlug": "yamazaki-12-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "dior-sauvage-edp-100ml",
+      "count": 1
+    },
+    {
       "productSlug": "diptyque-do-son-75ml",
+      "count": 1
+    },
+    {
+      "productSlug": "estee-lauder-anr-100ml",
       "count": 1
     },
     {
@@ -52,7 +56,7 @@
       "count": 1
     },
     {
-      "productSlug": "johnnie-walker-blue-label-750ml",
+      "productSlug": "lancome-genifique-100ml",
       "count": 1
     },
     {
@@ -65,14 +69,6 @@
     },
     {
       "productSlug": "tomford-tf891k-5901a",
-      "count": 1
-    },
-    {
-      "productSlug": "tumi-alpha-bravo-backpack",
-      "count": 1
-    },
-    {
-      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]

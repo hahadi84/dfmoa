@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T12:08:23+09:00",
+      "fetchedAt": "2026-12-07T12:08:56+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -20,14 +20,14 @@
         "글렌모렌지 오리지널 10년"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:08:25.196Z",
+      "fetchedAt": "2026-12-07T03:08:56.105Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:08:25.196Z",
+      "fetchedAt": "2026-12-07T03:08:56.105Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -54,7 +54,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B8%80%EB%A0%8C%EB%AA%A8%EB%A0%8C%EC%A7%80%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2010%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-06T03:08:25.196Z",
+      "fetchedAt": "2026-12-07T03:08:56.105Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

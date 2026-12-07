@@ -3,44 +3,31 @@
   "productSlug": "bleu-de-chanel-edp-100ml",
   "categorySlug": "perfume",
   "query": "블루 드 샤넬 오 드 빠르펭 100ml",
-  "fetchedAt": "2026-12-06T12:06:39+09:00",
-  "updatedAtLabel": "2026-12-06 12:06 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-06T12:06:39+09:00",
+      "fetchedAt": "2026-12-07T12:07:59+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "블루 드 샤넬 오 드 빠르펭 100ml"
+        "블루 드 샤넬 오 드 빠르펭 100ml",
+        "블루드샤넬오드빠르펭100ml",
+        "블루 드 샤넬 오 드 빠르펭"
       ],
-      "items": [
-        {
-          "id": "shilla-036913000101",
-          "title": "블루 드 샤넬 오 드 빠르펭 스프레이 100ml",
-          "brand": "샤넬",
-          "priceUsd": 153,
-          "priceKrw": 202113,
-          "regularUsdPrice": 153,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20%EC%8A%A4%ED%94%84%EB%A0%88%EC%9D%B4%20100ml",
-          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/09/036913000101_20250109_15034304_12_036913000101_2.JPG",
-          "matchScore": 95,
-          "fetchedAt": "2026-12-06T12:06:39+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-06T03:06:41.419Z",
+      "fetchedAt": "2026-12-07T03:07:59.913Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-06T03:06:41.419Z",
+      "fetchedAt": "2026-12-07T03:07:59.913Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +54,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-06T03:06:41.419Z",
+      "fetchedAt": "2026-12-07T03:07:59.913Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

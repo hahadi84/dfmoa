@@ -3,44 +3,30 @@
   "productSlug": "solgar-vitamin-d3",
   "categorySlug": "health",
   "query": "솔가 비타민D3 1000 90정",
-  "fetchedAt": "2026-12-06T12:10:16+09:00",
-  "updatedAtLabel": "2026-12-06 12:10 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BC%20D3",
-      "fetchedAt": "2026-12-06T12:10:16+09:00",
+      "fetchedAt": "2026-12-07T12:10:34+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "솔가 비타민 D3"
+        "솔가 비타민 D3",
+        "솔가비타민d3"
       ],
-      "items": [
-        {
-          "id": "shilla-286928000007",
-          "title": "솔가 비타민D3 1000 90정",
-          "brand": "솔가",
-          "priceUsd": 15.5,
-          "priceKrw": 20476,
-          "regularUsdPrice": 15.5,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-          "imageUrl": "https://image2.shilladfs.com/files/product2/2025/02/25/286928000007_20250225_14485448_12_286928000007_1.JPG",
-          "matchScore": 67,
-          "fetchedAt": "2026-12-06T12:10:16+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-06T03:10:17.776Z",
+      "fetchedAt": "2026-12-07T03:10:34.414Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-06T03:10:17.776Z",
+      "fetchedAt": "2026-12-07T03:10:34.414Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-06T03:10:17.776Z",
+      "fetchedAt": "2026-12-07T03:10:34.414Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
