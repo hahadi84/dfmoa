@@ -3,30 +3,46 @@
   "productSlug": "swarovski-swan-necklace",
   "categorySlug": "jewelry",
   "query": "스와로브스키 SWAN NECKLACE CZWH/RHS",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-08T16:37:13+09:00",
+  "updatedAtLabel": "2026-12-08 16:37 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EC%8A%A4%EC%99%84%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
-      "fetchedAt": "2026-12-07T12:14:46+09:00",
+      "fetchedAt": "2026-12-08T16:37:13+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "스와로브스키 스완 목걸이",
-        "스와로브스키스완목걸이"
+        "스와로브스키 스완 목걸이"
       ],
-      "items": [],
-      "error": "HTTP 403"
+      "items": [
+        {
+          "id": "shilla-010723012141",
+          "title": "SWAN:NECKLACE CZWH/RHS",
+          "brand": "스와로브스키",
+          "priceUsd": 178,
+          "priceKrw": 234479,
+          "regularUsdPrice": 178,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 126.38,
+          "conditionalPriceKrw": 166480,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=SWAN%3ANECKLACE%20CZWH%2FRHS",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2023/09/21/010723012141_20230921_17243744_12_010723012141_1.JPG",
+          "matchScore": 79,
+          "fetchedAt": "2026-12-08T16:37:13+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-07T03:14:46.780Z",
+      "fetchedAt": "2026-12-08T07:37:15.724Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-07T03:14:46.780Z",
+      "fetchedAt": "2026-12-08T07:37:15.724Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -53,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-07T03:14:46.780Z",
+      "fetchedAt": "2026-12-08T07:37:15.724Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

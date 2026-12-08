@@ -1,38 +1,27 @@
 {
-  "generatedAt": "2026-12-07T03:15:58.856Z",
+  "generatedAt": "2026-12-08T07:37:41.756Z",
   "rejectedOffers": [
     {
-      "productId": "p54",
-      "categorySlug": "watch",
+      "productId": "p61",
+      "categorySlug": "jewelry",
       "store": "shilla",
-      "sourceItemId": "shilla-020622003351",
-      "brand": "지샥",
-      "title": "G-SHOCK_GA-B2100LUU-8ADR",
+      "sourceItemId": "shilla-010723014142",
+      "brand": "스와로브스키",
+      "title": "Eternity Tennis브레이슬릿,랩그로운 다이아몬드3ct,18K",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:13:53+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100"
+      "observedAt": "2026-12-08T16:36:38+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%ED%85%8C%EB%8B%88%EC%8A%A4%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%8A%AC%EB%A6%BF"
     },
     {
-      "productId": "p54",
-      "categorySlug": "watch",
+      "productId": "p61",
+      "categorySlug": "jewelry",
       "store": "shilla",
-      "sourceItemId": "shilla-020622003368",
-      "brand": "지샥",
-      "title": "G-SHOCK_GA-2100RL-1ADR",
+      "sourceItemId": "shilla-010723012883",
+      "brand": "스와로브스키",
+      "title": "MATRIX:BRACELET HRT WOVEN WHI/RHS",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:13:53+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100"
-    },
-    {
-      "productId": "p54",
-      "categorySlug": "watch",
-      "store": "shilla",
-      "sourceItemId": "shilla-020622002951",
-      "brand": "지샥",
-      "title": "G-SHOCK_GA-B2100-1A1DR",
-      "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:13:53+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%B9%B4%EC%8B%9C%EC%98%A4%20%EC%A7%80%EC%83%A5%20GA-2100"
+      "observedAt": "2026-12-08T16:36:38+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%ED%85%8C%EB%8B%88%EC%8A%A4%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%8A%AC%EB%A6%BF"
     },
     {
       "productId": "p62",
@@ -42,7 +31,7 @@
       "brand": "판도라",
       "title": "Pandora Moments Round Clasp Blue Braided Leather Bracelet",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:24+09:00",
+      "observedAt": "2026-12-08T16:36:45+09:00",
       "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%20%EB%AA%A8%EB%A9%98%EC%B8%A0%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%8A%AC%EB%A6%BF"
     },
     {
@@ -53,7 +42,7 @@
       "brand": "판도라",
       "title": "모멘츠 하트 클라습 브레이슬릿",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:24+09:00",
+      "observedAt": "2026-12-08T16:36:45+09:00",
       "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%20%EB%AA%A8%EB%A9%98%EC%B8%A0%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%8A%AC%EB%A6%BF"
     },
     {
@@ -64,41 +53,107 @@
       "brand": "판도라",
       "title": "판도라 모멘츠 베럴 클라습 스네이크 체인 브레이슬릿",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:24+09:00",
+      "observedAt": "2026-12-08T16:36:45+09:00",
       "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%20%EB%AA%A8%EB%A9%98%EC%B8%A0%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%8A%AC%EB%A6%BF"
     },
     {
-      "productId": "p68",
+      "productId": "p63",
       "categorySlug": "jewelry",
       "store": "shilla",
-      "sourceItemId": "shilla-072523006375",
-      "brand": "판도라",
-      "title": "판도라 미 스파클링 크로스 미니 댕글 참",
+      "sourceItemId": "shilla-861823000726",
+      "brand": "제이에스티나",
+      "title": "TIARA 키즈 미아방지 4월 탄생석 목걸이 JJK1NQ2BF757SC340",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:51+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%EC%B0%B8"
+      "observedAt": "2026-12-08T16:36:52+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4"
     },
     {
-      "productId": "p68",
+      "productId": "p63",
       "categorySlug": "jewelry",
       "store": "shilla",
-      "sourceItemId": "shilla-072523006916",
-      "brand": "판도라",
-      "title": "스파클링 하트 더블 댕글 참",
+      "sourceItemId": "shilla-861823000013",
+      "brand": "제이에스티나",
+      "title": "Basic Tiara 목걸이",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:51+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%EC%B0%B8"
+      "observedAt": "2026-12-08T16:36:52+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4"
     },
     {
-      "productId": "p68",
+      "productId": "p63",
       "categorySlug": "jewelry",
       "store": "shilla",
-      "sourceItemId": "shilla-072523006378",
-      "brand": "판도라",
-      "title": "스파클링 스피리터블 엔젤 윙스 댕글 참",
+      "sourceItemId": "shilla-861823000727",
+      "brand": "제이에스티나",
+      "title": "TIARA 키즈 미아방지 4월 탄생석 목걸이 JJK1NQ2BF759SC340",
       "reason": "model_not_verified",
-      "observedAt": "2026-12-07T12:14:51+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%EC%B0%B8"
+      "observedAt": "2026-12-08T16:36:52+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4"
+    },
+    {
+      "productId": "p64",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-672423003813",
+      "brand": "스톤헨지",
+      "title": "[신라단독] 듀엘 SA26B72T 실버목걸이",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:36:59+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%86%A4%ED%97%A8%EC%A7%80%EC%8B%A4%EB%B2%84%EB%AA%A9%EA%B1%B8%EC%9D%B4"
+    },
+    {
+      "productId": "p64",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-672423002756",
+      "brand": "스톤헨지",
+      "title": "럭키유 N0141 실버 목걸이",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:36:59+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%86%A4%ED%97%A8%EC%A7%80%EC%8B%A4%EB%B2%84%EB%AA%A9%EA%B1%B8%EC%9D%B4"
+    },
+    {
+      "productId": "p64",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-672423002876",
+      "brand": "스톤헨지",
+      "title": "DAL K1743 실버 목걸이",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:36:59+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%86%A4%ED%97%A8%EC%A7%80%EC%8B%A4%EB%B2%84%EB%AA%A9%EA%B1%B8%EC%9D%B4"
+    },
+    {
+      "productId": "p66",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-010723012906",
+      "brand": "스와로브스키",
+      "title": "MATRIX:PE HOOP M WHI/RHS",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:37:06+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81"
+    },
+    {
+      "productId": "p66",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-010723012601",
+      "brand": "스와로브스키",
+      "title": "MATRIX:PE MINI HOOP CZWH/RHS",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:37:06+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81"
+    },
+    {
+      "productId": "p66",
+      "categorySlug": "jewelry",
+      "store": "shilla",
+      "sourceItemId": "shilla-010723013709",
+      "brand": "스와로브스키",
+      "title": "MATRIX:PE PEARL HOOPS WHITE/RHS",
+      "reason": "model_not_verified",
+      "observedAt": "2026-12-08T16:37:06+09:00",
+      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81"
     }
   ]
 }

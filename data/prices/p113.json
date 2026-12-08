@@ -3,20 +3,19 @@
   "productSlug": "swarovski-connexus-5690042",
   "categorySlug": "jewelry",
   "query": "5690042",
-  "fetchedAt": "2026-12-07T12:14:12+09:00",
-  "updatedAtLabel": "2026-12-07 12:14 기준",
+  "fetchedAt": "2026-12-08T16:36:32+09:00",
+  "updatedAtLabel": "2026-12-08 16:36 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
-      "fetchedAt": "2026-12-07T12:14:12+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5690042",
+      "fetchedAt": "2026-12-08T16:36:32+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_en",
+      "matched_via": "original",
       "attempted_queries": [
-        "5690042",
-        "CONNEXUS:PEND RONDEL BLU/RHS"
+        "5690042"
       ],
       "items": [
         {
@@ -24,16 +23,16 @@
           "title": "CONNEXUS:PEND RONDEL BLU/RHS",
           "brand": "스와로브스키",
           "priceUsd": 159,
-          "priceKrw": 210039,
+          "priceKrw": 209451,
           "regularUsdPrice": 159,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 112.89,
-          "conditionalPriceKrw": 149128,
+          "conditionalPriceKrw": 148710,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/14/010723013759_20250114_16361630_12_010723013759_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-07T12:14:12+09:00"
+          "fetchedAt": "2026-12-08T16:36:32+09:00"
         }
       ],
       "error": null
@@ -43,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5690042",
-      "fetchedAt": "2026-12-07T03:14:14.021Z",
+      "fetchedAt": "2026-12-08T07:36:33.471Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5690042",
-      "fetchedAt": "2026-12-07T03:14:14.021Z",
+      "fetchedAt": "2026-12-08T07:36:33.471Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -70,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5690042",
-      "fetchedAt": "2026-12-07T03:14:14.021Z",
+      "fetchedAt": "2026-12-08T07:36:33.471Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

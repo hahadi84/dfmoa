@@ -3,32 +3,44 @@
   "productSlug": "stscott-fribourg-st7120-sss",
   "categorySlug": "watch",
   "query": "ST7120-SSS",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-08T16:36:11+09:00",
+  "updatedAtLabel": "2026-12-08 16:36 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST7120-SSS",
-      "fetchedAt": "2026-12-07T12:13:24+09:00",
+      "fetchedAt": "2026-12-08T16:36:11+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "ST7120-SSS",
-        "Fribourg Diamond WATCH",
-        "st7120sss",
-        "fribourgdiamondwatch"
+        "ST7120-SSS"
       ],
-      "items": [],
-      "error": "HTTP 403"
+      "items": [
+        {
+          "id": "shilla-930722000005",
+          "title": "Fribourg Diamond WATCH",
+          "brand": "세인트스코트",
+          "priceUsd": 37.8,
+          "priceKrw": 49794,
+          "regularUsdPrice": 37.8,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Fribourg%20Diamond%20WATCH",
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000005_20251028_16242833_12_930722000005_1.JPG",
+          "matchScore": 0,
+          "fetchedAt": "2026-12-08T16:36:11+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST7120-SSS",
-      "fetchedAt": "2026-12-07T03:13:24.112Z",
+      "fetchedAt": "2026-12-08T07:36:13.096Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -40,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST7120-SSS",
-      "fetchedAt": "2026-12-07T03:13:24.112Z",
+      "fetchedAt": "2026-12-08T07:36:13.096Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -55,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST7120-SSS",
-      "fetchedAt": "2026-12-07T03:13:24.112Z",
+      "fetchedAt": "2026-12-08T07:36:13.096Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

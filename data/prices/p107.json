@@ -3,31 +3,44 @@
   "productSlug": "stscott-brenta-st5088rrbr",
   "categorySlug": "watch",
   "query": "ST5088RRBR",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-08T16:36:05+09:00",
+  "updatedAtLabel": "2026-12-08 16:36 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST5088RRBR",
-      "fetchedAt": "2026-12-07T12:13:17+09:00",
+      "fetchedAt": "2026-12-08T16:36:05+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "ST5088RRBR",
-        "#Rose / BRENTA LEATHER WATCH",
-        "rosebrentaleatherwatch"
+        "ST5088RRBR"
       ],
-      "items": [],
-      "error": "product_match_failed"
+      "items": [
+        {
+          "id": "shilla-930722000002",
+          "title": "#Rose / BRENTA LEATHER WATCH",
+          "brand": "세인트스코트",
+          "priceUsd": 23.8,
+          "priceKrw": 31352,
+          "regularUsdPrice": 23.8,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%23Rose%20%2F%20BRENTA%20LEATHER%20WATCH",
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000002_20251028_16244925_12_930722000002_1.JPG",
+          "matchScore": 0,
+          "fetchedAt": "2026-12-08T16:36:05+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST5088RRBR",
-      "fetchedAt": "2026-12-07T03:13:18.872Z",
+      "fetchedAt": "2026-12-08T07:36:06.384Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST5088RRBR",
-      "fetchedAt": "2026-12-07T03:13:18.872Z",
+      "fetchedAt": "2026-12-08T07:36:06.384Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -54,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST5088RRBR",
-      "fetchedAt": "2026-12-07T03:13:18.872Z",
+      "fetchedAt": "2026-12-08T07:36:06.384Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
