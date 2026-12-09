@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           key={product.id}
           reviewedComparison={comparison.length ? <details className="surface-card">
             <summary>수동 확인 기록 보기</summary>
-            <ReviewedPriceComparison title={product.query} rows={comparison} builtAt={buildTime} />
+            <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={comparison} builtAt={buildTime} />
           </details> : null}
           events={calculatorEvents(product)}
           categoryName={category?.name}

@@ -68,6 +68,15 @@ export function buildSeoMetadata({
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
 
+  if (product.slug === "royal-salute-21-700ml") {
+    return {
+      title: `${product.query} 면세 가격 · 롯데 온라인과 제주항공 기내 비교`,
+      description: product.summary,
+      imagePath: `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
+
   if (pilotBottle(product.id)) {
     return {
       title: `${product.query} 면세점 가격 비교`,

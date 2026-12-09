@@ -1,6 +1,7 @@
 "use client";
 
 import { useObservationClock } from "./use-observation-clock";
+import { trackEvent } from "@/lib/analytics";
 import { COMPARISON_WINDOW_MS, formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
 import { formatKrw, formatUsd, getStoreById } from "@/lib/site-data";
 import type { StoreId } from "@/lib/site-data";
@@ -17,8 +18,8 @@ export type ComparisonObservation = {
   note?: string;
 };
 
-export function ReviewedPriceComparison({ rows, title, builtAt }: {
-  rows: ComparisonObservation[]; title: string; builtAt: number;
+export function ReviewedPriceComparison({ rows, title, productSlug, builtAt }: {
+  rows: ComparisonObservation[]; title: string; productSlug: string; builtAt: number;
 }) {
   const now = useObservationClock(builtAt);
   const latestByStore = new Map<string, ComparisonObservation>();
@@ -46,7 +47,11 @@ export function ReviewedPriceComparison({ rows, title, builtAt }: {
             <p>{row.regularUsd ? "정상가 " + formatUsd(row.regularUsd) : ""}{row.discountRate ? " · 표시 할인율 " + row.discountRate + "%" : ""}</p>
             <small>{observationState(row.checkedAt, now) === "recent" ? "확인" : "과거 확인가"} · <time dateTime={row.checkedAt}>{formatObservationTime(row.checkedAt)} KST</time></small>
             {row.note && <p>{row.note}</p>}
-            <a className="fragrance-official" href={row.url} target="_blank" rel="noreferrer">공식몰 표시가 확인 ↗</a>
+            <a className="fragrance-official" href={row.url} target="_blank" rel="noreferrer"
+              onClick={() => trackEvent("outbound_click_store", {
+                store: row.store, product_slug: productSlug, price_krw: row.priceKrw,
+                source_status: "editorial_observation", page_type: "product",
+              })}>공식몰 표시가 확인 ↗</a>
           </div>
         ))}
       </div>

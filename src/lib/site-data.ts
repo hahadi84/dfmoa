@@ -648,7 +648,7 @@ export const products: Product[] = [
     query: "로얄살루트 21년 700ml",
     volume: "700ml",
     categorySlug: "liquor",
-    summary: "선물 수요가 높아 운영사별 프로모션 차이가 큽니다.",
+    summary: "로얄살루트 21년 시그니처 블렌드 700ml의 롯데인터넷면세점 확인가와 제주항공 기내면세 카탈로그 가격을 비교합니다. 피티드 블렌드와 폴로 에디션은 별도 상품입니다.",
     badge: "프리미엄",
     tags: ["로얄살루트", "21년", "700ml"],
     searchTerms: ["royal salute", "로얄살루트", "21", "위스키"],
