@@ -6,36 +6,60 @@ import "./royal-salute-comparison.css";
 
 export function RoyalSaluteComparison({ product }: { product: Product }) {
   const lotteKrw = 164571;
+  const jejuKrw = 162000;
   return (
-    <section className="surface-card royal-comparison" aria-labelledby="royal-comparison-title">
-      <h2 className="card-title" id="royal-comparison-title">시그니처 블렌드 700ml 한 병</h2>
-      <table>
-        <thead><tr><th scope="col">판매처와 가격 기준</th><th scope="col">표시가</th></tr></thead>
+    <section className="royal-comparison" id="purchase-comparison" aria-labelledby="royal-comparison-title">
+      <h2 id="royal-comparison-title">온라인·기내 면세 가격과 구매 조건</h2>
+      <p className="royal-spec">21년 시그니처 블렌드 700ml 한 병 기준</p>
+      <table aria-labelledby="royal-comparison-title">
+        <colgroup><col className="royal-label-column" /><col /><col /></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">롯데<span>온라인 면세점</span></th>
+            <th scope="col">제주항공<span>국제선 기내면세</span></th>
+          </tr>
+        </thead>
         <tbody>
           <tr>
-            <th scope="row">
+            <th scope="row">표시가</th>
+            <td><strong>{formatKrw(lotteKrw)}</strong><small>US{formatUsd(125.13)}</small></td>
+            <td><strong>{formatKrw(jejuKrw)}</strong><small>US{formatUsd(122)}</small></td>
+          </tr>
+          <tr>
+            <th scope="row">구매·수령</th>
+            <td>출국 전 온라인 주문<br />출국일 인도장 수령</td>
+            <td>대상 국제선 탑승 후 기내에서 구매·수령</td>
+          </tr>
+          <tr>
+            <th scope="row">구매 조건</th>
+            <td>회원 혜택은 로그인 후 확인. 출국일 재고 확인</td>
+            <td>일부 노선·공동운항편 제외. 탑승편 재고 확인</td>
+          </tr>
+          <tr>
+            <th scope="row">가격 기준</th>
+            <td>로그인 전 할인가<small><time dateTime="2026-12-09T10:48:00+09:00">2026.12.09 10:48 KST</time> 확인</small></td>
+            <td>기내 카탈로그가<small>2026년 12월~2027년 1월호</small></td>
+          </tr>
+          <tr>
+            <th scope="row">공식 출처</th>
+            <td>
               <a href="https://kor.lottedfs.com/kr/search?comCollection=GOODS&comSearchWord=로얄살루트+21년+더"
                 target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click_store", {
                   store: "lotte", product_slug: product.slug, product_id: product.id, price_krw: lotteKrw,
                   source_status: "editorial_observation", page_type: "product", cta_type: "official_search",
-                })}>롯데인터넷면세점</a>
-              <small><time dateTime="2026-12-09T10:48:00+09:00">2026.12.09 10:48 KST</time> 확인</small>
-            </th>
-            <td><strong>{formatKrw(lotteKrw)}</strong><small>US{formatUsd(125.13)}</small></td>
-          </tr>
-          <tr>
-            <th scope="row">
+                })}>롯데 공식몰 검색</a>
+            </td>
+            <td>
               <a href="https://static.jejuair.net/cms/images/pdf/20261124132731071.pdf#page=8"
                 target="_blank" rel="noreferrer" onClick={() => trackEvent("shopping_catalog_open", {
                   product_slug: product.slug, product_id: product.id, source_page: "product", airline: "jejuair",
-                })}>제주항공 국제선 기내면세</a>
-              <small>2026년 12월~2027년 1월호</small>
-            </th>
-            <td><strong>{formatKrw(162000)}</strong><small>US{formatUsd(122)}</small></td>
+                })}>기내 카탈로그 8쪽</a>
+            </td>
           </tr>
         </tbody>
       </table>
-      <p className="section-copy">롯데는 로그인 전 검색 결과의 할인가입니다. 회원 혜택과 출국일 재고는 공식몰에서, 기내 판매 여부는 탑승편에서 확인하세요.</p>
+      <p className="royal-note">위 기준으로 두 원화 표시가의 차이는 {Math.abs(lotteKrw - jejuKrw).toLocaleString("ko-KR")}원입니다.</p>
     </section>
   );
 }

@@ -236,7 +236,7 @@ export function ProductPageClient({
       <RecentProductsTracker product={product} />
       <div>
         {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
-        <h1 className={isChanelEdp || isEsteeAnr ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+        <h1 className={isChanelEdp || isEsteeAnr || isRoyalSalute ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr ? " 면세점 가격 비교" : " 면세 가격"}</h1>
         {isRoyalSalute ? <RoyalSaluteComparison product={product} /> : !isEsteeAnr && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <p className="page-description">{product.summary}</p>}
         {isEsteeAnr && <EsteePriceComparison product={product} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
@@ -290,7 +290,7 @@ export function ProductPageClient({
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {pilot ? "정기 수집 확인가" : reviewedRows.length ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
+                {pilot ? "정기 수집 확인가" : reviewedRows.length || isRoyalSalute ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
                 {pilot && !collection ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : "최종 결제가는 면세점 원본에서 확인해 주세요."}
@@ -396,7 +396,7 @@ export function ProductPageClient({
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
           </div>
-          <p className="meta-kicker">{isEsteeAnr ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
+          <p className="meta-kicker">{isEsteeAnr || isRoyalSalute ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
             {lowestOffer ? formatKrw(lowestOffer.krwPrice) : aggregateCopy.title}
           </p>

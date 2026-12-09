@@ -1,8 +1,30 @@
-.royal-comparison { margin-top: 12px; }
-.royal-comparison table { width: 100%; margin: 12px 0; border-collapse: collapse; }
-.royal-comparison th, .royal-comparison td { padding: 8px 0; text-align: start; vertical-align: top; }
-.royal-comparison thead th { font-size: .875rem; color: var(--color-text-secondary); }
-.royal-comparison tbody tr { border-top: 1px solid var(--color-border); }
-.royal-comparison tr > :last-child { text-align: end; white-space: nowrap; }
-.royal-comparison small { display: block; color: var(--color-text-secondary); font-weight: 400; }
-.royal-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+.royal-comparison {
+  margin-top: 1.25rem;
+  color: var(--color-text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.royal-comparison h2 { margin: 0; font-size: var(--text-xl); font-weight: var(--font-semibold); }
+.royal-spec, .royal-note { margin: .35rem 0 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.royal-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: .8rem 0 .5rem;
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+.royal-label-column { width: 21%; }
+.royal-comparison th, .royal-comparison td {
+  padding: .55rem .4rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+.royal-comparison th, .royal-comparison strong { font-weight: var(--font-semibold); }
+.royal-comparison thead th { background: var(--color-bg-muted); }
+.royal-comparison th:first-child { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.royal-comparison thead span, .royal-comparison small { display: block; font-size: var(--text-sm); font-weight: var(--font-regular); color: var(--color-text-secondary); }
+.royal-comparison strong { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.royal-comparison a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.royal-comparison tbody tr:last-child > * { vertical-align: middle; padding-block: 0; }
