@@ -1,38 +1,30 @@
 {
-  "generatedAt": "2026-12-08T07:28:44.699Z",
+  "generatedAt": "2026-12-09T06:31:22.703Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 5
-    },
-    {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "count": 4
-    },
-    {
-      "productSlug": "aesop-resurrection-hand-balm-75ml",
-      "count": 3
+      "count": 6
     },
     {
       "productSlug": "estee-lauder-anr-100ml",
       "count": 3
     },
     {
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
+      "count": 2
+    },
+    {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 3
-    },
-    {
-      "productSlug": "ballantines-21-700ml",
       "count": 2
     },
     {
-      "productSlug": "hibiki-harmony-700ml",
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 2
     },
     {
-      "productSlug": "royal-salute-21-700ml",
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 2
     },
     {
@@ -42,6 +34,10 @@
     {
       "productSlug": "yamazaki-12-700ml",
       "count": 2
+    },
+    {
+      "productSlug": "ballantines-21-700ml",
+      "count": 1
     },
     {
       "productSlug": "dior-sauvage-edp-100ml",
@@ -56,15 +52,11 @@
       "count": 1
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "hibiki-harmony-700ml",
       "count": 1
     },
     {
       "productSlug": "lancome-genifique-100ml",
-      "count": 1
-    },
-    {
-      "productSlug": "le-labo-santal-33-50ml",
       "count": 1
     },
     {
@@ -76,7 +68,11 @@
       "count": 1
     },
     {
-      "productSlug": "tomford-tf891k-5901a",
+      "productSlug": "montblanc-meisterstuck-wallet",
+      "count": 1
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
       "count": 1
     }
   ]

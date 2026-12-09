@@ -3,15 +3,15 @@
   "productSlug": "godiva-napolitains-400g",
   "categorySlug": "food",
   "query": "136228",
-  "fetchedAt": "2026-12-08T16:37:21+09:00",
-  "updatedAtLabel": "2026-12-08 16:37 기준",
+  "fetchedAt": "2026-12-09T15:40:38+09:00",
+  "updatedAtLabel": "2026-12-09 15:40 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=136228",
-      "fetchedAt": "2026-12-08T16:37:21+09:00",
+      "fetchedAt": "2026-12-09T15:40:38+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,14 +23,14 @@
           "title": "New 시그니처 나폴리탄 400g",
           "brand": "고디바",
           "priceUsd": 19.98,
-          "priceKrw": 26320,
+          "priceKrw": 26278,
           "regularUsdPrice": 19.98,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=New%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%82%98%ED%8F%B4%EB%A6%AC%ED%83%84%20400g",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/07/15/056427000447_20250715_09273785_12_056427000447_1.JPG",
           "matchScore": 67,
-          "fetchedAt": "2026-12-08T16:37:21+09:00"
+          "fetchedAt": "2026-12-09T15:40:38+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=136228",
-      "fetchedAt": "2026-12-08T07:37:22.367Z",
+      "fetchedAt": "2026-12-09T06:40:39.770Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=136228",
-      "fetchedAt": "2026-12-08T07:37:22.367Z",
+      "fetchedAt": "2026-12-09T06:40:39.770Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=136228",
-      "fetchedAt": "2026-12-08T07:37:22.367Z",
+      "fetchedAt": "2026-12-09T06:40:39.770Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
