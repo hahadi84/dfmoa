@@ -116,3 +116,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-09 사용자의 즉시 배포 요청으로 에스티로더 갈색병 100ml와 로얄살루트 시그니처 블렌드 700ml 가격 비교·공식 출처 이동 측정을 1회 공개한다. 배포 커밋은 `release(requested-reviewed-product-prices): 2026-12-09`이며 운영 환경·한국 날짜·중복 공개 검사를 적용한다.
 
 - 2026-12-09 사용자가 갈색병 100ml의 롯데·신라·신세계 모바일 가격·혜택 비교표를 별도로 즉시 배포하도록 요청했다. `release(requested-estee-mobile-table): 2026-12-09`로 당일 운영 환경에 1회 공개한다.
+
+- 2026-12-09 사용자가 로얄살루트 21년 700ml의 롯데 온라인·제주항공 기내면세 비교표를 즉시 배포하도록 요청했다. `release(requested-royal-mobile-table): 2026-12-09`로 당일 운영 환경에 1회 공개한다.
