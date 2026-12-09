@@ -202,14 +202,14 @@ function getParsedKstDate(value?: string | null) {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function getOfferPriceStatus(offer: LiveOffer): PriceStatus {
+function getOfferPriceStatus(offer: LiveOffer, now: number): PriceStatus {
   if (offer.matchScore > 0 && offer.matchScore < 13) {
     return "low_confidence";
   }
 
   const parsed = getParsedKstDate(offer.updatedAt);
 
-  if (parsed && Date.now() - parsed.getTime() > STALE_PRICE_MS) {
+  if (parsed && now - parsed.getTime() > STALE_PRICE_MS) {
     return "stale";
   }
 
@@ -253,10 +253,12 @@ export function buildSourcePrices({
   offers,
   statuses,
   query,
+  now = Date.now(),
 }: {
   offers: LiveOffer[];
   statuses: StoreSearchStatus[];
   query: string;
+  now?: number;
 }) {
   return stores.map<SourcePrice>((store) => {
     const source = getDutyFreeSource(store.id);
@@ -267,17 +269,18 @@ export function buildSourcePrices({
     const searchUrl = status?.searchUrl || buildOfficialSearchUrl(store.id, query) || source?.homepageUrl || store.siteUrl;
 
     if (bestOffer) {
+      const priceStatus = getOfferPriceStatus(bestOffer, now);
       return {
         sourceId: store.id,
         sourceName: store.name,
-        status: getOfferPriceStatus(bestOffer),
+        status: priceStatus,
         price: bestOffer.krwPrice,
         currency: "KRW",
         fetchedAt: bestOffer.updatedAt,
         sourceUrl: bestOffer.sourceUrl,
         searchUrl,
         message:
-          getOfferPriceStatus(bestOffer) === "stale"
+          priceStatus === "stale"
             ? "최근 확인가입니다. 원본에서 최종 결제 금액을 확인해 주세요."
             : "최근 확인 공개가 기준입니다.",
         matchScore: bestOffer.matchScore,

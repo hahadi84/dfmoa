@@ -26,6 +26,18 @@
       "store": "lotte",
       "productName": "발렌타인 21년 700ml",
       "retailerProductId": "20000842405",
+      "checkedAt": "2026-12-09T22:03:28+09:00",
+      "regularUsd": 170,
+      "priceUsd": 113.22,
+      "priceKrw": 148907,
+      "discountRate": 33,
+      "note": "로그인 전 할인가. 회원 혜택과 출국일 재고 확인",
+      "url": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml"
+    },
+    {
+      "store": "lotte",
+      "productName": "발렌타인 21년 700ml",
+      "retailerProductId": "20000842405",
       "checkedAt": "2026-11-30T00:27:00+09:00",
       "regularUsd": 170,
       "priceUsd": 108.63,

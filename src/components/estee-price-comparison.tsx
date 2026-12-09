@@ -4,7 +4,7 @@ import type { LiveOffer } from "@/lib/search-types";
 import { formatKrw, formatUsd, getStoreById, type Product } from "@/lib/site-data";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import type { ComparisonObservation } from "./reviewed-price-comparison";
-import styles from "./estee-price-comparison.module.css";
+import styles from "./product-price-comparison.module.css";
 
 const storeOrder = ["lotte", "shilla", "shinsegae"] as const;
 // Shilla's retailer ID for the single 100 ml bottle. Search can also return sets.

@@ -25,6 +25,7 @@ import { StoreStatusList } from "@/components/store-status-list";
 import { trackEvent } from "@/lib/analytics";
 import { RoyalSaluteComparison } from "./royal-salute-comparison";
 import { EsteePriceComparison } from "./estee-price-comparison";
+import { BallantinesPriceComparison } from "./ballantines-price-comparison";
 import { ReviewedPriceComparison, type ComparisonObservation } from "./reviewed-price-comparison";
 import { AdBanner } from "./ad-banner";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
@@ -201,9 +202,11 @@ export function ProductPageClient({
   const isDomesticLoading = domesticState.query !== product.query;
   const bestStore = lowestOffer ? getStoreById(lowestOffer.storeId) : undefined;
   const searchLabel = getRoyalSaluteSearchLabel(product.slug, lowestOffer?.sourceUrl);
-  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query });
+  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now: pilot ? now : undefined });
   const isChanelEdp = product.slug === "bleu-de-chanel-edp-100ml";
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
+  const isBallantines = product.slug === "ballantines-21-700ml";
+  const hasComparisonIntro = isRoyalSalute || isEsteeAnr || isBallantines;
   const calculatorPrices = isChanelEdp ? sourcePrices.map((source) =>
     source.sourceId === "lotte" && (source.price == null || source.status === "low_confidence")
       ? { ...source, price: 205433, currency: "KRW" as const, fetchedAt: "2026-11-28T23:21:00+09:00",
@@ -235,10 +238,12 @@ export function ProductPageClient({
     <div className="detail-grid">
       <RecentProductsTracker product={product} />
       <div>
-        {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
-        <h1 className={isChanelEdp || isEsteeAnr || isRoyalSalute ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr ? " 면세점 가격 비교" : " 면세 가격"}</h1>
-        {isRoyalSalute ? <RoyalSaluteComparison product={product} /> : !isEsteeAnr && <p className="section-copy">{product.displayName}</p>}
-        {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <p className="page-description">{product.summary}</p>}
+        {!isChanelEdp && !hasComparisonIntro && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
+        <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+        {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
+        {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
+        {isRoyalSalute && <RoyalSaluteComparison product={product} />}
+        {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
         {isEsteeAnr && <EsteePriceComparison product={product} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">

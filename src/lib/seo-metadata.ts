@@ -68,6 +68,15 @@ export function buildSeoMetadata({
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
 
+  if (product.slug === "ballantines-21-700ml") {
+    return {
+      title: "발렌타인 21년산 면세점 가격 비교 · 700ml 일반판",
+      description: "발렌타인 21년 700ml 일반판 한 병의 온라인 면세점 표시가와 제주항공 기내면세 카탈로그 가격을 비교하세요. 판매처별 확인 시각과 출국일·탑승편 수령 조건을 함께 안내합니다.",
+      imagePath: `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
+
   if (product.slug === "royal-salute-21-700ml") {
     return {
       title: `${product.query} 면세 가격 · 롯데 온라인과 제주항공 기내 비교`,
