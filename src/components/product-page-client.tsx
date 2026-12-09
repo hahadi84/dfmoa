@@ -24,6 +24,9 @@ import { SourcePriceStatusPanel } from "@/components/source-price-panel";
 import { StoreStatusList } from "@/components/store-status-list";
 import { trackEvent } from "@/lib/analytics";
 import { RoyalSaluteComparison } from "./royal-salute-comparison";
+import { EsteePriceComparison } from "./estee-price-comparison";
+import { ReviewedPriceComparison, type ComparisonObservation } from "./reviewed-price-comparison";
+import { AdBanner } from "./ad-banner";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import {
   buildSourcePrices,
@@ -48,7 +51,7 @@ function getSearchErrorMessage() {
 
 type ProductPageClientProps = {
   events?: import("@/lib/calculator-events").CalculatorEvent[];
-  reviewedComparison?: React.ReactNode;
+  reviewedRows?: ComparisonObservation[];
   categoryName?: string;
   initialResult?: SearchApiResponse;
   initialTime: number;
@@ -59,7 +62,7 @@ type ProductPageClientProps = {
 
 export function ProductPageClient({
   categoryName,
-  reviewedComparison,
+  reviewedRows = [],
   events,
   initialResult,
   initialTime,
@@ -177,7 +180,8 @@ export function ProductPageClient({
     };
   }, [product.query, product.slug]);
 
-  const now = useObservationClock(initialTime, pilot);
+  const isEsteeAnr = product.slug === "estee-lauder-anr-100ml";
+  const now = useObservationClock(initialTime, pilot || isEsteeAnr);
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
   const live = result && result !== initialResult ? result : null;
@@ -231,10 +235,11 @@ export function ProductPageClient({
     <div className="detail-grid">
       <RecentProductsTracker product={product} />
       <div>
-        {!isChanelEdp && !isRoyalSalute && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
-        <h1 className={isChanelEdp ? "fragrance-heading" : "page-title"}>{product.query}{product.slug === "estee-lauder-anr-100ml" ? " 면세점 가격 비교" : " 면세 가격"}</h1>
-        {isRoyalSalute ? <RoyalSaluteComparison product={product} /> : <p className="section-copy">{product.displayName}</p>}
-        {!isChanelEdp && !isRoyalSalute && <p className="page-description">{product.summary}</p>}
+        {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
+        <h1 className={isChanelEdp || isEsteeAnr ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+        {isRoyalSalute ? <RoyalSaluteComparison product={product} /> : !isEsteeAnr && <p className="section-copy">{product.displayName}</p>}
+        {!isChanelEdp && !isRoyalSalute && !isEsteeAnr && <p className="page-description">{product.summary}</p>}
+        {isEsteeAnr && <EsteePriceComparison product={product} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
             <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
@@ -262,17 +267,13 @@ export function ProductPageClient({
             </footer>
           </section>
         )}
-        {product.slug === "estee-lauder-anr-100ml" ? (
-          <a className="button is-secondary" href="#public-prices">면세점별 공개가와 공식몰 보기</a>
-        ) : null}
-
         <div className="chip-row" style={{ marginTop: 16 }}>
           {categoryName ? <span className="chip">{categoryName}</span> : null}
           <span className="chip is-soft">{product.badge}</span>
           <span className="chip is-soft">{product.query}</span>
         </div>
 
-        {showCollectionUnavailableNotice ? (
+        {showCollectionUnavailableNotice && !isEsteeAnr ? (
           <div className="product-collection-status" role="status">
             <strong>현재 신라/신세계 면세점에서 공개가를 확인할 수 없는 상품입니다.</strong>
             <span>공식 검색 링크를 통해 원본 면세점에서 직접 확인해 주세요.</span>
@@ -283,11 +284,13 @@ export function ProductPageClient({
           <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />
         ) : null}
 
-        <div id="public-prices" className="surface-card" style={{ marginTop: 10 }}>
+        {isEsteeAnr ? (
+          offers.length > 0 && <AdBanner placement="results" />
+        ) : <div id="public-prices" className="surface-card" style={{ marginTop: 10 }}>
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {pilot ? "정기 수집 확인가" : reviewedComparison ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
+                {pilot ? "정기 수집 확인가" : reviewedRows.length ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
                 {pilot && !collection ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : "최종 결제가는 면세점 원본에서 확인해 주세요."}
@@ -318,10 +321,13 @@ export function ProductPageClient({
               {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
             </>
           ) : null}
-        </div>
+        </div>}
 
         {pilot && <LivePriceUpdates productId={product.id} collected={collectedOffers} live={live?.offers ?? []} now={now} />}
-        {reviewedComparison}
+        {!isEsteeAnr && reviewedRows.length > 0 && <details className="surface-card">
+          <summary>수동 확인 기록 보기</summary>
+          <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={reviewedRows} builtAt={initialTime} />
+        </details>}
 
         {!isLoading && !blockingError ? (
           <EffectivePriceCalculator events={events} product={product} sourcePrices={calculatorPrices} />
@@ -343,7 +349,7 @@ export function ProductPageClient({
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <div className="surface-card">
-            <p className="panel-title">{reviewedComparison && !pilot ? "정기 수집 조회 상태" : "연결 상태"}</p>
+            <p className="panel-title">{reviewedRows.length && !pilot ? "정기 수집 조회 상태" : "연결 상태"}</p>
             <div style={{ marginTop: 8 }}>
               {storeCards.length ? <StoreStatusList items={storeCards} showDescription /> : null}
               {!isLoading && !storeCards.length ? (
@@ -390,7 +396,7 @@ export function ProductPageClient({
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
           </div>
-          <p className="meta-kicker">{storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
+          <p className="meta-kicker">{isEsteeAnr ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
             {lowestOffer ? formatKrw(lowestOffer.krwPrice) : aggregateCopy.title}
           </p>

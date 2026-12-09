@@ -1,6 +1,6 @@
 import { calculatorEvents } from "@/lib/calculator-events";
 import reviewedPrices from "../../../../data/reviewed-product-prices.json";
-import { ReviewedPriceComparison, type ComparisonObservation } from "@/components/reviewed-price-comparison";
+import type { ComparisonObservation } from "@/components/reviewed-price-comparison";
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
@@ -85,10 +85,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <ProductPageClient
           key={product.id}
-          reviewedComparison={comparison.length ? <details className="surface-card">
-            <summary>수동 확인 기록 보기</summary>
-            <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={comparison} builtAt={buildTime} />
-          </details> : null}
+          reviewedRows={comparison}
           events={calculatorEvents(product)}
           categoryName={category?.name}
           initialResult={initialResult}
