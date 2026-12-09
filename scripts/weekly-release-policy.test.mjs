@@ -306,3 +306,24 @@ test('December 6 product language, prices and ads release is one-day, production
     { previousCommit: undefined },
   ]) assert.equal(allowWeeklyBuild({ ...input, ...override }), false);
 });
+
+test('two reviewed products may publish once on December 9 KST', () => {
+  const release = {
+    subject: 'release(requested-reviewed-product-prices): 2026-12-09',
+    context: 'production',
+    currentCommit: 'a'.repeat(40),
+    previousCommit: 'b'.repeat(40),
+    previousSubject: 'release(weekly): 2026-12-07',
+    now: new Date('2026-12-08T15:00:00Z'),
+  };
+  assert.equal(allowWeeklyBuild(release), true);
+  for (const override of [
+    { now: new Date('2026-12-08T14:59:59Z') },
+    { now: new Date('2026-12-09T15:00:00Z') },
+    { context: 'deploy-preview' },
+    { subject: 'chore(snapshot): refresh [skip netlify]' },
+    { earlierReleaseThisWeek: true },
+    { previousCommit: release.currentCommit },
+    { previousSubject: release.subject },
+  ]) assert.equal(allowWeeklyBuild({ ...release, ...override }), false);
+});

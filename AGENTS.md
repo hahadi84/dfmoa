@@ -112,3 +112,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-04 사용자 요청으로 발렌타인 21년 700ml와 조니워커 블루라벨 750ml의 신라·신세계 가격 비교를 운영에 1회 공개한다. `release(requested-whisky-pilot): 2026-12-04`에 기존 날짜·운영 환경·중복 검사를 적용한다.
 
 - 2026-12-06 사용자 요청으로 상품 언어 전환과 검증된 광고·가격 변경을 운영에 함께 1회 공개한다. `release(requested-product-language-prices-ads): 2026-12-06`에 기존 날짜·운영 환경·중복 검사를 적용한다. 정기 정책은 변경하지 않는다.
+
+- 2026-12-09 사용자의 즉시 배포 요청으로 에스티로더 갈색병 100ml와 로얄살루트 시그니처 블렌드 700ml 가격 비교·공식 출처 이동 측정을 1회 공개한다. 배포 커밋은 `release(requested-reviewed-product-prices): 2026-12-09`이며 운영 환경·한국 날짜·중복 공개 검사를 적용한다.
