@@ -50,7 +50,10 @@ export function allowWeeklyBuild({ subject, context, currentCommit, previousComm
   const productLanguagePricesAdsRequested = korean.toISOString().slice(0, 10) === '2026-12-06' &&
     subject === 'release(requested-product-language-prices-ads): 2026-12-06';
   const reviewedProductPricesRequested = korean.toISOString().slice(0, 10) === '2026-12-09' &&
-    subject === 'release(requested-reviewed-product-prices): 2026-12-09';
+    [
+      'release(requested-reviewed-product-prices): 2026-12-09',
+      'release(requested-estee-mobile-table): 2026-12-09',
+    ].includes(subject);
   return context === 'production' && (reviewedProductPricesRequested || productLanguagePricesAdsRequested || whiskyPilotRequested || searchRequested || featuredCompareRequested || homeSlimAdsRequested || calculatorReadyRequested || november28Requested || verifiedUpdatesRequested || mobileYenRequested || purchaseInfoRequested || priceSummaryRequested || scheduled || requested || adsRequested || airportRequested || searchAdRequested || unifiedAirportRequested || shoppingRequested || marketShoppingRequested || internationalAdsRequested || naverRequested || snippetsRequested || benefitTopicsRequested || brandDirectoryRequested || securityRequested || collectionRequested || searchAnalyticsRequested || shoppingFactsRequested || shoppingRoutingRequested || analyticsReceiptRequested || japanTravelRequested || guideLayoutRequested || japanSnippetsRequested || yenProductsRequested || koreaPricesRequested) &&
     /^[a-f0-9]{40}$/i.test(currentCommit ?? '') &&
     /^[a-f0-9]{40}$/i.test(previousCommit ?? '') && previousCommit !== currentCommit &&

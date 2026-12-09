@@ -327,3 +327,24 @@ test('two reviewed products may publish once on December 9 KST', () => {
     { previousSubject: release.subject },
   ]) assert.equal(allowWeeklyBuild({ ...release, ...override }), false);
 });
+
+test('the separately requested Estee Lauder table can publish once after the first December 9 release', () => {
+  const release = {
+    subject: 'release(requested-estee-mobile-table): 2026-12-09',
+    context: 'production',
+    previousSubject: 'release(requested-reviewed-product-prices): 2026-12-09',
+    previousCommit: 'a'.repeat(40),
+    currentCommit: 'b'.repeat(40),
+    now: new Date('2026-12-09T03:00:00Z'),
+  };
+  assert.equal(allowWeeklyBuild(release), true);
+  for (const override of [
+    { now: new Date('2026-12-08T14:59:59Z') },
+    { now: new Date('2026-12-09T15:00:00Z') },
+    { context: 'deploy-preview' },
+    { context: 'branch-deploy' },
+    { earlierReleaseThisWeek: true },
+    { previousCommit: release.currentCommit },
+    { previousSubject: release.subject },
+  ]) assert.equal(allowWeeklyBuild({ ...release, ...override }), false);
+});
