@@ -331,18 +331,20 @@ test('two reviewed products may publish once on December 9 KST', () => {
 for (const [subject, previousSubject] of [
   ['release(requested-estee-mobile-table): 2026-12-09', 'release(requested-reviewed-product-prices): 2026-12-09'],
   ['release(requested-royal-mobile-table): 2026-12-09', 'release(requested-estee-mobile-table): 2026-12-09'],
+  ['release(requested-ballantines-mobile-table): 2026-12-10', 'release(requested-royal-mobile-table): 2026-12-09'],
 ]) {
   test(`${subject} can publish once on its requested Korean date`, () => {
+    const dayStart = Date.parse(subject.slice(-10) + 'T00:00:00+09:00');
     const release = {
       subject, previousSubject, context: 'production',
       previousCommit: 'a'.repeat(40),
       currentCommit: 'b'.repeat(40),
-      now: new Date('2026-12-09T03:00:00Z'),
+      now: new Date(dayStart),
     };
     assert.equal(allowWeeklyBuild(release), true);
     for (const override of [
-      { now: new Date('2026-12-08T14:59:59Z') },
-      { now: new Date('2026-12-09T15:00:00Z') },
+      { now: new Date(dayStart - 1) },
+      { now: new Date(dayStart + 24 * 60 * 60 * 1000) },
       { context: 'deploy-preview' },
       { context: 'branch-deploy' },
       { earlierReleaseThisWeek: true },

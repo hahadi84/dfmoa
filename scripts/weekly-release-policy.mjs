@@ -49,12 +49,14 @@ export function allowWeeklyBuild({ subject, context, currentCommit, previousComm
   const whiskyPilotRequested = korean.toISOString().slice(0, 10) === '2026-12-04' && ['release(requested-whisky-pilot): 2026-12-04', 'release(requested-liquor-sort): 2026-12-04', 'release(requested-search-volume): 2026-12-04'].includes(subject);
   const productLanguagePricesAdsRequested = korean.toISOString().slice(0, 10) === '2026-12-06' &&
     subject === 'release(requested-product-language-prices-ads): 2026-12-06';
-  const reviewedProductPricesRequested = korean.toISOString().slice(0, 10) === '2026-12-09' &&
+  const releaseDay = korean.toISOString().slice(0, 10);
+  const reviewedProductPricesRequested = (releaseDay === '2026-12-09' &&
     [
       'release(requested-reviewed-product-prices): 2026-12-09',
       'release(requested-estee-mobile-table): 2026-12-09',
       'release(requested-royal-mobile-table): 2026-12-09',
-    ].includes(subject);
+    ].includes(subject)) ||
+    (releaseDay === '2026-12-10' && subject === 'release(requested-ballantines-mobile-table): 2026-12-10');
   return context === 'production' && (reviewedProductPricesRequested || productLanguagePricesAdsRequested || whiskyPilotRequested || searchRequested || featuredCompareRequested || homeSlimAdsRequested || calculatorReadyRequested || november28Requested || verifiedUpdatesRequested || mobileYenRequested || purchaseInfoRequested || priceSummaryRequested || scheduled || requested || adsRequested || airportRequested || searchAdRequested || unifiedAirportRequested || shoppingRequested || marketShoppingRequested || internationalAdsRequested || naverRequested || snippetsRequested || benefitTopicsRequested || brandDirectoryRequested || securityRequested || collectionRequested || searchAnalyticsRequested || shoppingFactsRequested || shoppingRoutingRequested || analyticsReceiptRequested || japanTravelRequested || guideLayoutRequested || japanSnippetsRequested || yenProductsRequested || koreaPricesRequested) &&
     /^[a-f0-9]{40}$/i.test(currentCommit ?? '') &&
     /^[a-f0-9]{40}$/i.test(previousCommit ?? '') && previousCommit !== currentCommit &&

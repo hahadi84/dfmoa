@@ -118,3 +118,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-09 사용자가 갈색병 100ml의 롯데·신라·신세계 모바일 가격·혜택 비교표를 별도로 즉시 배포하도록 요청했다. `release(requested-estee-mobile-table): 2026-12-09`로 당일 운영 환경에 1회 공개한다.
 
 - 2026-12-09 사용자가 로얄살루트 21년 700ml의 롯데 온라인·제주항공 기내면세 비교표를 즉시 배포하도록 요청했다. `release(requested-royal-mobile-table): 2026-12-09`로 당일 운영 환경에 1회 공개한다.
+- 2026-12-10 사용자가 발렌타인 21년 700ml의 온라인 면세점·제주항공 기내 가격 비교표를 즉시 배포하도록 요청했다. `release(requested-ballantines-mobile-table): 2026-12-10`로 당일 운영 환경에 1회 공개한다.
