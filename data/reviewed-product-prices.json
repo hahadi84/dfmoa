@@ -1,4 +1,26 @@
 {
+  "p17": [
+    {
+      "store": "lotte",
+      "productName": "에스티 로더 어드밴스드 나이트 리페어 100ml 단품",
+      "retailerProductId": "20000729161",
+      "checkedAt": "2026-12-09T10:42:00+09:00",
+      "priceUsd": 209,
+      "priceKrw": 274876,
+      "note": "품번 PG5401 한 병의 정상가입니다. 회원가는 로그인 후 확인할 수 있습니다.",
+      "url": "https://kor.lottedfs.com/kr/product/productDetail?prdNo=20000729161"
+    },
+    {
+      "store": "shinsegae",
+      "productName": "에스티 로더 어드밴스드 나이트 리페어 100ml 단품",
+      "retailerProductId": "101030100636",
+      "checkedAt": "2026-12-09T10:42:00+09:00",
+      "priceUsd": 209,
+      "priceKrw": 274876,
+      "note": "품번 PG5401 한 병의 로그인 전 판매가입니다. 공식몰은 이 상품에 보유 적립금을 사용할 수 없다고 안내합니다. 회원가는 로그인 후 확인하세요.",
+      "url": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636"
+    }
+  ],
   "p25": [
     {
       "store": "lotte",

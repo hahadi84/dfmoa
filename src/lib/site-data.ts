@@ -476,7 +476,7 @@ export const products: Product[] = [
     query: "에스티로더 갈색병 100ml",
     volume: "100ml",
     categorySlug: "beauty",
-    summary: "어드밴스드 나이트 리페어 100ml 한 병의 최근 확인 공개가를 모았습니다. 100ml 두 병 세트나 미니어처 포함 구성은 공식몰에서 상품명과 구성품을 확인한 뒤 따로 비교하세요.",
+    summary: "어드밴스드 나이트 리페어 100ml 한 병(품번 PG5401)의 면세 가격입니다. 롯데·신세계 공식몰에서 확인한 로그인 전 가격과 회원가·적립금 조건을 비교할 수 있습니다. 두 병 세트와 미니어처 포함 구성은 따로 비교하세요.",
     badge: "뷰티 베스트",
     tags: ["갈색병", "에스티로더", "100ml"],
     searchTerms: ["estee lauder", "advanced night repair", "갈색병", "anr"],
