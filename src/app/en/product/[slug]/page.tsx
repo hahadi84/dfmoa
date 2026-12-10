@@ -1,20 +1,23 @@
 import { AdBanner } from "@/components/ad-banner";
+import { InternationalWhiskyProduct } from "@/components/international-whisky-product";
+import { internationalWhiskies } from "@/lib/international-whisky";
 import { notFound } from "next/navigation";
 import Link from "@/components/app-link";
 import { InternationalCatalog } from "@/components/international-catalog";
 import { InternationalRetailerLink } from "@/components/international-retailer-link";
-import { getEnglishCatalog } from "@/lib/international-catalog";
-import { englishMetadata, englishStores } from "@/lib/international";
+import { getEnglishCatalog, internationalProductMetadata } from "@/lib/international-catalog";
+import { englishStores } from "@/lib/international";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/json-ld";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return getEnglishCatalog().map(item => ({ slug: item.slug })); }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params; const item = getEnglishCatalog().find(item => item.slug === slug);
-  return item ? englishMetadata(`${item.name} Korea duty-free price`, `Check observed prices for ${item.name}, compare exact size and open official English retailer websites. Passport and international departure required.`, `/en/product/${slug}`, `/product/${slug}`) : {};
+  return item ? internationalProductMetadata(item, "en") : {};
 }
 export default async function EnglishProduct({ params }: Props) {
   const { slug } = await params; const item = getEnglishCatalog().find(item => item.slug === slug); if (!item) notFound();
+  if (internationalWhiskies[item.id]) return <InternationalWhiskyProduct item={item} locale="en" />;
   return <section className="page-section"><div className="container"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbJsonLd([{ name: "Korea duty-free comparison", path: "/en" }, { name: item.name, path: `/en/product/${slug}` }])) }} />
     <div className="breadcrumb"><Link href="/en">Compare products</Link><span>/</span><span>{item.brand}</span></div><h1 className="page-title">{item.name} duty-free price</h1>
     <p className="page-description">Compare the same {item.volume} item and confirm your eligible price before paying.</p>

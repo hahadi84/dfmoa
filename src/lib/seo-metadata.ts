@@ -1,6 +1,6 @@
 import { pilotBottle } from "./whisky-pilot.mjs";
 import type { Metadata } from "next";
-import { internationalProductIds } from "@/lib/international";
+import { internationalProductIds, productLanguagePaths } from "@/lib/international";
 import { getSnapshotBestItem, formatSnapshotTimestamp } from "@/lib/price-snapshot-view";
 import { SITE_OPERATOR } from "@/lib/site-operator";
 import { formatKrw, getStoreById, type Category, type Product } from "@/lib/site-data";
@@ -133,7 +133,8 @@ export function buildProductMetadata(product: Product, snapshot?: ProductPriceSn
     },
   });
   if (internationalProductIds.includes(product.id)) {
-    metadata.alternates = { canonical: `/product/${product.slug}`, languages: { ko: `/product/${product.slug}`, en: `/en/product/${product.slug}`, ja: `/ja/product/${product.slug}`, "zh-Hans": `/zh/product/${product.slug}` } };
+    const path = `/product/${product.slug}`;
+    metadata.alternates = { canonical: path, languages: productLanguagePaths(path) };
   }
   return metadata;
 }

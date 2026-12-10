@@ -2,7 +2,8 @@ import { shoppingPaths } from "@/lib/international";
 import { jaGimhaePickup, stationStatusCheckedAt } from "@/lib/busan-guides";
 import type { MetadataRoute } from "next";
 import { countryGuides, COUNTRY_GUIDANCE_CHECKED } from "@/lib/english-country-guides";
-import { EN_INCHEON_PICKUP_CHECKED, internationalProductIds, INTERNATIONAL_UPDATED } from "@/lib/international";
+import { EN_INCHEON_PICKUP_CHECKED, internationalProductIds, INTERNATIONAL_UPDATED, productLanguagePaths } from "@/lib/international";
+import { internationalWhiskies } from "@/lib/international-whisky";
 import { benefitReports } from "@/lib/benefit-report-generator";
 import { airportGuides, brandLandings, comparePages, monthlyDealReports } from "@/lib/seo-content";
 import { SITE_OPERATOR } from "@/lib/site-operator";
@@ -110,6 +111,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   modified.set("/en/guide/incheon-duty-free-pickup", `${EN_INCHEON_PICKUP_CHECKED}T00:00:00+09:00`);
   modified.set(`/ja${shoppingPaths.airport}`, `${jaGimhaePickup.checkedAt}T00:00:00+09:00`);
+  const productAlternates = new Map<string, Record<string, string>>();
+  for (const product of products.filter(item => internationalProductIds.includes(item.id))) {
+    const paths = productLanguagePaths(`/product/${product.slug}`);
+    const languages = Object.fromEntries(Object.entries(paths).map(([lang, path]) => [lang, SITE_URL + path]));
+    for (const path of Object.values(paths)) {
+      productAlternates.set(path, languages);
+      if (internationalWhiskies[product.id] && path !== paths.ko) {
+        modified.set(path, latest(["2026-12-10T00:00:00+09:00", modified.get(path) ?? ""]));
+      }
+    }
+  }
+  for (const home of ["/en", "/ja", "/zh"]) {
+    modified.set(home, latest(["2026-12-10T00:00:00+09:00", modified.get(home) ?? ""]));
+  }
   return [...new Set([
     ...preservedPages.map((page) => page.path),
     ...staticPages,
@@ -125,6 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...comparePagePaths,
   ])].map((path) => ({
     url: `${SITE_URL}${path}`,
+    ...(productAlternates.has(path) ? { alternates: { languages: productAlternates.get(path)! } } : {}),
     ...(modified.get(path) ? { lastModified: new Date(modified.get(path)!) } : {}),
     changeFrequency:
       path.startsWith("/product") || path.startsWith("/benefit-reports") || path.startsWith("/deals")

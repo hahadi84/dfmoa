@@ -1,6 +1,7 @@
 import { TravelerProductSearch } from "@/components/traveler-product-search";
 import { internationalProductIds, shoppingPaths } from "@/lib/international";
 import { getHomePriceList } from "@/lib/home-price-list";
+import { internationalWhiskies } from "@/lib/international-whisky";
 import { SafeProductImage } from "@/components/product-image";
 import { ShoppingActionLink } from "@/components/shopping-actions";
 import { englishStores } from "@/lib/international";
@@ -11,7 +12,7 @@ import type { ShoppingLocale } from "@/lib/shopping-guides";
 export function LocalizedProductFinder({ locale }: { locale: ShoppingLocale }) {
   const items = products.map(product => {
     const serum = product.slug === "sulwhasoo-first-care-serum-90ml";
-    return { slug: product.slug, name: product.displayName, koreanName: product.query, serum,
+    return { slug: product.slug, name: product.displayName, localName: internationalWhiskies[product.id]?.name[locale], koreanName: product.query, serum,
       koreanDetail: !internationalProductIds.includes(product.id),
       href: !internationalProductIds.includes(product.id) ? `/product/${product.slug}` : serum ? `/${locale}${shoppingPaths.serum}` : `/${locale}/product/${product.slug}` };
   });
@@ -30,7 +31,7 @@ export function LocalizedProductFinder({ locale }: { locale: ShoppingLocale }) {
         return <ShoppingActionLink key={item.product.id} locale={locale} source="home_recent_prices" kind="product" product={item.product.slug}
           href={`${localized ? "/" + locale : ""}/product/${item.product.slug}`}>
           <SafeProductImage src={item.imageUrl} alt="" categorySlug={item.product.categorySlug}/>
-          <span>{item.product.displayName}<small>{storeName} · {item.timestamp} KST</small></span>
+          <span>{internationalWhiskies[item.product.id]?.name[locale] ?? item.product.displayName}<small>{storeName} · {item.timestamp} KST</small></span>
           <strong>₩{item.priceKrw.toLocaleString("en-US")}{!localized && <small>{labels[2]}</small>}</strong>
         </ShoppingActionLink>;
       })}</div></section>}

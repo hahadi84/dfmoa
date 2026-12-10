@@ -2,11 +2,12 @@
 
 import { trackEvent } from "@/lib/analytics";
 import { formatKrw, formatUsd, type Product } from "@/lib/site-data";
+import { jejuWhiskyCatalogue, royalSaluteLotte } from "@/lib/whisky-comparison-sources";
 import "./royal-salute-comparison.css";
 
 export function RoyalSaluteComparison({ product }: { product: Product }) {
-  const lotteKrw = 164571;
-  const jejuKrw = 162000;
+  const lotteKrw = royalSaluteLotte.priceKrw;
+  const jejuKrw = jejuWhiskyCatalogue.p29.krw;
   return (
     <section className="royal-comparison" id="purchase-comparison" aria-labelledby="royal-comparison-title">
       <h2 id="royal-comparison-title">온라인·기내 면세 가격과 구매 조건</h2>
@@ -23,8 +24,8 @@ export function RoyalSaluteComparison({ product }: { product: Product }) {
         <tbody>
           <tr>
             <th scope="row">표시가</th>
-            <td><strong>{formatKrw(lotteKrw)}</strong><small>US{formatUsd(125.13)}</small></td>
-            <td><strong>{formatKrw(jejuKrw)}</strong><small>US{formatUsd(122)}</small></td>
+            <td><strong>{formatKrw(lotteKrw)}</strong><small>US{formatUsd(royalSaluteLotte.priceUsd)}</small></td>
+            <td><strong>{formatKrw(jejuKrw)}</strong><small>US{formatUsd(jejuWhiskyCatalogue.p29.usd)}</small></td>
           </tr>
           <tr>
             <th scope="row">구매·수령</th>
@@ -38,20 +39,20 @@ export function RoyalSaluteComparison({ product }: { product: Product }) {
           </tr>
           <tr>
             <th scope="row">가격 기준</th>
-            <td>로그인 전 할인가<small><time dateTime="2026-12-09T10:48:00+09:00">2026.12.09 10:48 KST</time> 확인</small></td>
+            <td>로그인 전 할인가<small><time dateTime={royalSaluteLotte.checkedAt}>2026.12.09 10:48 KST</time> 확인</small></td>
             <td>기내 카탈로그가<small>2026년 12월~2027년 1월호</small></td>
           </tr>
           <tr>
             <th scope="row">공식 출처</th>
             <td>
-              <a href="https://kor.lottedfs.com/kr/search?comCollection=GOODS&comSearchWord=로얄살루트+21년+더"
+              <a href={royalSaluteLotte.url}
                 target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click_store", {
                   store: "lotte", product_slug: product.slug, product_id: product.id, price_krw: lotteKrw,
                   source_status: "editorial_observation", page_type: "product", cta_type: "official_search",
                 })}>롯데 공식몰 검색</a>
             </td>
             <td>
-              <a href="https://static.jejuair.net/cms/images/pdf/20261124132731071.pdf#page=8"
+              <a href={jejuWhiskyCatalogue.url}
                 target="_blank" rel="noreferrer" onClick={() => trackEvent("shopping_catalog_open", {
                   product_slug: product.slug, product_id: product.id, source_page: "product", airline: "jejuair",
                 })}>기내 카탈로그 8쪽</a>

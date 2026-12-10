@@ -4,7 +4,9 @@ import { ShoppingNextSteps } from "@/components/shopping-actions";
 import { ShoppingLinks } from "@/components/shopping-guide";
 import { AdBanner } from "@/components/ad-banner";
 import Link from "@/components/app-link";
-import { getEnglishCatalog } from "@/lib/international-catalog";
+import { getEnglishCatalog, type EnglishCatalogItem } from "@/lib/international-catalog";
+import { internationalWhiskies } from "@/lib/international-whisky";
+import { InternationalWhiskyProduct } from "./international-whisky-product";
 import { travelerCopy,type TravelerLocale } from "@/lib/traveler-locales";
 import { INTERNATIONAL_UPDATED,internationalSources } from "@/lib/international";
 import { TravelerCatalog,TravelerComparison,TravelerRetailerLink } from "@/components/traveler-tools";
@@ -12,8 +14,10 @@ import { buildBreadcrumbJsonLd,serializeJsonLd } from "@/lib/json-ld";
 export function TravelerHome({locale}:{locale:TravelerLocale}) {
  const t=travelerCopy[locale];return <section className="page-section"><div className="container"><h1 className="page-title">{t.homeTitle}</h1><p className="page-description">{t.intro}</p><LocalizedProductFinder locale={locale} /><nav className="intl-section-nav" aria-label={t.title}><ShoppingLinks locale={locale} /><a href="#traveler-products">{t.products}</a><Link href={`/${locale}/guide/incheon-duty-free-pickup`}>{t.pickup}</Link><Link href={`/${locale}/compare`}>{t.compare}</Link></nav><section className="intl-note"><h2>{t.eligibleTitle}</h2><p>{t.eligible}</p><a href={locale==="ja"?"https://www.shilladfs.com/comm/kr/ja/faqList":internationalSources.shopping} target="_blank" rel="noreferrer">{t.source}{locale==="zh"?"（英文）":""}</a></section><KoreaShoppingStart locale={locale} context="home"/><TravelerCatalog locale={locale} items={getEnglishCatalog()}/><section className="intl-guide-section"><h2 className="section-title">{t.before}</h2><ol>{t.checks.map(text=><li key={text}>{text}</li>)}</ol><p>{t.operator}</p></section><p className="section-copy">{t.checked}: {INTERNATIONAL_UPDATED}</p></div></section>;
 }
-export function TravelerProduct({locale,slug}:{locale:TravelerLocale;slug:string}) {
- const t=travelerCopy[locale];const item=getEnglishCatalog().find(item=>item.slug===slug);if(!item)return null;
+export function TravelerProduct({locale,item}:{locale:TravelerLocale;item:EnglishCatalogItem}) {
+ if (internationalWhiskies[item.id]) return <InternationalWhiskyProduct item={item} locale={locale} />;
+ const t=travelerCopy[locale];
+ const slug=item.slug;
  return <section className="page-section"><div className="container"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(buildBreadcrumbJsonLd([{name:t.title,path:`/${locale}`},{name:item.name,path:`/${locale}/product/${slug}`}]))}}/><Link href={`/${locale}`}>{t.products}</Link><h1 className="page-title"><span lang="en">{item.name}</span> {t.detailSuffix}</h1><p>{t.size}: {item.volume}</p><TravelerCatalog locale={locale} items={[item]}/><section className="intl-guide-section"><h2 className="section-title">{t.observed}</h2><div className="intl-product-list">{item.offers.map((offer,i)=><article className="intl-product-row" key={i}><div><h3>{t.stores[offer.storeId].name}</h3><p>KRW {offer.krw.toLocaleString(t.format)}{offer.usd?` / USD ${offer.usd.toFixed(2)}`:""}</p><p>{t.listing}: <span lang={/[가-힣]/.test(offer.listingTitle)?"ko":"en"}>{offer.listingTitle}</span></p>{offer.sourceUrl?<a href={offer.sourceUrl} target="_blank" rel="noreferrer">{t.sourcePrice}</a>:null}</div><TravelerRetailerLink locale={locale} storeId={offer.storeId} slug={slug} price={offer.krw}/></article>)}</div></section><section className="intl-guide-section"><h2 className="section-title">{t.retailers}</h2><p>{t.retailerNote}</p><ul>{(Object.keys(t.stores) as Array<keyof typeof t.stores>).map(id=><li key={id}><TravelerRetailerLink locale={locale} storeId={id} slug={slug}/></li>)}</ul></section><AdBanner placement="results"/><section className="intl-note"><h2>{t.exactTitle}</h2><p>{t.exactNote}</p></section><nav className="intl-section-nav"><Link href={`/${locale}/guide/incheon-duty-free-pickup`}>{t.pickup}</Link><Link href={`/${locale}/compare`}>{t.compare}</Link></nav></div></section>;
 }
 export function TravelerGuide({locale}:{locale:TravelerLocale}) {

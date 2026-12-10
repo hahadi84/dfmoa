@@ -3,6 +3,7 @@ import { formatObservationTime, observationState } from "@/lib/observation-polic
 import type { LiveOffer } from "@/lib/search-types";
 import { formatKrw, formatUsd, getStoreById, type Product, type StoreId } from "@/lib/site-data";
 import type { ComparisonObservation } from "./reviewed-price-comparison";
+import { jejuWhiskyCatalogue } from "@/lib/whisky-comparison-sources";
 import styles from "./product-price-comparison.module.css";
 
 type OnlinePrice = {
@@ -59,13 +60,13 @@ export function BallantinesPriceComparison({ product, offers, reviewedRows, now 
             </tr>
           ))}
           <tr>
-            <th scope="row"><a href="https://static.jejuair.net/cms/images/pdf/20261124132731071.pdf#page=8"
+            <th scope="row"><a href={jejuWhiskyCatalogue.url}
               target="_blank" rel="noreferrer" onClick={() => trackEvent("shopping_catalog_open", {
                 product_id: product.id, product_slug: product.slug, airline: "jejuair", source_page: "product",
               })}>제주항공<small>카탈로그 8쪽</small></a></th>
             <td>
               {now >= Date.parse("2027-02-01T00:00:00+09:00") && <small>지난 호 가격</small>}
-              <strong>{formatKrw(156500)}</strong><span>US{formatUsd(118)}</span><small>2026년 12월~2027년 1월호</small>
+              <strong>{formatKrw(jejuWhiskyCatalogue.p25.krw)}</strong><span>US{formatUsd(jejuWhiskyCatalogue.p25.usd)}</span><small>2026년 12월~2027년 1월호</small>
             </td>
             <td>대상 국제선 기내 구매·수령. 탑승편 재고 확인</td>
           </tr>

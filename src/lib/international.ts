@@ -10,7 +10,10 @@ export const shoppingPaths = {
 };
 export const INTERNATIONAL_UPDATED = "2026-10-25";
 export const EN_INCHEON_PICKUP_CHECKED = "2026-11-26";
-export const internationalProductIds = ["p1", "p3", "p10", "p11", "p12", "p14", "p15", "p17", "p18", "p24"];
+export const internationalProductIds = ["p1", "p3", "p10", "p11", "p12", "p14", "p15", "p17", "p18", "p24", "p25", "p26", "p29"];
+export function productLanguagePaths(productPath: string) {
+  return { ko: productPath, en: "/en" + productPath, ja: "/ja" + productPath, "zh-Hans": "/zh" + productPath };
+}
 export const englishStores: Record<StoreId, { name: string; url: string }> = {
   shilla: { name: "The Shilla Duty Free", url: "https://www.shilladfs.com/estore/kr/en/" },
   lotte: { name: "Lotte Duty Free", url: "https://eng.lottedfs.com/kr/" },
@@ -26,7 +29,8 @@ export const internationalSources = {
 export function localizedMetadata(locale: "en" | "ja" | "zh", title: string, description: string, path: string, koreanPath?: string): Metadata {
  const suffix=path.replace(/^\/(en|ja|zh)(?=\/|$)/, "");
  const translated = suffix === "" || [...Object.values(shoppingPaths), "/compare", "/privacy", "/guide/incheon-duty-free-pickup"].includes(suffix) || suffix.startsWith("/product/");
- const languages={en:`/en${suffix}`,...(translated?{ja:`/ja${suffix}`,"zh-Hans":`/zh${suffix}`} : {}),...(koreanPath?{ko:koreanPath}:{})};
+ const languages=suffix.startsWith("/product/") && koreanPath ? productLanguagePaths(koreanPath) :
+   {en:`/en${suffix}`,...(translated?{ja:`/ja${suffix}`,"zh-Hans":`/zh${suffix}`} : {}),...(koreanPath?{ko:koreanPath}:{})};
  const url=`https://www.dfmoa.com${path}`;
  return {title:{absolute:`${title} | DFMOA`},description,alternates:{canonical:path,languages},
  openGraph:{title,description,url,locale:{en:"en_US",ja:"ja_JP",zh:"zh_CN"}[locale],siteName:"DFMOA",type:"website",images:[{url:"https://www.dfmoa.com/og/default.png",width:1200,height:630,alt:"DFMOA"}]},

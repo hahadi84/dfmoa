@@ -5,6 +5,7 @@
   overflow-wrap: anywhere;
 }
 .comparison h2 { margin: 0; font-size: var(--text-xl); font-weight: var(--font-semibold); }
+.comparison:lang(ja), .comparison:lang(zh) { word-break: normal; line-break: strict; }
 .comparison p { margin: .35rem 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); }
 .table {
   width: 100%;

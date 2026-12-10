@@ -15,17 +15,17 @@ const serumNames = {
   zh: "雪花秀润致焕活肌底精华露 90ml",
 };
 function normalize(value: string) {
-  return value.normalize("NFKC").toLowerCase().replace(/毫升/g, "ml");
+  return value.normalize("NFKC").toLowerCase().replace(/['’]/g, "").replace(/毫升/g, "ml");
 }
 export function TravelerProductSearch({ locale, items }: {
   locale: ShoppingLocale;
-  items: {slug: string; name: string; koreanName: string; href: string; serum: boolean; koreanDetail: boolean}[];
+  items: {slug: string; name: string; localName?: string; koreanName: string; href: string; serum: boolean; koreanDetail: boolean}[];
 }) {
   const [query, setQuery] = useState("");
   const [label, example, empty] = copy[locale];
   const tokens = normalize(query).replace(/(\d+(?:\.\d+)?)\s*ml/g, " $1ml ").trim().split(/\s+/).filter(Boolean);
   const matches = tokens.length ? items.filter(item => {
-    const names = [item.name, item.koreanName];
+    const names = [item.name, item.koreanName, item.localName ?? ""];
     if (item.serum) names.push(...Object.values(serumNames), "ソルファス 導入美容液 雪花秀润燥精华");
     const searchable = normalize(names.join(" ")).replace(/\s/g, "");
     const sizes = normalize(item.name).match(/\d+(?:\.\d+)?\s*ml/g)?.map(size => size.replace(/\s/g, ""));
@@ -37,7 +37,7 @@ export function TravelerProductSearch({ locale, items }: {
       value={query} onChange={event => setQuery(event.target.value)} />
     {matches.length > 0 && <ul>{matches.map(item => <li key={item.slug}>
       <ShoppingActionLink locale={locale} source="traveler_home_search" kind="product" product={item.slug} href={item.href}>
-        {item.serum ? serumNames[locale] : item.name}{item.koreanDetail && ({en: " (Korean)", ja: "（韓国語）", zh: "（韩文）"}[locale])}
+        {item.serum ? serumNames[locale] : item.localName ?? item.name}{item.koreanDetail && ({en: " (Korean)", ja: "（韓国語）", zh: "（韩文）"}[locale])}
       </ShoppingActionLink>
     </li>)}</ul>}
     <div role="status">{tokens.length > 0 && matches.length === 0 ? empty : ""}</div>
