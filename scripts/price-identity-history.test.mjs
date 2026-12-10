@@ -42,6 +42,7 @@ function loadModule(name, requires) {
 }
 
 const types = loadModule("search-types", {});
+const bottleProducts = loadModule("single-bottle-products", {});
 const points = loadModule("history-points", {"./observation-policy.mjs":time,"./product-offer-validation.mjs":validation,"./search-types":types});
 const stamp = "2026-12-04T00:23:02+09:00";
 test("scheduled trends use original guest observations and never trust stale summary amounts", () => {
@@ -100,6 +101,7 @@ test("the collected snapshot returns the same eligible stores in offers, summary
   const display = loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices }});
   const stores = ["shilla", "shinsegae"].map(id => ({id, shortName: id, pickupAirports: []}));
   const view = loadModule("price-snapshot-view", {
+    "./single-bottle-products": bottleProducts,
     "./price-display": display, "./whisky-pilot.mjs": {pilotBottle: () => true},
     "@/lib/source-policy": {buildOfficialSearchUrl: () => ""},
     "@/lib/site-data": {stores, getStoreById: id => stores.find(store => store.id === id)},
@@ -123,4 +125,12 @@ test("the collected snapshot returns the same eligible stores in offers, summary
     assert.equal(result.statuses.find(row => row.storeId === "shinsegae").offerCount, count - 1);
   }
   assert.equal(view.buildSearchResultFromSnapshot(product, null).offers.length, 0);
+});
+
+test("Jeju pickup is excluded only for the Shilla Aventus 50ml offer", () => {
+  const shilla = { id: "shilla", pickupAirports: ["ICN T1", "GMP", "CJU"] };
+  const pickup = id => bottleProducts.offerPickupAirports(shilla, id);
+  assert.deepEqual(pickup("shilla-162513000012"), ["ICN T1", "GMP"]);
+  assert.deepEqual(pickup("shilla-001810000515"), ["ICN T1", "GMP", "CJU"]);
+  assert.ok(shilla.pickupAirports.includes("CJU"));
 });

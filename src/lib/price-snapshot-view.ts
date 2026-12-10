@@ -1,5 +1,6 @@
 import { buildPriceRangeSummary, selectPilotPrices } from "./price-display";
 import { pilotBottle } from "./whisky-pilot.mjs";
+import { offerPickupAirports } from "./single-bottle-products";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import { formatKrw, formatUsd, getStoreById, stores, type Product, type StoreId } from "@/lib/site-data";
 import { createEmptyHistorySummary } from "@/lib/search-types";
@@ -90,7 +91,7 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
     discountRate: item.discountRate ?? undefined,
     imageUrl: item.imageUrl ?? undefined,
     status: "check",
-    pickupAirports: store.pickupAirports,
+    pickupAirports: offerPickupAirports(store, item.id),
     updatedAt,
     observedAt,
     sourceUrl: item.priceEvidenceUrl || item.url || source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,

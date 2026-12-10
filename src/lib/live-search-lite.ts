@@ -15,6 +15,7 @@ import {
   readExternalStoreSnapshot,
 } from "./external-store-snapshots";
 import { getStoreById, type OfferStatus, type StoreId } from "./site-data";
+import { offerPickupAirports } from "./single-bottle-products";
 import { createEmptyPriceRangeSummary, type DutyFreeSearchResult, type LiveOffer, type SourceHealthErrorReason, type StoreSearchStatus } from "./search-types";
 import { buildOfficialSearchUrl, buildSourceHealth } from "./source-policy";
 
@@ -1026,7 +1027,7 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
         shillaImageMap.get(skuNo) ??
         shillaImageMap.get(normalizeText(title)),
       status: detectShillaOfferStatus(item.stockAvailable, item.stockReserved),
-      pickupAirports: store?.pickupAirports ?? [],
+      pickupAirports: offerPickupAirports(store, `shilla-${skuNo}`),
       updatedAt,
       observedAt,
       sourceUrl: "priceEvidenceUrl" in prices ? prices.priceEvidenceUrl : code ? `https://www.shilladfs.com/estore/kr/ko/search?text=${encodeURIComponent(title)}` : searchUrl,

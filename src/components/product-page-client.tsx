@@ -24,7 +24,8 @@ import { SourcePriceStatusPanel } from "@/components/source-price-panel";
 import { StoreStatusList } from "@/components/store-status-list";
 import { trackEvent } from "@/lib/analytics";
 import { RoyalSaluteComparison } from "./royal-salute-comparison";
-import { EsteePriceComparison } from "./estee-price-comparison";
+import { SingleBottlePriceComparison } from "./single-bottle-price-comparison";
+import { singleBottleProducts } from "@/lib/single-bottle-products";
 import { BallantinesPriceComparison } from "./ballantines-price-comparison";
 import { ReviewedPriceComparison, type ComparisonObservation } from "./reviewed-price-comparison";
 import { AdBanner } from "./ad-banner";
@@ -181,8 +182,8 @@ export function ProductPageClient({
     };
   }, [product.query, product.slug]);
 
-  const isEsteeAnr = product.slug === "estee-lauder-anr-100ml";
-  const now = useObservationClock(initialTime, pilot || isEsteeAnr);
+  const bottleComparison = singleBottleProducts[product.slug];
+  const now = useObservationClock(initialTime, pilot || Boolean(bottleComparison));
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
   const live = result && result !== initialResult ? result : null;
@@ -206,7 +207,7 @@ export function ProductPageClient({
   const isChanelEdp = product.slug === "bleu-de-chanel-edp-100ml";
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
   const isBallantines = product.slug === "ballantines-21-700ml";
-  const hasComparisonIntro = isRoyalSalute || isEsteeAnr || isBallantines;
+  const hasComparisonIntro = isRoyalSalute || Boolean(bottleComparison) || isBallantines;
   const calculatorPrices = isChanelEdp ? sourcePrices.map((source) =>
     source.sourceId === "lotte" && (source.price == null || source.status === "low_confidence")
       ? { ...source, price: 205433, currency: "KRW" as const, fetchedAt: "2026-11-28T23:21:00+09:00",
@@ -239,12 +240,12 @@ export function ProductPageClient({
       <RecentProductsTracker product={product} />
       <div>
         {!isChanelEdp && !hasComparisonIntro && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
-        <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{isEsteeAnr || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+        <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
         {isRoyalSalute && <RoyalSaluteComparison product={product} />}
         {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
-        {isEsteeAnr && <EsteePriceComparison product={product} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
+        {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
             <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
@@ -278,7 +279,7 @@ export function ProductPageClient({
           <span className="chip is-soft">{product.query}</span>
         </div>
 
-        {showCollectionUnavailableNotice && !isEsteeAnr ? (
+        {showCollectionUnavailableNotice && !bottleComparison ? (
           <div className="product-collection-status" role="status">
             <strong>현재 신라/신세계 면세점에서 공개가를 확인할 수 없는 상품입니다.</strong>
             <span>공식 검색 링크를 통해 원본 면세점에서 직접 확인해 주세요.</span>
@@ -289,7 +290,7 @@ export function ProductPageClient({
           <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />
         ) : null}
 
-        {isEsteeAnr ? (
+        {bottleComparison ? (
           offers.length > 0 && <AdBanner placement="results" />
         ) : <div id="public-prices" className="surface-card" style={{ marginTop: 10 }}>
           <div className="section-head">
@@ -329,7 +330,7 @@ export function ProductPageClient({
         </div>}
 
         {pilot && <LivePriceUpdates productId={product.id} collected={collectedOffers} live={live?.offers ?? []} now={now} />}
-        {!isEsteeAnr && reviewedRows.length > 0 && <details className="surface-card">
+        {!bottleComparison && reviewedRows.length > 0 && <details className="surface-card">
           <summary>수동 확인 기록 보기</summary>
           <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={reviewedRows} builtAt={initialTime} />
         </details>}
@@ -401,7 +402,7 @@ export function ProductPageClient({
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
           </div>
-          <p className="meta-kicker">{isEsteeAnr || isRoyalSalute ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
+          <p className="meta-kicker">{bottleComparison || isRoyalSalute ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
             {lowestOffer ? formatKrw(lowestOffer.krwPrice) : aggregateCopy.title}
           </p>
