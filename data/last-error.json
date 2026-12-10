@@ -1,8 +1,14 @@
 {
-  "generatedAt": "2026-12-09T06:40:58.916Z",
-  "attemptedCount": 61,
-  "failureCount": 27,
+  "generatedAt": "2026-12-10T10:24:15.383Z",
+  "attemptedCount": 57,
+  "failureCount": 22,
   "failures": [
+    {
+      "productId": "p9",
+      "productSlug": "diptyque-do-son-75ml",
+      "categorySlug": "perfume",
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
     {
       "productId": "p28",
       "productSlug": "yamazaki-12-700ml",
@@ -12,12 +18,6 @@
     {
       "productId": "p13",
       "productSlug": "dior-sauvage-edp-100ml",
-      "categorySlug": "perfume",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p9",
-      "productSlug": "diptyque-do-son-75ml",
       "categorySlug": "perfume",
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
@@ -106,12 +106,6 @@
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p112",
-      "productSlug": "swarovski-stilla-5636712",
-      "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
       "productId": "p61",
       "productSlug": "swarovski-tennis-bracelet",
       "categorySlug": "jewelry",
@@ -138,30 +132,6 @@
     {
       "productId": "p66",
       "productSlug": "swarovski-matrix-earrings",
-      "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p68",
-      "productSlug": "pandora-sparkling-charm",
-      "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p65",
-      "productSlug": "tiffany-return-to-tiffany-bracelet",
-      "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p69",
-      "productSlug": "agatha-scottie-earrings",
-      "categorySlug": "jewelry",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
-      "productId": "p70",
-      "productSlug": "goldendew-diamond-necklace",
       "categorySlug": "jewelry",
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     }
