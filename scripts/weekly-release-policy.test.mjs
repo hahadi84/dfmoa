@@ -334,6 +334,7 @@ for (const [subject, previousSubject] of [
   ['release(requested-ballantines-mobile-table): 2026-12-10', 'release(requested-royal-mobile-table): 2026-12-09'],
   ['release(requested-international-whisky-creed): 2026-12-10', 'release(requested-ballantines-mobile-table): 2026-12-10'],
   ['release(requested-kiehls-doson): 2026-12-11', 'release(requested-international-whisky-creed): 2026-12-10'],
+  ['release(requested-liquor-category): 2026-12-11', 'release(requested-kiehls-doson): 2026-12-11'],
 ]) {
   test(`${subject} can publish once on its requested Korean date`, () => {
     const dayStart = Date.parse(subject.slice(-10) + 'T00:00:00+09:00');
