@@ -38,7 +38,7 @@ test('history uses verified KRW observations and their actual source time; USD i
   const row=buildVerifiedHistoryRecord(product,raw);
   assert.equal(row.shilla,123456);assert.equal(row.ts,source.fetchedAt);
   assert.equal(row.observations.shilla.title,'AVENTUS 50ml');
-  assert.equal(row.observations.shilla.priceUsd,100);assert.equal(row.validationVersion,'exact-product-v3');
+  assert.equal(row.observations.shilla.priceUsd,100);assert.equal(row.validationVersion,'exact-product-v4');
   assert.equal(buildVerifiedHistoryRecord(product,{sources:{shilla:{...source,items:[{title:'AVENTUS Shower Gel 50ml',priceKrw:1}]}}}),null);
 });
 test('observation age distinguishes historical, invalid and future timestamps and formats KST', () => {

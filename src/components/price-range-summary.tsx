@@ -1,6 +1,8 @@
 import { getPriceDisplay } from "@/lib/price-display";
 import { formatKrw, formatUsd, getStoreById } from "@/lib/site-data";
 import type { LiveOffer } from "@/lib/search-types";
+import { observationState } from "@/lib/observation-policy.mjs";
+import { getSearchObservations } from "@/lib/search-observations";
 
 type PriceRangeSummaryProps = {
   offers: LiveOffer[];
@@ -15,9 +17,11 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
       <div className="metric-card">
         <p className="metric-title">{store?.name ?? representative.storeId} {representative.conditionalPriceKrw ? "최근 확인가 (로그인 전 표시가)" : "최근 확인가"}</p>
         <p className="metric-value">{formatKrw(representative.krwPrice)}</p>
-        <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 {representative.updatedAt}</p>
+        <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 <time dateTime={representative.observedAt}>{representative.updatedAt} KST</time></p>
         {representative.conditionalPriceKrw && <p className="metric-copy">조건부 할인가 {formatKrw(representative.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
         <p className="metric-copy">공개가를 확인한 면세점 1곳{pilot && " · " + representative.note}</p>
+        {representative.manufacturerRef && <p className="metric-copy">품번 {representative.manufacturerRef} ·{" "}
+          <a className="text-link" href={representative.sourceUrl} target="_blank" rel="noreferrer">공식 상품 보기</a></p>}
       </div>
     );
   }
@@ -63,4 +67,17 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
       <p className="price-range-note">{pilot ? "같은 규격을 최근 72시간 안에 확인했고, 두 판매처의 확인 시각 차이가 24시간 이내입니다. 가격 차이는 각 면세점이 표시한 원화 기준입니다." : "최근 확인 공개가 기준입니다."} 최종 결제가는 면세점 원본에서 확인하세요.</p>
     </>
   );
+}
+
+export function HistoricalCollectedPrices({ offers, now }: { offers: LiveOffer[]; now: number }) {
+  const previous = getSearchObservations(offers).filter(row => observationState(row.observedAt, now) === "historical");
+  if (!previous.length) return null;
+  return <section className="surface-card" aria-label="이전 확인가">
+    <h2 className="card-title">이전 확인가</h2>
+    {previous.map(({ storeId, priceKrw, offer, observedAt }) => offer && <p key={storeId}>
+      {getStoreById(storeId)?.name} · {formatKrw(priceKrw)} ({formatUsd(offer.usdPrice)}) · 확인 시각{" "}
+      <time dateTime={observedAt}>{offer.updatedAt} KST</time>{" "}
+      <a className="text-link" href={offer.sourceUrl} target="_blank" rel="noreferrer">공식 상품 보기</a>
+    </p>)}
+  </section>;
 }

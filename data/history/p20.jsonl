@@ -92,3 +92,4 @@
 {"ts":"2026-10-25T23:56:04.463Z","shilla":null,"shinsegae":null,"lotte":null}
 {"ts":"2026-10-27T01:16:18.251Z","shilla":null,"shinsegae":null,"lotte":null}
 {"ts":"2026-10-28T01:02:22.042Z","shilla":null,"shinsegae":null,"lotte":null}
+{"ts":"2026-12-11T11:29:56.344Z","productId":"p20","validationVersion":"exact-product-v4","shilla":null,"shinsegae":79200,"lotte":null,"observations":{"shilla":null,"lotte":null,"shinsegae":{"fetchedAt":"2026-12-11T11:29:56.344Z","priceKrw":79200,"priceUsd":60,"priceBasis":"guest","priceEvidenceUrl":"https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240","manufacturerRef":"S0666100","observationMethod":"official_page_review","itemId":"shinsegae-104050100240","brand":"키엘","title":"울트라 훼이셜 크림 125ML","sourceUrl":"https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240"},"hyundai":null}}

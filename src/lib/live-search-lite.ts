@@ -7,6 +7,7 @@ import { pilotBottle, SHINSEGAE_HOME } from "./whisky-pilot.mjs";
 import { readShinsegaePilotListing } from "./shinsegae-pilot-listing.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "./shilla-listing-price.mjs";
 import { findKnownProduct } from "./catalog-query";
+import { findStrengthChoices } from "./catalog-variants";
 import { load } from "cheerio";
 import { isRelatedProductOffer, isVerifiedProductOffer } from "./product-offer-validation.mjs";
 import {
@@ -1382,9 +1383,9 @@ export async function searchDutyFreeOffersLite(
   const trimmedQuery = cleanText(query);
   const searchedAt = formatTimestamp();
 
-  if (!trimmedQuery) {
+  if (!trimmedQuery || findStrengthChoices(trimmedQuery).length) {
     return {
-      query: "",
+      query: trimmedQuery,
       offers: [],
       statuses: [],
       sourceHealth: [],

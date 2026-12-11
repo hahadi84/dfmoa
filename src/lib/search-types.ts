@@ -34,6 +34,7 @@ export type LiveOffer = {
   regularUsdPrice?: number;
   conditionalPriceKrw?: number;
   priceEvidenceUrl?: string;
+  manufacturerRef?: string;
   discountRate?: number;
   imageUrl?: string;
   status: OfferStatus;
@@ -100,6 +101,7 @@ export type SearchPriceRangeSummary = {
 export type DutyFreeSearchResult = {
   query: string;
   offers: LiveOffer[];
+  historicalOffers?: LiveOffer[];
   relatedOffers?: LiveOffer[];
   statuses: StoreSearchStatus[];
   sourceHealth: SourceHealth[];
@@ -110,6 +112,7 @@ export type DutyFreeSearchResult = {
 export type SearchHistoryOfferPoint = {
   id?: string;
   priceEvidenceUrl?: string;
+  manufacturerRef?: string;
   storeId: StoreId;
   krwPrice: number;
   usdPrice: number | null;

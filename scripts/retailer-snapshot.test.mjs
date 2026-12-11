@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRetailerCollector } from "./retailer-snapshot.mjs";
+import { createRetailerCollector, readShinsegaeDetail } from "./retailer-snapshot.mjs";
+import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { buildVerifiedHistoryRecord } from "./verified-price-history.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 
 import { SHINSEGAE_HOME, whiskyPilot } from "../src/lib/whisky-pilot.mjs";
@@ -8,6 +10,73 @@ import { readShinsegaePilotListing } from "../src/lib/shinsegae-pilot-listing.mj
 import { mergeSnapshotAfterFailure } from "./search-demand.mjs";
 
 const product = { id: "p25", query: "발렌타인 21년 700ml", brand: "발렌타인", volume: "700ml" };
+
+const cream = { id: "p20", brand: "Kiehl's", volume: "125ml", query: "키엘 울트라 훼이셜 크림 125ml" };
+const perfume = { id: "p116", brand: "Diptyque", volume: "75ml", query: "딥티크 도손 오 드 퍼퓸 75ml" };
+const edt = { ...perfume, id: "p9", query: "딥티크 도손 오 드 뚜왈렛 75ml" };
+function detailPage(product) {
+  const listing = shinsegaeDetail(product.id);
+  const [brand, title] = product === cream ? ["키엘", "울트라 훼이셜 크림 125ML"] : ["딥티크", "오 드 퍼퓸 도손 75ml"];
+  return `<div class="prInfo"><h2 class="name"><em><a>${brand}<b>${product.brand}</b></a></em><span>${title}</span></h2>
+    <div class="priceInfoFlat"><div class="inWrap"><span class="tit">판매가</span>
+    <em class="info"><span class="dollarNum">$63.21</span><span class="saleNum">83,271<b>원</b></span></em></div>
+    <div class="inWrap"><span class="tit">할인가</span>로그인 후 최대혜택 $1</div></div></div>
+    <div id="dtlInfo"><div class="infoCode"><div class="code"><span>Ref.NO<em>${listing.ref}</em></span>
+    <span>상품 코드<em>${listing.code}</em></span></div></div></div>`;
+}
+
+test("scheduled detail reads bind both visible guest amounts to the exact retailer code and manufacturer reference", async () => {
+  for (const product of [cream, perfume]) {
+    const listing = shinsegaeDetail(product.id);
+    const collect = createRetailerCollector(async url => {
+      if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");
+      return new Response(url === listing.url ? detailPage(product) : "");
+    });
+    const source = (await collect(product)).find(row => row.store === "shinsegae");
+    const verified = filterVerifiedSnapshot(product, { sources: { shinsegae: source } });
+    assert.equal(source.status, "ok");
+    const [item] = verified.sources.shinsegae.items;
+    assert.deepEqual([item.manufacturerRef, item.priceUsd, item.priceKrw, item.fetchedAt, item.priceEvidenceUrl],
+      [listing.ref, 63.21, 83271, source.fetchedAt, listing.url]);
+    assert.equal(buildVerifiedHistoryRecord(product, verified).observations.shinsegae.manufacturerRef, listing.ref);
+  }
+});
+
+test("EDT cannot inherit an EDP listing or price history, even when a source mislabels the concentration", () => {
+  const stamp = "2026-12-11T10:00:00Z";
+  const html = detailPage(perfume);
+  for (const invalid of [
+    html.replace("오 드 퍼퓸", "오 드 뚜왈렛"), html.replace("75ml", "100ml"), html.replace("DOSONP75CV1", "OTHER"),
+    html.replace("103988000079", "103988000078"), html.replace("도손", "오르페옹"), html.replace("판매가", "회원가"),
+    html.replace('class="saleNum"', 'hidden class="saleNum"'), html.replace("판매가", "로그인 후 판매가"),
+    html.replace("83,271", "판매 종료"), html.replace("오 드 퍼퓸", "오 드 퍼퓸/오 드 뚜왈렛"),
+  ]) assert.deepEqual(readShinsegaeDetail(invalid, perfume, stamp), []);
+  const [item] = readShinsegaeDetail(html, perfume, stamp);
+  for (const candidate of [item, { ...item, title: "오 드 뚜왈렛 도손 75ml" }, { ...item, manufacturerRef: undefined }]) {
+    const snapshot = { sources: { shinsegae: { status: "ok", fetchedAt: stamp, items: [candidate] } } };
+    assert.deepEqual(filterVerifiedSnapshot(edt, snapshot).sources.shinsegae.items, []);
+    assert.equal(buildVerifiedHistoryRecord(edt, snapshot), null);
+  }
+});
+
+test("a blocked direct read keeps the last public observation time and cannot create a new history point", () => {
+  const stamp = "2026-12-11T10:00:00Z";
+  const retry = "2026-12-15T08:00:00Z";
+  const previous = { productId: cream.id, sources: { shinsegae: { status: "ok", fetchedAt: stamp,
+    items: readShinsegaeDetail(detailPage(cream), cream, stamp) } } };
+  const failure = { productId: cream.id, sources: { shinsegae: { status: "error", error: "request_failed_406",
+    searchUrl: shinsegaeDetail(cream.id).url, fetchedAt: retry, items: [] } } };
+  const merged = mergeSnapshotAfterFailure(previous, failure);
+  assert.equal(merged.sources.shinsegae.lastCheckedAt, retry);
+  assert.equal(merged.sources.shinsegae.status, "error");
+  assert.equal(merged.sources.shinsegae.items[0].fetchedAt, stamp);
+  assert.equal(merged.fetchedAt, stamp);
+  assert.equal(buildVerifiedHistoryRecord(cream, failure), null);
+  for (const error of ["product_match_failed", "request_failed_404", "robots_or_terms_restricted"]) {
+    failure.sources.shinsegae.error = error;
+    assert.deepEqual(mergeSnapshotAfterFailure(previous, failure).sources.shinsegae.items, []);
+  }
+});
 
 test("robots denial, challenged request and exact-size retail result stay distinct", async () => {
   const searches = [];

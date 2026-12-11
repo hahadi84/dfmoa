@@ -20,6 +20,7 @@ type ScheduledObservation = {
   priceBasis?: string;
   itemId?: string;
   priceEvidenceUrl?: string;
+  manufacturerRef?: string;
   brand?: string;
   title?: string;
   sourceUrl?: string;
@@ -44,7 +45,8 @@ export function scheduledHistoryPoints(product: Product, records: ScheduledHisto
       const searchedAt = formatObservationTime(row.fetchedAt);
       const point: SearchHistoryPoint = byMinute.get(searchedAt) ?? { searchedAt, offers: [], bestKrwPrice: null, bestStoreId: null };
       const offer = { id: row.itemId, storeId, krwPrice: row.priceKrw, usdPrice: row.priceUsd ?? null,
-        title: row.title, brand: row.brand, sourceUrl: row.sourceUrl, priceEvidenceUrl: row.priceEvidenceUrl };
+        title: row.title, brand: row.brand, sourceUrl: row.sourceUrl, priceEvidenceUrl: row.priceEvidenceUrl,
+        manufacturerRef: row.manufacturerRef };
       if (!point.offers.some(other => other.storeId === storeId && other.id === offer.id && other.krwPrice === offer.krwPrice)) {
         point.offers.push(offer);
       }

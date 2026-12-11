@@ -7,10 +7,10 @@ import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
 import { RelatedOfferList } from "@/components/related-offer-list";
-import { selectPilotPrices } from "@/lib/price-display";
+import { selectCollectedPrices, usesCollectedComparison } from "@/lib/price-display";
 import { pilotBottle } from "@/lib/whisky-pilot.mjs";
 import { useObservationClock } from "./use-observation-clock";
-import { PriceRangeSummary } from "@/components/price-range-summary";
+import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { SearchForm } from "@/components/search-form";
 import { AdBanner } from "@/components/ad-banner";
@@ -21,7 +21,7 @@ import type { DomesticPriceResult } from "@/lib/domestic-price-types";
 import { featureSearches, formatKrw, getStoreById, stores } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
-import { collectionRequestQuery, findOtherSpecs } from "@/lib/catalog-variants";
+import { collectionRequestQuery, findOtherSpecs, findStrengthChoices } from "@/lib/catalog-variants";
 import { VariantRequestButton } from "./variant-request-button";
 import { brandLandings } from "@/lib/seo-content";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
@@ -203,14 +203,18 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const isDomesticLoading = Boolean(query) && domesticState.query !== query;
   const catalogMatch = findKnownProduct(query);
   const pilot = Boolean(pilotBottle(catalogMatch?.id));
-  const now = useObservationClock(initialTime, pilot);
+  const collectedComparison = usesCollectedComparison(catalogMatch?.id);
+  const now = useObservationClock(initialTime, collectedComparison);
+  const strengthChoices = catalogMatch ? [] : findStrengthChoices(query);
   const collection = useCollectedPrices(catalogMatch?.id);
   const records = collection?.result ? getSearchObservations(collection.result.offers) : (catalogMatch && observations[catalogMatch.id]) || [];
-  const collectedOffers = collection?.result?.offers ?? records.flatMap(row => row.offer ? [row.offer] : []);
-  const liveOffers = pilot && catalogMatch
-    ? selectPilotPrices(catalogMatch.id, collectedOffers, now)
+  const collectedOffers = collection?.result
+    ? [...collection.result.offers, ...(collection.result.historicalOffers ?? [])]
+    : records.flatMap(row => row.offer ? [row.offer] : []);
+  const liveOffers = strengthChoices.length ? [] : collectedComparison && catalogMatch
+    ? selectCollectedPrices(catalogMatch.id, collectedOffers, now)
     : result?.offers ?? [];
-  const relatedLiveOffers = result?.relatedOffers ?? [];
+  const relatedLiveOffers = strengthChoices.length || (collectedComparison && !pilot) ? [] : result?.relatedOffers ?? [];
   const relatedProducts = query ? searchProducts(query).slice(0, 3) : [];
   const comparableStoreCount = new Set(liveOffers.map((offer) => offer.storeId)).size;
   const fallbackStatuses = stores.map((store) => {
@@ -247,7 +251,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   });
   const sourcePrices = buildSourcePrices({
     offers: liveOffers,
-    statuses: (pilot ? collection?.result?.statuses : undefined) ?? result?.statuses ?? fallbackStatuses,
+    statuses: (collectedComparison ? collection?.result?.statuses : result?.statuses) ?? fallbackStatuses,
+    now: collectedComparison ? now : undefined,
     query,
   });
   const aggregateStatus = getAggregatePriceStatus(sourcePrices);
@@ -255,8 +260,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const comparablePrices = getComparableSourcePrices(sourcePrices);
   const collectionPending = Boolean(catalogMatch && !collection);
   const key = searchKey(query);
-  const recordedPrices = pilot ? [] : records;
-  const showPriceNotice = Boolean(query && result && !collectionPending && !isLoading && !error
+  const recordedPrices = collectedComparison ? [] : records;
+  const showPriceNotice = Boolean(query && !collectionPending && (collectedComparison || (result && !isLoading && !error))
     && !comparablePrices.length && !recordedPrices.length);
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
@@ -264,7 +269,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const noRecentPrice = !comparablePrices.length && !recordedPrices.some(row => observationState(row.observedAt) === "recent");
   const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
   const otherSpecs = showSpecOptions ? findOtherSpecs(query) : [];
-  const requestable = showSpecOptions && !catalogMatch && collectionRequestQuery(query);
+  const requestable = showSpecOptions && !catalogMatch && !strengthChoices.length && collectionRequestQuery(query);
   const matchingBrands = showPriceNotice && !catalogMatch && !suggestedProducts.length ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
   const brand = matchingBrands.length === 1 ? matchingBrands[0] : undefined;
@@ -291,6 +296,13 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         <SearchForm defaultValue={query} compact />
 
         {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
+        {collectedComparison && !pilot && catalogMatch && liveOffers.length > 0 && (
+          <section className="surface-card" aria-label="최근 확인 공개가">
+            <h2 className="card-title"><Link href={`/product/${catalogMatch.slug}`}>{catalogMatch.query}</Link></h2>
+            <PriceRangeSummary pilot offers={liveOffers} />
+          </section>
+        )}
+        {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
 
         {recordedPrices.length > 0 && catalogMatch && (
           <section className="surface-card" aria-label="정기 수집 확인가">
@@ -311,7 +323,12 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           </section>
         )}
 
-        {suggestedProducts.length > 0 && <section className="surface-card" aria-label="비교할 상품 선택">
+        {strengthChoices.length > 0 && <section className="surface-card" aria-label="향수 농도 선택">
+          <h2 className="card-title">어떤 농도를 찾으세요?</h2>
+          <div className="chip-row">{strengthChoices.map(product =>
+            <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`}>{product.displayName}</Link>)}</div>
+        </section>}
+        {!strengthChoices.length && suggestedProducts.length > 0 && <section className="surface-card" aria-label="비교할 상품 선택">
           <h2 className="card-title">어떤 상품을 찾으세요?</h2>
           <div className="chip-row">
             {suggestedProducts.map(item =>
@@ -330,8 +347,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <p>{query}</p>
           <VariantRequestButton key={query} query={query} />
         </section>}
-        {showPriceNotice && <section className="surface-card" aria-label="검색 결과 안내">
-          <h2 className="card-title">{pilot ? "정기 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
+        {showPriceNotice && !strengthChoices.length && <section className="surface-card" aria-label="검색 결과 안내">
+          <h2 className="card-title">{collectedComparison ? "최근 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
           {catalogMatch && <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link>}
           <OfficialSourceLinks query={catalogMatch?.query ?? query} compact />
           {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
@@ -360,16 +377,16 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 <p className="metric-copy">브랜드 + 상품명 + 용량</p>
               </div>
               <div className="metric-card">
-                <p className="metric-title">{pilot ? "최근 공개가 확인 면세점" : "실시간 가격 확인 면세점"}</p>
+                <p className="metric-title">{collectedComparison ? "최근 공개가 확인 면세점" : "실시간 가격 확인 면세점"}</p>
                 <p className="metric-value">{comparableStoreCount}</p>
-                <p className="metric-copy">{pilot ? "정기 수집 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
+                <p className="metric-copy">{collectedComparison ? "수집본 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
               </div>
               <div className="metric-card">
-                <p className="metric-title">조회 시각</p>
+                <p className="metric-title">{collectedComparison ? "가격 확인 시각" : "조회 시각"}</p>
                 <p className="metric-value" style={{ fontSize: "1.05rem" }}>
-                  {result?.searchedAt ?? (isLoading ? "확인 중" : "-")}
+                  {collectedComparison ? liveOffers[0]?.updatedAt ?? "최근 확인 시각 없음" : result?.searchedAt ?? (isLoading ? "확인 중" : "-")}
                 </p>
-                <p className="metric-copy">공식 검색 기준</p>
+                <p className="metric-copy">{collectedComparison ? "표시 가격 기준 · KST" : "공식 검색 기준"}</p>
               </div>
               <div className="metric-card">
                 <p className="metric-title">가격 상태</p>
@@ -409,14 +426,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             </article>
           ) : null}
 
-          {query && isLoading && !result ? (
+          {query && !collectedComparison && !strengthChoices.length && isLoading && !result ? (
             <PriceLoadingCard
               title="공개가 확인 중"
               description="공식 검색 결과와 원본 링크를 순서대로 확인하고 있습니다."
             />
           ) : null}
 
-          {error ? (
+          {error && !collectedComparison && !strengthChoices.length ? (
             <article className="surface-card search-state-card">
               <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
                 가격 확인 중 문제가 발생했습니다.
@@ -431,10 +448,10 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <div className="section-head">
                 <div>
                   <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                    {pilot ? "정기 수집 확인가" : "공식 검색 확인가"}
+                    {pilot ? "정기 수집 확인가" : collectedComparison ? "면세점별 가격과 원본" : "공식 검색 확인가"}
                   </h2>
                   <p className="section-copy" style={{ marginTop: 6 }}>
-                    {pilot && collectionPending ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : aggregateCopy.description}
+                    {collectedComparison && collectionPending ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : aggregateCopy.description}
                   </p>
                 </div>
                 <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
@@ -442,7 +459,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 </span>
               </div>
 
-              <PriceRangeSummary pilot={pilot} offers={liveOffers} />
+              {(!collectedComparison || pilot) && <PriceRangeSummary pilot={pilot} offers={liveOffers} />}
               {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} />}
               <BenefitApplicationPanel offers={liveOffers} />
               <OfferTable offers={liveOffers} showAd />
@@ -453,7 +470,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
 
           {query && <RelatedOfferList key={query} offers={relatedLiveOffers} />}
 
-          {query && !isLoading && !error ? (
+          {query && !strengthChoices.length && !isLoading && !error ? (
             <DomesticPricePanel
               domestic={domesticResult}
               dutyFreeLowestOffer={liveOffers[0]}

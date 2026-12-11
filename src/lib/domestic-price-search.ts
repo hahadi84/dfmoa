@@ -1,4 +1,8 @@
 import { load } from "cheerio";
+import { findKnownProduct } from "./catalog-query";
+import { findStrengthChoices } from "./catalog-variants";
+import { isVerifiedProductOffer } from "./product-offer-validation.mjs";
+import { isDoSon75ml, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import {
   createEmptyDomesticPriceSummary,
   type DomesticPriceOffer,
@@ -323,6 +327,12 @@ function scoreDomesticOffer(query: string, offer: Pick<DomesticPriceOffer, "titl
 
 function filterAndRankOffers(query: string, offers: DomesticPriceOffer[]) {
   const seen = new Set<string>();
+  const product = findKnownProduct(query);
+  if (product && isDoSon75ml(product.id)) {
+    const ref = shinsegaeDetail(product.id)?.ref;
+    offers = offers.filter(offer => ref && offer.title.toUpperCase().split(/[^A-Z0-9]+/).includes(ref) &&
+      isVerifiedProductOffer(product, { ...offer, manufacturerRef: ref }));
+  }
 
   return offers
     .filter((offer) => isLikelySameProduct(query, offer))
@@ -559,9 +569,9 @@ export async function searchDomesticPrices(
   const trimmedQuery = cleanText(query);
   const searchedAt = formatTimestamp();
 
-  if (!trimmedQuery) {
+  if (!trimmedQuery || findStrengthChoices(trimmedQuery).length) {
     return {
-      query: "",
+      query: trimmedQuery,
       offers: [],
       statuses: [],
       searchedAt,

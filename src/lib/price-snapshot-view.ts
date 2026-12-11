@@ -1,4 +1,4 @@
-import { buildPriceRangeSummary, selectPilotPrices } from "./price-display";
+import { buildPriceRangeSummary, selectCollectedPrices, usesCollectedComparison } from "./price-display";
 import { pilotBottle } from "./whisky-pilot.mjs";
 import { offerPickupAirports } from "./single-bottle-products";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
@@ -88,6 +88,7 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
     krwPrice: priceKrw,
     conditionalPriceKrw: item.conditionalPriceKrw,
     priceEvidenceUrl: item.priceEvidenceUrl,
+    manufacturerRef: item.manufacturerRef,
     discountRate: item.discountRate ?? undefined,
     imageUrl: item.imageUrl ?? undefined,
     status: "check",
@@ -96,7 +97,7 @@ function buildOffer(sourceId: StoreId, source: SnapshotSourceRecord, product: Pr
     observedAt,
     sourceUrl: item.priceEvidenceUrl || item.url || source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,
     searchUrl: source.searchUrl || buildOfficialSearchUrl(sourceId, product.query) || store.siteUrl,
-    note: pilotBottle(product.id) ? "정기 수집 확인가" : "최근 확인 공개가 기준",
+    note: item.observationMethod === "official_page_review" ? "공식 상품 페이지 확인" : pilotBottle(product.id) ? "정기 수집 확인가" : "최근 확인 공개가 기준",
     eventBadges: [],
     matchScore: item.matchScore ?? 99,
   };
@@ -163,21 +164,22 @@ function buildSnapshotSourceHealth(
   product: Product
 ): SourceHealth {
   const errorReason = normalizeSnapshotErrorReason(source?.error);
+  const retained = source?.status === "error" && source.lastCheckedAt && source.items.length > 0;
   const healthStatus: SourceHealth["status"] =
-    status.offerCount > 0 ? "ok" : status.state === "blocked" ? "blocked" : status.state === "error" ? "error" : "degraded";
+    retained ? "degraded" : status.offerCount > 0 ? "ok" : status.state === "blocked" ? "blocked" : status.state === "error" ? "error" : "degraded";
 
   return {
     sourceId: status.storeId,
     productId: product.id,
     lastAttemptedAt: source?.queryAttempted === false || source?.status === "disabled_by_policy" && !source.queryAttempted
       ? "" : formatSnapshotTimestamp(source?.lastCheckedAt ?? source?.fetchedAt),
-    lastSuccessAt: status.offerCount > 0 ? formatSnapshotTimestamp(source?.fetchedAt) : null,
+    lastSuccessAt: status.offerCount > 0 || retained ? formatSnapshotTimestamp(source?.fetchedAt) : null,
     status: healthStatus,
     errorReason:
-      status.offerCount > 0
+      status.offerCount > 0 && !retained
         ? undefined
         : errorReason ?? (status.state === "empty" ? "product_match_failed" : status.state === "blocked" ? "robots_or_terms_restricted" : "unknown_error"),
-    note: status.offerCount > 0 ? "최근 확인 공개가 기준" : status.message,
+    note: retained ? "최근 조회 실패 · 마지막으로 확인한 공개가 기록 보관" : status.offerCount > 0 ? "최근 확인 공개가 기준" : status.message,
   };
 }
 
@@ -187,7 +189,11 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
     .flatMap(([sourceId, source]) => source.items.map((_, index) => buildOffer(sourceId as StoreId, source, product, index)))
     .filter((offer): offer is LiveOffer => Boolean(offer))
     .sort((left, right) => left.krwPrice - right.krwPrice);
-  const offers = pilotBottle(product.id) ? selectPilotPrices(product.id, observed, Date.now()) : observed;
+  const now = Date.now();
+  const collectedComparison = usesCollectedComparison(product.id);
+  const offers = collectedComparison ? selectCollectedPrices(product.id, observed, now) : observed;
+  const historicalOffers = collectedComparison && !pilotBottle(product.id)
+    ? observed.filter(offer => observationState(offer.observedAt, now) === "historical") : [];
   const firstFetchedAt = offers[0]?.updatedAt || formatSnapshotTimestamp(snapshot?.fetchedAt) || "";
   const statuses: StoreSearchStatus[] = stores.map((store) => {
     const source = snapshot?.sources?.[store.id];
@@ -217,6 +223,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
   return {
     query: product.query,
     offers,
+    ...(historicalOffers.length ? { historicalOffers } : {}),
     relatedOffers: [],
     statuses,
     sourceHealth,

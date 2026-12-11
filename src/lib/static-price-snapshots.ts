@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { products } from "@/lib/site-data";
 import { filterVerifiedSnapshot } from "@/lib/product-offer-validation.mjs";
-import { pilotBottle } from "./whisky-pilot.mjs";
+import { usesCollectedComparison } from "./price-display";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import { getSearchObservations, type SearchObservation } from "./search-observations";
 import type { Product } from "@/lib/site-data";
@@ -56,7 +56,8 @@ export function readSearchObservations() {
   for (const product of products) {
     const snapshot = readProductPriceSnapshot(product.id);
     if (!snapshot || snapshot.productId !== product.id || snapshot.productSlug !== product.slug) continue;
-    const rows = getSearchObservations(buildSearchResultFromSnapshot(product, snapshot).offers, Boolean(pilotBottle(product.id)));
+    const result = buildSearchResultFromSnapshot(product, snapshot);
+    const rows = getSearchObservations([...result.offers, ...(result.historicalOffers ?? [])], usesCollectedComparison(product.id));
     if (rows.length) byProduct[product.id] = rows;
   }
   return byProduct;

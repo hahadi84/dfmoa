@@ -99,6 +99,7 @@ function buildHistoryPoint(result: DutyFreeSearchResult): SearchHistoryPoint {
     offers: result.offers.map((offer) => ({
       id: offer.id,
       priceEvidenceUrl: offer.priceEvidenceUrl,
+      manufacturerRef: offer.manufacturerRef,
       storeId: offer.storeId,
       krwPrice: offer.krwPrice,
       usdPrice: offer.usdPrice,

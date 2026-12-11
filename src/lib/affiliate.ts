@@ -24,7 +24,7 @@ const coupangPartnerLinks: Record<string, string> = {
   "hibiki-harmony-700ml": "https://www.coupang.com/np/search?q=Hibiki%20Harmony%20700ml",
   "gentle-monster-dear-01": "https://www.coupang.com/np/search?q=Gentle%20Monster%20Dear%2001",
   "rayban-wayfarer-rb2140": "https://www.coupang.com/np/search?q=Ray-Ban%20Wayfarer%20RB2140",
-  "diptyque-do-son-75ml": "https://www.coupang.com/np/search?q=Diptyque%20Do%20Son%2075ml",
+  "diptyque-do-son-75ml": "https://www.coupang.com/np/search?q=Diptyque%20Do%20Son%20EDT%2075ml",
   "byredo-blanche-100ml": "https://www.coupang.com/np/search?q=Byredo%20Blanche%20100ml",
 };
 

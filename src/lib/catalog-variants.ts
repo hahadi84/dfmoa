@@ -62,6 +62,15 @@ export function findOtherSpecs(query: string) {
   });
 }
 
+export function findStrengthChoices(query: string) {
+  const match = lookupFamily(query);
+  if (!match || match.spec.strengths.length || match.family.items[0].categorySlug !== "perfume") return [];
+  const options = match.family.items.filter(product => !match.spec.sizes.length ||
+    match.spec.sizes.includes(normalizeCatalogQuery(product.volume)));
+  const strengths = new Set(options.flatMap(product => splitSpec(product.displayName).strengths));
+  return strengths.size > 1 ? options : [];
+}
+
 export function collectionRequestQuery(input: string) {
   if (input.length > 100 || !/^[\p{L}\p{N} .,'’+\-×*]+$/u.test(input) ||
       /\d[\s.-]*\d(?:[\s.-]*\d){6,}|[a-z]{2,}\.[a-z]{2,}/i.test(input) || findKnownProduct(input)) return;

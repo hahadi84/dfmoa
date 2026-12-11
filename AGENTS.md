@@ -120,3 +120,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-09 사용자가 로얄살루트 21년 700ml의 롯데 온라인·제주항공 기내면세 비교표를 즉시 배포하도록 요청했다. `release(requested-royal-mobile-table): 2026-12-09`로 당일 운영 환경에 1회 공개한다.
 - 2026-12-10 사용자가 발렌타인 21년 700ml의 온라인 면세점·제주항공 기내 가격 비교표를 즉시 배포하도록 요청했다. `release(requested-ballantines-mobile-table): 2026-12-10`로 당일 운영 환경에 1회 공개한다.
 - 2026-12-10 사용자 배포 요청으로 크리드 50ml 비교표, 위스키 3종의 다국어 상세 페이지와 사이트맵 언어 연결을 `release(requested-international-whisky-creed): 2026-12-10`로 당일 운영 환경에 1회 공개한다.
+- 2026-12-11 사용자 배포 요청으로 키엘 125ml 신세계 확인가와 딥티크 도손 75ml 농도별 상품을 `release(requested-kiehls-doson): 2026-12-11`로 당일 운영 환경에 1회 공개한다.

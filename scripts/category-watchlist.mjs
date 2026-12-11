@@ -16,6 +16,7 @@ export const CATEGORY_POOLS = {
     "creed-aventus-50ml",
     "jo-malone-english-pear-100ml",
     "diptyque-do-son-75ml",
+    "diptyque-do-son-edp-75ml",
     "byredo-blanche-100ml",
     "le-labo-santal-33-50ml",
     "bleu-de-chanel-edp-100ml",

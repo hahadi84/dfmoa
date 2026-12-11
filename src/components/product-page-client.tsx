@@ -1,7 +1,8 @@
 "use client";
 
 import { ProductFeedback } from "@/components/product-feedback";
-import { getPriceDisplay, selectPilotPrices } from "@/lib/price-display";
+import { getPriceDisplay, selectCollectedPrices, usesCollectedComparison } from "@/lib/price-display";
+import { findOtherSpecs } from "@/lib/catalog-variants";
 import { startTransition, useEffect, useState } from "react";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { CategoryTravelNotice } from "@/components/category-travel-notice";
@@ -15,7 +16,7 @@ import { pilotBottle } from "@/lib/whisky-pilot.mjs";
 import { useCollectedPrices } from "./use-collected-prices";
 import { LivePriceUpdates } from "./live-price-updates";
 import { useObservationClock } from "./use-observation-clock";
-import { PriceRangeSummary } from "@/components/price-range-summary";
+import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { FavoriteButton, RecentProductsTracker } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
@@ -73,6 +74,8 @@ export function ProductPageClient({
   relatedProducts,
 }: ProductPageClientProps) {
   const pilot = Boolean(pilotBottle(product.id));
+  const collectedComparison = usesCollectedComparison(product.id);
+  const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query).filter(other => other.volume === product.volume) : [];
   const [result, setResult] = useState<SearchApiResponse | null>(initialResult ?? null);
   const [isLoading, setIsLoading] = useState(!initialResult);
   const [error, setError] = useState<string | null>(null);
@@ -183,16 +186,16 @@ export function ProductPageClient({
   }, [product.query, product.slug]);
 
   const bottleComparison = singleBottleProducts[product.slug];
-  const now = useObservationClock(initialTime, pilot || Boolean(bottleComparison));
+  const now = useObservationClock(initialTime, collectedComparison || Boolean(bottleComparison));
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
   const live = result && result !== initialResult ? result : null;
   const priceResult = daily ?? live;
-  const collectedOffers = daily?.offers ?? [];
-  const offers = pilot ? selectPilotPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
+  const collectedOffers = [...(daily?.offers ?? []), ...(daily?.historicalOffers ?? [])];
+  const offers = collectedComparison ? selectCollectedPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
   const blockingError = error && !daily;
   const statuses = (priceResult?.statuses ?? []).map(status => {
-    if (!pilot) return status;
+    if (!collectedComparison) return status;
     const offer = offers.find(row => row.storeId === status.storeId);
     return status.offerCount && !offer
       ? { ...status, offerCount: 0, state: "empty" as const, message: "비교 기간에 해당하는 공개가가 없습니다." } : status;
@@ -203,7 +206,7 @@ export function ProductPageClient({
   const isDomesticLoading = domesticState.query !== product.query;
   const bestStore = lowestOffer ? getStoreById(lowestOffer.storeId) : undefined;
   const searchLabel = getRoyalSaluteSearchLabel(product.slug, lowestOffer?.sourceUrl);
-  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now: pilot ? now : undefined });
+  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now: collectedComparison ? now : undefined });
   const isChanelEdp = product.slug === "bleu-de-chanel-edp-100ml";
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
   const isBallantines = product.slug === "ballantines-21-700ml";
@@ -243,6 +246,7 @@ export function ProductPageClient({
         <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
+        {otherStrengths.map(other => <p key={other.id}><Link className="text-link" href={`/product/${other.slug}`}>다른 농도 보기 · {other.displayName}</Link></p>)}
         {isRoyalSalute && <RoyalSaluteComparison product={product} />}
         {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
         {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
@@ -305,7 +309,7 @@ export function ProductPageClient({
           </div>
 
           <p className="section-copy" style={{ marginTop: 4 }}>
-            가격 기준 시각: {(pilot ? lowestOffer?.updatedAt : priceResult?.searchedAt) ?? "최근 확인 시각 없음"}
+            가격 기준 시각: {(collectedComparison ? lowestOffer?.updatedAt : priceResult?.searchedAt) ?? "최근 확인 시각 없음"}
           </p>
 
           {isLoading ? <PriceLoadingCard description="면세점별 공개가와 혜택 태그를 확인하고 있습니다." /> : null}
@@ -321,7 +325,7 @@ export function ProductPageClient({
 
           {!isLoading && !blockingError ? (
             <>
-              {offers.length ? <PriceRangeSummary pilot={pilot} offers={offers} /> : null}
+              {offers.length ? <PriceRangeSummary pilot={collectedComparison} offers={offers} /> : null}
               <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} product={product} />
               {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} /> : null}
               {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
@@ -329,6 +333,7 @@ export function ProductPageClient({
           ) : null}
         </div>}
 
+        {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
         {pilot && <LivePriceUpdates productId={product.id} collected={collectedOffers} live={live?.offers ?? []} now={now} />}
         {!bottleComparison && reviewedRows.length > 0 && <details className="surface-card">
           <summary>수동 확인 기록 보기</summary>
