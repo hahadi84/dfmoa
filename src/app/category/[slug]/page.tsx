@@ -2,11 +2,15 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/app-link";
-import { CategoryFilterGrid } from "@/components/category-filter-grid";
+import { CategoryFilterGrid, LiquorCategoryGrid } from "@/components/category-filter-grid";
+import { categoryWhiskyIds, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
+import { buildSearchResultFromSnapshot, getSnapshotPriceLine } from "@/lib/price-snapshot-view";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
 import { categories, getCategoryBySlug, getGuideBySlug, getProductsByCategory } from "@/lib/site-data";
-import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
+import { readProductPriceSnapshot } from "@/lib/static-price-snapshots";
+
+const buildTime = Date.now();
 
 type CategoryPageProps = {
   params: Promise<{
@@ -43,16 +47,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const categoryProducts = getProductsByCategory(category.slug);
-  const priceSnapshotsByProductId = readPriceSnapshotsByProductId(categoryProducts);
+  const rows: CategoryProduct[] = categoryProducts.map(product => {
+    const snapshot = readProductPriceSnapshot(product.id);
+    const row = { product, price: getSnapshotPriceLine(snapshot) };
+    return category.slug === "liquor" && Object.values(categoryWhiskyIds).includes(product.id)
+      ? { ...row, collectedOffers: buildSearchResultFromSnapshot(product, snapshot).offers }
+      : row;
+  });
+  if (category.slug === "liquor") {
+    rows.sort((left, right) => Number(right.collectedOffers !== undefined) - Number(left.collectedOffers !== undefined));
+  }
   const guide = getGuideBySlug(category.guideSlug);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "홈", path: "/" },
     { name: "카테고리", path: "/category" },
     { name: category.name, path: `/category/${category.slug}` },
   ]);
+  const listedProducts = category.slug === "liquor" ? rows.filter(isListedCategoryProduct).map(row => row.product) : categoryProducts;
   const itemListJsonLd = buildItemListJsonLd(
-    categoryProducts.slice(0, 12).map((product) => ({
-      name: product.displayName,
+    listedProducts.slice(0, 12).map((product) => ({
+      name: category.slug === "liquor" ? product.query : product.displayName,
       path: `/product/${product.slug}`,
     })),
     `${category.name} 대표 상품`
@@ -93,9 +107,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
         </div>
 
-        <Suspense fallback={<p className="section-copy">카테고리 상품을 정리하는 중입니다.</p>}>
-          <CategoryFilterGrid sortByObservationTime={category.slug === "liquor"} products={categoryProducts} priceSnapshotsByProductId={priceSnapshotsByProductId} />
-        </Suspense>
+        {category.slug === "liquor" ? (
+          <LiquorCategoryGrid rows={rows} initialTime={buildTime} />
+        ) : (
+          <Suspense fallback={<p className="section-copy">카테고리 상품을 정리하는 중입니다.</p>}>
+            <CategoryFilterGrid rows={rows} />
+          </Suspense>
+        )}
 
         <div className="split-grid" style={{ marginTop: 12 }}>
           <div className="surface-card">

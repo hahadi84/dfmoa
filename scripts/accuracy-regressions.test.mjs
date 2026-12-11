@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isVerifiedProductOffer } from '../src/lib/product-offer-validation.mjs';
+import { isVerifiedProductOffer, OFFER_VALIDATION_VERSION } from '../src/lib/product-offer-validation.mjs';
 import identities from '../src/lib/verified-offer-identities.json' with { type: 'json' };
 import { buildVerifiedHistoryRecord } from './verified-price-history.mjs';
 import { observationState, formatObservationTime } from '../src/lib/observation-policy.mjs';
@@ -38,7 +38,7 @@ test('history uses verified KRW observations and their actual source time; USD i
   const row=buildVerifiedHistoryRecord(product,raw);
   assert.equal(row.shilla,123456);assert.equal(row.ts,source.fetchedAt);
   assert.equal(row.observations.shilla.title,'AVENTUS 50ml');
-  assert.equal(row.observations.shilla.priceUsd,100);assert.equal(row.validationVersion,'exact-product-v4');
+  assert.equal(row.observations.shilla.priceUsd,100);assert.equal(row.validationVersion,OFFER_VALIDATION_VERSION);
   assert.equal(buildVerifiedHistoryRecord(product,{sources:{shilla:{...source,items:[{title:'AVENTUS Shower Gel 50ml',priceKrw:1}]}}}),null);
 });
 test('observation age distinguishes historical, invalid and future timestamps and formats KST', () => {

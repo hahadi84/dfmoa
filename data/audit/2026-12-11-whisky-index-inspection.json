@@ -1,0 +1,46 @@
+{
+  "checkedOnKst": "2026-12-11",
+  "property": "sc-domain:dfmoa.com",
+  "inspectionSource": "Google Search Console URL 검사 > 크롤링된 페이지 보기 > HTML",
+  "productionRevision": "87280300d753aeeef9baad1fe1cea4a37d72a0d1",
+  "categoryBeforeChange": {
+    "url": "https://www.dfmoa.com/category/liquor",
+    "httpStatus": 200,
+    "productLinksInInitialMainHtml": 0,
+    "indexedBreadcrumbValidItems": 1,
+    "richResultsTest": "https://search.google.com/test/rich-results/result?id=AFXDjeagZwDxYo4UDLMyMw"
+  },
+  "categoryCandidate": {
+    "validRichResultTypes": ["BreadcrumbList", "Carousel"],
+    "testedMarkup": "수정본에서 추출한 BreadcrumbList와 ItemList, 해당 상품 링크",
+    "richResultsTest": "https://search.google.com/test/rich-results/result?id=fVH1sAkT-JEVSR_O_N41Dw"
+  },
+  "pages": [
+    {
+      "url": "https://www.dfmoa.com/product/ballantines-21-700ml",
+      "indexed": true,
+      "lastCrawlDisplayed": "2026. 11. 12. 오후 1:56:40",
+      "crawler": "Googlebot 스마트폰",
+      "fetchSuccessful": true,
+      "currentTableDeployedOnKst": "2026-12-10",
+      "currentTableHeading": "면세점·기내 가격과 구매 조건",
+      "currentTableSelector": "table[aria-labelledby='ballantines-prices']",
+      "currentTableInProductionHtml": true,
+      "currentTableInIndexedHtml": false,
+      "indexedEvidence": "본문에는 면세점별 상품·달러·원화 표 1개가 있었다. 롯데·신라·제주항공의 표시가와 구매 조건을 담은 표는 없었다."
+    },
+    {
+      "url": "https://www.dfmoa.com/product/royal-salute-21-700ml",
+      "indexed": true,
+      "lastCrawlDisplayed": "2026. 12. 9. 오전 11:35:42",
+      "crawler": "Googlebot 스마트폰",
+      "fetchSuccessful": true,
+      "currentTableDeployedOnKst": "2026-12-09",
+      "currentTableHeading": "온라인·기내 면세 가격과 구매 조건",
+      "currentTableSelector": "table[aria-labelledby='royal-comparison-title']",
+      "currentTableInProductionHtml": true,
+      "currentTableInIndexedHtml": false,
+      "indexedEvidence": "이전 표의 열은 ‘판매처와 가격 기준’과 ‘표시가’였다. 롯데 164,571원과 제주항공 162,000원이 있었고, 새 표의 ‘구매·수령’과 ‘구매 조건’ 행은 없었다."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { products, type StoreId } from "@/lib/site-data";
 import { readProductPriceSnapshot } from "@/lib/static-price-snapshots";
 import { isInternationalOfferMatch } from "@/lib/international-offer-match";
+import { ROYAL_SALUTE_SIGNATURE_SHILLA_ID } from "./product-offer-validation.mjs";
 import { internationalProductIds, localizedMetadata } from "@/lib/international";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import { internationalWhiskies, whiskyPageText, type WhiskyLocale } from "./international-whisky";
@@ -11,7 +12,7 @@ export function getEnglishCatalog(ids: string[] = internationalProductIds) {
     const product = products.find(product => product.id === id)!;
     const snapshot = readProductPriceSnapshot(id);
     const offers = internationalWhiskies[id] ? buildSearchResultFromSnapshot(product, snapshot).offers
-      .filter(offer => id !== "p29" || (offer.storeId === "shilla" && offer.id === "shilla-110231000020"))
+      .filter(offer => id !== "p29" || (offer.storeId === "shilla" && offer.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID))
       .map(offer => ({
         storeId: offer.storeId, krw: offer.krwPrice, usd: offer.usdPrice || null,
         checkedAt: offer.observedAt ?? null, discountRate: offer.discountRate, regularUsd: offer.regularUsdPrice,

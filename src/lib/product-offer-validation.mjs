@@ -3,11 +3,13 @@ import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import { isDoSon75ml, matchesDoSonReference, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
-export const OFFER_VALIDATION_VERSION = 'exact-product-v4';
+export const OFFER_VALIDATION_VERSION = 'exact-product-v5';
 export const SHILLA_BLUE_LABEL_LISTING = whiskyPilot.p26.shillaUrl;
+export const ROYAL_SALUTE_SIGNATURE_SHILLA_ID = "shilla-110231000020";
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
 export function hasPublicPriceEvidence(productId, storeId, item) {
+ if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
  const detail = shinsegaeDetail(productId);
  if (detail && storeId === "shinsegae") return item.id === "shinsegae-" + detail.code &&
@@ -57,7 +59,7 @@ const rules = {
  p26: { name: /johnnie\s*walker|조니\s*워커/i, require: /\bblue\b|블루/i, reject: /edition|에디션|xordinaire|엑스오디네어/i },
  p27: { name: /macallan|맥캘란/i, variant: '12년', require: /double\s*cask|더블\s*캐스크/i },
  p28: { name: /yamazaki|야마자키/i, variant: '12년' },
- p29: { name: /royal\s*salute|로얄\s*살루트/i, variant: '21년', reject: /vintage|빈티지|edition|에디션|루나|뉴이어/i },
+ p29: { name: /royal\s*salute|로얄\s*살루트/i, variant: '21년', reject: /vintage|빈티지|edition|에디션|루나|뉴이어|peated|피[티트]드|피트\s*블렌드/i },
  p30: { name: /glenmorangie|글렌모렌지/i, variant: '10년' },
  p31: { name: /hennessy|헤네시/i, require: /\bXO\b|엑스오/i, reject: /paradis|파라디/i },
  p32: { name: /don\s*julio|돈\s*훌리오/i, require: /1942/ },
@@ -131,6 +133,7 @@ export function getOfferMatchReason(product, item) {
  if (detail && item.id?.startsWith('shinsegae-') &&
    (item.id !== 'shinsegae-' + detail.code || item.manufacturerRef !== detail.ref)) return 'manufacturer_reference_not_verified';
  if (product.id === 'p26' && !isStandardBlueLabel(title)) return 'different_or_unverified_model';
+ if (product.id === 'p29' && item.id?.startsWith('shilla-') && item.id !== ROYAL_SALUTE_SIGNATURE_SHILLA_ID) return 'different_or_unverified_model';
  const bottle = pilotBottle(product.id);
  if (bottle) {
   // These retailers have distinct SKUs for the standard bottle and limited editions.

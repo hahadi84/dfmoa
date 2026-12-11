@@ -239,20 +239,19 @@ export function getSnapshotPriceLine(snapshot?: ProductPriceSnapshot | null) {
   if (!best) {
     return {
       text: FAILURE_MESSAGE,
-      isStale: false,
+      observedAt: null,
       imageUrl: null,
     };
   }
 
   const store = getStoreById(best.sourceId);
   const timestamp = formatSnapshotTimestamp(best.observedAt);
-  const stale = isSnapshotStale(best.observedAt);
   const priceText = best.item.priceKrw ? formatKrw(best.item.priceKrw) : formatUsd(best.item.priceUsd ?? 0);
 
   return {
-    text: `${store?.shortName ?? best.sourceId} ${priceText} · ${timestamp} KST 관측${stale ? " · 과거 관측 가격" : ""}`,
-    isStale: stale,
-    imageUrl: isSnapshotImageFresh(best.observedAt) ? best.item.imageUrl ?? null : null,
+    text: `${store?.shortName ?? best.sourceId} ${priceText} · ${timestamp} KST 관측`,
+    observedAt: best.observedAt ?? null,
+    imageUrl: best.item.imageUrl ?? null,
   };
 }
 

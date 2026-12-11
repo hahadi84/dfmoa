@@ -1,35 +1,56 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useTransition } from "react";
+import { Suspense, useEffect, useMemo, useRef, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { trackEvent } from "@/lib/analytics";
-import { getSnapshotBestItem } from "@/lib/price-snapshot-view";
-import { hasSnapshotPrice } from "@/lib/snapshot-summaries";
-import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
-import type { Product } from "@/lib/site-data";
+import { categoryWhiskyIds, getWhiskyCategoryPrice, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
+import { useCollectedPrices } from "./use-collected-prices";
+import { useObservationClock } from "./use-observation-clock";
 
 type CategoryFilterGridProps = {
-  priceSnapshotsByProductId: Record<string, ProductPriceSnapshot | null>;
-  products: Product[];
-  sortByObservationTime: boolean;
+  rows: CategoryProduct[];
+  sortByObservationTime?: boolean;
 };
 
 function unique(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((left, right) => left.localeCompare(right));
 }
 
-export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortByObservationTime }: CategoryFilterGridProps) {
+export function LiquorCategoryGrid({ rows, initialTime }: { rows: CategoryProduct[]; initialTime: number }) {
+  const now = useObservationClock(initialTime);
+  const { ballantines, johnnieWalker, royalSalute } = categoryWhiskyIds;
+  const collections = {
+    [ballantines]: useCollectedPrices(ballantines),
+    [johnnieWalker]: useCollectedPrices(johnnieWalker),
+    [royalSalute]: useCollectedPrices(royalSalute),
+  };
+  const currentRows = rows.map(row => {
+    if (!row.collectedOffers) return row;
+    const collection = collections[row.product.id];
+    const offers = collection?.result?.offers ?? row.collectedOffers;
+    const price = getWhiskyCategoryPrice(row.product.id, offers, now);
+    if (collection?.unavailable) price.text += " · 최신 수집본 조회 실패";
+    return { ...row, price };
+  });
 
+  return (
+    <Suspense fallback={<FeaturedProductGrid rows={currentRows} />}>
+      <CategoryFilterGrid rows={currentRows} sortByObservationTime />
+    </Suspense>
+  );
+}
+
+export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilterGridProps) {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const brand = searchParams.get("brand") ?? "";
   const size = searchParams.get("size") ?? "";
   const sort = searchParams.get("sort") ?? "popular";
-  const brands = useMemo(() => unique(products.map((product) => product.brand)), [products]);
-  const sizes = useMemo(() => unique(products.map((product) => product.volume)), [products]);
+  const brands = useMemo(() => unique(rows.map(({ product }) => product.brand)), [rows]);
+  const sizes = useMemo(() => unique(rows.map(({ product }) => product.volume)), [rows]);
   const filteredProducts = useMemo(() => {
-    const filtered = products.filter((product) => {
+    const filtered = rows.filter(({ product }) => {
       if (brand && product.brand !== brand) {
         return false;
       }
@@ -42,13 +63,11 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortBy
     });
 
     if (sort === "recent" && sortByObservationTime) {
-      return filtered.map(product => {
-        const price = getSnapshotBestItem(priceSnapshotsByProductId[product.id]);
-        return { product, time: price?.observedAt ? Date.parse(price.observedAt) : 0 };
-      }).sort((left, right) => right.time - left.time).map(entry => entry.product);
+      const time = (row: CategoryProduct) => row.price.observedAt ? Date.parse(row.price.observedAt) : 0;
+      return filtered.sort((left, right) => time(right) - time(left));
     }
 
-    return [...filtered].sort((left, right) => {
+    return filtered.sort(({ product: left }, { product: right }) => {
       if (sort === "brand") {
         return left.brand.localeCompare(right.brand);
       }
@@ -63,8 +82,9 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortBy
 
       return 0;
     });
-  }, [brand, products, size, sort, sortByObservationTime, priceSnapshotsByProductId]);
-  const pricedCount = filteredProducts.filter((product) => hasSnapshotPrice(priceSnapshotsByProductId[product.id])).length;
+  }, [brand, rows, size, sort, sortByObservationTime]);
+  const pricedCount = filteredProducts.filter(row => row.price.observedAt).length;
+  const resultCount = filteredProducts.filter(isListedCategoryProduct).length;
   const pendingEvent = useRef<{ query: string; key: string; hasValue: boolean } | null>(null);
   const query = searchParams.toString();
 
@@ -75,9 +95,9 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortBy
     trackEvent("category_filter_apply", {
       filter_key: event.key,
       has_value: event.hasValue,
-      result_count: pricedCount,
+      result_count: resultCount,
     });
-  }, [query, pricedCount, isPending]);
+  }, [query, resultCount, isPending]);
 
   function updateFilter(key: "brand" | "size" | "sort", value: string) {
     const next = new URLSearchParams(searchParams.toString());
@@ -149,9 +169,9 @@ export function CategoryFilterGrid({ priceSnapshotsByProductId, products, sortBy
       </details>
 
       <p className="section-copy">
-        {isPending ? "필터 적용 중" : `관측 가격이 있는 상품 ${pricedCount}개`} · 매주 공개된 관측값이며 현재 결제 가격은 판매처에서 확인하세요.
+        {isPending ? "필터 적용 중" : `관측 가격이 있는 상품 ${pricedCount}개`} · 결제 가격은 판매처에서 확인하세요.
       </p>
-      <FeaturedProductGrid products={filteredProducts} priceSnapshotsByProductId={priceSnapshotsByProductId} />
+      <FeaturedProductGrid rows={filteredProducts} />
     </div>
   );
 }
