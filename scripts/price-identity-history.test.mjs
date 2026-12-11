@@ -1,4 +1,6 @@
 import { selectPilotPrices } from "../src/lib/pilot-prices.mjs";
+import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { pilotBottle } from "../src/lib/whisky-pilot.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -97,16 +99,21 @@ test("the comparison uses independent retailers, the newest observation per reta
   assert.deepEqual(pick({...ssg,priceEvidenceUrl:undefined},{...shilla,observedAt:at(-1)}), []);
 });
 
-test("the collected snapshot returns the same eligible stores in offers, summary and store status", () => {
-  const display = loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices }});
+function loadSnapshotView() {
+  const display = loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices },
+    "./whisky-pilot.mjs": { pilotBottle }, "./shinsegae-product-details.mjs": { shinsegaeDetail }});
   const stores = ["shilla", "shinsegae"].map(id => ({id, shortName: id, pickupAirports: []}));
-  const view = loadModule("price-snapshot-view", {
+  return loadModule("price-snapshot-view", {
     "./single-bottle-products": bottleProducts,
-    "./price-display": display, "./whisky-pilot.mjs": {pilotBottle: () => true},
+    "./price-display": display, "./whisky-pilot.mjs": { pilotBottle },
     "@/lib/source-policy": {buildOfficialSearchUrl: () => ""},
     "@/lib/site-data": {stores, getStoreById: id => stores.find(store => store.id === id)},
     "@/lib/search-types": types, "./observation-policy.mjs": time,
   });
+}
+
+test("the collected snapshot returns the same eligible stores in offers, summary and store status", () => {
+  const view = loadSnapshotView();
   const at = hours => new Date(Date.now() - hours * 3600000).toISOString();
   const observed = (store, hours) => {
     const shilla = store === "shilla";
@@ -125,6 +132,30 @@ test("the collected snapshot returns the same eligible stores in offers, summary
     assert.equal(result.statuses.find(row => row.storeId === "shinsegae").offerCount, count - 1);
   }
   assert.equal(view.buildSearchResultFromSnapshot(product, null).offers.length, 0);
+});
+
+test("Kiehl's search fallback and daily response carry the same original amount, reference and time through expiry", () => {
+  const view = loadSnapshotView();
+  const observations = loadModule("search-observations", { "./observation-policy.mjs": time });
+  const description = { id: "p20", brand: "Kiehl's", volume: "125ml", query: "키엘 125ml" };
+  const { code, url, ref } = shinsegaeDetail(description.id);
+  for (const hours of [1, 96]) {
+    const stamp = new Date(Date.now() - hours * 3600000).toISOString();
+    const item = { id: "shinsegae-" + code, brand: "키엘", title: "울트라 훼이셜 크림 125ML",
+      fetchedAt: stamp, priceUsd: 60, priceKrw: 79200, priceBasis: "guest", priceEvidenceUrl: url, manufacturerRef: ref };
+    const source = { items: [item], status: "error", error: "request_failed_406", fetchedAt: stamp,
+      lastCheckedAt: new Date().toISOString(), searchUrl: url };
+    const snapshot = validation.filterVerifiedSnapshot(description, { sources: { shinsegae: source } });
+    const result = view.buildSearchResultFromSnapshot(description, snapshot);
+    const rows = [...result.offers, ...(result.historicalOffers ?? [])];
+    const [fallback] = observations.getSearchObservations(rows);
+    assert.equal(result.summary.offerCount, hours === 1 ? 1 : 0);
+    assert.equal(result.historicalOffers?.length ?? 0, hours === 1 ? 0 : 1);
+    assert.equal(result.sourceHealth.find(source => source.sourceId === "shinsegae").status, "degraded");
+    assert.equal(fallback.offer, rows[0]);
+    assert.deepEqual([fallback.priceKrw, fallback.observedAt, fallback.offer.manufacturerRef, fallback.offer.sourceUrl],
+      [79200, stamp, ref, url]);
+  }
 });
 
 test("Jeju pickup is excluded only for the Shilla Aventus 50ml offer", () => {

@@ -1,0 +1,35 @@
+{
+  "capturedOnKst": "2026-12-11",
+  "source": "면세모아 유입 진단 및 4주 개선 계획서, 네이버 서치어드바이저 웹문서 행",
+  "reportUpdatedOn": "2026-12-10",
+  "windowDays": 30,
+  "beforeCommit": "60265dc6b8db42bf74f81c1861d7dcd7fa240372",
+  "pages": [
+    {
+      "id": "p20",
+      "url": "https://www.dfmoa.com/product/kiehls-ultra-facial-cream-125ml",
+      "impressions": 14448,
+      "clicks": 31,
+      "confirmedStores": 0,
+      "snapshotBlob": "8cde2d16551e3981ce8e4d1a09692bde89abbe5c",
+      "historyBlob": "048e9a31adf0ca6cefe63c1a88c716e83b37465a",
+      "legacyHistoryRows": 94,
+      "rowsWithItemEvidence": 0
+    },
+    {
+      "id": "p9",
+      "url": "https://www.dfmoa.com/product/diptyque-do-son-75ml",
+      "catalogStrength": "EDT",
+      "impressions": 15797,
+      "clicks": 11,
+      "confirmedStores": 0,
+      "snapshotBlob": "0e4531b8f07bd5cf65a09930afdb9896b45c174d",
+      "historyBlob": "002b170716c9850a9b7d2e9a68e431874ad91557",
+      "legacyHistoryRows": 94,
+      "rowsWithItemEvidence": 0
+    }
+  ],
+  "totalImpressions": 30245,
+  "totalClicks": 42,
+  "newEdpUrlToTrackSeparately": "https://www.dfmoa.com/product/diptyque-do-son-edp-75ml"
+}

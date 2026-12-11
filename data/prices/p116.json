@@ -1,0 +1,33 @@
+{
+  "productId": "p116",
+  "productSlug": "diptyque-do-son-edp-75ml",
+  "categorySlug": "perfume",
+  "query": "딥티크 도손 오 드 퍼퓸 75ml",
+  "fetchedAt": "2026-12-11T11:30:16.879Z",
+  "updatedAtLabel": "2026-12-11 20:30 기준",
+  "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+      "fetchedAt": "2026-12-11T11:30:16.879Z",
+      "items": [
+        {
+          "id": "shinsegae-103988000079",
+          "manufacturerRef": "DOSONP75CV1",
+          "observationMethod": "official_page_review",
+          "title": "오 드 퍼퓸 도손 75ml",
+          "brand": "딥티크",
+          "priceKrw": 271920,
+          "priceUsd": 206,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+          "fetchedAt": "2026-12-11T11:30:16.879Z"
+        }
+      ],
+      "error": null
+    }
+  }
+}

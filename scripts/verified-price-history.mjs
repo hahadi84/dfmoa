@@ -8,7 +8,9 @@ export function buildVerifiedHistoryRecord(product, raw) {
     const fetchedAt = item?.fetchedAt ?? source.fetchedAt;
     if (!item || !Number.isFinite(Date.parse(fetchedAt ?? ''))) return [store, null];
     return [store, { fetchedAt, priceKrw: item.priceKrw, priceUsd: item.priceUsd ?? null,
-      priceBasis: item.priceBasis, priceEvidenceUrl: item.priceEvidenceUrl, itemId: item.id ?? null, brand: item.brand, title: item.title, sourceUrl: item.priceEvidenceUrl ?? item.url ?? source.searchUrl ?? null }];
+      priceBasis: item.priceBasis, priceEvidenceUrl: item.priceEvidenceUrl, manufacturerRef: item.manufacturerRef,
+      observationMethod: item.observationMethod,
+      itemId: item.id ?? null, brand: item.brand, title: item.title, sourceUrl: item.priceEvidenceUrl ?? item.url ?? source.searchUrl ?? null }];
   }));
   const times = Object.values(observations).filter(Boolean).map(item => item.fetchedAt).sort((a,b) => Date.parse(a)-Date.parse(b));
   if (!times.length) return null;

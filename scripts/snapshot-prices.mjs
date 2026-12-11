@@ -348,6 +348,8 @@ async function main() {
   // Keep both standard whisky bottles in every scheduled comparison run.
   await collect(productBySlug.get("ballantines-21-700ml"));
   await collect(productBySlug.get("johnnie-walker-blue-label-750ml"));
+  await collect(productBySlug.get("kiehls-ultra-facial-cream-125ml"));
+  await collect(productBySlug.get("diptyque-do-son-edp-75ml"));
   for (const { productSlug } of searchDemand.products.slice(0, 30)) {
     const product = productBySlug.get(productSlug);
     if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);

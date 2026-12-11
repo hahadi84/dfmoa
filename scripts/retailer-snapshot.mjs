@@ -2,6 +2,8 @@ import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } fro
 import { load } from "cheerio";
 import { pilotBottle, SHINSEGAE_HOME } from "../src/lib/whisky-pilot.mjs";
 import { readShinsegaePilotListing } from "../src/lib/shinsegae-pilot-listing.mjs";
+import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import robotsParser from "robots-parser";
 import { parseLotteSearchHtml } from "./lotte-fetcher.mjs";
 import { parseShinsegaeSearchHtml } from "./shinsegae-fetcher.mjs";
@@ -34,6 +36,37 @@ const retailers = [
   ["hyundai", "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=", parseHyundai],
 ];
 
+export function readShinsegaeDetail(html, product, fetchedAt) {
+  const listing = shinsegaeDetail(product.id);
+  if (!listing) return [];
+  const $ = load(html);
+  removeHiddenPriceNodes($);
+  $('[aria-hidden="true"]').remove();
+  const info = $(".prInfo").filter((_, node) => $(node).find("h2.name").length > 0);
+  if (info.length !== 1) return [];
+  const name = info.find("h2.name");
+  const brand = name.find("em a").clone().children().remove().end().text().trim();
+  const title = name.children("span").text().trim();
+  const codeBox = $("#dtlInfo .infoCode .code");
+  if (codeBox.length !== 1) return [];
+  const codes = codeBox.children("span");
+  const valueFor = label => codes.filter((_, node) =>
+    $(node).clone().children().remove().end().text().trim() === label).children("em").text().trim();
+  const manufacturerRef = valueFor("Ref.NO");
+  if (manufacturerRef !== listing.ref || valueFor("상품 코드") !== listing.code) return [];
+  const row = info.find(".priceInfoFlat .inWrap").filter((_, node) => $(node).children(".tit").text().trim() === "판매가");
+  if (row.length !== 1 || conditionalPricePattern.test(row.text()) || /품절|판매\s*종료/.test(name.text() + row.text())) return [];
+  const dollars = row.find(".info .dollarNum");
+  const won = row.find(".info .saleNum");
+  const priceUsd = parseGuestAmount(dollars.text());
+  const priceKrw = parseGuestAmount(won.text());
+  if (dollars.length !== 1 || won.length !== 1 || !dollars.text().trim().startsWith("$") ||
+      !won.text().trim().endsWith("원") || !priceUsd || !Number.isSafeInteger(priceKrw)) return [];
+  const item = { id: "shinsegae-" + listing.code, manufacturerRef, title, brand, priceUsd, priceKrw,
+    priceBasis: "guest", priceEvidenceUrl: listing.url, url: listing.url, fetchedAt };
+  return isVerifiedProductOffer(product, item) ? [item] : [];
+}
+
 export function createRetailerCollector(request = fetch) {
   const policies = new Map();
   const get = (url) => request(url, { headers: { "user-agent": "DFMOA/1.0 (+" + SITE_SERVICE_URL + ")" },
@@ -59,7 +92,8 @@ export function createRetailerCollector(request = fetch) {
   return (product) => Promise.all(retailers.map(async ([store, base, parse]) => {
     const query = product.query;
     const bottle = store === "shinsegae" && pilotBottle(product.id);
-    const searchUrl = bottle ? SHINSEGAE_HOME : base + encodeURIComponent(query);
+    const detail = store === "shinsegae" && shinsegaeDetail(product.id);
+    const searchUrl = detail ? detail.url : bottle ? SHINSEGAE_HOME : base + encodeURIComponent(query);
     const fetchedAt = new Date().toISOString();
     const record = { store, query, searchUrl, fetchedAt, queryAttempted: false, attempted_queries: [], items: [] };
     try {
@@ -82,8 +116,9 @@ export function createRetailerCollector(request = fetch) {
       if (!response.ok) throw new Error("request_failed_" + response.status);
       const html = await response.text();
       if (html.includes("/_fec_sbu/")) throw new Error("cookie_or_login_required");
-      const items = parse(html, query, product, fetchedAt);
-      return { ...record, items, status: items.length ? "ok" : "error", error: items.length ? null : "product_match_failed" };
+      const observedAt = new Date().toISOString();
+      const items = detail ? readShinsegaeDetail(html, product, observedAt) : parse(html, query, product, observedAt);
+      return { ...record, fetchedAt: observedAt, items, status: items.length ? "ok" : "error", error: items.length ? null : "product_match_failed" };
     } catch (error) {
       return { ...record, status: "error", error: error.message };
     }

@@ -1,6 +1,12 @@
 import { createEmptyPriceRangeSummary } from "./search-types";
-export { selectPilotPrices } from "./pilot-prices.mjs";
+import { pilotBottle } from "./whisky-pilot.mjs";
+import { shinsegaeDetail } from "./shinsegae-product-details.mjs";
+export { selectPilotPrices, selectPilotPrices as selectCollectedPrices } from "./pilot-prices.mjs";
 import type { LiveOffer } from "./search-types";
+
+export function usesCollectedComparison(productId?: string) {
+  return Boolean(productId && (pilotBottle(productId) || shinsegaeDetail(productId) || productId === "p9"));
+}
 
 export function getPriceDisplay(offers: LiveOffer[]) {
   const storeCount = new Set(offers.map((offer) => offer.storeId)).size;

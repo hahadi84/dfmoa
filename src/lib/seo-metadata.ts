@@ -67,6 +67,22 @@ export function buildSeoMetadata({
 
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
+  if (product.id === "p20") {
+    return {
+      title: "키엘 수분크림 125ml 면세 가격 · 울트라 훼이셜 크림 단품",
+      description: product.summary,
+      imagePath: `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
+  if (product.id === "p116" || product.id === "p9") {
+    return {
+      title: `딥티크 도손 ${product.id === "p116" ? "EDP" : "EDT"} 75ml 면세 가격`,
+      description: product.summary,
+      imagePath: product.id === "p116" ? "/og/category/perfume.png" : `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
 
   if (product.slug === "ballantines-21-700ml") {
     return {

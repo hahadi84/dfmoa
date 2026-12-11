@@ -1,21 +1,27 @@
 import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
+import { isDoSon75ml, matchesDoSonReference, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
-export const OFFER_VALIDATION_VERSION = 'exact-product-v3';
+export const OFFER_VALIDATION_VERSION = 'exact-product-v4';
 export const SHILLA_BLUE_LABEL_LISTING = whiskyPilot.p26.shillaUrl;
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
 export function hasPublicPriceEvidence(productId, storeId, item) {
+ if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
+ const detail = shinsegaeDetail(productId);
+ if (detail && storeId === "shinsegae") return item.id === "shinsegae-" + detail.code &&
+   item.manufacturerRef === detail.ref && item.priceEvidenceUrl === detail.url;
  const bottle = pilotBottle(productId);
  if (!bottle) return true;
  if (storeId === 'shinsegae') return item.id === 'shinsegae-' + bottle.ssgCode && item.priceEvidenceUrl === SHINSEGAE_HOME;
  if (storeId !== 'shilla') return true;
  return item.id === 'shilla-' + bottle.shillaSku && item.priceEvidenceUrl === bottle.shillaUrl;
 }
+const diptyqueBrands = ['Diptyque', '딥티크', '딥디크', '디프티크'];
 const brands = {
  p1:['CREED','크리드'],p2:['Jo Malone','Jo Malone London','조말론','조말론런던'],p3:['Sulwhasoo','설화수'],p4:['SK-II','에스케이투'],p5:['Glenfiddich','글렌피딕'],
- p6:['Hibiki','히비키','Suntory','산토리'],p9:['Diptyque','딥티크'],p10:['Byredo','바이레도'],p11:['Le Labo','르 라보'],p12:['Chanel','샤넬'],p13:['Dior','디올'],p14:['Tom Ford','Tom Ford Beauty','톰 포드 뷰티'],
+ p6:['Hibiki','히비키','Suntory','산토리'],p9:diptyqueBrands,p116:diptyqueBrands,p10:['Byredo','바이레도'],p11:['Le Labo','르 라보'],p12:['Chanel','샤넬'],p13:['Dior','디올'],p14:['Tom Ford','Tom Ford Beauty','톰 포드 뷰티'],
  p15:['Maison Margiela','Maison Margiela Fragrances','메종 마르지엘라 향수'],p16:['Penhaligons','펜할리곤스'],p17:['Estee Lauder','에스티 로더'],p18:['Lancome','랑콤'],p19:['Hera','헤라'],
  p20:['Kiehls','키엘'],p21:['La Mer','라 메르'],p22:['Shiseido','시세이도'],p23:['Biotherm','비오템'],p24:['Aesop','이솝'],p25:['Ballantines','발렌타인'],
  p26:['Johnnie Walker','조니워커'],p27:['Macallan','The Macallan','맥캘란'],p28:['Yamazaki','야마자키'],p29:['Royal Salute','로얄살루트'],p30:['Glenmorangie','글렌모렌지'],p31:['Hennessy','헤네시'],p32:['Don Julio','돈훌리오'],
@@ -31,6 +37,7 @@ const rules = {
  p5: { name: /glenfiddich|글렌피딕/i, variant: '15년', require: /solera|솔레라/i, reject: /perpetual|퍼페추얼|sherry|셰리|쉐리/i },
  p6: { name: /(?:hibiki|히비키)\s*(?:japanese\s*harmony|재패니즈\s*하모니)/i, reject: /master|마스터|blend.er.s?\s*choice|블렌더|edition|에디션|limited|한정/i },
  p9: { name: /do\s*son|도\s*손/i, variant: 'edt' },
+ p116: { name: /do\s*son|도\s*손/i, variant: 'edp' },
  p10: { name: /blanche|블랑쉬/i, variant: 'edp', reject: /absolu|앱솔뤼|압솔뤼|앱솔루/i },
  p11: { name: /santal\s*33|상탈\s*33/i, variant: 'edp' },
  p12: { name: /bleu|블루\s*드\s*샤넬/i, variant: 'edp' },
@@ -78,6 +85,7 @@ function matchesNamedVariant(rule, title) {
 
 // Related candidates may be special editions, but must still belong to the requested product family.
 export function isRelatedProductOffer(product, item) {
+ if (isDoSon75ml(product.id)) return isVerifiedProductOffer(product, item);
  if (!matchesBrand(product, item)) return false;
  const title = (item.title ?? '').normalize('NFKC');
  const rule = rules[product.id];
@@ -97,7 +105,8 @@ function isStandardBlueLabel(title) {
  return !/[\p{L}\p{N}]/u.test(remainder);
 }
 
-/** @param {{id:string,volume:string}} product @param {{title?:string,priceKrw?:number|null,priceUsd?:number|null}} item */
+/** @typedef {{id?:string,brand?:string,title?:string,manufacturerRef?:string,priceKrw?:number|null,priceUsd?:number|null}} OfferIdentity */
+/** @param {{id:string,volume:string,brand?:string}} product @param {OfferIdentity} item */
 export function getOfferMatchReason(product, item) {
  const sourceTitle = (item.title ?? '').normalize('NFKC');
  const title = product.id === 'p71'
@@ -116,6 +125,11 @@ export function getOfferMatchReason(product, item) {
  if (!rule) return 'model_not_verified';
  if (!matchesBrand(product, item)) return 'brand_not_verified';
  if (!title || !matchesNamedVariant(rule, title) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
+ if (!matchesDoSonReference(product.id, item.manufacturerRef)) return 'manufacturer_reference_not_verified';
+ const detail = shinsegaeDetail(product.id);
+ if (detail && item.manufacturerRef && item.manufacturerRef !== detail.ref) return 'manufacturer_reference_not_verified';
+ if (detail && item.id?.startsWith('shinsegae-') &&
+   (item.id !== 'shinsegae-' + detail.code || item.manufacturerRef !== detail.ref)) return 'manufacturer_reference_not_verified';
  if (product.id === 'p26' && !isStandardBlueLabel(title)) return 'different_or_unverified_model';
  const bottle = pilotBottle(product.id);
  if (bottle) {
@@ -133,7 +147,7 @@ export function getOfferMatchReason(product, item) {
  }
  return null;
 }
-/** @param {{id:string,volume:string}} product @param {{title?:string,priceKrw?:number|null,priceUsd?:number|null}} item */
+/** @param {{id:string,volume:string,brand?:string}} product @param {OfferIdentity} item */
 export function isVerifiedProductOffer(product, item) { return getOfferMatchReason(product,item) === null; }
 /** @template T @param {{id:string,volume:string}} product @param {T} snapshot @returns {T} */
 export function filterVerifiedSnapshot(product, snapshot) {

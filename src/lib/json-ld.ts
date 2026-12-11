@@ -53,7 +53,7 @@ export function buildProductPageJsonLd(product: Product, snapshot?: ProductPrice
     "@id": `${url}#webpage`,
     name: `${product.query} | 면세모아`,
     description: seo.description,
-    image: image || absoluteUrl(`/og/product/${product.slug}.png`),
+    image: image || absoluteUrl(seo.imagePath),
     url,
     about: {
       "@type": "Thing",

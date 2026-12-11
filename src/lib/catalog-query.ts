@@ -11,6 +11,12 @@ export type SearchAlias = {
 
 export const manualAliases: SearchAlias[] = [
   {
+    canonical: "키엘 울트라 훼이셜 크림 125ml",
+    aliases: ["키엘 125ml"],
+    targetType: "product",
+    targetId: "kiehls-ultra-facial-cream-125ml",
+  },
+  {
     canonical: "크리드 어벤투스 50ml",
     aliases: ["크리드어벤투스", "creedaventus", "creed아벤투스50", "어벤투스50ml", "aventus50"],
     targetType: "product",
@@ -75,17 +81,18 @@ for (const product of products) {
   const directoryBrand = directoryBrands.find(entry => brandNameKey(entry.nameEn) === brandNameKey(product.brand));
   const brands = [product.brand, directoryBrand?.nameKo].filter((name): name is string => Boolean(name));
   const brandKeys = new Set(brands.flatMap(name => measured ? [keysFor(name)[0], keysFor(name + volume)[0]] : [keysFor(name)[0]]));
+  const explicitAliases = manualAliases.filter(alias => alias.targetId === product.slug)
+    .flatMap(alias => [alias.canonical, ...alias.aliases]);
   const names = [
     product.query, product.displayName, product.name,
     [product.brand, product.name, product.volume].join(" "),
-    ...product.searchTerms, ...(product.aliases ?? []),
-    ...manualAliases.filter(alias => alias.targetId === product.slug)
-      .flatMap(alias => [alias.canonical, ...alias.aliases]),
+    ...product.searchTerms, ...(product.aliases ?? []), ...explicitAliases,
   ];
   if (/^\d{5,}$/.test(product.query)) indexName(product.query, product);
   for (const name of names) {
     const key = keysFor(name)[0];
-    if (!key || discoveryTerms.has(key) || /^\d+(?:년|yo)?$/.test(key) || brandKeys.has(key) || (measured && key === volume)) continue;
+    if (!key || discoveryTerms.has(key) || /^\d+(?:년|yo)?$/.test(key) ||
+        (brandKeys.has(key) && !explicitAliases.includes(name)) || (measured && key === volume)) continue;
     indexName(name, product);
     if (measured && !key.includes(volume)) {
       indexName(name + " " + volume, product);
