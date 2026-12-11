@@ -3,15 +3,15 @@
   "productSlug": "stscott-fribourg-st7120-sss",
   "categorySlug": "watch",
   "query": "ST7120-SSS",
-  "fetchedAt": "2026-12-10T19:22:40+09:00",
-  "updatedAtLabel": "2026-12-10 19:22 기준",
+  "fetchedAt": "2026-12-11T20:35:37+09:00",
+  "updatedAtLabel": "2026-12-11 20:35 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST7120-SSS",
-      "fetchedAt": "2026-12-10T19:22:40+09:00",
+      "fetchedAt": "2026-12-11T20:35:37+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,14 +23,14 @@
           "title": "Fribourg Diamond WATCH",
           "brand": "세인트스코트",
           "priceUsd": 37.8,
-          "priceKrw": 49775,
+          "priceKrw": 49896,
           "regularUsdPrice": 37.8,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Fribourg%20Diamond%20WATCH",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000005_20251028_16242833_12_930722000005_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-10T19:22:40+09:00"
+          "fetchedAt": "2026-12-11T20:35:37+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST7120-SSS",
-      "fetchedAt": "2026-12-10T10:22:42.260Z",
+      "fetchedAt": "2026-12-11T11:35:39.780Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST7120-SSS",
-      "fetchedAt": "2026-12-10T10:22:42.260Z",
+      "fetchedAt": "2026-12-11T11:35:39.780Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST7120-SSS",
-      "fetchedAt": "2026-12-10T10:22:42.260Z",
+      "fetchedAt": "2026-12-11T11:35:39.780Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

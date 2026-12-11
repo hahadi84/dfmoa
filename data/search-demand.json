@@ -1,14 +1,22 @@
 {
-  "generatedAt": "2026-12-10T10:14:51.075Z",
+  "generatedAt": "2026-12-11T11:27:05.075Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 5
+      "count": 6
     },
     {
       "productSlug": "diptyque-do-son-75ml",
+      "count": 3
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
+      "count": 3
+    },
+    {
+      "productSlug": "tom-ford-oud-wood-50ml",
       "count": 3
     },
     {
@@ -17,22 +25,6 @@
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 2
-    },
-    {
-      "productSlug": "le-labo-santal-33-50ml",
-      "count": 2
-    },
-    {
-      "productSlug": "royal-salute-21-700ml",
-      "count": 2
-    },
-    {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "count": 2
-    },
-    {
-      "productSlug": "tom-ford-oud-wood-50ml",
       "count": 2
     },
     {
@@ -48,6 +40,10 @@
       "count": 1
     },
     {
+      "productSlug": "gentle-monster-dear-01",
+      "count": 1
+    },
+    {
       "productSlug": "glenmorangie-original-10-700ml",
       "count": 1
     },
@@ -60,11 +56,23 @@
       "count": 1
     },
     {
+      "productSlug": "le-labo-santal-33-50ml",
+      "count": 1
+    },
+    {
       "productSlug": "macallan-12-double-cask-700ml",
       "count": 1
     },
     {
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "count": 1
+    },
+    {
       "productSlug": "montblanc-meisterstuck-wallet",
+      "count": 1
+    },
+    {
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 1
     }
   ]

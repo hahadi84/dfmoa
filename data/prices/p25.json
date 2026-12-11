@@ -3,15 +3,15 @@
   "productSlug": "ballantines-21-700ml",
   "categorySlug": "liquor",
   "query": "발렌타인 21년 700ml",
-  "fetchedAt": "2026-12-10T19:14:51+09:00",
-  "updatedAtLabel": "2026-12-10 19:14 기준",
+  "fetchedAt": "2026-12-11T20:27:05+09:00",
+  "updatedAtLabel": "2026-12-11 20:27 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-10T19:14:51+09:00",
+      "fetchedAt": "2026-12-11T20:27:05+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,7 +23,7 @@
           "title": "발렌타인 21년 700ml",
           "brand": "발렌타인",
           "priceBasis": "guest",
-          "priceKrw": 145506,
+          "priceKrw": 145860,
           "priceUsd": 110.5,
           "regularUsdPrice": 170,
           "discountRate": 35,
@@ -31,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/07/22/046131000043_20260722_16361779_12_046131000043_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-10T19:14:51+09:00"
+          "fetchedAt": "2026-12-11T20:27:05+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-10T10:14:54.918Z",
+      "fetchedAt": "2026-12-11T11:27:08.546Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-10T10:14:56.477Z",
+      "fetchedAt": "2026-12-11T11:27:10.624Z",
       "queryAttempted": true,
       "httpStatus": 200,
       "matched_via": null,
@@ -68,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-10T10:14:54.922Z",
+      "fetchedAt": "2026-12-11T11:27:08.549Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

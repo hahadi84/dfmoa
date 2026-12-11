@@ -1,25 +1,27 @@
 {
-  "generatedAt": "2026-12-10T10:24:15.382Z",
-  "generatedAtKst": "2026-12-10 19:24:15",
+  "generatedAt": "2026-12-11T11:37:14.209Z",
+  "generatedAtKst": "2026-12-11 20:37:14",
   "requiredTotal": 40,
-  "searchDemandGeneratedAt": "2026-12-10T10:14:51.075Z",
+  "searchDemandGeneratedAt": "2026-12-11T11:27:05.075Z",
   "prioritizedSlugs": [
     "creed-aventus-50ml",
     "diptyque-do-son-75ml",
+    "royal-salute-21-700ml",
+    "tom-ford-oud-wood-50ml",
     "estee-lauder-anr-100ml",
     "johnnie-walker-blue-label-750ml",
-    "le-labo-santal-33-50ml",
-    "royal-salute-21-700ml",
-    "sulwhasoo-first-care-serum-90ml",
-    "tom-ford-oud-wood-50ml",
     "yamazaki-12-700ml",
     "ballantines-21-700ml",
     "dior-sauvage-edp-100ml",
+    "gentle-monster-dear-01",
     "glenmorangie-original-10-700ml",
     "hibiki-harmony-700ml",
     "lancome-genifique-100ml",
+    "le-labo-santal-33-50ml",
     "macallan-12-double-cask-700ml",
-    "montblanc-meisterstuck-wallet"
+    "maison-margiela-lazy-sunday-morning-100ml",
+    "montblanc-meisterstuck-wallet",
+    "sulwhasoo-first-care-serum-90ml"
   ],
   "selectedCount": 40,
   "quotas": {
@@ -39,22 +41,23 @@
     "johnnie-walker-blue-label-750ml",
     "creed-aventus-50ml",
     "diptyque-do-son-75ml",
-    "estee-lauder-anr-100ml",
-    "le-labo-santal-33-50ml",
     "royal-salute-21-700ml",
-    "sulwhasoo-first-care-serum-90ml",
     "tom-ford-oud-wood-50ml",
+    "estee-lauder-anr-100ml",
     "yamazaki-12-700ml",
     "dior-sauvage-edp-100ml",
+    "gentle-monster-dear-01",
     "glenmorangie-original-10-700ml",
     "hibiki-harmony-700ml",
     "lancome-genifique-100ml",
+    "le-labo-santal-33-50ml",
     "macallan-12-double-cask-700ml",
+    "maison-margiela-lazy-sunday-morning-100ml",
     "montblanc-meisterstuck-wallet",
+    "sulwhasoo-first-care-serum-90ml",
     "jo-malone-english-pear-100ml",
     "byredo-blanche-100ml",
     "bleu-de-chanel-edp-100ml",
-    "maison-margiela-lazy-sunday-morning-100ml",
     "penhaligons-halfeti-100ml",
     "sk2-pitera-essence-230ml",
     "hera-black-cushion-15g",
@@ -99,8 +102,8 @@
       "productSlug": "ballantines-21-700ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:14:51+09:00",
-      "priceKrw": 145506,
+      "fetchedAt": "2026-12-11T20:27:05+09:00",
+      "priceKrw": 145860,
       "priceUsd": 110.5
     },
     {
@@ -108,8 +111,8 @@
       "productSlug": "johnnie-walker-blue-label-750ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:15:01+09:00",
-      "priceKrw": 209284,
+      "fetchedAt": "2026-12-11T20:27:15+09:00",
+      "priceKrw": 209793,
       "priceUsd": 158.93
     },
     {
@@ -117,17 +120,35 @@
       "productSlug": "creed-aventus-50ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:15:11+09:00",
-      "priceKrw": 395040,
+      "fetchedAt": "2026-12-11T20:27:25+09:00",
+      "priceKrw": 396000,
       "priceUsd": 300
+    },
+    {
+      "productId": "p29",
+      "productSlug": "royal-salute-21-700ml",
+      "categorySlug": "liquor",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-11T20:28:00+09:00",
+      "priceKrw": 153331,
+      "priceUsd": 116.16
+    },
+    {
+      "productId": "p14",
+      "productSlug": "tom-ford-oud-wood-50ml",
+      "categorySlug": "perfume",
+      "sourceId": "shilla",
+      "fetchedAt": "2026-12-11T20:28:08+09:00",
+      "priceKrw": 373560,
+      "priceUsd": 283
     },
     {
       "productId": "p17",
       "productSlug": "estee-lauder-anr-100ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:15:45+09:00",
-      "priceKrw": 275211,
+      "fetchedAt": "2026-12-11T20:28:15+09:00",
+      "priceKrw": 275880,
       "priceUsd": 209
     },
     {
@@ -135,44 +156,35 @@
       "productSlug": "le-labo-santal-33-50ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:15:55+09:00",
-      "priceKrw": 273894,
+      "fetchedAt": "2026-12-11T20:30:29+09:00",
+      "priceKrw": 274560,
       "priceUsd": 208
     },
     {
-      "productId": "p29",
-      "productSlug": "royal-salute-21-700ml",
-      "categorySlug": "liquor",
+      "productId": "p15",
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:16:03+09:00",
-      "priceKrw": 152959,
-      "priceUsd": 116.16
+      "fetchedAt": "2026-12-11T20:31:02+09:00",
+      "priceKrw": 178200,
+      "priceUsd": 135
     },
     {
       "productId": "p3",
       "productSlug": "sulwhasoo-first-care-serum-90ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:16:10+09:00",
-      "priceKrw": 115878,
+      "fetchedAt": "2026-12-11T20:31:18+09:00",
+      "priceKrw": 116160,
       "priceUsd": 88
-    },
-    {
-      "productId": "p14",
-      "productSlug": "tom-ford-oud-wood-50ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:16:17+09:00",
-      "priceKrw": 372654,
-      "priceUsd": 283
     },
     {
       "productId": "p10",
       "productSlug": "byredo-blanche-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:18:54+09:00",
-      "priceKrw": 333150,
+      "fetchedAt": "2026-12-11T20:31:52+09:00",
+      "priceKrw": 333960,
       "priceUsd": 253
     },
     {
@@ -180,26 +192,17 @@
       "productSlug": "bleu-de-chanel-edp-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:19:01+09:00",
-      "priceKrw": 201470,
+      "fetchedAt": "2026-12-11T20:31:59+09:00",
+      "priceKrw": 201960,
       "priceUsd": 153
-    },
-    {
-      "productId": "p15",
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:19:09+09:00",
-      "priceKrw": 177768,
-      "priceUsd": 135
     },
     {
       "productId": "p16",
       "productSlug": "penhaligons-halfeti-100ml",
       "categorySlug": "perfume",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:19:16+09:00",
-      "priceKrw": 352902,
+      "fetchedAt": "2026-12-11T20:32:09+09:00",
+      "priceKrw": 353760,
       "priceUsd": 268
     },
     {
@@ -207,8 +210,8 @@
       "productSlug": "aesop-resurrection-hand-balm-75ml",
       "categorySlug": "beauty",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:20:27+09:00",
-      "priceKrw": 35554,
+      "fetchedAt": "2026-12-11T20:33:25+09:00",
+      "priceKrw": 35640,
       "priceUsd": 27
     },
     {
@@ -216,8 +219,8 @@
       "productSlug": "don-julio-1942-750ml",
       "categorySlug": "liquor",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:20:54+09:00",
-      "priceKrw": 225173,
+      "fetchedAt": "2026-12-11T20:33:55+09:00",
+      "priceKrw": 225720,
       "priceUsd": 171
     },
     {
@@ -225,8 +228,8 @@
       "productSlug": "sony-wh-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:01+09:00",
-      "priceKrw": 374959,
+      "fetchedAt": "2026-12-11T20:34:03+09:00",
+      "priceKrw": 375870,
       "priceUsd": 284.75
     },
     {
@@ -234,8 +237,8 @@
       "productSlug": "sony-wf-1000xm5",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:11+09:00",
-      "priceKrw": 259936,
+      "fetchedAt": "2026-12-11T20:34:10+09:00",
+      "priceKrw": 260568,
       "priceUsd": 197.4
     },
     {
@@ -243,8 +246,8 @@
       "productSlug": "sony-wh-ch720n",
       "categorySlug": "electronics",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:18+09:00",
-      "priceKrw": 162598,
+      "fetchedAt": "2026-12-11T20:34:19+09:00",
+      "priceKrw": 162994,
       "priceUsd": 123.48
     },
     {
@@ -252,8 +255,8 @@
       "productSlug": "tumi-search-232789d",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:25+09:00",
-      "priceKrw": 862504,
+      "fetchedAt": "2026-12-11T20:34:26+09:00",
+      "priceKrw": 864600,
       "priceUsd": 655
     },
     {
@@ -261,8 +264,8 @@
       "productSlug": "tumi-dynamic-232782d",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:34+09:00",
-      "priceKrw": 678152,
+      "fetchedAt": "2026-12-11T20:34:33+09:00",
+      "priceKrw": 679800,
       "priceUsd": 515
     },
     {
@@ -270,8 +273,8 @@
       "productSlug": "tumi-alpha-bravo-backpack",
       "categorySlug": "fashion",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:41+09:00",
-      "priceKrw": 763744,
+      "fetchedAt": "2026-12-11T20:34:40+09:00",
+      "priceKrw": 765600,
       "priceUsd": 580
     },
     {
@@ -279,8 +282,8 @@
       "productSlug": "solgar-vitamin-d3",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:49+09:00",
-      "priceKrw": 20410,
+      "fetchedAt": "2026-12-11T20:34:47+09:00",
+      "priceKrw": 20460,
       "priceUsd": 15.5
     },
     {
@@ -288,8 +291,8 @@
       "productSlug": "gnc-mega-men-sport-180-tablets",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:21:56+09:00",
-      "priceKrw": 63707,
+      "fetchedAt": "2026-12-11T20:34:55+09:00",
+      "priceKrw": 63862,
       "priceUsd": 48.38
     },
     {
@@ -297,8 +300,8 @@
       "productSlug": "kgc-everytime-royal",
       "categorySlug": "health",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:06+09:00",
-      "priceKrw": 95139,
+      "fetchedAt": "2026-12-11T20:35:02+09:00",
+      "priceKrw": 95370,
       "priceUsd": 72.25
     },
     {
@@ -306,8 +309,8 @@
       "productSlug": "rayban-rb2016-601-31",
       "categorySlug": "eyewear",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:13+09:00",
-      "priceKrw": 128125,
+      "fetchedAt": "2026-12-11T20:35:10+09:00",
+      "priceKrw": 128436,
       "priceUsd": 97.3
     },
     {
@@ -315,8 +318,8 @@
       "productSlug": "sandro-sd6083-001-54",
       "categorySlug": "eyewear",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:20+09:00",
-      "priceKrw": 205421,
+      "fetchedAt": "2026-12-11T20:35:17+09:00",
+      "priceKrw": 205920,
       "priceUsd": 156
     },
     {
@@ -324,8 +327,8 @@
       "productSlug": "tomford-tf891k-5901a",
       "categorySlug": "eyewear",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:27+09:00",
-      "priceKrw": 454296,
+      "fetchedAt": "2026-12-11T20:35:24+09:00",
+      "priceKrw": 455400,
       "priceUsd": 345
     },
     {
@@ -333,8 +336,8 @@
       "productSlug": "stscott-brenta-st5088rrbr",
       "categorySlug": "watch",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:33+09:00",
-      "priceKrw": 31340,
+      "fetchedAt": "2026-12-11T20:35:31+09:00",
+      "priceKrw": 31416,
       "priceUsd": 23.8
     },
     {
@@ -342,8 +345,8 @@
       "productSlug": "stscott-fribourg-st7120-sss",
       "categorySlug": "watch",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:40+09:00",
-      "priceKrw": 49775,
+      "fetchedAt": "2026-12-11T20:35:37+09:00",
+      "priceKrw": 49896,
       "priceUsd": 37.8
     },
     {
@@ -351,8 +354,8 @@
       "productSlug": "stscott-olivier-st8005-ssb",
       "categorySlug": "watch",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:47+09:00",
-      "priceKrw": 27653,
+      "fetchedAt": "2026-12-11T20:35:44+09:00",
+      "priceKrw": 27720,
       "priceUsd": 21
     },
     {
@@ -360,8 +363,8 @@
       "productSlug": "swarovski-stilla-5636712",
       "categorySlug": "jewelry",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:22:54+09:00",
-      "priceKrw": 117195,
+      "fetchedAt": "2026-12-11T20:35:51+09:00",
+      "priceKrw": 117480,
       "priceUsd": 89
     },
     {
@@ -369,8 +372,8 @@
       "productSlug": "swarovski-connexus-5690042",
       "categorySlug": "jewelry",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:23:01+09:00",
-      "priceKrw": 209371,
+      "fetchedAt": "2026-12-11T20:35:58+09:00",
+      "priceKrw": 209880,
       "priceUsd": 159
     },
     {
@@ -378,8 +381,8 @@
       "productSlug": "swarovski-swan-necklace",
       "categorySlug": "jewelry",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:23:45+09:00",
-      "priceKrw": 234390,
+      "fetchedAt": "2026-12-11T20:36:42+09:00",
+      "priceKrw": 234960,
       "priceUsd": 178
     },
     {
@@ -387,8 +390,8 @@
       "productSlug": "godiva-napolitains-400g",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:23:52+09:00",
-      "priceKrw": 26310,
+      "fetchedAt": "2026-12-11T20:36:50+09:00",
+      "priceKrw": 26374,
       "priceUsd": 19.98
     },
     {
@@ -396,8 +399,8 @@
       "productSlug": "godiva-carres-dark-72-36",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:24:00+09:00",
-      "priceKrw": 36976,
+      "fetchedAt": "2026-12-11T20:36:57+09:00",
+      "priceKrw": 37066,
       "priceUsd": 28.08
     },
     {
@@ -405,8 +408,8 @@
       "productSlug": "godiva-gold-collection",
       "categorySlug": "food",
       "sourceId": "shilla",
-      "fetchedAt": "2026-12-10T19:24:07+09:00",
-      "priceKrw": 37687,
+      "fetchedAt": "2026-12-11T20:37:04+09:00",
+      "priceKrw": 37778,
       "priceUsd": 28.62
     },
     {
@@ -477,6 +480,12 @@
       "productId": "p13",
       "productSlug": "dior-sauvage-edp-100ml",
       "categorySlug": "perfume",
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p7",
+      "productSlug": "gentle-monster-dear-01",
+      "categorySlug": "eyewear",
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {

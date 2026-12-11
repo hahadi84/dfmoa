@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T10:24:15.383Z",
-  "attemptedCount": 57,
-  "failureCount": 22,
+  "generatedAt": "2026-12-11T11:37:14.210Z",
+  "attemptedCount": 58,
+  "failureCount": 23,
   "failures": [
     {
       "productId": "p9",
@@ -19,6 +19,12 @@
       "productId": "p13",
       "productSlug": "dior-sauvage-edp-100ml",
       "categorySlug": "perfume",
+      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p7",
+      "productSlug": "gentle-monster-dear-01",
+      "categorySlug": "eyewear",
       "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
