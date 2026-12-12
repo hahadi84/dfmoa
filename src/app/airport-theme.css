@@ -19,7 +19,9 @@
   --radius-md: 8px;
   --radius-lg: 8px;
 }
-body { background: var(--color-bg-subtle); }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 86px; }
+body { background: #f7f9fb; font-family: var(--font-body); }
 .topbar { background: #142838f5; border-bottom: 4px solid var(--airport-yellow); }
 .topbar-inner { min-height: 76px; gap: 24px; }
 .topbar .brand-copy strong, .topbar .topnav a { color: #fff; }
@@ -30,7 +32,20 @@ body { background: var(--color-bg-subtle); }
 .topbar .topnav a:hover { color: var(--airport-yellow); }
 .airport-menu-toggle { display: none; }
 .page-section { padding-block: 36px; }
-.page-title { max-width: none; padding: 20px 24px; background: var(--airport-navy); color: #fff; border-left: 6px solid var(--airport-yellow); border-radius: 0 8px 8px 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.4; }
+.page-title {
+  max-width: none;
+  padding: 0;
+  background: none;
+  color: var(--color-text);
+  border: 0;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
 .page-description, .section-copy { white-space: normal; line-height: 1.7; }
 .eyebrow { letter-spacing: 0; text-transform: none; }
 .section-title, .card-title { font-weight: 700; }
@@ -60,7 +75,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width: 640px) {
   .page-section, .page-section.is-tight { padding-block: 24px; }
-  .page-title { padding: 16px; font-size: 25px; overflow-wrap: anywhere; }
+  .page-title { font-size: 24px; }
   .page-description { font-size: 16px; }
   .brand-copy { max-width: 210px; }
   .brand-copy span { white-space: normal; }
@@ -68,30 +83,121 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .section-title { font-size: 21px; }
   .search-form { gap: 12px; }
 }
-.airport-home .hero-search-terms > span { color: #cad7e0; }
+
 
 /* System fonts keep production builds independent of external font downloads. */
 :root { --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --font-ibm-mono: Consolas, "SFMono-Regular", monospace; }
 
-.korean-header { border-bottom-width: 2px; }
-.korean-header .topbar-inner { min-height: 64px; gap: clamp(12px, 2vw, 32px); }
-.korean-header .brand-copy strong { font-size: 1.125rem; }
-.korean-header .brand-copy span { font-size: .75rem; }
-.korean-header .header-compare { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; border-radius: 6px; background: var(--airport-yellow); color: #142838; font-weight: 700; white-space: nowrap; }
-.korean-header .topnav { align-items: center; gap: 4px 16px; }
-.header-group { position: relative; color: white; }
-.header-group summary { padding: 12px 0; cursor: pointer; }
-.header-group summary:focus-visible { outline: 2px solid var(--airport-yellow); }
-.header-group > div { position: absolute; z-index: 2; right: 0; min-width: 136px; padding: 4px 12px; background: #142838; border: 1px solid #718695; border-radius: 6px; }
-.header-group > div a { display: block; }
+/* Main navigation */
+.korean-header { border-bottom: 1px solid #e2e8ee; background: #fff; backdrop-filter: none; }
+.korean-header .topbar-inner { padding-block: 0; min-height: 72px; gap: clamp(16px, 2vw, 30px); flex-wrap: nowrap; }
+.korean-header .brand { gap: 9px; margin-right: 12px; }
+.korean-header .brand-icon { width: 38px; height: 38px; flex-basis: 38px; }
+.korean-header .brand-copy strong { font-size: 22px; color: var(--airport-navy); letter-spacing: -.055em; white-space: nowrap; }
+.korean-header .topnav { align-items: center; gap: clamp(14px, 1.7vw, 26px); }
+.korean-header .topnav a, .header-compare, .header-group summary, .header-favorite, .header-languages a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  padding: 4px 0;
+  color: #263b50;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.korean-header .topnav a:hover, .korean-header a:hover, .header-group summary:hover { color: #126196; }
+.korean-header :is(a, button, summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.header-favorite { margin-left: auto; }
+.header-group { position: relative; }
+.header-group summary { list-style: none; cursor: pointer; }
+.header-group summary::-webkit-details-marker { display: none; }
+.header-group[open] summary svg:last-child { transform: rotate(180deg); }
+.header-languages summary, .header-favorite { font-size: 14px; font-weight: 400; }
+.header-group > :is(div, nav) {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 4px);
+  right: -8px;
+  min-width: 136px;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px #14283812;
+}
+.korean-header .header-group a { font-weight: 400; padding: 8px 12px; border-radius: 6px; }
+.header-group a:hover { background: #f2f6fa; }
 @media (max-width: 1100px) {
-  .korean-header .topbar-inner { min-height: 60px; gap: 10px; }
-  .korean-header .header-group > div { position: static; min-width: 0; padding-inline: 6px; }
+  .airport-menu-toggle { gap: 6px; }
+  .korean-header .topbar-inner { min-height: 62px; gap: 12px; }
+  .korean-header .brand { margin-right: 0; }
+  .korean-header .airport-navigation { order: 5; }
+  .korean-header .airport-menu-toggle { color: var(--color-text); border: 0; padding: 0; justify-content: center; width: 40px; }
+  .korean-header .airport-navigation .topnav[data-open="true"] {
+    padding: 12px 18px;
+    column-gap: 20px;
+    row-gap: 4px;
+    border: 1px solid var(--color-border);
+    background: white;
+    border-radius: 0 0 12px 12px;
+    align-items: start;
+  }
+  .korean-header .topnav .header-group > div { position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; }
+  .korean-header .airport-menu-toggle span { display: none; }
+}
+@media (max-width: 640px) {
+  :root { --container: calc(100% - 32px); }
+  .korean-header .topbar-inner { min-height: 58px; gap: 2px; }
+  .korean-header .brand { gap: 6px; }
+  .korean-header .brand-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .korean-header .brand-copy strong { font-size: 19px; }
+  .header-compare { margin-left: 10px; font-size: 13px; }
+  .header-languages summary span, .header-languages summary svg:last-child, .header-favorite span { display: none; }
+  .header-languages summary, .header-favorite { justify-content: center; width: 40px; }
 }
 
-.header-languages { display: flex; align-items: center; gap: 12px; }
-.header-languages a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; white-space: nowrap; }
-@media (max-width: 1100px) {
-  .korean-header .topbar-inner { flex-wrap: wrap; row-gap: 0; }
-  .header-languages { flex-basis: 100%; justify-content: flex-end; border-top: 1px solid #425664; }
+/* The autocomplete panel spans the form, including the submit button. */
+.search-form, .search-form.is-compact {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  max-width: 740px;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid #91a9bd;
+  border-radius: 12px;
+  background: #fff;
+}
+.search-form:focus-within { border-color: #19547e; box-shadow: 0 0 0 2px #19547e24; }
+.search-form .search-combobox { position: static; flex: 1; min-width: 0; }
+.search-form .search-combobox .search-input { border: 0; border-radius: 0; box-shadow: none; background: transparent; width: 100%; padding: 0; font-size: 16px; }
+.search-form .search-input:focus-visible { outline: none; }
+.search-form .search-input::placeholder { color: #62768a; }
+.search-symbol { color: #536b81; flex: none; }
+.search-form .search-button { min-width: 90px; font-size: 16px; border-radius: 8px; }
+.search-form .search-suggestion-list {
+  z-index: 32;
+  max-height: min(44dvh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  box-shadow: 0 8px 24px #14283814;
+  border-radius: 12px;
+}
+.search-suggestion-list button { font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
+.search-suggestion-list button span { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+.search-suggestion-list button:hover, .search-suggestion-list button.is-active { background: #edf5fc; }
+@media (max-width: 640px) {
+  .search-form, .search-form.is-compact { gap: 7px; padding: 4px 4px 4px 12px; }
+  .search-form .search-button { min-width: 58px; padding-inline: 12px; font-size: 15px; }
+  .search-form .search-symbol { width: 18px; }
+  .search-form .search-input::placeholder { font-size: 14px; }
+}
+@media (max-width: 370px) {
+  .search-symbol { display: none; }
 }

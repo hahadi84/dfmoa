@@ -1,5 +1,7 @@
 import { formatKrw, getStoreById, type Product, type StoreId } from "@/lib/site-data";
-import { formatSnapshotTimestamp, getSnapshotBestItem } from "@/lib/price-snapshot-view";
+import { usesCollectedComparison } from "./price-display";
+import { buildSearchResultFromSnapshot, formatSnapshotTimestamp, getSnapshotBestItem } from "@/lib/price-snapshot-view";
+import type { LiveOffer } from "./search-types";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
 import { observationState } from './observation-policy.mjs';
 
@@ -40,6 +42,18 @@ export function getLowestPriceSummary(product: Product, snapshot?: ProductPriceS
   } satisfies LowestPriceSummary;
 }
 
+export function summarizeOffer(product: Product, offer: LiveOffer): LowestPriceSummary {
+  return {
+    product,
+    storeName: getStoreById(offer.storeId)?.shortName ?? offer.storeId,
+    priceKrw: offer.krwPrice,
+    priceLabel: formatKrw(offer.krwPrice),
+    imageUrl: offer.imageUrl ?? null,
+    timestamp: offer.updatedAt,
+    observedAt: offer.observedAt,
+  };
+}
+
 export function getLowestPriceSummaries(
   products: Product[],
   priceSnapshotsByProductId: Record<string, ProductPriceSnapshot | null>,
@@ -47,7 +61,13 @@ export function getLowestPriceSummaries(
 ) {
   return products
     .flatMap((product) => {
-      const item = getLowestPriceSummary(product, priceSnapshotsByProductId[product.id]);
+      const snapshot = priceSnapshotsByProductId[product.id];
+      // Match the comparison window and evidence checks used on the product page.
+      if (usesCollectedComparison(product.id)) {
+        const [offer] = buildSearchResultFromSnapshot(product, snapshot).offers;
+        return offer ? [summarizeOffer(product, offer)] : [];
+      }
+      const item = getLowestPriceSummary(product, snapshot);
       return item ? [item] : [];
     })
     .sort((left, right) => left.priceKrw - right.priceKrw)

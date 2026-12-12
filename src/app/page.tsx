@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import { ArrowRight, ChevronRight, Tickets } from "lucide-react";
+import { HomePrices } from "@/components/home-prices";
 import type { Metadata } from "next";
 import "./airport-home.css";
 import Link from "@/components/app-link";
@@ -15,16 +17,9 @@ import {
   serializeJsonLd,
 } from "@/lib/json-ld";
 import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
-import { getLowestPriceSummary, hasSnapshotPrice } from "@/lib/snapshot-summaries";
 import { buildSeoMetadata, HOME_OG_IMAGE } from "@/lib/seo-metadata";
-import { categories, guides, products, type Product } from "@/lib/site-data";
+import { categories, guides, products } from "@/lib/site-data";
 import { getHomePriceList } from "@/lib/home-price-list";
-
-function homePriceLinkLabel(product: Product) {
-  return product.slug === "royal-salute-21-700ml"
-    ? `${product.query} 면세 가격`
-    : product.displayName;
-}
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
@@ -42,51 +37,16 @@ export const metadata: Metadata = {
 export default function Home() {
   const featuredGuides = guides.slice(0, 3);
   const priceSnapshotsByProductId = readPriceSnapshotsByProductId(products);
-  const latestSnapshotTimestamp = Object.values(priceSnapshotsByProductId)
-    .flatMap((snapshot) => Object.values(snapshot?.sources ?? {})
-      .filter((source) => source.items?.some((item) => Number(item.priceKrw) > 0 || Number(item.priceUsd) > 0))
-      .map((source) => source.fetchedAt).filter(Boolean))
-    .sort()
-    .at(-1);
-  const latestSnapshotLabel = latestSnapshotTimestamp?.replace("T", " ").slice(0, 16) || "최근 확인 시각 없음";
-  const pricedProducts = products.filter((product) => hasSnapshotPrice(priceSnapshotsByProductId[product.id]));
-  const { lowestPriceItems, hasSearchDemand, demandRows, hasRankedPrices } = getHomePriceList(priceSnapshotsByProductId);
-  const royalSalute = products.find((product) => product.slug === "royal-salute-21-700ml");
-  const preferredSearchSlugs = [
-    "creed-aventus-50ml",
-    "sulwhasoo-first-care-serum-90ml",
-    "glenfiddich-15-700ml",
-    "jo-malone-english-pear-100ml",
+  const { buildTimestamp, prices, lowestPriceItems, hasRankedPrices } = getHomePriceList(priceSnapshotsByProductId);
+  const shortcuts = [
+    { slug: "royal-salute-21-700ml", label: "로얄살루트 21년" },
+    { slug: "estee-lauder-anr-100ml", label: "갈색병 100ml" },
+    { slug: "kiehls-ultra-facial-cream-125ml", label: "키엘 크림 125ml" },
   ];
-  const popularSearchProducts = preferredSearchSlugs
-    .map((slug) => products.find((product) => product.slug === slug))
-    .filter((product): product is (typeof products)[number] =>
-      Boolean(product && hasSnapshotPrice(priceSnapshotsByProductId[product.id]))
-    );
-  const rankedSearchProducts = hasSearchDemand ? demandRows
-    .map((row) => products.find((product) => product.slug === row.productSlug))
-    .filter((product): product is (typeof products)[number] => Boolean(product)).slice(0, 4) : [];
-  const popularSearchItems = rankedSearchProducts.length ? rankedSearchProducts :
-    popularSearchProducts.length ? popularSearchProducts : pricedProducts.slice(0, 4);
-  const searchHeading = rankedSearchProducts.length ? "최근 7일 인기 검색어" : "추천 검색어";
-  const categorySummaries = categories.map((category) => {
-    const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
-    const lowestItem = categoryProducts
-      .flatMap((product) => {
-        const item = getLowestPriceSummary(product, priceSnapshotsByProductId[product.id]);
-        return item ? [item] : [];
-      })
-      .sort((left, right) => left.priceKrw - right.priceKrw)[0];
-    const pricedCount = categoryProducts.filter((product) => hasSnapshotPrice(priceSnapshotsByProductId[product.id])).length;
-
-    return {
-      category,
-      lowestItem,
-      pricedCount,
-    };
+  const categorySummaries = categories.map(category => {
+    const available = prices.filter(item => item.product.categorySlug === category.slug);
+    return { category, lowestItem: available[0], pricedCount: available.length };
   });
-  const activeCategorySummaries = categorySummaries.filter((item) => item.pricedCount >= 3);
-  const readyCategorySummaries = categorySummaries.filter((item) => item.pricedCount < 3);
 
   return (
     <div className="airport-home">
@@ -100,129 +60,49 @@ export default function Home() {
           ]),
         }}
       />
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1 className="hero-title">면세점 가격 비교</h1>
+      <div className="container">
+        <section className="home-search">
+          <div className="home-search-copy">
+            <h1>면세점 가격 비교</h1>
+            <p>롯데·신라·신세계·현대 면세점의 공개가를 확인하세요.</p>
             <SearchForm />
-            {royalSalute && (
-              <PriceCompareProductLinks homePlacement="search">
-                <Link className="text-link home-product-shortcut" href={`/product/${royalSalute.slug}`}>
-                  {homePriceLinkLabel(royalSalute)}
-                </Link>
-              </PriceCompareProductLinks>
-            )}
-
-            {!lowestPriceItems.length && popularSearchItems.length ? (
-              <div className="hero-search-terms" aria-label={searchHeading}>
-                <span>{searchHeading}</span>
-                <div className="chip-row">
-                  {popularSearchItems.map((product) => (
-                    <Link key={product.id} className="chip" href={`/search?q=${encodeURIComponent(product.query)}`}>
-                      {product.displayName}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-          </div>
-          <SavedProductsPanel products={products} />
-        </div>
-      </section>
-
-      {lowestPriceItems.length ? (
-        <section className="page-section is-tight today-lowest-section">
-          <div className="container">
-            <div className="section-head today-lowest-head">
-              <div>
-                <span className="eyebrow">기준: {latestSnapshotLabel} 자동 수집</span>
-                <h2 className="section-title">{hasRankedPrices ? "인기검색 상품 최근 가격" : "최근 확인한 면세 가격"}</h2>
-              </div>
-              <Link className="ghost-button" href="/search">
-                전체 상품 검색
-              </Link>
-            </div>
-
-            <PriceCompareProductLinks className="today-lowest-grid" homePlacement="recent_prices">
-              {lowestPriceItems.map((item) => (
-                <Link key={item.product.id} className="today-lowest-card" href={`/product/${item.product.slug}`}>
-                  <div className="today-lowest-image">
-                    <SafeProductImage
-                      src={item.imageUrl}
-                      alt={`${item.product.brand} ${item.product.name} ${item.product.volume}`}
-                      categorySlug={item.product.categorySlug}
-                    />
-                  </div>
-                  <div className="today-lowest-copy">
-                    <h3 className="card-title">{homePriceLinkLabel(item.product)}</h3>
-                    <p className="today-lowest-price">
-                      {item.priceLabel}
-                    </p>
-                    <p className="today-lowest-time">{item.storeName} · {item.timestamp || latestSnapshotLabel} 기준</p>
-                    <span className="recent-price-action">
-                      {item.product.slug === "bleu-de-chanel-edp-100ml" ? "롯데·신라 할인 조건 비교" :
-                        item.product.slug === "royal-salute-21-700ml" ? "기내면세 가격 비교" : "판매처·가격 확인"}
-                      <span aria-hidden="true"> →</span>
-                    </span>
-                  </div>
-                </Link>
+            <PriceCompareProductLinks homePlacement="search" className="home-shortcuts">
+              {shortcuts.map(({ slug, label }) => (
+                <Link key={slug} href={`/product/${slug}`}>{label}</Link>
               ))}
             </PriceCompareProductLinks>
           </div>
         </section>
-      ) : null}
+        {lowestPriceItems.length > 0 && <HomePrices items={lowestPriceItems} ranked={hasRankedPrices} initialTime={buildTimestamp} />}
+      </div>
 
       <div className="container home-recent-price-ad"><AdBanner placement="results" compact /></div>
 
-      <section className="page-section is-compact">
-        <div className="container">
-          <Link className="weekly-benefit-banner" href={`/benefit-reports/${latestBenefitReport.slug}`}>
-            <strong>이번 주 면세 혜택</strong>
-            <span>
-              <strong className="benefit-store-names">{latestBenefitReport.sections.map(section => section.storeName).join(" · ")}</strong>
-              {latestBenefitReport.storeCount}사 {latestBenefitReport.sourceCount}개 기간 확인 행사 ({latestBenefitReport.periodLabel})
-            </span>
-            <span className="text-link">리포트 보기 →</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 className="section-title">카테고리별 면세 가격</h2>
-            </div>
+      <div className="container">
+        <SavedProductsPanel products={products} />
+        <Link className="home-benefits" href={`/benefit-reports/${latestBenefitReport.slug}`}>
+          <Tickets size={26} aria-hidden />
+          <strong>이번 주 면세 혜택</strong>
+          <span>{latestBenefitReport.storeCount}개 면세점 행사 {latestBenefitReport.sourceCount}건 · {latestBenefitReport.periodLabel}</span>
+          <ChevronRight size={20} aria-hidden />
+        </Link>
+        <section className="home-section">
+          <div className="home-section-head">
+            <h2>카테고리별 면세 가격</h2>
+            <Link href="/category">전체 보기<ChevronRight size={16} aria-hidden /></Link>
           </div>
-
-          <div className="category-active-grid">
+          <div className="home-categories">
             {categorySummaries.map(({ category, lowestItem, pricedCount }, index) => (
               <Fragment key={category.slug}>
-                <Link href={`/category/${category.slug}`} className="category-active-card">
-                  <h3 className="category-name">{category.name}</h3>
-                  <strong className="category-subtitle">{category.headline}</strong>
-                  <div className="category-lowest-line">
-                    {lowestItem ? (
-                      <span className="category-lowest-product-card">
-                        <span className="category-lowest-product-image">
-                          <SafeProductImage
-                            src={lowestItem.imageUrl}
-                            alt={`${lowestItem.product.brand} ${lowestItem.product.name} ${lowestItem.product.volume}`}
-                            categorySlug={lowestItem.product.categorySlug}
-                          />
-                        </span>
-                        <span className="category-lowest-product-copy">
-                          <strong>{lowestItem.product.displayName}</strong>
-                          <span>
-                            {lowestItem.storeName} · {lowestItem.priceLabel}
-                          </span>
-                          <small>{lowestItem.timestamp || latestSnapshotLabel} 기준</small>
-                        </span>
-                      </span>
-                    ) : <span className="category-price-empty">현재 확인된 공개가가 없습니다.</span>}
-                  </div>
-                  <span className="text-link">상품 목록 보기 · 가격 확인 {pricedCount}개</span>
+                <Link href={`/category/${category.slug}`} className="home-category">
+                  <span className="home-category-art">
+                    <SafeProductImage src={lowestItem?.imageUrl} alt="" categorySlug={category.slug} />
+                  </span>
+                  <span>
+                    <strong>{category.name}</strong>
+                    <small>{pricedCount ? `가격 확인 상품 ${pricedCount}개` : "등록 상품 보기"}</small>
+                  </span>
+                  <ChevronRight size={18} aria-hidden />
                 </Link>
                 {index === 5 && categorySummaries.length > 6 && (
                   <div className="category-inline-ad"><AdBanner placement="results" compact /></div>
@@ -230,33 +110,25 @@ export default function Home() {
               </Fragment>
             ))}
           </div>
-
-        </div>
-      </section>
+        </section>
+      </div>
 
       <div className="container"><AdBanner placement="results" compact /></div>
 
-      <section className="page-section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 className="section-title">일본 여행 쇼핑 가이드</h2>
-              <Link className="text-link" href="/japan">엔화 계산기 열기</Link>
-            </div>
-          </div>
-
-          <div className="three-grid">
-            {featuredGuides.map((guide) => (
-              <Link key={guide.slug} href={`/guide/${guide.slug}`} className="guide-card">
-                <h3 className="card-title">{guide.title}</h3>
-                <p className="section-copy">{guide.excerpt}</p>
-              </Link>
-            ))}
-          </div>
-          <p className="section-copy">
-            <Link className="text-link" href="/japan#departure-gifts">귀국편 공항별 면세 선물 보기 · 나리타 도쿄바나나와 간사이 시로이코이비토 →</Link>
-          </p>
+      <section className="container home-section home-guides">
+        <div className="home-section-head">
+          <h2>일본 여행 쇼핑 가이드</h2>
+          <Link href="/japan">엔화 계산기<ChevronRight size={16} aria-hidden /></Link>
         </div>
+        <div className="home-articles">
+          {featuredGuides.map(guide => (
+            <Link key={guide.slug} href={`/guide/${guide.slug}`}>
+              <h3>{guide.title}</h3>
+              <p>{guide.excerpt}</p>
+            </Link>
+          ))}
+        </div>
+        <Link className="home-gifts" href="/japan#departure-gifts">귀국편 공항별 면세 선물 보기<ArrowRight size={16} aria-hidden /></Link>
       </section>
     </div>
   );

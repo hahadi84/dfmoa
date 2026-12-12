@@ -242,8 +242,10 @@ export function ProductPageClient({
     <div className="detail-grid">
       <RecentProductsTracker product={product} />
       <div>
-        {!isChanelEdp && !hasComparisonIntro && <span className="eyebrow" style={{ marginTop: 20 }}>Product detail</span>}
-        <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+        <div className="product-heading">
+          <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+          <FavoriteButton product={product} />
+        </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
         {otherStrengths.map(other => <p key={other.id}><Link className="text-link" href={`/product/${other.slug}`}>다른 농도 보기 · {other.displayName}</Link></p>)}
@@ -277,21 +279,12 @@ export function ProductPageClient({
             </footer>
           </section>
         )}
-        <div className="chip-row" style={{ marginTop: 16 }}>
-          {categoryName ? <span className="chip">{categoryName}</span> : null}
-          <span className="chip is-soft">{product.badge}</span>
-          <span className="chip is-soft">{product.query}</span>
-        </div>
 
         {showCollectionUnavailableNotice && !bottleComparison ? (
           <div className="product-collection-status" role="status">
             <strong>현재 신라/신세계 면세점에서 공개가를 확인할 수 없는 상품입니다.</strong>
             <span>공식 검색 링크를 통해 원본 면세점에서 직접 확인해 주세요.</span>
           </div>
-        ) : null}
-
-        {productContext ? (
-          <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />
         ) : null}
 
         {bottleComparison ? (
@@ -308,10 +301,6 @@ export function ProductPageClient({
             </div>
           </div>
 
-          <p className="section-copy" style={{ marginTop: 4 }}>
-            가격 기준 시각: {(collectedComparison ? lowestOffer?.updatedAt : priceResult?.searchedAt) ?? "최근 확인 시각 없음"}
-          </p>
-
           {isLoading ? <PriceLoadingCard description="면세점별 공개가와 혜택 태그를 확인하고 있습니다." /> : null}
           {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
           {error && daily && <p className="section-copy">실시간 조회에 실패했습니다. 정기 수집 기록을 기준으로 표시합니다.</p>}
@@ -326,7 +315,7 @@ export function ProductPageClient({
           {!isLoading && !blockingError ? (
             <>
               {offers.length ? <PriceRangeSummary pilot={collectedComparison} offers={offers} /> : null}
-              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} product={product} />
+              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={!offers.length} product={product} />
               {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} /> : null}
               {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
             </>
@@ -356,51 +345,49 @@ export function ProductPageClient({
           />
         ) : null}
 
+        {productContext && <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />}
+
         {!isLoading && !blockingError ? <PriceHistoryPanel history={result?.history} /> : null}
+
+        <details className="surface-card product-source-details">
+          <summary>면세점별 조회 상태와 확인 시각</summary>
+          <div className="split-grid">
+            <div>
+              {storeCards.length ? <StoreStatusList items={storeCards} showDescription /> : null}
+              {!isLoading && !storeCards.length ? <p className="empty-state">연결 결과가 없습니다.</p> : null}
+            </div>
+            {!isLoading && !blockingError ? <SourceHealthPanel sourceHealth={priceResult?.sourceHealth ?? []} /> : null}
+          </div>
+        </details>
 
         <div className="split-grid" style={{ marginTop: 10 }}>
           <div className="surface-card">
-            <p className="panel-title">{reviewedRows.length && !pilot ? "정기 수집 조회 상태" : "연결 상태"}</p>
-            <div style={{ marginTop: 8 }}>
-              {storeCards.length ? <StoreStatusList items={storeCards} showDescription /> : null}
-              {!isLoading && !storeCards.length ? (
-                <p className="empty-state">연결 결과가 없습니다.</p>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="surface-card">
             <p className="panel-title">관련 상품</p>
+            {categoryName && <Link className="text-link" href={`/category/${product.categorySlug}`}>{categoryName} 상품 더 보기</Link>}
             <div className="subgrid" style={{ marginTop: 8 }}>
               {relatedProducts.map((relatedProduct) => (
                 <Link key={relatedProduct.id} href={`/product/${relatedProduct.slug}`} className="list-item">
                   <span className="list-number">{relatedProduct.brand}</span>
                   <p className="list-copy">
-                    <strong>{relatedProduct.displayName}</strong>
+                    <strong>{relatedProduct.query}</strong>
                     {relatedProduct.summary}
                   </p>
                 </Link>
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="split-grid" style={{ marginTop: 10 }}>
           <CategoryTravelNotice categorySlug={product.categorySlug} />
-          {!isLoading && !blockingError ? <SourceHealthPanel sourceHealth={priceResult?.sourceHealth ?? []} /> : null}
         </div>
         <ProductFeedback key={product.slug} slug={product.slug} />
       </div>
 
       <aside className="sticky-panel">
         <div className="meta-panel">
-          <div className="detail-product-visual">
-            <SafeProductImage
-              src={lowestOffer?.imageUrl}
-              alt={`${product.displayName} 대표 이미지`}
-              categorySlug={product.categorySlug}
-            />
-          </div>
+          {lowestOffer?.imageUrl ? (
+            <div className="detail-product-visual">
+              <SafeProductImage key={lowestOffer.imageUrl} src={lowestOffer.imageUrl} alt={`${product.displayName} 대표 이미지`} categorySlug={product.categorySlug} />
+            </div>
+          ) : <strong className="meta-product-name">{product.query}</strong>}
           <div className="meta-action-row">
             <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
               {getPriceStatusLabel(aggregateStatus)}
@@ -426,10 +413,7 @@ export function ProductPageClient({
               <span>공항</span>
               <strong>{lowestOffer?.pickupAirports.join(" · ") || "원본에서 확인"}</strong>
             </div>
-            <div className="meta-item">
-              <span>검색어</span>
-              <strong>{product.query}</strong>
-            </div>
+
           </div>
 
           {lowestOffer ? (

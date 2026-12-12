@@ -2,6 +2,9 @@
 
 import { startTransition, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { FavoriteButton } from "@/components/product-actions";
+import { SafeProductImage } from "@/components/product-image";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import Link from "@/components/app-link";
@@ -215,8 +218,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
     ? selectCollectedPrices(catalogMatch.id, collectedOffers, now)
     : result?.offers ?? [];
   const relatedLiveOffers = strengthChoices.length || (collectedComparison && !pilot) ? [] : result?.relatedOffers ?? [];
-  const relatedProducts = query ? searchProducts(query).slice(0, 3) : [];
-  const comparableStoreCount = new Set(liveOffers.map((offer) => offer.storeId)).size;
   const fallbackStatuses = stores.map((store) => {
     const isIdle = !query;
 
@@ -266,6 +267,9 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const suggestedProducts = query && !catalogMatch
     ? getSearchSuggestions(query).filter(item => item.type === "product").slice(0, 3)
     : [];
+  const relatedProducts = query && !strengthChoices.length && !suggestedProducts.length
+    ? searchProducts(query).filter(({ product }) => product.id !== catalogMatch?.id).slice(0, 3)
+    : [];
   const noRecentPrice = !comparablePrices.length && !recordedPrices.some(row => observationState(row.observedAt) === "recent");
   const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
   const otherSpecs = showSpecOptions ? findOtherSpecs(query) : [];
@@ -283,26 +287,26 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <span>검색</span>
         </div>
 
-        <span className="eyebrow" style={{ marginTop: 20 }}>
-          Search
-        </span>
-        <h1 className="page-title">{query ? `${query} 비교 결과` : "상품 검색"}</h1>
-        <p className="page-description">
-          최근 확인 가능한 공개가와 공식 면세점 링크를 함께 제공합니다.
-        </p>
+        <div className="search-heading">
+          <h1 className="page-title">{query ? "가격 비교 결과" : "상품 검색"}</h1>
+          <SearchForm defaultValue={query} compact />
+        </div>
         {/* Keep the slot mounted across query/loading updates; never refresh it on search. */}
         {query ? <AdBanner placement="top" /> : null}
 
-        <SearchForm defaultValue={query} compact />
-
         {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
-        {collectedComparison && !pilot && catalogMatch && liveOffers.length > 0 && (
-          <section className="surface-card" aria-label="최근 확인 공개가">
-            <h2 className="card-title"><Link href={`/product/${catalogMatch.slug}`}>{catalogMatch.query}</Link></h2>
-            <PriceRangeSummary pilot offers={liveOffers} />
-          </section>
+        {catalogMatch && (
+          <div className="search-match">
+            <Link href={`/product/${catalogMatch.slug}`}>
+              <SafeProductImage key={catalogMatch.id} src={liveOffers[0]?.imageUrl ?? records[0]?.offer?.imageUrl} alt="" categorySlug={catalogMatch.categorySlug} />
+              <span>
+                <strong>{catalogMatch.query}</strong>
+                <span>상품 상세 보기 <ArrowRight size={15} aria-hidden /></span>
+              </span>
+            </Link>
+            <FavoriteButton product={catalogMatch} sourcePage="search" />
+          </div>
         )}
-        {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
 
         {recordedPrices.length > 0 && catalogMatch && (
           <section className="surface-card" aria-label="정기 수집 확인가">
@@ -325,8 +329,13 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
 
         {strengthChoices.length > 0 && <section className="surface-card" aria-label="향수 농도 선택">
           <h2 className="card-title">어떤 농도를 찾으세요?</h2>
-          <div className="chip-row">{strengthChoices.map(product =>
-            <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`}>{product.displayName}</Link>)}</div>
+          <div className="strength-choices">{strengthChoices.map(product => (
+            <Link key={product.id} href={`/product/${product.slug}`}>
+              <strong>{product.query}</strong>
+              <span>{product.displayName}</span>
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          ))}</div>
         </section>}
         {!strengthChoices.length && suggestedProducts.length > 0 && <section className="surface-card" aria-label="비교할 상품 선택">
           <h2 className="card-title">어떤 상품을 찾으세요?</h2>
@@ -349,7 +358,6 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         </section>}
         {showPriceNotice && !strengthChoices.length && <section className="surface-card" aria-label="검색 결과 안내">
           <h2 className="card-title">{collectedComparison ? "최근 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
-          {catalogMatch && <Link className="text-link" href={`/product/${catalogMatch.slug}`}>{catalogMatch.query} 판매처 확인</Link>}
           <OfficialSourceLinks query={catalogMatch?.query ?? query} compact />
           {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
             <Link className="text-link" href={brand ? `/brand/${brand.slug}` : "/brand"}>{brand ? `${brand.nameKo} 등록 상품 보기` : "브랜드별 등록 상품 보기"}</Link>
@@ -357,64 +365,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           </div>}
         </section>}
 
-        <div className="chip-row" style={{ marginTop: 16 }}>
-          {featureSearches.map((searchText) => (
-            <Link key={searchText} className="chip is-soft" href={`/search?q=${encodeURIComponent(searchText)}`}>
-              {searchText}
-            </Link>
-          ))}
-        </div>
-
-        <div className="split-grid search-overview-grid" style={{ marginTop: 12 }}>
-          <div className="surface-card">
-            <p className="panel-title">검색 요약</p>
-            <div className="stats-grid" style={{ marginTop: 8 }}>
-              <div className="metric-card">
-                <p className="metric-title">검색어</p>
-                <p className="metric-value" style={{ fontSize: "1.3rem" }}>
-                  {query || "-"}
-                </p>
-                <p className="metric-copy">브랜드 + 상품명 + 용량</p>
-              </div>
-              <div className="metric-card">
-                <p className="metric-title">{collectedComparison ? "최근 공개가 확인 면세점" : "실시간 가격 확인 면세점"}</p>
-                <p className="metric-value">{comparableStoreCount}</p>
-                <p className="metric-copy">{collectedComparison ? "수집본 기준" : isLoading ? "확인 중" : "비교 가능 결과"}</p>
-              </div>
-              <div className="metric-card">
-                <p className="metric-title">{collectedComparison ? "가격 확인 시각" : "조회 시각"}</p>
-                <p className="metric-value" style={{ fontSize: "1.05rem" }}>
-                  {collectedComparison ? liveOffers[0]?.updatedAt ?? "최근 확인 시각 없음" : result?.searchedAt ?? (isLoading ? "확인 중" : "-")}
-                </p>
-                <p className="metric-copy">{collectedComparison ? "표시 가격 기준 · KST" : "공식 검색 기준"}</p>
-              </div>
-              <div className="metric-card">
-                <p className="metric-title">가격 상태</p>
-                <p className="metric-value" style={{ fontSize: "1.05rem" }}>
-                  {query ? getPriceStatusLabel(aggregateStatus) : "검색 전"}
-                </p>
-                <p className="metric-copy">{query ? `${comparablePrices.length}개 가격` : "상품명 입력"}</p>
-              </div>
-            </div>
-          </div>
-
-          <aside className="feature-panel status-panel">
-            <p className="panel-title">실시간 조회 상태</p>
-            <div style={{ marginTop: 5 }}>
-              {isLoading && <p role="status">{stores.filter(store => !result?.statuses.some(status => status.storeId === store.id)).map(store => store.name).join(" · ") || "최종 결과"} 확인 중</p>}
-              {(!isLoading || result) && <StoreStatusList items={storeCards} />}
-            </div>
-          </aside>
-        </div>
-
-        <div className="subgrid" style={{ marginTop: 12 }}>
+        <div className="subgrid search-sections">
           {!query ? (
             <article className="surface-card search-state-card">
               <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
-                검색어를 입력해 주세요.
+                추천 검색어
               </h2>
               <p className="section-copy">
-                브랜드명, 상품명, 용량을 함께 넣으면 같은 상품 후보를 더 정확히 찾습니다.
+                상품명에 용량이나 연산을 더하면 원하는 규격을 찾기 쉽습니다.
               </p>
               <div className="chip-row" style={{ marginTop: 10 }}>
                 {featureSearches.map((searchText) => (
@@ -448,7 +406,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               <div className="section-head">
                 <div>
                   <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                    {pilot ? "정기 수집 확인가" : collectedComparison ? "면세점별 가격과 원본" : "공식 검색 확인가"}
+                    {collectedComparison ? "정기 수집 확인가" : "공식 검색 확인가"}
                   </h2>
                   <p className="section-copy" style={{ marginTop: 6 }}>
                     {collectedComparison && collectionPending ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : aggregateCopy.description}
@@ -459,12 +417,23 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 </span>
               </div>
 
-              {(!collectedComparison || pilot) && <PriceRangeSummary pilot={pilot} offers={liveOffers} />}
-              {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} />}
+              <PriceRangeSummary pilot={collectedComparison} offers={liveOffers} />
+              {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} showIntro={false} />}
               <BenefitApplicationPanel offers={liveOffers} />
               <OfferTable offers={liveOffers} showAd />
             </article>
           ) : null}
+
+          {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
+
+          {query && !strengthChoices.length && (result || isLoading) && (
+            <details key={`status-${query}`} className="surface-card search-status">
+              <summary>면세점별 실시간 조회 상태{isLoading ? " · 확인 중" : ""}</summary>
+              {result?.searchedAt && <p className="section-copy">조회 시각 {result.searchedAt}</p>}
+              {isLoading && <p role="status">{stores.filter(store => !result?.statuses.some(status => status.storeId === store.id)).map(store => store.name).join(" · ") || "최종 결과"} 확인 중</p>}
+              {result && <StoreStatusList items={storeCards} />}
+            </details>
+          )}
 
           {pilot && catalogMatch && <LivePriceUpdates productId={catalogMatch.id} collected={collectedOffers} live={result?.offers ?? []} now={now} />}
 
@@ -487,18 +456,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                   <h2 className="card-title" style={{ fontSize: "1.05rem" }}>
                     관련 상품
                   </h2>
-                  <p className="section-copy" style={{ marginTop: 6 }}>
-                    가까운 상품 페이지
-                  </p>
                 </div>
               </div>
 
               <div className="subgrid">
                 {relatedProducts.map(({ product }) => (
                   <Link key={product.id} href={`/product/${product.slug}`} className="list-item">
-                    <span className="list-number">{product.brand}</span>
                     <p className="list-copy">
-                      <strong>{product.displayName}</strong>
+                      <strong>{product.query}</strong>
                       {product.summary}
                     </p>
                   </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { crossesAdChannel } from "@/lib/adsense-browser";
@@ -54,7 +55,18 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
   }, [isOpen]);
   const query = inputState.defaultValue === defaultValue ? inputState.value : defaultValue;
   const suggestions = useMemo(() => getSearchSuggestions(query), [query]);
-  const activeSuggestion = activeIndex >= 0 ? suggestions[activeIndex] : undefined;
+  const activeSuggestion = isOpen && activeIndex >= 0 ? suggestions[activeIndex] : undefined;
+
+  useEffect(() => {
+    if (!activeSuggestion) return;
+    const option = document.getElementById(`${listboxId}-${activeIndex}`);
+    const list = option?.parentElement;
+    if (!option || !list) return;
+    if (option.offsetTop < list.scrollTop) list.scrollTop = option.offsetTop;
+    if (option.offsetTop + option.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = option.offsetTop + option.offsetHeight - list.clientHeight;
+    }
+  }, [activeIndex, activeSuggestion, listboxId]);
 
   function updateQuery(value: string) {
     setInputState({ defaultValue, value });
@@ -117,6 +129,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
       <label className="sr-only" htmlFor={inputId}>
         상품 검색어
       </label>
+      <Search className="search-symbol" size={22} aria-hidden />
       <div className="search-combobox">
         <input
           id={inputId}
@@ -124,12 +137,13 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
           type="search"
           name="q"
           value={query}
-          placeholder="브랜드 + 상품명 + 용량"
+          autoComplete="off"
+          placeholder="브랜드, 상품명 또는 용량"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={isOpen && suggestions.length > 0}
           aria-controls={isOpen && suggestions.length ? listboxId : undefined}
-          aria-activedescendant={activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined}
+          aria-activedescendant={activeSuggestion ? `${listboxId}-${activeIndex}` : undefined}
           onChange={(event) => {
             updateQuery(event.target.value);
             setIsOpen(true);
@@ -138,6 +152,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
           onFocus={() => setIsOpen(true)}
           onClick={() => setIsOpen(true)}
           onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
             if (event.key === "Escape" && isOpen) {
               event.preventDefault();
               setIsOpen(false);
@@ -153,7 +168,8 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
 
             if (event.key === "ArrowUp") {
               event.preventDefault();
-              setActiveIndex((current) => Math.max(current - 1, -1));
+              setIsOpen(true);
+              setActiveIndex((current) => current < 0 ? suggestions.length - 1 : current - 1);
             }
           }}
         />
@@ -183,7 +199,7 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
         ) : null}
       </div>
       <button className="search-button" type="submit">
-        비교하기
+        검색
       </button>
     </form>
   );

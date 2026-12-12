@@ -72,7 +72,7 @@ export function FavoriteButton({
       className={`favorite-button ${isFavorite ? "is-active" : ""} ${className}`}
       aria-pressed={isFavorite}
       aria-label={`${product.displayName} 관심상품 ${isFavorite ? "해제" : "추가"}`}
-      title="관심상품으로 저장"
+      title={isFavorite ? "관심상품 해제" : "관심상품으로 저장"}
       onClick={() => {
         const nextIsFavorite = toggleFavoriteProduct(product);
         trackEvent(nextIsFavorite ? "favorite_add" : "favorite_remove", {
@@ -128,7 +128,7 @@ export function SavedProductsPanel({ products }: { products: Product[] }) {
 }
 
 function getItemName(item: Product | FavoriteProduct | RecentProduct) {
-  return "displayName" in item ? item.displayName : item.name;
+  return "query" in item ? item.query : item.name;
 }
 
 function SavedProductList({

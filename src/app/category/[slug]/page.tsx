@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/app-link";
+import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { CategoryFilterGrid, LiquorCategoryGrid } from "@/components/category-filter-grid";
 import { categoryWhiskyIds, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
 import { buildSearchResultFromSnapshot, getSnapshotPriceLine } from "@/lib/price-snapshot-view";
@@ -63,10 +64,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     { name: "카테고리", path: "/category" },
     { name: category.name, path: `/category/${category.slug}` },
   ]);
-  const listedProducts = category.slug === "liquor" ? rows.filter(isListedCategoryProduct).map(row => row.product) : categoryProducts;
+  const listedProducts = rows.filter(isListedCategoryProduct).map(row => row.product);
   const itemListJsonLd = buildItemListJsonLd(
     listedProducts.slice(0, 12).map((product) => ({
-      name: category.slug === "liquor" ? product.query : product.displayName,
+      name: product.query,
       path: `/product/${product.slug}`,
     })),
     `${category.name} 대표 상품`
@@ -98,19 +99,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           ))}
         </div>
 
-        <div className="section-head" style={{ marginTop: 15 }}>
-          <div>
-            <h2 className="section-title">대표 상품 {categoryProducts.length}가지</h2>
-            <p className="section-copy">
-              브랜드와 가격 확인 여부로 상품을 좁히고, 같은 용량의 공개가를 비교하세요.
-            </p>
-          </div>
-        </div>
+        <h2 className="category-list-title">{category.name} 상품</h2>
 
         {category.slug === "liquor" ? (
           <LiquorCategoryGrid rows={rows} initialTime={buildTime} />
         ) : (
-          <Suspense fallback={<p className="section-copy">카테고리 상품을 정리하는 중입니다.</p>}>
+          <Suspense fallback={<FeaturedProductGrid rows={rows} />}>
             <CategoryFilterGrid rows={rows} />
           </Suspense>
         )}

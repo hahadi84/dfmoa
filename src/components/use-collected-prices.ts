@@ -1,35 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { SearchApiResponse } from "@/lib/search-types";
 
 type Collection = { productId: string; result?: SearchApiResponse; unavailable?: boolean };
+type Collections = Partial<Record<string, Collection>>;
 
 export function useCollectedPrices(productId?: string) {
-  const [collection, setCollection] = useState<Collection>();
+  const ids = useMemo(() => productId ? [productId] : [], [productId]);
+  const collections = usePriceCollections(ids);
+  return productId ? collections[productId] : undefined;
+}
 
+/** Only refresh the products on screen. A failed retailer lookup must not replace its last known observation. */
+export function usePriceCollections(ids: readonly string[]) {
+  const [collections, setCollections] = useState<Collections>({});
   useEffect(() => {
-    if (!productId) return;
+    if (!ids.length) return;
     const controller = new AbortController();
-    let pending = false;
-    async function refresh() {
-      if (!productId || pending || document.hidden) return;
-      pending = true;
+    const pending = new Set<string>();
+    async function load(productId: string) {
+      if (pending.has(productId)) return;
+      pending.add(productId);
       try {
         const response = await fetch("/api/collected-prices/" + encodeURIComponent(productId), { signal: controller.signal });
         if (!response.ok) throw new Error("Collection unavailable");
         const data: Collection = await response.json();
         if (data.productId !== productId || !Array.isArray(data.result?.offers)) throw new Error("Invalid collection");
-        if (!controller.signal.aborted) setCollection(data);
+        if (!controller.signal.aborted) setCollections(previous => ({ ...previous, [productId]: data }));
       } catch {
-        if (!controller.signal.aborted) setCollection(previous => ({
-          productId, result: previous?.productId === productId ? previous.result : undefined, unavailable: true,
+        if (!controller.signal.aborted) setCollections(previous => ({
+          ...previous, [productId]: { productId, result: previous[productId]?.result, unavailable: true },
         }));
       } finally {
-        pending = false;
+        pending.delete(productId);
       }
     }
-    void refresh();
+    function refresh() {
+      if (!document.hidden) ids.forEach(load);
+    }
+    refresh();
     const interval = window.setInterval(refresh, 5 * 60_000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
@@ -37,7 +47,6 @@ export function useCollectedPrices(productId?: string) {
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [productId]);
-
-  return collection?.productId === productId ? collection : undefined;
+  }, [ids]);
+  return collections;
 }

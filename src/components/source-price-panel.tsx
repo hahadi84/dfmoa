@@ -68,6 +68,9 @@ export function SourcePriceStatusPanel({
   product,
 }: SourcePriceStatusPanelProps) {
   const comparablePrices = getComparableSourcePrices(sourcePrices);
+  const ordered = [...sourcePrices].sort((a, b) =>
+    (a.price ?? Number.MAX_VALUE) - (b.price ?? Number.MAX_VALUE)
+  );
   const copy = getAggregatePriceCopy(sourcePrices);
 
   return (
@@ -83,7 +86,7 @@ export function SourcePriceStatusPanel({
       ) : null}
 
       <div className="source-price-grid">
-        {sourcePrices.map((sourcePrice) => {
+        {ordered.map((sourcePrice) => {
           const store = getStoreById(sourcePrice.sourceId as StoreId);
           const sourceHref =
             sourcePrice.sourceUrl || sourcePrice.searchUrl || buildOfficialSearchUrl(sourcePrice.sourceId, query);
@@ -96,16 +99,11 @@ export function SourcePriceStatusPanel({
             <article
               key={sourcePrice.sourceId}
               className="source-price-card"
+              data-priced={hasPrice || undefined}
               aria-label={`${sourcePrice.sourceName} ${getPriceStatusLabel(sourcePrice.status)}`}
             >
               <div className="source-price-head">
-                <span className="source-price-logo source-text-logo" aria-hidden="true">
-                  {store?.shortName ?? sourcePrice.sourceName.slice(0, 2)}
-                </span>
-                <div className="source-price-copy">
-                  <strong>{sourcePrice.sourceName.replace("면세점", "")}</strong>
-                  <span>{sourcePrice.message}</span>
-                </div>
+                <strong>{store?.shortName ?? sourcePrice.sourceName}</strong>
                 <span className={`status-chip ${getPriceStatusTone(sourcePrice.status)}`}>
                   {getPriceStatusLabel(sourcePrice.status)}
                 </span>
@@ -114,12 +112,11 @@ export function SourcePriceStatusPanel({
               {hasPrice ? (
                 <div className="source-price-value">
                   <strong>{formatKrw(sourcePrice.price ?? 0)}</strong>
-                  <span>{timestamp ? `가격 기준 시각: ${timestamp}` : "최근 확인 시각 없음"}</span>
+                  <span>{timestamp ? `${timestamp} 확인` : "최근 확인 시각 없음"}</span>
                 </div>
               ) : (
                 <div className="source-price-value is-muted">
-                  <strong>원본 확인</strong>
-                  <span>{getSourceAccessLabel(source?.accessPolicy ?? "limited")}</span>
+                  <span>{sourcePrice.message || getSourceAccessLabel(source?.accessPolicy ?? "limited")}</span>
                 </div>
               )}
 

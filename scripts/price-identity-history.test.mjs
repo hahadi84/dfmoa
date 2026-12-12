@@ -99,9 +99,13 @@ test("the comparison uses independent retailers, the newest observation per reta
   assert.deepEqual(pick({...ssg,priceEvidenceUrl:undefined},{...shilla,observedAt:at(-1)}), []);
 });
 
-function loadSnapshotView() {
-  const display = loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices },
+function loadPriceDisplay() {
+  return loadModule("price-display", {"./search-types": types, "./pilot-prices.mjs": { selectPilotPrices },
     "./whisky-pilot.mjs": { pilotBottle }, "./shinsegae-product-details.mjs": { shinsegaeDetail }});
+}
+
+function loadSnapshotView() {
+  const display = loadPriceDisplay();
   const stores = ["shilla", "shinsegae"].map(id => ({id, shortName: id, pickupAirports: []}));
   return loadModule("price-snapshot-view", {
     "./single-bottle-products": bottleProducts,
@@ -132,6 +136,32 @@ test("the collected snapshot returns the same eligible stores in offers, summary
     assert.equal(result.statuses.find(row => row.storeId === "shinsegae").offerCount, count - 1);
   }
   assert.equal(view.buildSearchResultFromSnapshot(product, null).offers.length, 0);
+});
+
+test("home uses the same observation window as search even when an older store is cheaper", () => {
+  const view = loadSnapshotView();
+  const summaries = loadModule("snapshot-summaries", {
+    "./price-display": loadPriceDisplay(),
+    "@/lib/price-snapshot-view": view,
+    "@/lib/site-data": { getStoreById: id => ({ shortName: id }), formatKrw: value => String(value) },
+    "./observation-policy.mjs": time,
+  });
+  const at = hours => new Date(Date.now() - hours * 3600000).toISOString();
+  const snapshot = { sources: {
+    shilla: { status: "ok", items: [{ id: offer.id, priceKrw: 209729, priceUsd: 158.93,
+      priceEvidenceUrl: offer.priceEvidenceUrl, fetchedAt: at(1) }] },
+    shinsegae: { status: "ok", items: [{ id: "shinsegae-102447200008", priceKrw: 209239, priceUsd: 158.56,
+      priceEvidenceUrl: "https://www.ssgdfs.com/kr/main/initMain", fetchedAt: at(49) }] },
+  }};
+  const home = () => summaries.getLowestPriceSummaries([product], { p26: snapshot })[0];
+  assert.equal(home().priceKrw, 209729);
+  assert.equal(home().storeName, "shilla");
+  assert.equal(home().timestamp, view.buildSearchResultFromSnapshot(product, snapshot).offers[0].updatedAt);
+  snapshot.sources.shinsegae.items[0].fetchedAt = at(2);
+  assert.equal(home().priceKrw, 209239);
+  snapshot.sources.shilla.items[0].fetchedAt = at(79);
+  snapshot.sources.shinsegae.items[0].fetchedAt = at(80);
+  assert.equal(home(), undefined);
 });
 
 test("Kiehl's search fallback and daily response carry the same original amount, reference and time through expiry", () => {

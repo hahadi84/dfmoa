@@ -5,26 +5,22 @@ import { useSearchParams } from "next/navigation";
 import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { trackEvent } from "@/lib/analytics";
 import { categoryWhiskyIds, getWhiskyCategoryPrice, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
-import { useCollectedPrices } from "./use-collected-prices";
+import { usePriceCollections } from "./use-collected-prices";
 import { useObservationClock } from "./use-observation-clock";
 
 type CategoryFilterGridProps = {
   rows: CategoryProduct[];
-  sortByObservationTime?: boolean;
 };
 
 function unique(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((left, right) => left.localeCompare(right));
 }
 
+const whiskyIds = Object.values(categoryWhiskyIds);
+
 export function LiquorCategoryGrid({ rows, initialTime }: { rows: CategoryProduct[]; initialTime: number }) {
   const now = useObservationClock(initialTime);
-  const { ballantines, johnnieWalker, royalSalute } = categoryWhiskyIds;
-  const collections = {
-    [ballantines]: useCollectedPrices(ballantines),
-    [johnnieWalker]: useCollectedPrices(johnnieWalker),
-    [royalSalute]: useCollectedPrices(royalSalute),
-  };
+  const collections = usePriceCollections(whiskyIds);
   const currentRows = rows.map(row => {
     if (!row.collectedOffers) return row;
     const collection = collections[row.product.id];
@@ -36,21 +32,22 @@ export function LiquorCategoryGrid({ rows, initialTime }: { rows: CategoryProduc
 
   return (
     <Suspense fallback={<FeaturedProductGrid rows={currentRows} />}>
-      <CategoryFilterGrid rows={currentRows} sortByObservationTime />
+      <CategoryFilterGrid rows={currentRows} />
     </Suspense>
   );
 }
 
-export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilterGridProps) {
+export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const brand = searchParams.get("brand") ?? "";
   const size = searchParams.get("size") ?? "";
   const sort = searchParams.get("sort") ?? "popular";
-  const brands = useMemo(() => unique(rows.map(({ product }) => product.brand)), [rows]);
-  const sizes = useMemo(() => unique(rows.map(({ product }) => product.volume)), [rows]);
+  const listed = useMemo(() => rows.filter(isListedCategoryProduct), [rows]);
+  const brands = useMemo(() => unique(listed.map(({ product }) => product.brand)), [listed]);
+  const sizes = useMemo(() => unique(listed.map(({ product }) => product.volume)), [listed]);
   const filteredProducts = useMemo(() => {
-    const filtered = rows.filter(({ product }) => {
+    const filtered = listed.filter(({ product }) => {
       if (brand && product.brand !== brand) {
         return false;
       }
@@ -62,7 +59,7 @@ export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilt
       return true;
     });
 
-    if (sort === "recent" && sortByObservationTime) {
+    if (sort === "recent") {
       const time = (row: CategoryProduct) => row.price.observedAt ? Date.parse(row.price.observedAt) : 0;
       return filtered.sort((left, right) => time(right) - time(left));
     }
@@ -76,15 +73,11 @@ export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilt
         return left.displayName.localeCompare(right.displayName);
       }
 
-      if (sort === "recent") {
-        return right.id.localeCompare(left.id);
-      }
-
       return 0;
     });
-  }, [brand, rows, size, sort, sortByObservationTime]);
+  }, [brand, listed, size, sort]);
   const pricedCount = filteredProducts.filter(row => row.price.observedAt).length;
-  const resultCount = filteredProducts.filter(isListedCategoryProduct).length;
+  const resultCount = filteredProducts.length;
   const pendingEvent = useRef<{ query: string; key: string; hasValue: boolean } | null>(null);
   const query = searchParams.toString();
 
@@ -128,8 +121,10 @@ export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilt
 
   return (
     <div className="category-filter-block">
-      <details className="category-filter-panel" open>
-        <summary>필터와 정렬</summary>
+      <details className="category-filter-panel">
+        <summary>필터와 정렬
+          <span>{[brand, size, sort === "recent" ? "최근 가격 확인순" : sort === "brand" ? "브랜드명순" : sort === "name" ? "상품명순" : ""].filter(Boolean).join(" · ")}</span>
+        </summary>
         <div className="category-filter-grid">
           <label>
             브랜드
@@ -156,8 +151,8 @@ export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilt
           <label>
             정렬
             <select value={sort} onChange={(event) => updateFilter("sort", event.target.value)}>
-              <option value="popular">인기순</option>
-              <option value="recent">{sortByObservationTime ? "최근 가격 확인순" : "최근 업데이트순"}</option>
+              <option value="popular">기본순</option>
+              <option value="recent">최근 가격 확인순</option>
               <option value="brand">브랜드명순</option>
               <option value="name">상품명순</option>
             </select>
@@ -168,10 +163,15 @@ export function CategoryFilterGrid({ rows, sortByObservationTime }: CategoryFilt
         </div>
       </details>
 
-      <p className="section-copy">
-        {isPending ? "필터 적용 중" : `관측 가격이 있는 상품 ${pricedCount}개`} · 결제 가격은 판매처에서 확인하세요.
+      <p className="section-copy" role="status">
+        {isPending ? "필터 적용 중" : `상품 ${resultCount}개 · 가격 확인 ${pricedCount}개`}
       </p>
-      <FeaturedProductGrid rows={filteredProducts} />
+      {resultCount ? <FeaturedProductGrid rows={filteredProducts} /> : (
+        <div className="surface-card">
+          <p>{listed.length ? "이 조건에 맞는 상품이 없습니다." : "현재 가격을 확인한 상품이 없습니다."}</p>
+          {listed.length > 0 && <button type="button" className="ghost-button" onClick={resetFilters}>모든 상품 보기</button>}
+        </div>
+      )}
     </div>
   );
 }

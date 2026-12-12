@@ -14,7 +14,7 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
   if (storeCount === 1) {
     const store = getStoreById(representative.storeId);
     return (
-      <div className="metric-card">
+      <div className="metric-card price-range-single">
         <p className="metric-title">{store?.name ?? representative.storeId} {representative.conditionalPriceKrw ? "최근 확인가 (로그인 전 표시가)" : "최근 확인가"}</p>
         <p className="metric-value">{formatKrw(representative.krwPrice)}</p>
         <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 <time dateTime={representative.observedAt}>{representative.updatedAt} KST</time></p>
@@ -38,7 +38,7 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
       <div className="price-range-grid">
         <div className="metric-card">
           <p className="metric-title">최저 확인가</p>
-          <p className="metric-value" style={{ fontSize: "1.2rem" }}>
+          <p className="metric-value">
             {formatKrw(lowest.krwPrice)}
           </p>
           <p className="metric-copy">
@@ -48,7 +48,7 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
 
         <div className="metric-card">
           <p className="metric-title">최고 확인가</p>
-          <p className="metric-value" style={{ fontSize: "1.2rem" }}>
+          <p className="metric-value">
             {formatKrw(highest.krwPrice)}
           </p>
           <p className="metric-copy">
@@ -58,7 +58,7 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
 
         <div className="metric-card">
           <p className="metric-title">가격 차이</p>
-          <p className="metric-value" style={{ fontSize: "1.2rem" }}>
+          <p className="metric-value">
             {formatKrw(highest.krwPrice - lowest.krwPrice)}
           </p>
           <p className="metric-copy">{pilot ? "달러 표시가 차이 " + formatUsd(Math.max(...dollars) - Math.min(...dollars)) : storeCount + "개 운영사 기준"}</p>
