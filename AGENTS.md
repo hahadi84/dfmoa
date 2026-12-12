@@ -122,3 +122,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-10 사용자 배포 요청으로 크리드 50ml 비교표, 위스키 3종의 다국어 상세 페이지와 사이트맵 언어 연결을 `release(requested-international-whisky-creed): 2026-12-10`로 당일 운영 환경에 1회 공개한다.
 - 2026-12-11 사용자 배포 요청으로 키엘 125ml 신세계 확인가와 딥티크 도손 75ml 농도별 상품을 `release(requested-kiehls-doson): 2026-12-11`로 당일 운영 환경에 1회 공개한다.
 - 2026-12-11 사용자 추가 배포 요청에 따라 주류 카테고리의 위스키 3종 상세 링크와 최신 수집가 표시를 `release(requested-liquor-category): 2026-12-11`로 운영에 1회 공개한다.
+- 2026-12-13 사용자 배포 요청에 따라 홈·검색·상품 상세 화면 정돈과 수집 가격 연동을 `release(requested-shopping-layout): 2026-12-13`로 당일 운영 환경에 1회 공개한다. 중복 방지 검사와 정기 배포 주기는 유지한다.
