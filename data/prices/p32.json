@@ -3,15 +3,15 @@
   "productSlug": "don-julio-1942-750ml",
   "categorySlug": "liquor",
   "query": "돈 훌리오 1942 750ml",
-  "fetchedAt": "2026-12-11T20:33:55+09:00",
-  "updatedAtLabel": "2026-12-11 20:33 기준",
+  "fetchedAt": "2026-12-12T20:51:57+09:00",
+  "updatedAtLabel": "2026-12-12 20:51 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A41942750ml",
-      "fetchedAt": "2026-12-11T20:33:55+09:00",
+      "fetchedAt": "2026-12-12T20:51:57+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,14 +23,14 @@
           "title": "돈훌리오 1942 750ml",
           "brand": "돈훌리오",
           "priceUsd": 171,
-          "priceKrw": 225720,
+          "priceKrw": 225652,
           "regularUsdPrice": 171,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/16/254931000001_20261116_11181192_12_254931000001_7.JPG",
           "matchScore": 115,
-          "fetchedAt": "2026-12-11T20:33:55+09:00"
+          "fetchedAt": "2026-12-12T20:51:57+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-11T11:33:58.488Z",
+      "fetchedAt": "2026-12-12T11:51:59.596Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-11T11:33:58.488Z",
+      "fetchedAt": "2026-12-12T11:51:59.596Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-11T11:33:58.488Z",
+      "fetchedAt": "2026-12-12T11:51:59.596Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

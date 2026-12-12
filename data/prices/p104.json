@@ -3,15 +3,15 @@
   "productSlug": "rayban-rb2016-601-31",
   "categorySlug": "eyewear",
   "query": "0RB2016601/31",
-  "fetchedAt": "2026-12-11T20:35:10+09:00",
-  "updatedAtLabel": "2026-12-11 20:35 기준",
+  "fetchedAt": "2026-12-12T20:53:17+09:00",
+  "updatedAtLabel": "2026-12-12 20:53 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=0RB2016601%2F31",
-      "fetchedAt": "2026-12-11T20:35:10+09:00",
+      "fetchedAt": "2026-12-12T20:53:17+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,14 +23,14 @@
           "title": "0RB2016601/31",
           "brand": "레이밴",
           "priceUsd": 97.3,
-          "priceKrw": 128436,
+          "priceKrw": 128397,
           "regularUsdPrice": 97.3,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=0RB2016601%2F31",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2024/10/28/010525002577_20241028_14460416_12_010525002577_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-11T20:35:10+09:00"
+          "fetchedAt": "2026-12-12T20:53:17+09:00"
         }
       ],
       "error": null
@@ -40,7 +40,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=0RB2016601%2F31",
-      "fetchedAt": "2026-12-11T11:35:12.071Z",
+      "fetchedAt": "2026-12-12T11:53:18.986Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +52,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=0RB2016601%2F31",
-      "fetchedAt": "2026-12-11T11:35:12.071Z",
+      "fetchedAt": "2026-12-12T11:53:18.986Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=0RB2016601%2F31",
-      "fetchedAt": "2026-12-11T11:35:12.071Z",
+      "fetchedAt": "2026-12-12T11:53:18.986Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

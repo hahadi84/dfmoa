@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T11:27:05.075Z",
+  "generatedAt": "2026-12-12T11:45:18.666Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 6
+      "count": 5
     },
     {
-      "productSlug": "diptyque-do-son-75ml",
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "count": 3
     },
     {
@@ -20,6 +20,10 @@
       "count": 3
     },
     {
+      "productSlug": "diptyque-do-son-75ml",
+      "count": 2
+    },
+    {
       "productSlug": "estee-lauder-anr-100ml",
       "count": 2
     },
@@ -28,11 +32,11 @@
       "count": 2
     },
     {
-      "productSlug": "yamazaki-12-700ml",
-      "count": 2
+      "productSlug": "ballantines-21-700ml",
+      "count": 1
     },
     {
-      "productSlug": "ballantines-21-700ml",
+      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 1
     },
     {
@@ -48,10 +52,6 @@
       "count": 1
     },
     {
-      "productSlug": "hibiki-harmony-700ml",
-      "count": 1
-    },
-    {
       "productSlug": "lancome-genifique-100ml",
       "count": 1
     },
@@ -60,19 +60,15 @@
       "count": 1
     },
     {
-      "productSlug": "macallan-12-double-cask-700ml",
-      "count": 1
-    },
-    {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "count": 1
-    },
-    {
       "productSlug": "montblanc-meisterstuck-wallet",
       "count": 1
     },
     {
       "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "count": 1
+    },
+    {
+      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]

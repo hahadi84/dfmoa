@@ -11,12 +11,15 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-11T20:32:44+09:00",
+      "fetchedAt": "2026-12-12T20:45:46+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "키엘 울트라 훼이셜 크림 125ml",
+        "키엘 수분크림",
+        "S0666100",
         "키엘울트라훼이셜크림125ml",
+        "키엘수분크림",
         "키엘 울트라 훼이셜 크림"
       ],
       "items": [],
@@ -27,7 +30,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-11T11:32:46.193Z",
+      "fetchedAt": "2026-12-12T11:45:48.765Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +41,7 @@
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
       "fetchedAt": "2026-12-11T11:29:56.344Z",
       "queryAttempted": true,
       "httpStatus": 406,
@@ -62,14 +65,14 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-11T11:32:46.194Z"
+      "lastCheckedAt": "2026-12-12T11:45:48.765Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-11T11:32:46.194Z",
+      "fetchedAt": "2026-12-12T11:45:48.765Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
