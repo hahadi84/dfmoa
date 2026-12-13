@@ -3,19 +3,20 @@
   "productSlug": "sandro-sd6083-001-54",
   "categorySlug": "eyewear",
   "query": "SD6083-1 001 54",
-  "fetchedAt": "2026-12-12T20:53:24+09:00",
-  "updatedAtLabel": "2026-12-12 20:53 기준",
+  "fetchedAt": "2026-12-13T18:38:51+09:00",
+  "updatedAtLabel": "2026-12-13 18:38 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-12T20:53:24+09:00",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001",
+      "fetchedAt": "2026-12-13T18:38:51+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_en",
       "attempted_queries": [
-        "SD6083-1 001 54"
+        "SD6083-1 001 54",
+        "SD6083-1 001"
       ],
       "items": [
         {
@@ -30,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/10/19/256225000078_20261019_16321426_12_256225000078_16.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-12-12T20:53:24+09:00"
+          "fetchedAt": "2026-12-13T18:38:51+09:00"
         }
       ],
       "error": null
@@ -40,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-12T11:53:25.461Z",
+      "fetchedAt": "2026-12-13T09:38:52.819Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-12T11:53:25.461Z",
+      "fetchedAt": "2026-12-13T09:38:52.819Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -67,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-12T11:53:25.461Z",
+      "fetchedAt": "2026-12-13T09:38:52.819Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-12T20:46:09+09:00",
+      "fetchedAt": "2026-12-13T18:31:38+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -27,14 +27,14 @@
         "도손edp"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-12T11:46:10.001Z",
+      "fetchedAt": "2026-12-13T09:31:39.750Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -69,14 +69,14 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-12T11:46:10.001Z"
+      "lastCheckedAt": "2026-12-13T09:31:39.750Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-12T11:46:10.001Z",
+      "fetchedAt": "2026-12-13T09:31:39.750Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

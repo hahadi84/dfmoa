@@ -1,11 +1,15 @@
 {
-  "generatedAt": "2026-12-12T11:45:18.666Z",
+  "generatedAt": "2026-12-13T09:30:56.231Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 5
+      "count": 4
+    },
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 3
     },
     {
       "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
@@ -28,7 +32,7 @@
       "count": 2
     },
     {
-      "productSlug": "johnnie-walker-blue-label-750ml",
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 2
     },
     {
@@ -37,10 +41,6 @@
     },
     {
       "productSlug": "bleu-de-chanel-edp-100ml",
-      "count": 1
-    },
-    {
-      "productSlug": "dior-sauvage-edp-100ml",
       "count": 1
     },
     {
@@ -61,14 +61,6 @@
     },
     {
       "productSlug": "montblanc-meisterstuck-wallet",
-      "count": 1
-    },
-    {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "count": 1
-    },
-    {
-      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]
