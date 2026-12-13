@@ -1,9 +1,9 @@
 import { CountryShoppingList } from "@/components/country-shopping-list";
 import { ShoppingActionLink } from "@/components/shopping-actions";
-import { shoppingCopy } from "@/lib/shopping-guides";
+import { GuidePrice } from "./international-guide-price";
 import { SafeProductImage } from "@/components/product-image";
 import { getEnglishCatalog } from "@/lib/international-catalog";
-import { englishStores, internationalProductIds, internationalSources, localizedMetadata, shoppingPaths } from "@/lib/international";
+import { internationalProductIds, internationalSources, localizedMetadata, shoppingPaths } from "@/lib/international";
 import type { ShoppingLocale } from "@/lib/shopping-guides";
 
 const groups = [["p3","p19","p24"],["p71","p81"],["p42","p67","p92"],["p10","p11"]];
@@ -50,9 +50,9 @@ export function DutyFreeList({locale}:{locale:ShoppingLocale}) {
     const translated=internationalProductIds.includes(item.id);
     return <div key={item.id} className="intl-product-row"><div className="intl-item-summary">
      <SafeProductImage src={offer?.imageUrl} alt={item.name} className="intl-item-thumbnail" categorySlug={item.category}/>
-     <div><h3 lang="en">{item.name}</h3>{offer ? <p>{t.observed} · {englishStores[offer.storeId].name} · KRW {offer.krw.toLocaleString(locale)} {offer.checkedAt && <time dateTime={offer.checkedAt}>{new Date(offer.checkedAt).toISOString().slice(0,16).replace("T"," ")} UTC</time>}</p> : <p>{t.missing}</p>}
+     <div><h3 lang="en">{item.name}</h3>
+     <GuidePrice item={item} locale={locale} label={t.observed} fallback={t.missing}/>
      <p>{item.volume}</p>
-     {offer && <p>{offer.discountRate != null && <>{shoppingCopy[locale].discount} {offer.discountRate}% · </>}{shoppingCopy[locale].dutyTerms} {offer.sourceUrl && <a href={offer.sourceUrl}>{shoppingCopy[locale].source}</a>}</p>}
      <ShoppingActionLink locale={locale} source="duty_free_list" kind="product" product={item.slug} href={(translated ? "/"+locale : "")+"/product/"+item.slug}>{translated?t.details:t.korean}</ShoppingActionLink></div></div></div>;
    })}</section>)}
   </details><nav className="intl-section-nav"><ShoppingActionLink locale={locale} source="duty_free_list" kind="compare" href={`/${locale}/compare`}>{t.compare}</ShoppingActionLink>

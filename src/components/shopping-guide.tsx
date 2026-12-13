@@ -6,8 +6,8 @@ import { SafeProductImage } from "@/components/product-image";
 import Link from "@/components/app-link";
 import { ShopActions } from "@/components/shopping-actions";
 import { getEnglishCatalog } from "@/lib/international-catalog";
-import { englishStores, localizedMetadata, shoppingPaths } from "@/lib/international";
-import { travelerCopy } from "@/lib/traveler-locales";
+import { localizedMetadata, shoppingPaths } from "@/lib/international";
+import { GuidePriceRows } from "./international-guide-price";
 import { brandSource, shoppingCopy, shops, type ShoppingLocale } from "@/lib/shopping-guides";
 
 type Guide = "serum" | "gifts";
@@ -27,17 +27,12 @@ export function ShoppingLinks({locale}: {locale: ShoppingLocale}) {
 
 function Serum({locale}: {locale: ShoppingLocale}) {
   const t = shoppingCopy[locale];
-  const product = getEnglishCatalog().find(item => item.id === "p3")!;
+  const product = getEnglishCatalog(["p3"])[0];
   return <><div className="intl-item-summary"><SafeProductImage src={product.offers[0]?.imageUrl} alt={product.name} categorySlug={product.category} className="intl-item-thumbnail"/><h2>{t.price}</h2></div><table><thead><tr>
     <th>{t.channel}</th><th>{t.amount}</th><th>{t.terms}</th>
-  </tr></thead><tbody>
-    {product.offers.map((offer,i) => <tr key={i}><th scope="row">
-      {locale === "en" ? englishStores[offer.storeId].name : travelerCopy[locale].stores[offer.storeId].name}
-      <small lang="ko">{offer.listingTitle}</small></th><td>KRW {offer.krw.toLocaleString(locale)}
-      <small>{offer.checkedAt && new Date(offer.checkedAt).toISOString().replace("T"," ").slice(0,16) + " UTC"}</small></td>
-      <td>{offer.discountRate != null && <strong>{t.discount} {offer.discountRate}% </strong>}{offer.regularUsd && offer.usd ? <small>USD {offer.regularUsd} → {offer.usd}</small> : null}{t.dutyTerms} {offer.sourceUrl && <a href={offer.sourceUrl}>{t.source}</a>}</td></tr>)}
-    {!product.offers.length && <tr><td colSpan={3}>{t.missing}</td></tr>}
-    <tr><th scope="row">{t.retail}</th><td>KRW 140,000<small>2026-11-05 08:39 KST</small></td><td>{t.retailTerms} <a href={brandSource}>{t.source}</a></td></tr>
+  </tr></thead>
+    <GuidePriceRows item={product} locale={locale}/>
+    <tbody><tr><th scope="row">{t.retail}</th><td>KRW 140,000<small>2026-11-05 08:39 KST</small></td><td>{t.retailTerms} <a href={brandSource}>{t.source}</a></td></tr>
   </tbody></table><h2>{t.decide}</h2><p>{t.advice}</p><nav className="intl-section-nav">
     <Link href={`/${locale}/product/${product.slug}`}>{t.details}</Link><Link href={`/${locale}/compare`}>{t.calc}</Link>
     <Link href={`/${locale}/guide/incheon-duty-free-pickup`}>{t.pickup}</Link></nav></>;

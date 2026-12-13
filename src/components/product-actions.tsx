@@ -58,21 +58,24 @@ export function FavoriteButton({
   product,
   className = "",
   sourcePage = "product",
+  labels,
 }: {
   product: Product;
   className?: string;
   sourcePage?: string;
+  labels?: { name: string; add: string; remove: string };
 }) {
   const favorites = useFavoriteProducts();
   const isFavorite = favorites.some((item) => item.slug === product.slug);
 
+  const action = labels && (isFavorite ? labels.remove : labels.add);
   return (
     <button
       type="button"
       className={`favorite-button ${isFavorite ? "is-active" : ""} ${className}`}
       aria-pressed={isFavorite}
-      aria-label={`${product.displayName} 관심상품 ${isFavorite ? "해제" : "추가"}`}
-      title={isFavorite ? "관심상품 해제" : "관심상품으로 저장"}
+      aria-label={labels ? `${action} · ${labels.name}` : `${product.displayName} 관심상품 ${isFavorite ? "해제" : "추가"}`}
+      title={action ?? (isFavorite ? "관심상품 해제" : "관심상품으로 저장")}
       onClick={() => {
         const nextIsFavorite = toggleFavoriteProduct(product);
         trackEvent(nextIsFavorite ? "favorite_add" : "favorite_remove", {

@@ -1,5 +1,5 @@
 /* Price lookup and product pages */
-.korean-header + .container .ad-banner--top { margin-block: 14px 18px; }
+.shopping-header + .container .ad-banner--top { margin-block: 14px 18px; }
 .page-section.is-tight:has(.detail-grid), .page-section.is-tight:is(.search-results-page, .category-directory) { padding-top: 18px; }
 :is(.search-results-page, .category-directory) > .container, .container:has(.detail-grid) { width: min(1200px, 100% - 40px); }
 :is(.search-results-page, .category-directory, .container:has(.detail-grid)) .breadcrumb { margin: 0 0 16px; flex-wrap: wrap; }

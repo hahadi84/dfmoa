@@ -1,4 +1,4 @@
-/* Korean home. The image is decorative so the search stays usable without it. */
+/* Shared home. The image is decorative so the search stays usable without it. */
 body:has(.airport-home) { background: #fff; }
 .airport-home { padding-bottom: 56px; word-break: keep-all; overflow-wrap: anywhere; }
 .home-search {

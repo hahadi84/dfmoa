@@ -89,13 +89,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 :root { --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --font-ibm-mono: Consolas, "SFMono-Regular", monospace; }
 
 /* Main navigation */
-.korean-header { border-bottom: 1px solid #e2e8ee; background: #fff; backdrop-filter: none; }
-.korean-header .topbar-inner { padding-block: 0; min-height: 72px; gap: clamp(16px, 2vw, 30px); flex-wrap: nowrap; }
-.korean-header .brand { gap: 9px; margin-right: 12px; }
-.korean-header .brand-icon { width: 38px; height: 38px; flex-basis: 38px; }
-.korean-header .brand-copy strong { font-size: 22px; color: var(--airport-navy); letter-spacing: -.055em; white-space: nowrap; }
-.korean-header .topnav { align-items: center; gap: clamp(14px, 1.7vw, 26px); }
-.korean-header .topnav a, .header-compare, .header-group summary, .header-favorite, .header-languages a {
+.shopping-header { border-bottom: 1px solid #e2e8ee; background: #fff; backdrop-filter: none; }
+.shopping-header .topbar-inner { padding-block: 0; min-height: 72px; gap: clamp(16px, 2vw, 30px); flex-wrap: nowrap; }
+.shopping-header .brand { gap: 9px; margin-right: 12px; }
+.shopping-header .brand-icon { width: 38px; height: 38px; flex-basis: 38px; }
+.shopping-header .brand-copy strong { font-size: 22px; color: var(--airport-navy); letter-spacing: -.055em; white-space: nowrap; }
+.shopping-header .topnav { align-items: center; gap: clamp(14px, 1.7vw, 26px); }
+.shopping-header .topnav a, .header-compare, .header-group summary, .header-favorite, .header-languages a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -107,8 +107,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 600;
   white-space: nowrap;
 }
-.korean-header .topnav a:hover, .korean-header a:hover, .header-group summary:hover { color: #126196; }
-.korean-header :is(a, button, summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.shopping-header .topnav a:hover, .shopping-header a:hover, .header-group summary:hover { color: #126196; }
+.shopping-header :is(a, button, summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .header-favorite { margin-left: auto; }
 .header-group { position: relative; }
 .header-group summary { list-style: none; cursor: pointer; }
@@ -127,15 +127,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 10px;
   box-shadow: 0 6px 22px #14283812;
 }
-.korean-header .header-group a { font-weight: 400; padding: 8px 12px; border-radius: 6px; }
+.shopping-header .header-group a { font-weight: 400; padding: 8px 12px; border-radius: 6px; }
 .header-group a:hover { background: #f2f6fa; }
 @media (max-width: 1100px) {
   .airport-menu-toggle { gap: 6px; }
-  .korean-header .topbar-inner { min-height: 62px; gap: 12px; }
-  .korean-header .brand { margin-right: 0; }
-  .korean-header .airport-navigation { order: 5; }
-  .korean-header .airport-menu-toggle { color: var(--color-text); border: 0; padding: 0; justify-content: center; width: 40px; }
-  .korean-header .airport-navigation .topnav[data-open="true"] {
+  .shopping-header .topbar-inner { min-height: 62px; gap: 12px; }
+  .shopping-header .brand { margin-right: 0; }
+  .shopping-header .airport-navigation { order: 5; }
+  .shopping-header .airport-menu-toggle { color: var(--color-text); border: 0; padding: 0; justify-content: center; width: 40px; }
+  .shopping-header .airport-navigation .topnav[data-open="true"] {
     padding: 12px 18px;
     column-gap: 20px;
     row-gap: 4px;
@@ -144,15 +144,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     border-radius: 0 0 12px 12px;
     align-items: start;
   }
-  .korean-header .topnav .header-group > div { position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; }
-  .korean-header .airport-menu-toggle span { display: none; }
+  .shopping-header .topnav .header-group > div { position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; }
+  .shopping-header .airport-menu-toggle span { display: none; }
 }
 @media (max-width: 640px) {
   :root { --container: calc(100% - 32px); }
-  .korean-header .topbar-inner { min-height: 58px; gap: 2px; }
-  .korean-header .brand { gap: 6px; }
-  .korean-header .brand-icon { width: 30px; height: 30px; flex-basis: 30px; }
-  .korean-header .brand-copy strong { font-size: 19px; }
+  .shopping-header .topbar-inner { min-height: 58px; gap: 2px; }
+  .shopping-header .brand { gap: 6px; }
+  .shopping-header .brand-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .shopping-header .brand-copy strong { font-size: 19px; }
   .header-compare { margin-left: 10px; font-size: 13px; }
   .header-languages summary span, .header-languages summary svg:last-child, .header-favorite span { display: none; }
   .header-languages summary, .header-favorite { justify-content: center; width: 40px; }
@@ -200,4 +200,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width: 370px) {
   .search-symbol { display: none; }
+}
+
+.shopping-header[lang] .brand-copy strong { letter-spacing: -.025em; }
+@media (max-width: 1100px) {
+  .shopping-header[lang] .topnav a { white-space: normal; line-height: 1.35; }
+}
+@media (max-width: 365px) {
+  .shopping-header[lang] .header-compare { margin-left: 3px; }
+  .shopping-header[lang] .brand-copy strong { font-size: 17px; }
 }

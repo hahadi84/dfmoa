@@ -8,7 +8,8 @@ import { countrySelections, countrySelectionCopy, selectionSources, pickMedia, p
 import purchaseFacts from "@/lib/shopping-purchase-facts.json";
 import images from "@/lib/shopping-category-images.json";
 import { getEnglishCatalog } from "@/lib/international-catalog";
-import { englishStores, internationalProductIds, shoppingPaths } from "@/lib/international";
+import { GuidePrice } from "./international-guide-price";
+import { internationalProductIds, shoppingPaths } from "@/lib/international";
 import { shoppingCopy, shops, type ShoppingLocale } from "@/lib/shopping-guides";
 import { busanCopy, busanSources, stationShop } from "@/lib/busan-guides";
 import { BusanStationStop } from "@/components/busan-station-stop";
@@ -55,7 +56,7 @@ export function CountryShoppingList({locale}: {locale:ShoppingLocale}) {
    </figure>}
    <p><strong>{t.who}: </strong>{t.reasons[i]}</p><p><strong>{t.check}: </strong>{t.checks[i]}</p>
    {fact && <div className="shopping-purchase-facts"><p><strong>{fact.name}</strong></p><p>{fact[locale]}</p><p>{fact.seller} · <time dateTime={fact.checkedAt}>{fact.checkedAt}</time> · <ShoppingActionLink locale={locale} source="country_shopping" kind="official" product={id} href={fact.url}>{{en:"Official product specifications",ja:"公式の商品仕様",zh:"官方商品规格"}[locale]}</ShoppingActionLink></p>{"priceNote" in fact && <p>{fact.priceNote[locale]}</p>}</div>}
-   {offer ? <p>{product!.name} · {englishStores[offer.storeId].name} · KRW {offer.krw.toLocaleString(locale)} · <time dateTime={offer.checkedAt??undefined}>{offer.checkedAt}</time> · {{en:"Korean storefront observation; verify your checkout conditions.",ja:"韓国語サイトの観察価格。決済条件を再確認してください。",zh:"韩文网站采集价，请核对个人结账条件。"}[locale]} <a href={offer.sourceUrl}>{t.source}</a></p> : <p>{fact ? {en:"Current Korean branch price unverified; confirm your checkout price and conditions with the seller.",ja:"韓国での現在の販売価格は未確認。決済価格と条件を販売店で確認してください。",zh:"韩国当前销售价格未核实，请向销售方确认结账价及条件。"}[locale] : t.price}</p>}
+   {product ? <GuidePrice item={product} locale={locale} label={product.name} fallback={t.price}/> : <p>{fact ? {en:"Current Korean branch price unverified; confirm your checkout price and conditions with the seller.",ja:"韓国での現在の販売価格は未確認。決済価格と条件を販売店で確認してください。",zh:"韩国当前销售价格未核实，请向销售方确认结账价及条件。"}[locale] : t.price}</p>}
    <nav className="intl-section-nav">
     {shop && <ShoppingActionLink locale={locale} source="country_shopping" kind="shop_guide" product={id} href={`#shop-${shop.id}`}>{id === "busan"
       ? {en:"Check the shop’s opening notice",ja:"店舗の開店案内を確認",zh:"查看门店开业公告"}[locale]

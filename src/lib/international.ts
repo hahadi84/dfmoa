@@ -10,7 +10,12 @@ export const shoppingPaths = {
 };
 export const INTERNATIONAL_UPDATED = "2026-10-25";
 export const EN_INCHEON_PICKUP_CHECKED = "2026-11-26";
-export const internationalProductIds = ["p1", "p3", "p10", "p11", "p12", "p14", "p15", "p17", "p18", "p24", "p25", "p26", "p29"];
+export const internationalProductIds = [
+  "p1", "p3", "p25", "p26", "p29", "p17", "p20", "p9", "p116", "p10", "p11", "p12",
+  "p14", "p15", "p16", "p18", "p24", "p32", "p42", "p67", "p71", "p74", "p92",
+  "p101", "p102", "p103", "p104", "p105", "p106", "p107", "p108", "p109",
+  "p110", "p111", "p112", "p113", "p114", "p115",
+];
 export function productLanguagePaths(productPath: string) {
   return { ko: productPath, en: "/en" + productPath, ja: "/ja" + productPath, "zh-Hans": "/zh" + productPath };
 }

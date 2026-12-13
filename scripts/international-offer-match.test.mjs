@@ -19,7 +19,9 @@ test('exact volume and identity are required; cheaper wrong products and bundles
 });
 test('launch snapshots preserve product identity and report collection failures instead of requiring fabricated prices', () => {
  const { internationalProductIds: ids } = readTs('src/lib/international.ts');
- assert.equal(ids.length,13);
+ assert.equal(ids.length, 38);
+ assert.equal(new Set(ids).size, ids.length);
+ for (const id of ['p9', 'p116', 'p20', 'p25', 'p26', 'p29']) assert.ok(ids.includes(id));
  for (const id of ids) {
    const product = products.find(product => product.id === id);
    const snapshot = JSON.parse(fs.readFileSync(`data/prices/${id}.json`,'utf8'));
