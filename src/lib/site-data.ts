@@ -45,6 +45,8 @@ export type Product = {
   volume: string;
   categorySlug: CategorySlug;
   summary: string;
+  /** Significant revision to the Korean product copy, independent of price observations. */
+  contentUpdatedAt?: string;
   badge: string;
   tags: string[];
   searchTerms: string[];
@@ -357,12 +359,13 @@ export const products: Product[] = [
     brand: "Diptyque",
     name: "Do Son Eau de Toilette",
     displayName: "Diptyque Do Son EDT 75ml",
-    query: "딥디크 도손 오 드 뚜왈렛 75ml",
+    query: "딥티크 도손 오 드 뚜왈렛 75ml",
     volume: "75ml",
     categorySlug: "perfume",
-    summary: "도손 오 드 뚜왈렛(EDT) 75ml입니다. 이 규격의 품번을 확인한 면세점 가격만 표시합니다.",
-    badge: "니치 인기",
-    tags: ["딥디크", "도손", "75ml"],
+    summary: "이 페이지는 도손 오 드 뚜왈렛(EDT) 75ml 단품 기준입니다. 병이나 상자에 Eau de Toilette라고 적혀 있는지 확인하세요. Eau de Parfum은 오 드 퍼퓸(EDP)입니다.",
+    contentUpdatedAt: "2026-12-13T13:05:38+09:00",
+    badge: "오 드 뚜왈렛",
+    tags: ["딥티크", "도손", "EDT", "75ml"],
     searchTerms: ["diptyque", "do son", "도손", "오드뚜왈렛"],
     aliases: ["Diptyque Do Son EDT", "도손 EDT", "디프티크 도손", "딥디크 도손 오드뚜왈렛", "Do Son Eau de Toilette 75"],
   },
@@ -375,7 +378,8 @@ export const products: Product[] = [
     query: "딥티크 도손 오 드 퍼퓸 75ml",
     volume: "75ml",
     categorySlug: "perfume",
-    summary: "도손 오 드 퍼퓸(EDP) 75ml 한 병입니다. 신세계면세점 상품의 품번은 DOSONP75CV1입니다.",
+    summary: "도손 오 드 퍼퓸(EDP) 75ml 단품은 병이나 상자에 Eau de Parfum이라고 적혀 있습니다. 신세계면세점 품번은 DOSONP75CV1입니다. Eau de Toilette는 오 드 뚜왈렛(EDT)입니다.",
+    contentUpdatedAt: "2026-12-13T13:05:38+09:00",
     badge: "오 드 퍼퓸",
     tags: ["딥티크", "도손", "EDP", "75ml"],
     searchTerms: ["diptyque", "do son", "도손", "오드퍼퓸"],

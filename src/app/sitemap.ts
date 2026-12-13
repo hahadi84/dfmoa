@@ -3,7 +3,7 @@ import { jaGimhaePickup, stationStatusCheckedAt } from "@/lib/busan-guides";
 import type { MetadataRoute } from "next";
 import { countryGuides, COUNTRY_GUIDANCE_CHECKED } from "@/lib/english-country-guides";
 import { EN_INCHEON_PICKUP_CHECKED, internationalProductIds, INTERNATIONAL_UPDATED, productLanguagePaths } from "@/lib/international";
-import { internationalWhiskies } from "@/lib/international-whisky";
+import { lastPriceObservation, latest } from "@/lib/sitemap-dates";
 import { benefitReports } from "@/lib/benefit-report-generator";
 import { airportGuides, brandLandings, comparePages, monthlyDealReports } from "@/lib/seo-content";
 import { SITE_OPERATOR } from "@/lib/site-operator";
@@ -16,6 +16,10 @@ import { carePath, locales as careLocales, topics as careTopics } from "@/lib/ja
 const SITE_URL = SITE_OPERATOR.serviceUrl;
 // Actual date of the title/content revision; never substitute the build clock.
 const SEO_UPDATED_AT = "2026-10-25T00:00:00+09:00";
+const HOME_UPDATED = "2026-12-13T01:06:19+09:00";
+const PRICE_COMPARE_UPDATED = "2026-12-13T13:04:18+09:00";
+// The localized home and product templates shipped together, independently of Korean copy.
+const INTERNATIONAL_SHOPPING_UPDATED = "2026-12-13T10:56:32+09:00";
 
 export const dynamic = "force-static";
 
@@ -68,21 +72,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/japan', yenRate.date > '2026-11-28' ? yenRate.date : '2026-11-28'],
     ['/deals', monthlyDealReports[0].updatedAt],
     ['/benefit-reports', benefitReports[0].updatedAt],
+    ["/price-compare", PRICE_COMPARE_UPDATED],
   ]);
   const snapshots = readPriceSnapshotsByProductId(products);
-  const latest = (values: string[]) => values.filter(value => Number.isFinite(Date.parse(value)))
-    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const priceDates = new Map<string, string>();
   for (const product of products) {
-    const dates = Object.values(snapshots[product.id]?.sources ?? {})
-      .filter(source => source.items.some(item => Number(item.priceKrw) > 0))
-      .flatMap(source => [source.fetchedAt ?? "", ...source.items.map(item => item.fetchedAt ?? "")]);
-    modified.set(`/product/${product.slug}`, latest([SEO_UPDATED_AT, ...dates]));
+    const observedAt = lastPriceObservation(snapshots[product.id]);
+    priceDates.set(product.id, observedAt);
+    modified.set(`/product/${product.slug}`, latest([SEO_UPDATED_AT, product.contentUpdatedAt, observedAt]));
   }
   const productDate = (id: string) => {
     const product = products.find(item => item.id === id);
     return product ? modified.get(`/product/${product.slug}`) ?? "" : "";
   };
-  modified.set("", latest(products.map(product => productDate(product.id))));
+  modified.set("", latest([HOME_UPDATED, ...priceDates.values()]));
   modified.set("/deals", latest([SEO_UPDATED_AT, ...monthlyDealReports.map(report => report.updatedAt)]));
   for (const category of categories) {
     modified.set(`/category/${category.slug}`, latest(products.filter(product => product.categorySlug === category.slug).map(product => productDate(product.id))));
@@ -90,22 +93,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const brand of brandLandings) {
     modified.set(`/brand/${brand.slug}`, latest(brand.representativeProductIds.map(productDate)));
   }
-  for (const path of [...staticPages.filter(path => path.startsWith("/en")), ...englishProductPages]) modified.set(path, INTERNATIONAL_UPDATED);
-  for (const product of products.filter(product => internationalProductIds.includes(product.id))) modified.set(`/en/product/${product.slug}`, modified.get(`/product/${product.slug}`)!);
-  modified.set("/en", latest([INTERNATIONAL_UPDATED, ...products.filter(product => internationalProductIds.includes(product.id)).map(product => modified.get(`/product/${product.slug}`) ?? "")]));
-  for (const locale of ["ja", "zh"]) {
-    for (const path of staticPages.filter(path => path === `/${locale}` || path.startsWith(`/${locale}/`))) modified.set(path, INTERNATIONAL_UPDATED);
-    for (const product of products.filter(product => internationalProductIds.includes(product.id))) modified.set(`/${locale}/product/${product.slug}`, modified.get(`/en/product/${product.slug}`)!);
-    modified.set(`/${locale}`, modified.get("/en")!);
-  }
+  for (const path of staticPages.filter(path => /^\/(en|ja|zh)\//.test(path))) modified.set(path, INTERNATIONAL_UPDATED);
+  const stationRevision = `${stationStatusCheckedAt}T00:00:00+09:00`;
+  const internationalHomeDate = latest([INTERNATIONAL_SHOPPING_UPDATED, stationRevision, ...internationalProductIds.map(id => priceDates.get(id))]);
   for (const path of ["/en/travelers", ...countryGuides.map(guide => `/en/guide/${guide.slug}`)]) modified.set(path, COUNTRY_GUIDANCE_CHECKED);
   for (const locale of ["en", "ja", "zh"]) {
     const updated = "2026-11-05T00:00:00+09:00";
-    modified.set(`/${locale}`, latest([updated, modified.get(`/${locale}`) ?? ""]));
+    modified.set(`/${locale}`, internationalHomeDate);
     for (const guide of Object.values(shoppingPaths)) modified.set(`/${locale}${guide}`, updated);
     const shoppingRevision = "2026-11-06T00:00:00+09:00";
-    const stationRevision = `${stationStatusCheckedAt}T00:00:00+09:00`;
-    modified.set(`/${locale}`, latest([stationRevision, modified.get(`/${locale}`) ?? ""]));
     for (const route of [shoppingPaths.list, shoppingPaths.station]) modified.set(`/${locale}${route}`, stationRevision);
     modified.set(`/${locale}${shoppingPaths.gifts}`, shoppingRevision);
   }
@@ -117,13 +113,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = Object.fromEntries(Object.entries(paths).map(([lang, path]) => [lang, SITE_URL + path]));
     for (const path of Object.values(paths)) {
       productAlternates.set(path, languages);
-      if (internationalWhiskies[product.id] && path !== paths.ko) {
-        modified.set(path, latest(["2026-12-10T00:00:00+09:00", modified.get(path) ?? ""]));
+      if (path !== paths.ko) {
+        modified.set(path, latest([INTERNATIONAL_SHOPPING_UPDATED, priceDates.get(product.id)]));
       }
     }
-  }
-  for (const home of ["/en", "/ja", "/zh"]) {
-    modified.set(home, latest(["2026-12-10T00:00:00+09:00", modified.get(home) ?? ""]));
   }
   return [...new Set([
     ...preservedPages.map((page) => page.path),

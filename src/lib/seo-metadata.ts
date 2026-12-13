@@ -77,7 +77,9 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
   }
   if (product.id === "p116" || product.id === "p9") {
     return {
-      title: `딥티크 도손 ${product.id === "p116" ? "EDP" : "EDT"} 75ml 면세 가격`,
+      title: product.id === "p116"
+        ? "딥티크 도손 EDP 75ml 면세 가격과 단품 품번"
+        : "딥티크 도손 EDT 75ml 면세 가격과 EDP 구별법",
       description: product.summary,
       imagePath: product.id === "p116" ? "/og/category/perfume.png" : `/og/product/${product.slug}.png`,
       hasPrice: Boolean(best),

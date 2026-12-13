@@ -18,8 +18,9 @@ export default function PriceComparePage() {
           <SearchForm fromPriceCompare />
           <nav className="featured-comparisons" aria-label="상품별 면세 가격 비교">
             <Link href="/product/bleu-de-chanel-edp-100ml"><strong>블루 드 샤넬 EDP 100ml</strong><span>롯데·신라 가격과 할인 조건 →</span></Link>
-            <Link href="/product/ballantines-21-700ml"><strong>발렌타인 21년 700ml</strong><span>신라·롯데 한 병 가격과 확인 시각 →</span></Link>
-            <Link href="/product/royal-salute-21-700ml"><strong>로얄살루트 21년 700ml</strong><span>면세점 가격과 제주항공 기내 구매 조건 →</span></Link>
+            <Link href="/product/ballantines-21-700ml"><strong>발렌타인 21년 700ml</strong><span>일반판 한 병의 면세점·기내 가격 →</span></Link>
+            <Link href="/product/johnnie-walker-blue-label-750ml"><strong>조니워커 블루라벨 750ml</strong><span>한 병의 확인가와 확인 시각 →</span></Link>
+            <Link href="/product/royal-salute-21-700ml"><strong>로얄살루트 21년 700ml</strong><span>온라인 확인가와 기내 구매 조건 →</span></Link>
           </nav>
           <div className="chip-row" style={{ marginTop: 16 }}>
             <Link className="chip is-soft" href="/product/estee-lauder-anr-100ml">에스티로더 갈색병 100ml</Link>
