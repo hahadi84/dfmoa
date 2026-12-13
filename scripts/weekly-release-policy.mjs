@@ -64,7 +64,10 @@ export function allowWeeklyBuild({ subject, context, currentCommit, previousComm
       'release(requested-kiehls-doson): 2026-12-11',
       'release(requested-liquor-category): 2026-12-11',
     ].includes(subject)) ||
-    (releaseDay === '2026-12-13' && subject === 'release(requested-shopping-layout): 2026-12-13');
+    (releaseDay === '2026-12-13' && [
+      'release(requested-shopping-layout): 2026-12-13',
+      'release(requested-international-shopping): 2026-12-13',
+    ].includes(subject));
   return context === 'production' && (reviewedProductPricesRequested || productLanguagePricesAdsRequested || whiskyPilotRequested || searchRequested || featuredCompareRequested || homeSlimAdsRequested || calculatorReadyRequested || november28Requested || verifiedUpdatesRequested || mobileYenRequested || purchaseInfoRequested || priceSummaryRequested || scheduled || requested || adsRequested || airportRequested || searchAdRequested || unifiedAirportRequested || shoppingRequested || marketShoppingRequested || internationalAdsRequested || naverRequested || snippetsRequested || benefitTopicsRequested || brandDirectoryRequested || securityRequested || collectionRequested || searchAnalyticsRequested || shoppingFactsRequested || shoppingRoutingRequested || analyticsReceiptRequested || japanTravelRequested || guideLayoutRequested || japanSnippetsRequested || yenProductsRequested || koreaPricesRequested) &&
     /^[a-f0-9]{40}$/i.test(currentCommit ?? '') &&
     /^[a-f0-9]{40}$/i.test(previousCommit ?? '') && previousCommit !== currentCommit &&
