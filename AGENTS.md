@@ -124,3 +124,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 2026-12-11 사용자 추가 배포 요청에 따라 주류 카테고리의 위스키 3종 상세 링크와 최신 수집가 표시를 `release(requested-liquor-category): 2026-12-11`로 운영에 1회 공개한다.
 - 2026-12-13 사용자 배포 요청에 따라 홈·검색·상품 상세 화면 정돈과 수집 가격 연동을 `release(requested-shopping-layout): 2026-12-13`로 당일 운영 환경에 1회 공개한다. 중복 방지 검사와 정기 배포 주기는 유지한다.
 - 2026-12-13 사용자 추가 배포 요청으로 영어·일본어·중국어 홈, 검색과 상품 상세의 화면 정돈 및 수집 가격 연동을 `release(requested-international-shopping): 2026-12-13`로 당일 운영 환경에 1회 공개한다. 중복 방지 검사와 정기 배포 주기는 유지한다.
+- 2026-12-15 사용자 배포 요청에 따라 상품별 가격과 할인 조건, 검색 결과, 모바일 광고 배치 및 GA4 측정 개선을 `release(requested-shopping-revenue): 2026-12-15`로 당일 운영 환경에 1회 공개한다. 12월 14일 정기 공개 이력을 확인했으며 중복 방지 검사와 정기 배포 주기는 유지한다.
