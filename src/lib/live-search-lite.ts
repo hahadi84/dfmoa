@@ -1,5 +1,5 @@
 import { catalogSizes, matchesRequestedOptions, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
-import { readShillaSearchPage, shillaProductIdentity } from "./shilla-search-page.mjs";
+import { readShillaSearchPage, shillaProductIdentity, shillaSearchRows } from "./shilla-search-page.mjs";
 import { createRetailerAccessCheck, retailerUserAgent } from "./retailer-access.mjs";
 import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "./guest-price.mjs";
 import { buildPriceRangeSummary } from "./price-display";
@@ -998,14 +998,14 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
     body: requestBody,
   });
   const payload = await ajaxResponse.json() as { results?: ShillaAjaxProduct[] } | null;
-  if (!Array.isArray(payload?.results)) throw new Error("price_page_format");
+  const results = shillaSearchRows(payload);
   const offers: LiveOffer[] = [];
 
-  const listingPrice = await readShillaListingPrices(payload.results, fetchHtml).catch(() => null);
+  const listingPrice = await readShillaListingPrices(results, fetchHtml).catch(() => null);
   const observed = new Date();
   const observedAt = observed.toISOString();
   const updatedAt = formatTimestamp(observed);
-  for (const item of payload.results) {
+  for (const item of results) {
     const skuNo = cleanText(item.skuNo);
     const code = cleanText(item.code);
     const identity = shillaProductIdentity(item);

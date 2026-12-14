@@ -1,5 +1,5 @@
 import { isVerifiedProductOffer, supportsOfferValidation } from "../src/lib/product-offer-validation.mjs";
-import { readShillaSearchPage, shillaProductIdentity } from "../src/lib/shilla-search-page.mjs";
+import { readShillaSearchPage, shillaProductIdentity, shillaSearchRows } from "../src/lib/shilla-search-page.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
 import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { load } from "cheerio";
@@ -517,8 +517,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
     });
     const payload = await ajaxResponse.json();
     const imageMap = buildImageMap(html);
-    if (!Array.isArray(payload?.results)) throw new Error("price_page_format");
-    const results = payload.results;
+    const results = shillaSearchRows(payload);
     const listingPrice = await readShillaListingPrices(results, async url => {
       return (await fetchWithTimeout(url)).text();
     }).catch(() => null);

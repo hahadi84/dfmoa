@@ -4,7 +4,15 @@ import { selectShillaItems } from "./shilla-fetcher.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 import { buildVerifiedHistoryRecord } from "./verified-price-history.mjs";
 import { selectPilotPrices } from "../src/lib/pilot-prices.mjs";
-import { shillaProductIdentity } from "../src/lib/shilla-search-page.mjs";
+import { shillaProductIdentity, shillaSearchRows } from "../src/lib/shilla-search-page.mjs";
+
+test("a confirmed zero is distinct from an incomplete store response", () => {
+  assert.deepEqual(shillaSearchRows({ pagination: { totalNumberOfResults: 0 } }), []);
+  assert.deepEqual(shillaSearchRows({ results: [] }), []);
+  for (const invalid of [null, {}, { pagination: { totalNumberOfResults: 1 } }, { results: "blocked" }]) {
+    assert.throws(() => shillaSearchRows(invalid), /price_page_format/);
+  }
+});
 
 const stamp = "2026-12-14T12:00:00+09:00";
 const edp = { id: "p116", brand: "Diptyque", volume: "75ml", query: "도손 EDP 75ml" };
@@ -62,7 +70,8 @@ test("only a genuine miss can trigger another query, never a denial or malformed
   const queries = [];
   t.mock.method(globalThis, "fetch", async url => {
     if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");
-    if (url.endsWith("/ajaxProducts")) return Response.json({ results: queries.at(-1) === "도손" ? [bottle] : [] });
+    if (url.endsWith("/ajaxProducts")) return Response.json(queries.at(-1) === "도손"
+      ? { results: [bottle] } : { pagination: { totalNumberOfResults: 0 } });
     const query = new URL(url).searchParams.get("text");
     queries.push(query);
     if (/^\d+$/.test(query)) return new Response("", { status: Number(query) });

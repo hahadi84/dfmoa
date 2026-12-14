@@ -1,5 +1,18 @@
 import { load } from "cheerio";
 
+/**
+ * A valid zero-result page can omit the results array. A missing array by
+ * itself is not evidence of a clean miss.
+ * @template T
+ * @param {{results?: T[], pagination?: {totalNumberOfResults?: number}} | null} payload
+ * @returns {T[]}
+ */
+export function shillaSearchRows(payload) {
+  if (Array.isArray(payload?.results)) return payload.results;
+  if (payload?.results == null && payload?.pagination?.totalNumberOfResults === 0) return [];
+  throw new Error("price_page_format");
+}
+
 // Keep the manufacturer's reference and size on the same SKU as its public price.
 // Search terms and bare numbers (productCapacity has no unit) are not evidence.
 export function shillaProductIdentity(item) {
