@@ -11,22 +11,23 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8",
-      "fetchedAt": "2026-12-13T18:35:11+09:00",
+      "fetchedAt": "2026-12-14T19:00:52+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "시세이도 얼티뮨",
+        "시세이도 얼티뮨 75ml",
         "시세이도얼티뮨"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-13T09:35:11.961Z",
+      "fetchedAt": "2026-12-14T10:00:52.234Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +39,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-13T09:35:11.961Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-14T10:00:52.234Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "시세이도 얼티뮨 75ml"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +51,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-13T09:35:11.961Z",
+      "fetchedAt": "2026-12-14T10:00:52.234Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

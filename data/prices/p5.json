@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-13T18:35:38+09:00",
+      "fetchedAt": "2026-12-14T19:01:52+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -27,7 +27,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-13T09:35:40.805Z",
+      "fetchedAt": "2026-12-14T10:01:52.299Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,13 +39,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-13T09:35:40.805Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-14T10:01:52.299Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "글렌피딕 15년 700ml"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -54,7 +51,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-13T09:35:40.805Z",
+      "fetchedAt": "2026-12-14T10:01:52.299Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

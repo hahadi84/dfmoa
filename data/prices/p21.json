@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-12-13T18:35:02+09:00",
+      "fetchedAt": "2026-12-14T19:00:22+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
@@ -27,7 +27,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-12-13T09:35:04.671Z",
+      "fetchedAt": "2026-12-14T10:00:22.330Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,13 +39,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-12-13T09:35:04.671Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-14T10:00:22.330Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "라메르 크렘 드 라 메르 60ml"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -54,7 +51,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-12-13T09:35:04.671Z",
+      "fetchedAt": "2026-12-14T10:00:22.330Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

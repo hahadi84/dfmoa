@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-13T09:30:56.231Z",
+  "generatedAt": "2026-12-14T09:54:11.074Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
       "productSlug": "creed-aventus-50ml",
-      "count": 4
+      "count": 8
     },
     {
-      "productSlug": "johnnie-walker-blue-label-750ml",
+      "productSlug": "ballantines-21-700ml",
       "count": 3
     },
     {
@@ -36,7 +36,7 @@
       "count": 2
     },
     {
-      "productSlug": "ballantines-21-700ml",
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
       "count": 1
     },
     {
@@ -52,7 +52,15 @@
       "count": 1
     },
     {
-      "productSlug": "lancome-genifique-100ml",
+      "productSlug": "hera-black-cushion-15g",
+      "count": 1
+    },
+    {
+      "productSlug": "jbl-flip-6",
+      "count": 1
+    },
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 1
     },
     {
@@ -61,6 +69,10 @@
     },
     {
       "productSlug": "montblanc-meisterstuck-wallet",
+      "count": 1
+    },
+    {
+      "productSlug": "vivienne-westwood-wallet",
       "count": 1
     }
   ]

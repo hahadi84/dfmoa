@@ -1622,6 +1622,18 @@
       "description": "구매금액대별 혜택 상이"
     },
     {
+      "id": "shilla:E84422",
+      "storeId": "shilla",
+      "title": "12월 신규 고객 웰컴 이벤트",
+      "category": "행사·기타",
+      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903747",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-15",
+      "checkedAt": "2026-12-14",
+      "linkType": "detail",
+      "description": "첫 쇼핑의 설렘을 채워줄 특별 웰컴 선물"
+    },
+    {
       "id": "shilla:E52973",
       "storeId": "shilla",
       "title": "KT 멤버십 혜택 한눈에 보기!",
@@ -1872,18 +1884,6 @@
       "checkedAt": "2026-12-14",
       "linkType": "detail",
       "description": "모든 혜택 한 번에 끝!"
-    },
-    {
-      "id": "shilla:E84422",
-      "storeId": "shilla",
-      "title": "12월 신규 고객 웰컴 이벤트",
-      "category": "행사·기타",
-      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=903747",
-      "startDate": "2026-12-01",
-      "endDate": "2026-12-31",
-      "checkedAt": "2026-12-14",
-      "linkType": "detail",
-      "description": "첫 쇼핑의 설렘을 채워줄 특별 웰컴 선물"
     },
     {
       "id": "shilla:E82728",
@@ -2325,7 +2325,7 @@
       "checkedAt": "2026-12-14",
       "status": "ok",
       "count": 120,
-      "scannedCount": 281,
+      "scannedCount": 280,
       "lastVerifiedAt": "2026-12-14",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },

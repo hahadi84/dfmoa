@@ -11,22 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-12-13T18:37:51+09:00",
+      "fetchedAt": "2026-12-14T18:58:12+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "JBL 플립 6",
-        "jbl플립6"
+        "JBL 플립 6"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-12-13T09:37:51.942Z",
+      "fetchedAt": "2026-12-14T09:58:12.292Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-12-13T09:37:51.942Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-14T09:58:12.292Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "JBL 플립 6"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=JBL%20%ED%94%8C%EB%A6%BD%206",
-      "fetchedAt": "2026-12-13T09:37:51.942Z",
+      "fetchedAt": "2026-12-14T09:58:12.292Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

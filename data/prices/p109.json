@@ -3,15 +3,15 @@
   "productSlug": "stscott-olivier-st8005-ssb",
   "categorySlug": "watch",
   "query": "ST8005-SSB",
-  "fetchedAt": "2026-12-13T18:39:19+09:00",
-  "updatedAtLabel": "2026-12-13 18:39 기준",
+  "fetchedAt": "2026-12-14T19:06:27+09:00",
+  "updatedAtLabel": "2026-12-14 19:06 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST8005-SSB",
-      "fetchedAt": "2026-12-13T18:39:19+09:00",
+      "fetchedAt": "2026-12-14T19:06:27+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -20,6 +20,7 @@
       "items": [
         {
           "id": "shilla-930722000011",
+          "manufacturerRef": "ST8005-SSB",
           "title": "Olivier Watch Silver",
           "brand": "세인트스코트",
           "priceUsd": 21,
@@ -30,7 +31,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Olivier%20Watch%20Silver",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2026/03/06/930722000011_20260306_13560284_12_930722000011_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-13T18:39:19+09:00"
+          "fetchedAt": "2026-12-14T19:06:27+09:00"
         }
       ],
       "error": null
@@ -40,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST8005-SSB",
-      "fetchedAt": "2026-12-13T09:39:21.182Z",
+      "fetchedAt": "2026-12-14T10:06:27.283Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,13 +53,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST8005-SSB",
-      "fetchedAt": "2026-12-13T09:39:21.182Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-14T10:06:27.284Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "ST8005-SSB"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -67,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST8005-SSB",
-      "fetchedAt": "2026-12-13T09:39:21.182Z",
+      "fetchedAt": "2026-12-14T10:06:27.284Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -3,38 +3,45 @@
   "productSlug": "diptyque-do-son-edp-75ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 퍼퓸 75ml",
-  "fetchedAt": "2026-12-11T11:30:16.879Z",
-  "updatedAtLabel": "2026-12-11 20:30 기준",
+  "fetchedAt": "2026-12-14T18:55:02+09:00",
+  "updatedAtLabel": "2026-12-14 18:55 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-13T18:31:38+09:00",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%84%EC%86%90",
+      "fetchedAt": "2026-12-14T18:55:02+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "딥티크 도손 오 드 퍼퓸 75ml",
-        "Diptyque Do Son EDP",
-        "도손 EDP",
-        "디프티크 도손",
-        "딥티크 도손",
-        "DOSONP75CV1",
-        "Do Son Eau de Parfum 75",
-        "딥티크도손오드퍼퓸75ml",
-        "diptyquedosonedp",
-        "도손edp"
+        "도손"
       ],
-      "items": [],
-      "error": "product_match_failed"
+      "items": [
+        {
+          "id": "shilla-064113000627",
+          "manufacturerRef": "DOSONP75CV1",
+          "title": "오 드 퍼퓸 도손 75ml",
+          "brand": "딥티크",
+          "priceUsd": 206,
+          "priceKrw": 271838,
+          "regularUsdPrice": 206,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20%EB%8F%84%EC%86%90%2075ml",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2026/02/04/064113000627_20260204_09343451_12_064113000627_1.JPG",
+          "matchScore": 103,
+          "fetchedAt": "2026-12-14T18:55:02+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-13T09:31:39.750Z",
+      "fetchedAt": "2026-12-14T09:55:02.703Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -69,14 +76,14 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-13T09:31:39.750Z"
+      "lastCheckedAt": "2026-12-14T09:55:02.703Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-13T09:31:39.750Z",
+      "fetchedAt": "2026-12-14T09:55:02.703Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
