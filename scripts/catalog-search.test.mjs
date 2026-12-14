@@ -121,6 +121,7 @@ test("mixed Korean and English labels resolve to the same catalog item on submit
     ["발렌타인 21YO 70cl", "p25"], ["로얄살루트 21-year-old 0.7L", "p29"],
     ["디올 소바쥬 EDP 100ml", "p13"], ["블루 드 샤넬 eau de parfum 100ml", "p12"],
     ["딥티크 도손 EDT 75ml", "p9"], ["디프티크 도손 오드뚜왈렛 75ml", "p9"],
+    ["딥디크 도손 오 드 뚜왈렛 75ml", "p9"], ["딥티크 도손 오 드 뚜왈렛 75ml", "p9"],
     ["딥티크 도손 EDP 75ml", "p116"], ["도손 EDP 75ml", "p116"], ["딥디크 도손 오드퍼퓸 75ml", "p116"],
     ["DOSONP75CV1", "p116"], ["키엘 125ml", "p20"], ["S0666100", "p20"],
     ["SK2 피테라 에센스 230ml", "p4"], ["에스케이투 피테라 에센스 230ml", "p4"],

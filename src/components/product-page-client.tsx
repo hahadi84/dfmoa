@@ -219,9 +219,11 @@ export function ProductPageClient({
           status: "manual_only" as const }
       : source
   ) : sourcePrices;
-  const aggregateStatus = getAggregatePriceStatus(sourcePrices);
-  const aggregateCopy = getAggregatePriceCopy(sourcePrices);
   const showCollectionUnavailableNotice = !isLoading && !offers.length;
+  // An individual retailer can fail even when others simply have no matching strength.
+  const strengthUnconfirmed = otherStrengths.length > 0 && showCollectionUnavailableNotice && !blockingError;
+  const aggregateStatus = strengthUnconfirmed ? "unavailable" : getAggregatePriceStatus(sourcePrices);
+  const statusTitle = strengthUnconfirmed ? "공개가 미확인" : getAggregatePriceCopy(sourcePrices).title;
   const storeCards = statuses.map((status) => {
     const store = getStoreById(status.storeId);
 
@@ -249,7 +251,15 @@ export function ProductPageClient({
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
-        {otherStrengths.map(other => <p key={other.id}><Link className="text-link" href={`/product/${other.slug}`}>다른 농도 보기 · {other.displayName}</Link></p>)}
+        {otherStrengths.map(other => (
+          <p key={other.id}>
+            <Link className="text-link" href={`/product/${other.slug}`}>
+              {other.id === "p116" ? "도손 오 드 퍼퓸(EDP) 75ml 확인가 보기"
+                : other.id === "p9" ? "도손 오 드 뚜왈렛(EDT) 75ml 가격 확인하기"
+                : `다른 농도 보기 · ${other.displayName}`}
+            </Link>
+          </p>
+        ))}
         {isRoyalSalute && <RoyalSaluteComparison product={product} />}
         {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
         {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
@@ -281,7 +291,7 @@ export function ProductPageClient({
           </section>
         )}
 
-        {showCollectionUnavailableNotice && !bottleComparison ? (
+        {showCollectionUnavailableNotice && !bottleComparison && !strengthUnconfirmed ? (
           <div className="product-collection-status" role="status">
             <strong>현재 신라/신세계 면세점에서 공개가를 확인할 수 없는 상품입니다.</strong>
             <span>공식 검색 링크를 통해 원본 면세점에서 직접 확인해 주세요.</span>
@@ -294,10 +304,12 @@ export function ProductPageClient({
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {pilot ? "정기 수집 확인가" : reviewedRows.length || isRoyalSalute ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
+                {strengthUnconfirmed ? "현재 이 규격의 공개가를 확인하지 못했습니다."
+                  : pilot ? "정기 수집 확인가" : reviewedRows.length || isRoyalSalute ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
-                {pilot && !collection ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : "최종 결제가는 면세점 원본에서 확인해 주세요."}
+                {strengthUnconfirmed ? "아래 공식몰에서 같은 농도와 용량의 상품을 찾아보세요."
+                  : pilot && !collection ? "저장된 가격을 표시하고 있습니다. 최신 수집본 확인 중입니다." : "최종 결제가는 면세점 원본에서 확인해 주세요."}
               </p>
             </div>
           </div>
@@ -316,7 +328,7 @@ export function ProductPageClient({
           {!isLoading && !blockingError ? (
             <>
               {offers.length ? <PriceRangeSummary pilot={collectedComparison} offers={offers} /> : null}
-              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={!offers.length} product={product} />
+              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={!offers.length && !strengthUnconfirmed} product={product} />
               {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} /> : null}
               {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
             </>
@@ -366,7 +378,7 @@ export function ProductPageClient({
             <p className="panel-title">관련 상품</p>
             {categoryName && <Link className="text-link" href={`/category/${product.categorySlug}`}>{categoryName} 상품 더 보기</Link>}
             <div className="subgrid" style={{ marginTop: 8 }}>
-              {relatedProducts.map((relatedProduct) => (
+              {relatedProducts.filter(related => !otherStrengths.some(other => other.id === related.id)).map((relatedProduct) => (
                 <Link key={relatedProduct.id} href={`/product/${relatedProduct.slug}`} className="list-item">
                   <span className="list-number">{relatedProduct.brand}</span>
                   <p className="list-copy">
@@ -397,7 +409,7 @@ export function ProductPageClient({
           </div>
           <p className="meta-kicker">{bottleComparison || isRoyalSalute ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
-            {lowestOffer ? formatKrw(lowestOffer.krwPrice) : aggregateCopy.title}
+            {lowestOffer ? formatKrw(lowestOffer.krwPrice) : statusTitle}
           </p>
           <p className="price-subtle">
             {lowestOffer
