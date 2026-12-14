@@ -1,5 +1,6 @@
 import { getPriceDisplay } from "@/lib/price-display";
-import { formatKrw, formatUsd, getStoreById } from "@/lib/site-data";
+import { formatKrw, formatUsd, getStoreById, type Product } from "@/lib/site-data";
+import { trackEvent } from "@/lib/analytics";
 import type { LiveOffer } from "@/lib/search-types";
 import { observationState } from "@/lib/observation-policy.mjs";
 import { getSearchObservations } from "@/lib/search-observations";
@@ -7,9 +8,11 @@ import { getSearchObservations } from "@/lib/search-observations";
 type PriceRangeSummaryProps = {
   offers: LiveOffer[];
   pilot?: boolean;
+  product?: Product;
+  page?: "product" | "search";
 };
 
-export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
+export function PriceRangeSummary({ offers, pilot, product, page = "product" }: PriceRangeSummaryProps) {
   const { storeCount, representative } = getPriceDisplay(offers);
   if (storeCount === 1) {
     const store = getStoreById(representative.storeId);
@@ -19,9 +22,14 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
         <p className="metric-value">{formatKrw(representative.krwPrice)}</p>
         <p className="metric-copy">{formatUsd(representative.usdPrice)} · 확인 시각 <time dateTime={representative.observedAt}>{representative.updatedAt} KST</time></p>
         {representative.conditionalPriceKrw && <p className="metric-copy">조건부 할인가 {formatKrw(representative.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
-        <p className="metric-copy">공개가를 확인한 면세점 1곳{pilot && " · " + representative.note}</p>
+        <p className="metric-copy">공개가를 확인한 면세점 1곳</p>
         {representative.manufacturerRef && <p className="metric-copy">품번 {representative.manufacturerRef} ·{" "}
-          <a className="text-link" href={representative.sourceUrl} target="_blank" rel="noreferrer">공식 상품 보기</a></p>}
+          <a className="text-link" href={representative.sourceUrl} target="_blank" rel="noreferrer"
+            onClick={() => trackEvent("outbound_click_store", {
+              store: representative.storeId, product_id: product?.id, product_slug: product?.slug,
+              price_krw: representative.krwPrice, source_status: representative.status, source_page: page,
+              page_type: page, cta_type: /\/search(?:[/?]|$)/i.test(representative.sourceUrl) ? "official_search" : "official_product",
+            })}>공식몰에서 확인</a></p>}
       </div>
     );
   }
@@ -69,7 +77,9 @@ export function PriceRangeSummary({ offers, pilot }: PriceRangeSummaryProps) {
   );
 }
 
-export function HistoricalCollectedPrices({ offers, now }: { offers: LiveOffer[]; now: number }) {
+export function HistoricalCollectedPrices({ offers, now, product, page = "product" }: {
+  offers: LiveOffer[]; now: number; product?: Product; page?: "search" | "product";
+}) {
   const previous = getSearchObservations(offers).filter(row => observationState(row.observedAt, now) === "historical");
   if (!previous.length) return null;
   return <section className="surface-card" aria-label="이전 확인가">
@@ -77,7 +87,11 @@ export function HistoricalCollectedPrices({ offers, now }: { offers: LiveOffer[]
     {previous.map(({ storeId, priceKrw, offer, observedAt }) => offer && <p key={storeId}>
       {getStoreById(storeId)?.name} · {formatKrw(priceKrw)} ({formatUsd(offer.usdPrice)}) · 확인 시각{" "}
       <time dateTime={observedAt}>{offer.updatedAt} KST</time>{" "}
-      <a className="text-link" href={offer.sourceUrl} target="_blank" rel="noreferrer">공식 상품 보기</a>
+      <a className="text-link" href={offer.sourceUrl} target="_blank" rel="noreferrer"
+        onClick={() => trackEvent("outbound_click_store", {
+          product_id: product?.id, product_slug: product?.slug, store: storeId, source_page: page,
+          page_type: page, source_status: "historical", cta_type: /\/search(?:[/?]|$)/i.test(offer.sourceUrl) ? "official_search" : "official_product",
+        })}>공식몰에서 확인</a>
     </p>)}
   </section>;
 }

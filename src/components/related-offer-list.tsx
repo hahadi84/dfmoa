@@ -48,7 +48,7 @@ export function RelatedOfferList({ offers }: { offers: LiveOffer[] }) {
           <span role="status">{selected} 후보 {visible.length}개</span>
         </div>
       )}
-      {visible.length > 0 && <OfferTable offers={visible} relatedCandidates />}
+      {visible.length > 0 && <OfferTable offers={visible} page="search" relatedCandidates />}
     </article>
   );
 }

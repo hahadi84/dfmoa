@@ -7,7 +7,7 @@ import ts from 'typescript';
 import * as policy from '../src/lib/adsense-policy.mjs';
 const require = createRequire(import.meta.url);
 
-async function mount(host, fail = false, serverSnapshot = false, path = '/product/test', height) {
+async function mount(host, fail = false, serverSnapshot = false, path = '/product/test', height, requestScope) {
   const effects=[], diagnostics=[], resize=[], mutations=[];
   const attributes=new Map();let pushes=0, loads=0, ref=0, state=0;
   const element={isConnected:true,getAttribute:key=>attributes.get(key)??null,getBoundingClientRect:()=>({width:320,height:280})};
@@ -15,10 +15,25 @@ async function mount(host, fail = false, serverSnapshot = false, path = '/produc
   const exports={};
   const code=ts.transpileModule(fs.readFileSync('src/components/ad-banner.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   vm.runInNewContext(code,{exports,document:{documentElement:{dataset:{homeAdV1:height}}},require:id=>id==='react'?react:id==='next/navigation'?{usePathname:()=>path}:id.includes('adsense-policy')?policy:id.includes('adsense-browser')?{loadAdSense:()=>{loads++;return Promise.resolve();}}:require(id),window:{location:{hostname:host},adsbygoogle:{push:()=>{pushes++;if(fail)throw Error('ad failure');}}},ResizeObserver:class{constructor(fn){resize.push(fn);}observe(){}disconnect(){}},IntersectionObserver:class{constructor(fn){this.fn=fn;}observe(){this.fn([{isIntersecting:true}]);}disconnect(){}},MutationObserver:class{constructor(fn){mutations.push(fn);}observe(){}disconnect(){}}});
-  const tree=exports.AdBanner({placement:'results'});
+  const tree=exports.AdBanner({placement:requestScope?'top':'results',requestScope});
   const cleanups=effects.map(fn=>fn());await Promise.resolve();await Promise.resolve();
   return {tree,diagnostics,attributes,resize,mutations,counts:()=>({pushes,loads}),cleanup:()=>cleanups.forEach(fn=>fn?.())};
 }
+test('search ad requires completed price content and does not refresh across search updates', async () => {
+  const ready = {resolved:true,hasRecentPrice:true,hasError:false,hasChoices:false};
+  assert.equal(policy.hasSearchAdContent(ready),true);
+  for(const reject of [{resolved:false},{hasRecentPrice:false},{hasError:true},{hasChoices:true}]) {
+    assert.equal(policy.hasSearchAdContent({...ready,...reject}),false);
+  }
+  const scope = {};
+  const initial = await mount('www.dfmoa.com', false, false, '/search', undefined, scope);
+  assert.equal(initial.counts().pushes,1);
+  initial.cleanup();
+  const again = await mount('www.dfmoa.com', false, false, '/search', undefined, scope);
+  assert.equal(again.counts().pushes,0);
+  assert.equal(again.diagnostics.at(-1),'retired');
+  again.cleanup();
+});
 test('diagnostics distinguish errors and filled state without retrying the submitted slot',async()=>{
   const failed=await mount('www.dfmoa.com',true);
   assert.deepEqual(failed.counts(),{pushes:1,loads:1});assert.equal(failed.diagnostics.at(-1),'push-error');

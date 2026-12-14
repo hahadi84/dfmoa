@@ -10,6 +10,33 @@ const edt = "/product/diptyque-do-son-75ml";
 const edp = "/product/diptyque-do-son-edp-75ml";
 const page = path => load(readFileSync("out" + path + "/index.html", "utf8"));
 
+test("beauty pages keep exact specifications, time labels and metadata consistent in exported HTML", () => {
+  for (const [slug, ref, label] of [
+    ["estee-lauder-anr-100ml", "PG5401", "100ml"],
+    ["kiehls-ultra-facial-cream-125ml", "S0666100", "리필"],
+  ]) {
+    const $ = page("/product/" + slug);
+    const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => JSON.parse($(el).text()));
+    const web = nodes.find(node => node["@type"] === "WebPage");
+    assert.equal(web.description, $('meta[name="description"]').attr("content"));
+    assert.equal(web.url, origin + "/product/" + slug);
+    assert.equal(nodes.some(node => node["@type"] === "Product"), false);
+    $("script, template, [hidden]").remove();
+    assert.ok($("main").text().includes(web.description));
+    assert.ok(web.description.includes(ref));
+    assert.ok($("title").text().includes(label));
+    assert.doesNotMatch($("#public-prices").text(), /0개 가격|가격 확인 오류/);
+    if (slug.startsWith("estee")) {
+      assert.equal($("#public-prices tbody details").length, 0);
+      for (const row of $("#public-prices tbody tr").toArray()) {
+        if ($(row).text().includes("이전 기록만 있음")) assert.doesNotMatch($(row).text(), /₩|\$[0-9]/);
+      }
+      assert.equal($("#public-prices table tr").length,4);
+      assert.match($("#public-prices thead").text(),/로그인 전 가격/);
+    }
+  }
+});
+
 test("Do Son labels, metadata and static cross-links identify the selected concentration", () => {
   for (const [path, name, other, strength] of [[edt, "EDT", edp, "EDP"], [edp, "EDP", edt, "EDT"]]) {
     const $ = page(path);

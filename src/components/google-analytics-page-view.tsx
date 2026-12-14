@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { analyticsPageFields } from "@/lib/analytics-bootstrap";
 
 type GoogleAnalyticsPageViewProps = {
   measurementId: string;
@@ -44,9 +45,7 @@ export function GoogleAnalyticsPageView({ measurementId }: GoogleAnalyticsPageVi
 
       lastSentPath.current = pagePath;
       window.gtag("event", "page_view", {
-        page_path: pagePath,
-        page_location: window.location.href,
-        page_title: document.title,
+        ...analyticsPageFields(),
         send_to: measurementId,
         ...(searchParams.get("debug_mode") === "1" ? { debug_mode: true } : {}),
       });

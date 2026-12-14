@@ -5,7 +5,7 @@ export { selectPilotPrices, selectPilotPrices as selectCollectedPrices } from ".
 import type { LiveOffer } from "./search-types";
 
 export function usesCollectedComparison(productId?: string) {
-  return Boolean(productId && (pilotBottle(productId) || shinsegaeDetail(productId) || productId === "p9"));
+  return Boolean(productId && (pilotBottle(productId) || shinsegaeDetail(productId) || productId === "p9" || productId === "p17"));
 }
 
 export function getPriceDisplay(offers: LiveOffer[]) {

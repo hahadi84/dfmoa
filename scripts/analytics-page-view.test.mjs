@@ -23,9 +23,11 @@ function harness(debug = false) {
   window.setTimeout = fn => { timers.set(++timer, fn); return timer; };
   window.clearTimeout = id => timers.delete(id);
   const context = { window, document, URLSearchParams };
-  const { analyticsBootstrap } = moduleAt('../src/lib/analytics-bootstrap.ts', context);
+  const analytics = moduleAt('../src/lib/analytics-bootstrap.ts', context);
+  const { analyticsBootstrap } = analytics;
   const boot = () => vm.runInNewContext(analyticsBootstrap('G-TAG', 'G-DESTINATION'), context);
   const { GoogleAnalyticsPageView } = moduleAt('../src/components/google-analytics-page-view.tsx', context, id => {
+    if (id === '@/lib/analytics-bootstrap') return analytics;
     if (id === 'react') return { useRef: () => ref, useEffect: fn => { effect = fn; } };
     if (id === 'next/navigation') return {
       usePathname: () => window.location.pathname,
@@ -36,7 +38,7 @@ function harness(debug = false) {
   const render = () => { GoogleAnalyticsPageView({ measurementId: 'G-DESTINATION' }); return effect() ?? (() => {}); };
   const flush = () => { const pending = [...timers.values()]; timers.clear(); pending.forEach(fn => fn()); };
   const views = () => Array.from(window.dataLayer ?? [], args => Array.from(args)).filter(args => args[1] === 'page_view');
-  return { window, boot, render, flush, views };
+  return { window, document, boot, render, flush, views };
 }
 
 test('initial page view queues before the route observer or Google script loads', () => {
@@ -74,5 +76,23 @@ test('a cancelled route effect sends no stale view', () => {
 test('bootstrap IDs cannot break out of the inline script', () => {
   const { analyticsBootstrap } = moduleAt('../src/lib/analytics-bootstrap.ts', {});
   assert.equal(analyticsBootstrap('</script>', '</script>').includes('</script>'), false);
+});
+
+test('search page views distinguish navigations without sending the query, title or referrer parameters', () => {
+  const h = harness();
+  h.window.location = new URL('https://www.dfmoa.com/search?q=private%40example.com&debug_mode=1');
+  h.document.title = "private@example.com";
+  h.document.referrer = "https://www.dfmoa.com/search?q=private";
+  h.boot();
+  h.render(); h.flush();
+  h.window.location = new URL('https://www.dfmoa.com/search?q=010-0000-0000');
+  h.render(); h.flush(); h.render(); h.flush();
+  assert.deepEqual(h.views().map(args => args[2].page_path), ['/search', '/search']);
+  assert.equal(h.views()[0][2].debug_mode, true);
+  assert.doesNotMatch(JSON.stringify(h.window.dataLayer), /private|010-0000-0000|\?q=/);
+  for (const [, , params] of h.views()) {
+    assert.equal(params.page_location, 'https://www.dfmoa.com/search');
+    assert.equal(params.page_referrer, 'https://www.dfmoa.com/search');
+  }
 });
 

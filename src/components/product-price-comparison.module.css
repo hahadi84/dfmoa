@@ -27,3 +27,7 @@
 .table small, .table time, .comparison .footnote { color: var(--color-text-muted); font-size: var(--text-xs); }
 .table time { margin-top: .2rem; }
 .comparison .footnote { margin-top: .6rem; }
+.comparison .notice { color: var(--color-text); }
+.history { margin-top: .7rem; padding: .8rem 1rem; border-radius: 10px; background: var(--color-bg-muted); }
+.history summary { cursor: pointer; font-weight: var(--font-semibold); font-size: var(--text-sm); }
+.history time { display: inline-block; font-variant-numeric: tabular-nums; }

@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
+import { findKnownProduct } from "@/lib/catalog-query";
 import { crossesAdChannel } from "@/lib/adsense-browser";
 import { getSearchSuggestions, type SearchSuggestion } from "@/lib/search-suggestions";
 import { SuggestionAvailability } from "./suggestion-availability";
@@ -107,8 +108,10 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
       }
     }
 
+    const product = findKnownProduct(nextQuery);
     trackEvent("search_submit", {
-      query: nextQuery,
+      product_id: product?.id, product_slug: product?.slug,
+      match_type: product ? "exact" : "other", language: "ko",
     });
 
     navigate(`/search?q=${encodeURIComponent(nextQuery)}`);

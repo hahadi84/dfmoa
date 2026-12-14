@@ -10,6 +10,7 @@ const DO_SON_EDP_SHILLA_ID = "shilla-064113000627";
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
 export function hasPublicPriceEvidence(productId, storeId, item) {
+ if (productId === "p17" && storeId === "shilla") return item.id === "shilla-001810000515" && item.manufacturerRef === "PG5401";
  if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
  if (productId === "p116" && storeId === "shilla") return item.id === DO_SON_EDP_SHILLA_ID;

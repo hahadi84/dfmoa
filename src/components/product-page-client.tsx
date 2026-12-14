@@ -15,7 +15,8 @@ import { PriceHistoryPanel } from "@/components/price-history-panel";
 import { pilotBottle } from "@/lib/whisky-pilot.mjs";
 import { useCollectedPrices } from "./use-collected-prices";
 import { LivePriceUpdates } from "./live-price-updates";
-import { useObservationClock } from "./use-observation-clock";
+import { useObservationTime } from "./use-observation-clock";
+import { shinsegaeDetail } from "@/lib/shinsegae-product-details.mjs";
 import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { FavoriteButton, RecentProductsTracker } from "@/components/product-actions";
@@ -187,13 +188,17 @@ export function ProductPageClient({
   }, [product.query, product.slug]);
 
   const bottleComparison = singleBottleProducts[product.slug];
-  const now = useObservationClock(initialTime, collectedComparison || Boolean(bottleComparison));
+  const { now, ready } = useObservationTime(initialTime, collectedComparison || Boolean(bottleComparison));
+  const listing = shinsegaeDetail(product.id);
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
   const live = result && result !== initialResult ? result : null;
   const priceResult = daily ?? live;
   const collectedOffers = [...(daily?.offers ?? []), ...(daily?.historicalOffers ?? [])];
-  const offers = collectedComparison ? selectCollectedPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
+  const selected = collectedComparison ? selectCollectedPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
+  // Until the visitor's clock is available, show dated records only, never a computed checkout price.
+  const datesPending = !ready && collectedComparison && !pilot && selected.length > 0;
+  const offers = datesPending ? [] : selected;
   const blockingError = error && !daily;
   const statuses = (priceResult?.statuses ?? []).map(status => {
     if (!collectedComparison) return status;
@@ -219,11 +224,13 @@ export function ProductPageClient({
           status: "manual_only" as const }
       : source
   ) : sourcePrices;
-  const showCollectionUnavailableNotice = !isLoading && !offers.length;
+  const showCollectionUnavailableNotice = !datesPending && !isLoading && !offers.length;
   // An individual retailer can fail even when others simply have no matching strength.
   const strengthUnconfirmed = otherStrengths.length > 0 && showCollectionUnavailableNotice && !blockingError;
-  const aggregateStatus = strengthUnconfirmed ? "unavailable" : getAggregatePriceStatus(sourcePrices);
-  const statusTitle = strengthUnconfirmed ? "공개가 미확인" : getAggregatePriceCopy(sourcePrices).title;
+  const historyOnly = collectedComparison && showCollectionUnavailableNotice && collectedOffers.length > 0;
+  const aggregateStatus = strengthUnconfirmed || historyOnly || datesPending ? "unavailable" : getAggregatePriceStatus(sourcePrices);
+  const statusTitle = datesPending ? "확인 시각별 기록" : historyOnly ? "이전 확인가만 있음"
+    : strengthUnconfirmed ? "공개가 미확인" : getAggregatePriceCopy(sourcePrices).title;
   const storeCards = statuses.map((status) => {
     const store = getStoreById(status.storeId);
 
@@ -250,7 +257,16 @@ export function ProductPageClient({
           <FavoriteButton product={product} />
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
-        {!isChanelEdp && !hasComparisonIntro && <p className="page-description">{product.summary}</p>}
+        {!isChanelEdp && (!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
+        {listing && !offers.some(offer => offer.storeId === "shinsegae") && (
+          <a className="text-link product-reference" href={listing.url} target="_blank" rel="noopener noreferrer"
+            onClick={() => trackEvent("outbound_click_store", {
+              product_id: product.id, product_slug: product.slug, store: "shinsegae",
+              source_status: "unavailable", source_page: "product", page_type: "product", cta_type: "official_product",
+            })}>
+            신세계면세점에서 품번 {listing.ref} 확인하기 ↗
+          </a>
+        )}
         {otherStrengths.map(other => (
           <p key={other.id}>
             <Link className="text-link" href={`/product/${other.slug}`}>
@@ -262,7 +278,7 @@ export function ProductPageClient({
         ))}
         {isRoyalSalute && <RoyalSaluteComparison product={product} />}
         {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
-        {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} />}
+        {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} datesPending={datesPending} />}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
             <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
@@ -293,18 +309,20 @@ export function ProductPageClient({
 
         {showCollectionUnavailableNotice && !bottleComparison && !strengthUnconfirmed ? (
           <div className="product-collection-status" role="status">
-            <strong>현재 신라/신세계 면세점에서 공개가를 확인할 수 없는 상품입니다.</strong>
-            <span>공식 검색 링크를 통해 원본 면세점에서 직접 확인해 주세요.</span>
+            <strong>{historyOnly ? "최근 72시간 안에 확인한 공개가가 없습니다." : "같은 규격의 공개가를 확인하지 못했습니다."}</strong>
+            <span>{historyOnly ? "이전 확인가는 예상 결제액 계산에서 제외합니다." : "판매 여부와 가격은 공식 면세점에서 확인해 주세요."}</span>
           </div>
         ) : null}
 
+        {historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
         {bottleComparison ? (
           offers.length > 0 && <AdBanner placement="results" />
         ) : <div id="public-prices" className="surface-card" style={{ marginTop: 10 }}>
           <div className="section-head">
             <div>
               <h2 className="card-title" style={{ fontSize: "1.1rem" }}>
-                {strengthUnconfirmed ? "현재 이 규격의 공개가를 확인하지 못했습니다."
+                {datesPending ? "면세점별 가격 확인 기록" : strengthUnconfirmed ? "현재 이 규격의 공개가를 확인하지 못했습니다."
+                  : showCollectionUnavailableNotice ? "면세점별 공식 판매처"
                   : pilot ? "정기 수집 확인가" : reviewedRows.length || isRoyalSalute ? "정기 수집으로 확인한 공개가" : "최근 확인 공개가"}
               </h2>
               <p className="section-copy" style={{ marginTop: 6 }}>
@@ -325,24 +343,27 @@ export function ProductPageClient({
             </div>
           ) : null}
 
-          {!isLoading && !blockingError ? (
+          {datesPending && <SourcePriceStatusPanel
+            sourcePrices={buildSourcePrices({ offers: selected, statuses, query: product.query, now })}
+            query={product.query} product={product} datedOnly showIntro={false} />}
+          {!isLoading && !blockingError && !datesPending ? (
             <>
-              {offers.length ? <PriceRangeSummary pilot={collectedComparison} offers={offers} /> : null}
-              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={!offers.length && !strengthUnconfirmed} product={product} />
-              {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} /> : null}
-              {offers.length ? <OfferTable offers={offers} productSlug={product.slug} showAd /> : null}
+              {offers.length ? <PriceRangeSummary product={product} pilot={collectedComparison} offers={offers} /> : null}
+              <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={false} product={product} />
+              {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} productId={product.id} /> : null}
+              {offers.length ? <OfferTable offers={offers} productSlug={product.slug} productId={product.id} showAd /> : null}
             </>
           ) : null}
         </div>}
 
-        {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
-        {pilot && <LivePriceUpdates productId={product.id} collected={collectedOffers} live={live?.offers ?? []} now={now} />}
+        {collectedComparison && !historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
+        {pilot && <LivePriceUpdates productId={product.id} productSlug={product.slug} page="product" collected={collectedOffers} live={live?.offers ?? []} now={now} />}
         {!bottleComparison && reviewedRows.length > 0 && <details className="surface-card">
           <summary>수동 확인 기록 보기</summary>
           <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={reviewedRows} builtAt={initialTime} />
         </details>}
 
-        {!isLoading && !blockingError ? (
+        {!isLoading && !blockingError && !datesPending && !historyOnly ? (
           <EffectivePriceCalculator events={events} product={product} sourcePrices={calculatorPrices} />
         ) : null}
 
@@ -403,7 +424,7 @@ export function ProductPageClient({
           ) : <strong className="meta-product-name">{product.query}</strong>}
           <div className="meta-action-row">
             <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
-              {getPriceStatusLabel(aggregateStatus)}
+              {datesPending ? "저장 기록" : historyOnly ? "이전 확인가" : getPriceStatusLabel(aggregateStatus)}
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" ref={setLikeTarget} /><FavoriteButton product={product} /></div>
           </div>
@@ -435,15 +456,16 @@ export function ProductPageClient({
               href={lowestOffer.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              onClick={searchLabel ? () => trackEvent("outbound_click_store", {
+              onClick={() => trackEvent("outbound_click_store", {
                 store: lowestOffer.storeId,
                 product_id: product.id,
                 product_slug: product.slug,
                 price_krw: lowestOffer.krwPrice,
                 source_status: lowestOffer.status,
                 page_type: "product",
-                cta_type: "official_search",
-              }) : undefined}
+                source_page: "product",
+                cta_type: searchLabel || /\/search(?:[/?]|$)/i.test(lowestOffer.sourceUrl) ? "official_search" : "official_product",
+              })}
             >
               {searchLabel ?? "원본에서 확인"}
             </a>

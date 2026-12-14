@@ -1,8 +1,9 @@
 "use client";
 
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { FavoriteButton } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
@@ -17,11 +18,12 @@ import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { SearchForm } from "@/components/search-form";
 import { AdBanner } from "@/components/ad-banner";
+import { hasSearchAdContent } from "@/lib/adsense-policy.mjs";
 import { OfficialSourceLinks, SourcePriceStatusPanel } from "@/components/source-price-panel";
 import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { featureSearches, formatKrw, getStoreById, stores } from "@/lib/site-data";
+import { featureSearches, formatKrw, getStoreById, stores, type Product } from "@/lib/site-data";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
 import { collectionRequestQuery, findOtherSpecs, findStrengthChoices } from "@/lib/catalog-variants";
@@ -54,6 +56,20 @@ function getSearchErrorMessage() {
 
 function searchKey(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+}
+
+function openProduct(product: Pick<Product, "id" | "slug">, placement: string) {
+  trackEvent("shopping_product_open", {
+    language: "ko", source_page: "search", placement, product_id: product.id, product_slug: product.slug,
+  });
+}
+
+function detailAction(product: Product, hasPrice: boolean) {
+  if (product.id === "p17") return "100ml 한 병의 가격과 할인 조건 보기";
+  if (product.id === "p20") return "125ml 단품과 리필 구별법 보기";
+  if (product.id === "p9" || product.id === "p116") return "EDT와 EDP 구별법 및 판매처 보기";
+  if (product.id === "p52") return "모델 번호와 다이얼 색상 확인하기";
+  return hasPrice ? "가격 기록과 예상 결제액 보기" : "상품 규격과 공식 판매처 보기";
 }
 
 export function SearchPageClient({ observations, initialTime }: { observations: Record<string, SearchObservation[]>; initialTime: number }) {
@@ -207,7 +223,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const catalogMatch = findKnownProduct(query);
   const pilot = Boolean(pilotBottle(catalogMatch?.id));
   const collectedComparison = usesCollectedComparison(catalogMatch?.id);
-  const now = useObservationClock(initialTime, collectedComparison);
+  const now = useObservationClock(initialTime, Boolean(query));
   const strengthChoices = catalogMatch ? [] : findStrengthChoices(query);
   const collection = useCollectedPrices(catalogMatch?.id);
   const records = collection?.result ? getSearchObservations(collection.result.offers) : (catalogMatch && observations[catalogMatch.id]) || [];
@@ -270,7 +286,33 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const relatedProducts = query && !strengthChoices.length && !suggestedProducts.length
     ? searchProducts(query).filter(({ product }) => product.id !== catalogMatch?.id).slice(0, 3)
     : [];
-  const noRecentPrice = !comparablePrices.length && !recordedPrices.some(row => observationState(row.observedAt) === "recent");
+  const primary = liveOffers[0];
+  const recentRecord = recordedPrices.find(row => observationState(row.observedAt, now) === "recent");
+  const noRecentPrice = !comparablePrices.length && !recentRecord;
+  const statusRows = collectedComparison ? collection?.result?.statuses : result?.statuses;
+  const failedLookup = Boolean((collectedComparison ? collection?.unavailable : error)
+    || statusRows?.some(row => row.state === "error"));
+  const hasHistory = collectedOffers.some(row => observationState(row.observedAt, now) === "historical")
+    || recordedPrices.some(row => observationState(row.observedAt, now) === "historical");
+  const priceState = strengthChoices.length ? "choose_spec" : !noRecentPrice ? (comparablePrices.length > 1 ? "multiple" : "single")
+    : hasHistory ? "historical" : failedLookup ? "unavailable" : "unmatched";
+  const resolved = Boolean(query && !collectionPending && (strengthChoices.length || collectedComparison || !isLoading));
+  const [searchSlot] = useState(() => ({}));
+  const showSearchAd = hasSearchAdContent({
+    resolved, hasRecentPrice: !noRecentPrice, hasChoices: strengthChoices.length > 0,
+    hasError: collectedComparison ? Boolean(collection?.unavailable) : Boolean(error),
+  });
+  const reported = useRef<string | null>(null);
+  useEffect(() => {
+    if (reported.current !== query) reported.current = null;
+    if (!resolved || reported.current === query) return;
+    reported.current = query;
+    trackEvent("search_result_view", {
+      source_page: "search", product_id: catalogMatch?.id, product_slug: catalogMatch?.slug,
+      category: catalogMatch?.categorySlug, price_state: priceState,
+      match_type: catalogMatch ? "exact" : strengthChoices.length ? "variant" : "other",
+    });
+  }, [resolved, query, catalogMatch, priceState, strengthChoices.length]);
   const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
   const otherSpecs = showSpecOptions ? findOtherSpecs(query) : [];
   const requestable = showSpecOptions && !catalogMatch && !strengthChoices.length && collectionRequestQuery(query);
@@ -291,17 +333,18 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <h1 className="page-title">{query ? "가격 비교 결과" : "상품 검색"}</h1>
           <SearchForm defaultValue={query} compact />
         </div>
-        {/* Keep the slot mounted across query/loading updates; never refresh it on search. */}
-        {query ? <AdBanner placement="top" /> : null}
-
         {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
         {catalogMatch && (
           <div className="search-match">
-            <Link href={`/product/${catalogMatch.slug}`}>
+            <Link href={`/product/${catalogMatch.slug}`} onClick={() => openProduct(catalogMatch, "exact_match")}>
               <SafeProductImage key={catalogMatch.id} src={liveOffers[0]?.imageUrl ?? records[0]?.offer?.imageUrl} alt="" categorySlug={catalogMatch.categorySlug} />
               <span>
                 <strong>{catalogMatch.query}</strong>
-                <span>상품 상세 보기 <ArrowRight size={15} aria-hidden /></span>
+                {primary && <span className="match-price">
+                  {getStoreById(primary.storeId)?.shortName} {primary.conditionalPriceKrw ? "로그인 전" : "확인가"} {formatKrw(primary.krwPrice)}
+                  <time dateTime={primary.observedAt}>{primary.updatedAt} KST</time>
+                </span>}
+                <span>{detailAction(catalogMatch, !noRecentPrice)} <ArrowRight size={15} aria-hidden /></span>
               </span>
             </Link>
             <FavoriteButton product={catalogMatch} sourcePage="search" />
@@ -318,8 +361,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                     <p><strong>{getStoreById(row.storeId)?.name} {row.conditionalPriceKrw ? "로그인 전 표시가" : ""} · {formatKrw(row.priceKrw)}</strong></p>
                     {row.conditionalPriceKrw && <p>조건부 할인가 {formatKrw(row.conditionalPriceKrw)} · 적용 여부는 로그인 후 확인</p>}
                     <p>{row.title}</p>
-                    <p><small>{observationState(row.observedAt) === "historical" ? "과거 관측" : "확인 시각"} · <time dateTime={row.observedAt}>{formatObservationTime(row.observedAt)} KST</time></small></p>
-                    <a className="text-link" href={row.offer?.sourceUrl ?? buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer">공식몰에서 확인</a>
+                    <p><small>{observationState(row.observedAt, now) === "historical" ? "과거 관측" : "확인 시각"} · <time dateTime={row.observedAt}>{formatObservationTime(row.observedAt)} KST</time></small></p>
+                    <a className="text-link" href={row.offer?.sourceUrl ?? buildOfficialSearchUrl(row.storeId, catalogMatch.query) ?? undefined} target="_blank" rel="noreferrer"
+                      onClick={() => trackEvent("outbound_click_store", {
+                        product_id: catalogMatch.id, product_slug: catalogMatch.slug, store: row.storeId, source_page: "search",
+                        page_type: "search", placement: "saved_price", price_krw: row.priceKrw,
+                        source_status: observationState(row.observedAt, now),
+                        cta_type: !row.offer?.sourceUrl || /\/search(?:[/?]|$)/i.test(row.offer.sourceUrl) ? "official_search" : "official_product",
+                      })}>공식몰에서 확인</a>
                   </div>
                 </li>
               ))}
@@ -330,7 +379,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         {strengthChoices.length > 0 && <section className="surface-card" aria-label="향수 농도 선택">
           <h2 className="card-title">어떤 농도를 찾으세요?</h2>
           <div className="strength-choices">{strengthChoices.map(product => (
-            <Link key={product.id} href={`/product/${product.slug}`}>
+            <Link key={product.id} href={`/product/${product.slug}`} onClick={() => openProduct(product, "strength_choice")}>
               <strong>{product.query}</strong>
               <span>{product.displayName}</span>
               <ArrowRight size={16} aria-hidden />
@@ -341,7 +390,8 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <h2 className="card-title">어떤 상품을 찾으세요?</h2>
           <div className="chip-row">
             {suggestedProducts.map(item =>
-              <Link className="chip is-soft" key={item.slug} href={`/product/${item.slug}`}>{item.value}</Link>)}
+              <Link className="chip is-soft" key={item.slug} href={`/product/${item.slug}`}
+                onClick={() => item.productId && item.slug && openProduct({ id: item.productId, slug: item.slug }, "suggestion")}>{item.value}</Link>)}
           </div>
         </section>}
 
@@ -349,16 +399,21 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <h2 className="card-title">같은 상품의 다른 규격</h2>
           <p>규격을 선택하면 해당 상품의 가격을 따로 확인할 수 있습니다.</p>
           <div className="chip-row">{otherSpecs.map(product =>
-            <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`}>{product.query}</Link>)}</div>
+            <Link className="chip is-soft" key={product.id} href={`/product/${product.slug}`} onClick={() => openProduct(product, "other_spec")}>{product.query}</Link>)}</div>
         </section>}
         {requestable && <section className="surface-card" aria-label="미등록 규격 수집 요청">
           <h2 className="card-title">미등록 규격 수집 요청</h2>
           <p>{query}</p>
           <VariantRequestButton key={query} query={query} />
         </section>}
+        {showSearchAd && !liveOffers.length && <AdBanner placement="top" requestScope={searchSlot} />}
         {showPriceNotice && !strengthChoices.length && <section className="surface-card" aria-label="검색 결과 안내">
-          <h2 className="card-title">{collectedComparison ? "최근 수집에서 비교할 공개가를 확인하지 못했습니다" : catalogMatch ? "등록 상품의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
-          <OfficialSourceLinks query={catalogMatch?.query ?? query} compact />
+          <h2 className="card-title">{priceState === "historical" ? "이전 확인가만 남아 있습니다"
+            : failedLookup ? "일부 면세점에서 가격을 불러오지 못했습니다"
+            : catalogMatch ? "같은 규격의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
+          {catalogMatch?.id === "p20" && <p>125ml 단품은 품번 S0666100을 확인하세요. 리필은 따로 판매되는 상품입니다.</p>}
+          {catalogMatch?.id === "p9" && <p>EDT 75ml만 비교합니다. 병에 Eau de Parfum이라고 적혀 있다면 EDP를 선택하세요.</p>}
+          <OfficialSourceLinks query={catalogMatch?.query ?? query} product={catalogMatch} compact />
           {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
             <Link className="text-link" href={brand ? `/brand/${brand.slug}` : "/brand"}>{brand ? `${brand.nameKo} 등록 상품 보기` : "브랜드별 등록 상품 보기"}</Link>
             <Link className="text-link" href="/category">카테고리별 상품 보기</Link>
@@ -397,7 +452,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 가격 확인 중 문제가 발생했습니다.
               </h2>
               <p className="section-copy">{error} 원본 면세점에서 직접 확인해 주세요.</p>
-              <OfficialSourceLinks query={query} />
+              <OfficialSourceLinks query={query} product={catalogMatch} />
             </article>
           ) : null}
 
@@ -417,14 +472,15 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                 </span>
               </div>
 
-              <PriceRangeSummary pilot={collectedComparison} offers={liveOffers} />
-              {!isLoading && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} showIntro={false} />}
-              <BenefitApplicationPanel offers={liveOffers} />
-              <OfferTable offers={liveOffers} showAd />
+              <PriceRangeSummary pilot={collectedComparison} offers={liveOffers} product={catalogMatch} page="search" />
+              {showSearchAd && <AdBanner placement="top" requestScope={searchSlot} />}
+              {(!isLoading || collectedComparison) && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} product={catalogMatch} page="search" showIntro={false} />}
+              <BenefitApplicationPanel offers={liveOffers} productSlug={catalogMatch?.slug} productId={catalogMatch?.id} page="search" />
+              <OfferTable offers={liveOffers} productSlug={catalogMatch?.slug} productId={catalogMatch?.id} page="search" />
             </article>
           ) : null}
 
-          {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} />}
+          {collectedComparison && !pilot && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={catalogMatch} page="search" />}
 
           {query && !strengthChoices.length && (result || isLoading) && (
             <details key={`status-${query}`} className="surface-card search-status">
@@ -435,7 +491,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
             </details>
           )}
 
-          {pilot && catalogMatch && <LivePriceUpdates productId={catalogMatch.id} collected={collectedOffers} live={result?.offers ?? []} now={now} />}
+          {pilot && catalogMatch && <LivePriceUpdates productId={catalogMatch.id} productSlug={catalogMatch.slug} page="search" collected={collectedOffers} live={result?.offers ?? []} now={now} />}
 
           {query && <RelatedOfferList key={query} offers={relatedLiveOffers} />}
 
@@ -461,7 +517,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
 
               <div className="subgrid">
                 {relatedProducts.map(({ product }) => (
-                  <Link key={product.id} href={`/product/${product.slug}`} className="list-item">
+                <Link key={product.id} href={`/product/${product.slug}`} className="list-item" onClick={() => openProduct(product, "related")}>
                     <p className="list-copy">
                       <strong>{product.query}</strong>
                       {product.summary}

@@ -2,19 +2,20 @@ import { trackEvent } from "@/lib/analytics";
 import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
 import type { LiveOffer } from "@/lib/search-types";
 import type { BottleComparison } from "@/lib/single-bottle-products";
-import { formatKrw, formatUsd, getStoreById, type Product } from "@/lib/site-data";
+import { formatKrw, formatUsd, getStoreById, type Product, type StoreId } from "@/lib/site-data";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
 import type { ComparisonObservation } from "./reviewed-price-comparison";
 import styles from "./product-price-comparison.module.css";
 
 type PriceRow = ComparisonObservation & { sourceStatus?: string };
 
-export function SingleBottlePriceComparison({ product, comparison, reviewedRows, offers, now }: {
+export function SingleBottlePriceComparison({ product, comparison, reviewedRows, offers, now, datesPending }: {
   product: Product;
   comparison: BottleComparison;
   reviewedRows: ComparisonObservation[];
   offers: LiveOffer[];
   now: number;
+  datesPending?: boolean;
 }) {
   const observations: PriceRow[] = [...reviewedRows];
   for (const offer of offers) {
@@ -35,26 +36,35 @@ export function SingleBottlePriceComparison({ product, comparison, reviewedRows,
     });
   }
 
+  const latest = comparison.storeOrder.map(storeId => observations
+    .filter(item => item.store === storeId && (Number(item.priceUsd) > 0 || Number(item.priceKrw) > 0)
+      && observationState(item.checkedAt, now) !== "unknown")
+    .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))[0]);
+  const historical = latest.filter(item => item && observationState(item.checkedAt, now) === "historical");
+  const current = latest.filter(item => item && observationState(item.checkedAt, now) === "recent");
+
   return (
     <section className={styles.comparison} id="public-prices" aria-labelledby={comparison.headingId}>
       <h2 id={comparison.headingId}>면세점별 가격과 혜택</h2>
       <p>{comparison.specification}</p>
+      {!datesPending && current.length < 2 && (
+        <p className={styles.notice}>{current.length
+          ? "최근 72시간 내 공개가를 확인한 곳은 한 곳입니다. 다른 면세점의 가격은 원본에서 확인하세요."
+          : "최근 72시간 내 확인한 공개가가 없습니다. 면세점 이름을 눌러 가격을 확인하세요."}</p>
+      )}
       <table className={styles.table} aria-labelledby={comparison.headingId}>
         <colgroup><col className={styles.storeCol} /><col className={styles.priceCol} /><col /></colgroup>
         <thead>
           <tr><th scope="col">면세점</th><th scope="col">로그인 전 가격</th><th scope="col">{comparison.conditionsHeading}</th></tr>
         </thead>
         <tbody>
-          {comparison.storeOrder.map(storeId => {
+          {comparison.storeOrder.map((storeId, index) => {
             const store = getStoreById(storeId)!;
             const details = comparison.stores[storeId];
-            const row = observations.filter(item => item.store === storeId
-              && (Number(item.priceUsd) > 0 || Number(item.priceKrw) > 0)
-              && observationState(item.checkedAt, now) !== "unknown")
-              .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))[0];
-            const href = details?.productUrl || row?.url || buildOfficialSearchUrl(storeId, product.query) || store.siteUrl;
-            const historical = row && observationState(row.checkedAt, now) === "historical";
-            const isSearch = !details?.productUrl && (!row?.url || /\/search(?:[/?]|$)/i.test(href));
+            const record = latest[index];
+            const row = record && !historical.includes(record) ? record : undefined;
+            const href = details?.productUrl || record?.url || buildOfficialSearchUrl(storeId, product.query) || store.siteUrl;
+            const isSearch = !details?.productUrl && (!record?.url || /\/search(?:[/?]|$)/i.test(href));
             return (
               <tr key={storeId}>
                 <th scope="row">
@@ -69,11 +79,11 @@ export function SingleBottlePriceComparison({ product, comparison, reviewedRows,
                 </th>
                 <td>
                   {row ? <>
-                    {historical && <small>과거 확인가</small>}
-                    {row.priceUsd != null && row.priceUsd > 0 && <strong>{formatUsd(row.priceUsd)}</strong>}
-                    {row.priceKrw != null && row.priceKrw > 0 && <span>{formatKrw(row.priceKrw)}</span>}
+                    {datesPending && <small>확인 당시 기록</small>}
+                    {row.priceKrw != null && row.priceKrw > 0 && <strong>{formatKrw(row.priceKrw)}</strong>}
+                    {row.priceUsd != null && row.priceUsd > 0 && <span>{formatUsd(row.priceUsd)}</span>}
                     <time dateTime={row.checkedAt} title={row.method + " · 한국 시간"}>{formatObservationTime(row.checkedAt)}</time>
-                  </> : "공개가 미확인"}
+                  </> : record ? "이전 기록만 있음" : "공개가 미확인"}
                 </td>
                 <td>
                   {row?.note && <span>{row.note}</span>}
@@ -85,6 +95,15 @@ export function SingleBottlePriceComparison({ product, comparison, reviewedRows,
         </tbody>
       </table>
       <p className={styles.footnote}>원화는 각 면세점의 확인 당시 표시가입니다. 확인 시각은 한국 시간 기준입니다.</p>
+      {historical.length > 0 && <details className={styles.history}>
+        <summary>이전 확인가 {historical.length}곳 보기</summary>
+        <p>72시간이 지난 기록은 현재 가격 비교와 예상 결제액 계산에서 제외합니다.</p>
+        {historical.map(row => <p key={row.store}>
+          <strong>{getStoreById(row.store as StoreId)?.name ?? row.store}</strong>{" "}
+          {row.priceKrw ? formatKrw(row.priceKrw) : formatUsd(row.priceUsd ?? 0)} ·{" "}
+          <time dateTime={row.checkedAt}>{formatObservationTime(row.checkedAt)} KST</time>
+        </p>)}
+      </details>}
     </section>
   );
 }

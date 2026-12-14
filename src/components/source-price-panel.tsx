@@ -19,16 +19,19 @@ import type { SourcePrice } from "@/lib/search-types";
 type OfficialSourceLinksProps = {
   query: string;
   compact?: boolean;
+  product?: Product;
 };
 
 type SourcePriceStatusPanelProps = {
+  datedOnly?: boolean;
+  page?: "product" | "search";
   sourcePrices: SourcePrice[];
   query: string;
   showIntro?: boolean;
   product?: Product;
 };
 
-export function OfficialSourceLinks({ query, compact = false }: OfficialSourceLinksProps) {
+export function OfficialSourceLinks({ query, compact = false, product }: OfficialSourceLinksProps) {
   return (
     <div className={compact ? "official-link-row is-compact" : "official-link-row"}>
       {dutyFreeSources.map((source) => {
@@ -45,8 +48,9 @@ export function OfficialSourceLinks({ query, compact = false }: OfficialSourceLi
             onClick={() =>
               trackEvent("outbound_click_store", {
                 store: source.id,
-                product_slug: "search",
-                price_krw: 0,
+                product_slug: product?.slug ?? "search",
+                product_id: product?.id,
+                page_type: "search",
                 source_status: "unavailable",
                 source_page: "search",
                 cta_type: source.searchUrlTemplate ? "official_search" : "official_home",
@@ -62,6 +66,8 @@ export function OfficialSourceLinks({ query, compact = false }: OfficialSourceLi
 }
 
 export function SourcePriceStatusPanel({
+  datedOnly = false,
+  page = "product",
   sourcePrices,
   query,
   showIntro = true,
@@ -93,6 +99,7 @@ export function SourcePriceStatusPanel({
           const searchLabel = getRoyalSaluteSearchLabel(product?.slug, sourceHref);
           const timestamp = formatDisplayTimestamp(sourcePrice.fetchedAt);
           const hasPrice = typeof sourcePrice.price === "number";
+          const statusLabel = hasPrice && datedOnly ? "확인 당시 기록" : getPriceStatusLabel(sourcePrice.status);
           const source = dutyFreeSources.find((item) => item.id === sourcePrice.sourceId);
 
           return (
@@ -100,12 +107,12 @@ export function SourcePriceStatusPanel({
               key={sourcePrice.sourceId}
               className="source-price-card"
               data-priced={hasPrice || undefined}
-              aria-label={`${sourcePrice.sourceName} ${getPriceStatusLabel(sourcePrice.status)}`}
+              aria-label={`${sourcePrice.sourceName} ${statusLabel}`}
             >
               <div className="source-price-head">
                 <strong>{store?.shortName ?? sourcePrice.sourceName}</strong>
                 <span className={`status-chip ${getPriceStatusTone(sourcePrice.status)}`}>
-                  {getPriceStatusLabel(sourcePrice.status)}
+                  {statusLabel}
                 </span>
               </div>
 
@@ -132,10 +139,10 @@ export function SourcePriceStatusPanel({
                       store: sourcePrice.sourceId,
                       product_id: product?.id,
                       product_slug: product?.slug ?? "search",
-                      price_krw: sourcePrice.price ?? 0,
+                      price_krw: sourcePrice.price ?? undefined,
                       source_status: sourcePrice.status,
-                      page_type: "product",
-                      cta_type: sourcePrice.sourceUrl && !searchLabel ? "original_source" : "official_search",
+                      page_type: page, source_page: page,
+                      cta_type: sourcePrice.sourceUrl && !searchLabel && !/\/search(?:[/?]|$)/i.test(sourceHref) ? "original_source" : "official_search",
                     })
                   }
                 >

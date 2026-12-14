@@ -67,9 +67,17 @@ export function buildSeoMetadata({
 
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
+  if (product.id === "p17") {
+    return {
+      title: "에스티로더 갈색병 100ml 면세 가격과 회원 할인 조건",
+      description: product.summary,
+      imagePath: `/og/product/${product.slug}.png`,
+      hasPrice: Boolean(best),
+    };
+  }
   if (product.id === "p20") {
     return {
-      title: "키엘 수분크림 125ml 면세 가격 · 울트라 훼이셜 크림 단품",
+      title: "키엘 수분크림 125ml 단품 면세 가격과 리필 구별법",
       description: product.summary,
       imagePath: `/og/product/${product.slug}.png`,
       hasPrice: Boolean(best),

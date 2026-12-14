@@ -10,6 +10,8 @@ import type { LiveOffer } from "@/lib/search-types";
 type BenefitApplicationPanelProps = {
   offers: LiveOffer[];
   productSlug?: string;
+  productId?: string;
+  page?: "product" | "search";
 };
 
 type BenefitKind = "sale" | "coupon" | "reward" | "card" | "gift" | "event";
@@ -101,7 +103,7 @@ function getBenefitHomeUrl(offer: LiveOffer) {
   return dutyFreeBenefitStores.find((store) => store.storeId === offer.storeId)?.benefitHomeUrl ?? offer.sourceUrl;
 }
 
-export function BenefitApplicationPanel({ offers, productSlug = "search" }: BenefitApplicationPanelProps) {
+export function BenefitApplicationPanel({ offers, productSlug = "search", productId, page = "product" }: BenefitApplicationPanelProps) {
   if (!offers.length) {
     return null;
   }
@@ -165,12 +167,14 @@ export function BenefitApplicationPanel({ offers, productSlug = "search" }: Bene
                 <a href={offer.sourceUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click_store", {
                   store: offer.storeId, product_slug: productSlug, price_krw: offer.krwPrice,
                   source_status: offer.status, cta_type: "benefit_product_source",
+                  product_id: productId, source_page: page, page_type: page,
                 })}>
                   {getRoyalSaluteSearchLabel(productSlug, offer.sourceUrl) ?? "상품 원본"}
                 </a>
                 <a href={getBenefitHomeUrl(offer)} target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click_store", {
                   store: offer.storeId, product_slug: productSlug, price_krw: offer.krwPrice,
                   source_status: offer.status, cta_type: "benefit_conditions_source",
+                  product_id: productId, source_page: page, page_type: page,
                 })}>
                   혜택 원본
                 </a>

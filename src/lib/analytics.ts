@@ -1,4 +1,5 @@
 import { SITE_OPERATOR } from "@/lib/site-operator";
+import { analyticsPageFields } from "./analytics-bootstrap";
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? SITE_OPERATOR.analyticsMeasurementId;
 
@@ -14,6 +15,7 @@ export type AnalyticsEventName =
   | "weekly_report_subscribe"
   | "newsletter_subscribe_submit"
   | "search_submit"
+  | "search_result_view"
   | "search_suggestion_select"
   | "category_filter_apply"
   | "shopping_address_copy"
@@ -49,7 +51,7 @@ export type GAEvent =
       };
     }
   | { name: "weekly_report_subscribe"; params: { source_page: string; ad_consent: boolean } }
-  | { name: "search_submit"; params: { query: string; results_count?: number } };
+  | { name: "search_submit"; params: { product_id?: string; product_slug?: string; results_count?: number } };
 
 declare global {
   interface Window {
@@ -64,7 +66,7 @@ declare global {
   }
 }
 
-const BLOCKED_PARAM_KEYS = new Set(["email", "phone", "token", "unsubscribe_token", "url", "href", "user_id"]);
+const BLOCKED_PARAM_KEYS = new Set(["email", "phone", "token", "unsubscribe_token", "url", "href", "user_id", "q", "query", "search_term", "keyword", "search_query"]);
 
 function sanitizeParams(params: Record<string, AnalyticsValue>) {
   return Object.fromEntries(
@@ -97,6 +99,7 @@ export function trackEvent(eventName: AnalyticsEventName, params: Record<string,
 
   window.gtag("event", eventName, {
     ...sanitizeParams(params),
+    ...analyticsPageFields(),
     send_to: GA_MEASUREMENT_ID,
     ...(shouldUseDebugMode() ? { debug_mode: true } : {}),
   });

@@ -16,11 +16,13 @@ import type { LiveOffer } from "@/lib/search-types";
 type OfferTableProps = {
   offers: LiveOffer[];
   productSlug?: string;
+  productId?: string;
+  page?: "product" | "search";
   showAd?: boolean;
   relatedCandidates?: boolean;
 };
 
-export function OfferTable({ offers, productSlug, showAd = false, relatedCandidates = false }: OfferTableProps) {
+export function OfferTable({ offers, productSlug, productId, page = "product", showAd = false, relatedCandidates = false }: OfferTableProps) {
   if (!offers.length) {
     return <p className="empty-state">현재 확인된 공개가가 없습니다. 공식 면세점 링크에서 판매 여부를 확인해 주세요.</p>;
   }
@@ -103,6 +105,9 @@ export function OfferTable({ offers, productSlug, showAd = false, relatedCandida
                       trackEvent("outbound_click_store", {
                         store: offer.storeId,
                         product_slug: productSlug ?? "search",
+                        product_id: productId,
+                        page_type: page, source_page: page, placement: "offer_table",
+                        cta_type: getRoyalSaluteSearchLabel(productSlug, offer.sourceUrl) || /\/search(?:[/?]|$)/i.test(offer.sourceUrl) ? "official_search" : "official_product",
                         price_krw: offer.krwPrice,
                         source_status: offer.status,
                       })

@@ -164,6 +164,27 @@ test("home uses the same observation window as search even when an older store i
   assert.equal(home(), undefined);
 });
 
+test("ANR 100ml requires its exact bottle and expires without substituting a conditional price", () => {
+  const view = loadSnapshotView();
+  const description = { id:"p17", brand:"Estee Lauder", query:"에스티로더 갈색병 100ml", volume:"100ml" };
+  const verified = { id:"shilla-001810000515", manufacturerRef:"PG5401" };
+  assert.equal(validation.hasPublicPriceEvidence("p17","shilla",verified),true);
+  for (const wrong of [{id:"shilla-wrong"}, {manufacturerRef:"set"}, {manufacturerRef:undefined}]) {
+    assert.equal(validation.hasPublicPriceEvidence("p17","shilla",{...verified,...wrong}),false);
+  }
+  for(const age of [12,80]) {
+    const stamp = new Date(Date.now()-age*3600000).toISOString();
+    const item = {...verified, fetchedAt:stamp,priceUsd:209,priceKrw:275796,conditionalPriceKrw:159962,priceBasis:"guest",
+      title:"Advanced Night Repair 100ml",brand:"Estee Lauder",url:"https://www.shilladfs.com/"};
+    const data = view.buildSearchResultFromSnapshot(description,{sources:{shilla:{status:"ok",fetchedAt:stamp,items:[item]}}});
+    assert.equal(data.offers.length,age===12 ? 1 : 0);
+    const [row] = age===12 ? data.offers : data.historicalOffers;
+    assert.equal(row.krwPrice,275796);
+    assert.equal(row.conditionalPriceKrw,159962);
+    assert.equal(row.observedAt,stamp);
+  }
+});
+
 test("Kiehl's search fallback and daily response carry the same original amount, reference and time through expiry", () => {
   const view = loadSnapshotView();
   const observations = loadModule("search-observations", { "./observation-policy.mjs": time });

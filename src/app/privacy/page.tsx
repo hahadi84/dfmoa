@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const effectiveDate = "2026-04-20";
-const updatedDate = "2026-11-28 (메일링 신규 접수 종료)";
+const updatedDate = "2026-12-15 (광고 실적 분석 안내)";
 
 const collectionRows = [
   ["기존 신청", "이메일 주소", "기존 리포트·가격 알림 신청자의 수신거부 처리 (신규 접수 종료)"],
@@ -24,7 +24,7 @@ const processorRows = [
   [SITE_OPERATOR.hostingProvider.replace(" (미국)", ""), "웹사이트 호스팅·정적 자산 전달", "미국"],
   [
     SITE_OPERATOR.analyticsProvider.replace(" (미국)", ""),
-    `방문 분석(Google Analytics 4, 측정 ID ${SITE_OPERATOR.analyticsMeasurementId})`,
+    `방문 및 광고 실적 분석(Google Analytics 4, 측정 ID ${SITE_OPERATOR.analyticsMeasurementId})`,
     "미국",
   ],
   [SITE_OPERATOR.analyticsProvider.replace(" (미국)", ""), "Google AdSense 광고 제공", "미국"],
@@ -119,6 +119,7 @@ export default function PrivacyPage() {
             <ul>
               <li>메일링: 기존 신청자의 수신거부 처리</li>
               <li>자동수집 정보: 서비스 품질 개선, 방문 분석, 보안 및 광고 제공</li>
+              <li>광고 실적 분석: Google Analytics 4와 Google AdSense를 연결해 페이지별 방문과 광고 노출, 광고 수입을 함께 분석합니다.</li>
               <li>검색 집계: 최근 7일 인기상품 순위와 가격 수집 우선순위 결정. 검색 원문, IP 주소와 임시 탭 식별자는 이 집계에 저장하지 않습니다.</li>
               <li>문의 정보: 데이터 오류 확인, 권리자 요청 처리, 서비스 개선 의견 회신</li>
             </ul>

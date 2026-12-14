@@ -16,6 +16,12 @@ export function isAdContentPath(pathname) {
 // Benefits owns its single banner after the introduction, not above its title.
 export function hasInlineTopAd(pathname) { return pathname.replace(/\/$/, "") === "/benefits"; }
 const requested = new WeakSet();
+// A streamed result can disappear and return as the shopper changes queries.
+// Only one paid request per search slot is allowed in this mounted search view.
+export function isRequested(scope) { return Boolean(scope && requested.has(scope)); }
+export function hasSearchAdContent({ resolved, hasRecentPrice, hasError, hasChoices }) {
+ return Boolean(resolved && hasRecentPrice && !hasError && !hasChoices);
+}
 export function canRequestAd(hostname, element) {
  return isAdSenseHost(hostname) && Boolean(element) && !requested.has(element) && !element.getAttribute("data-adsbygoogle-status") && !element.getAttribute("data-ad-status") && element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0;
 }
