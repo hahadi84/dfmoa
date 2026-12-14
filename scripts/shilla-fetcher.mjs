@@ -1,16 +1,16 @@
 import { isVerifiedProductOffer, supportsOfferValidation } from "../src/lib/product-offer-validation.mjs";
-import { readShillaSearchPage } from "../src/lib/shilla-search-page.mjs";
+import { readShillaSearchPage, shillaProductIdentity } from "../src/lib/shilla-search-page.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
 import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
 
-const checkListingAccess = createRetailerAccessCheck();
+// One scheduler per host for the form, its results and any public brand listing.
+const checkAccess = createRetailerAccessCheck();
 const SHILLA_BASE_URL = "https://www.shilladfs.com";
 const SEARCH_PATH = "/estore/kr/ko/search";
 const AJAX_PRODUCTS_URL = `${SHILLA_BASE_URL}/estore/kr/ko/ajaxProducts`;
-const ROBOTS_URL = `${SHILLA_BASE_URL}/robots.txt`;
 const USER_AGENT = `DFMOA/1.0 (+${SITE_SERVICE_URL})`;
 const REQUEST_TIMEOUT_MS = 8000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -27,7 +27,6 @@ const VARIANT_TOKENS = [
   "바디 미스트",
 ];
 const cache = new Map();
-let robotsPromise = null;
 
 function nowKstIso() {
   const date = new Date();
@@ -141,7 +140,9 @@ function buildQueryAttempts(originalQuery, product) {
     push(removeVolumeTerms(alias));
   }
 
-  return attempts.slice(0, 10);
+  // Unsupported models can only be reviewed, never verified by adding more aliases.
+  const limit = product && !supportsOfferValidation(product) ? 1 : 3;
+  return attempts.slice(0, limit);
 }
 
 function getHeaders(extraHeaders = {}) {
@@ -154,9 +155,12 @@ function getHeaders(extraHeaders = {}) {
   };
 }
 
-async function fetchWithTimeout(url, init = {}) {
+async function fetchWithTimeout(url, init = {}, onRequest) {
+  await checkAccess(url);
+  onRequest?.();
   const response = await fetch(url, {
     ...init,
+    redirect: "error",
     headers: getHeaders(init.headers),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
@@ -399,63 +403,12 @@ export function selectShillaItems(items, query, product, exchangeRate, imageMap,
     .slice(0, 3);
 }
 
-async function assertRobotsAllowed() {
-  if (!robotsPromise) {
-    robotsPromise = fetchWithTimeout(ROBOTS_URL)
-      .then((response) => response.text())
-      .then((robotsText) => {
-        const disallowed = [];
-        let appliesToDfmoa = false;
-
-        for (const rawLine of robotsText.split(/\r?\n/)) {
-          const line = rawLine.trim();
-
-          if (!line || line.startsWith("#")) {
-            continue;
-          }
-
-          if (/^user-agent:/i.test(line)) {
-            const agent = line.replace(/^user-agent:\s*/i, "").trim().toLowerCase();
-            appliesToDfmoa = agent === "*" || agent === "dfmoa";
-            continue;
-          }
-
-          if (appliesToDfmoa && /^disallow:/i.test(line)) {
-            const value = line.replace(/^disallow:\s*/i, "").trim();
-
-            if (value) {
-              disallowed.push(value);
-            }
-          }
-        }
-
-        const targetPath = SEARCH_PATH;
-        const ajaxPath = new URL(AJAX_PRODUCTS_URL).pathname;
-        const blocked = disallowed.some(
-          (path) => targetPath.startsWith(path) || ajaxPath.startsWith(path)
-        );
-
-        return {
-          checkedAt: nowKstIso(),
-          crawlDelaySeconds: Number(robotsText.match(/crawl-delay:\s*(\d+)/i)?.[1] ?? 5),
-          allowed: !blocked,
-        };
-      });
-  }
-
-  const robots = await robotsPromise;
-
-  if (!robots.allowed) {
-    throw new Error("robots_or_terms_restricted");
-  }
-
-  return robots;
-}
-
 function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt, listingPrice) {
   const skuNo = cleanText(item.skuNo);
   const code = cleanText(item.code);
-  const title = cleanText(item.productNameForDisp ?? item.name);
+  const identity = shillaProductIdentity(item);
+  if (!identity) return null;
+  const { title, manufacturerRef, rawTitle } = identity;
   const brand = cleanText(
     item.brandDisplayName ??
       item.brandName ??
@@ -470,12 +423,11 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt,
 
   return {
     id: `shilla-${skuNo}`,
+    manufacturerRef,
     title,
     brand,
     ...prices,
-    url: code
-      ? `${SHILLA_BASE_URL}/estore/kr/ko/search?text=${encodeURIComponent(title)}`
-      : getSearchUrl(query),
+    url: getSearchUrl(code ? rawTitle : query),
     imageUrl:
       extractGalleryImageUrl(item) ??
       imageMap.get(code) ??
@@ -489,7 +441,7 @@ function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt,
 
 async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original") {
   const trimmedQuery = cleanText(query);
-  const fetchedAt = nowKstIso();
+  let fetchedAt = nowKstIso();
   const cacheKey = `${trimmedQuery}::${options.product?.slug ?? ""}::${matchedVia}`;
 
   if (!trimmedQuery) {
@@ -512,11 +464,8 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
 
   let queryAttempted = false;
   try {
-    await assertRobotsAllowed();
-
     const searchUrl = getSearchUrl(trimmedQuery);
-    queryAttempted = true;
-    const searchResponse = await fetchWithTimeout(searchUrl);
+    const searchResponse = await fetchWithTimeout(searchUrl, {}, () => { queryAttempted = true; });
     const html = await searchResponse.text();
     const { csrfToken, exchangeRate } = readShillaSearchPage(html);
     const cookieHeader = extractResponseCookies(searchResponse.headers)
@@ -568,11 +517,12 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
     });
     const payload = await ajaxResponse.json();
     const imageMap = buildImageMap(html);
-    const results = payload.results ?? [];
+    if (!Array.isArray(payload?.results)) throw new Error("price_page_format");
+    const results = payload.results;
     const listingPrice = await readShillaListingPrices(results, async url => {
-      await checkListingAccess(url);
-      return (await fetchWithTimeout(url, { redirect: "error" })).text();
+      return (await fetchWithTimeout(url)).text();
     }).catch(() => null);
+    fetchedAt = nowKstIso();
     const items = selectShillaItems(results, trimmedQuery, options.product, exchangeRate, imageMap, fetchedAt, listingPrice);
     const result = {
       store: "shilla",
@@ -630,7 +580,6 @@ export async function fetchShillaPrices(query, options = {}) {
     const result = await fetchShillaPricesOnce(attempt.query, options, attempt.matchedVia);
     lastResult = result;
     if (result.queryAttempted) attemptedQueries.push(attempt.query);
-    if (result.queryAttempted === false) break;
 
     if (result.status === "ok" && result.items.length) {
       return {
@@ -638,6 +587,8 @@ export async function fetchShillaPrices(query, options = {}) {
         attempted_queries: attemptedQueries,
       };
     }
+    // An access denial or invalid response is not a reason to try a different spelling.
+    if (!result.queryAttempted || result.error !== "product_match_failed") break;
   }
 
   return {
@@ -663,7 +614,6 @@ export const shillaCrawlerConfig = {
   userAgent: USER_AGENT,
   timeoutMs: REQUEST_TIMEOUT_MS,
   cacheTtlMs: CACHE_TTL_MS,
-  crawlDelaySeconds: 5,
 };
 
 function getCliQuery(argv) {

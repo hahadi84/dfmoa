@@ -105,6 +105,22 @@ test("an allowed search with no matching price records an actual attempt", async
   }
 });
 
+test("a denied search is not repeated but a separately permitted official detail can still be checked", async () => {
+  let searches = 0;
+  const collect = createRetailerCollector(async url => {
+    if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");
+    if (url === shinsegaeDetail(cream.id).url) return new Response(detailPage(cream));
+    if (url.includes("ssgdfs")) { searches++; return new Response("", { status: 406 }); }
+    return new Response("<main></main>");
+  });
+  const ssg = async input => (await collect(input)).find(s => s.store === "shinsegae");
+  assert.equal((await ssg(edt)).httpStatus, 406);
+  const held = await ssg({ ...edt, id: "another", query: "다른 상품" });
+  assert.deepEqual([held.queryAttempted, held.error, held.items, held.attempted_queries], [false, "request_failed_406", [], []]);
+  assert.equal(searches, 1);
+  assert.equal((await ssg(cream)).status, "ok");
+});
+
 const card = (bottle, won = "140,001원", usd = "$100") => `<div class="prodCont">
   <a onclick="goDetail({goos_cd : '${bottle.ssgCode}'})"></a><span class="brandName">${bottle.brand}</span>
   <span class="prodName">${bottle.title}</span><span class="saleDollar">${usd}</span><i class="saleWon">${won}</i></div>`;

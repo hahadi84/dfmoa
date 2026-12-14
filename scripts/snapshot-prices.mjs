@@ -5,7 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import ts from "typescript";
-import { fetchShillaPrices, shillaCrawlerConfig } from "./shilla-fetcher.mjs";
+import { fetchShillaPrices } from "./shilla-fetcher.mjs";
 import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
@@ -112,10 +112,6 @@ function getPrimarySourceEntry(snapshot) {
   );
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 function buildErrorResult(sourceId, product, error) {
   const fetchedAt = new Date().toISOString();
   const searchUrl =
@@ -151,7 +147,7 @@ async function collectProduct(product, shillaSearchCache) {
   const shillaProduct = cachedQuery
     ? {
         ...product,
-        aliases: dedupe([cachedQuery, ...(product.aliases ?? [])]),
+        aliases: dedupe([product.query, ...(product.aliases ?? [])]),
       }
     : product;
   const shillaResult = await fetchSource("shilla", fetchShillaPrices, {
@@ -341,7 +337,6 @@ async function main() {
       failures.push({ productId: product.id, productSlug: product.slug, categorySlug: product.categorySlug,
         error: getSnapshotFailureReason(snapshot) });
     }
-    await sleep(shillaCrawlerConfig.crawlDelaySeconds * 1000);
     return successful;
   };
 
@@ -392,6 +387,10 @@ async function main() {
     searchDemandGeneratedAt: searchDemand.generatedAt,
     prioritizedSlugs: searchDemand.products.slice(0, 30).map((item) => item.productSlug),
     selectedCount: selected.length,
+    attemptedCount: attempted.length,
+    successfulCount: successfulSelectionCount,
+    unpricedCount: failures.length,
+    selectedWithoutPriceCount: selectedFailureCount,
     quotas: CATEGORY_QUOTAS,
     attempted,
     selected,
@@ -403,7 +402,8 @@ async function main() {
   fs.writeFileSync(path.join(ROOT_DIR, "data/category-collection-review.json"), `${JSON.stringify({ generatedAt: manifest.generatedAt, rejectedOffers }, null, 2)}\n`);
   writeLastError(failures, attempted.length);
   console.log(`[snapshot] selected ${selected.length}/${REQUIRED_TOTAL}`);
-  console.log(`[snapshot] successful ${successfulSelectionCount}, fallback ${selectedFailureCount}`);
+  const rate = attempted.length ? (100 * successfulSelectionCount / attempted.length).toFixed(1) + "%" : "n/a";
+  console.log(`[snapshot] fresh ${successfulSelectionCount}/${attempted.length} (${rate}), unpriced ${failures.length}, selected without price ${selectedFailureCount}`);
 
   // Keep the daily snapshot flowing unless we produced no usable prices at all.
   // Partial freshness is better than blocking commits and serving multi-day stale data.

@@ -33,7 +33,8 @@ jobs:
       - name: Run snapshot
         # Uses public duty-free search pages only; no Netlify environment variables are required.
         run: npm run snapshot
-        timeout-minutes: 20
+        # Retailer crawl delays apply to each page, including alternate searches.
+        timeout-minutes: 35
       - name: Record verified whisky comparison after collection
         run: node scripts/report-coverage.mjs --record-pilot
       - name: Commit updated prices

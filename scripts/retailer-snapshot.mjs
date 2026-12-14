@@ -4,7 +4,7 @@ import { pilotBottle, SHINSEGAE_HOME } from "../src/lib/whisky-pilot.mjs";
 import { readShinsegaePilotListing } from "../src/lib/shinsegae-pilot-listing.mjs";
 import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
-import robotsParser from "robots-parser";
+import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { parseLotteSearchHtml } from "./lotte-fetcher.mjs";
 import { parseShinsegaeSearchHtml } from "./shinsegae-fetcher.mjs";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
@@ -68,18 +68,11 @@ export function readShinsegaeDetail(html, product, fetchedAt) {
 }
 
 export function createRetailerCollector(request = fetch) {
-  const policies = new Map();
+  const checkAccess = createRetailerAccessCheck(request);
+  const deniedSearch = new Map();
+  const rateLimited = new Set();
   const get = (url) => request(url, { headers: { "user-agent": "DFMOA/1.0 (+" + SITE_SERVICE_URL + ")" },
     redirect: "error", signal: AbortSignal.timeout(8000) });
-  async function policy(origin) {
-    if (!policies.has(origin)) {
-      const url = origin + "/robots.txt";
-      const response = await get(url);
-      if (!response.ok) throw new Error("robots_http_" + response.status);
-      policies.set(origin, robotsParser(url, await response.text()));
-    }
-    return policies.get(origin);
-  }
   // Both pilot products use the same rotating public list during a collection run.
   let listing;
   async function readListing() {
@@ -97,15 +90,21 @@ export function createRetailerCollector(request = fetch) {
     const fetchedAt = new Date().toISOString();
     const record = { store, query, searchUrl, fetchedAt, queryAttempted: false, attempted_queries: [], items: [] };
     try {
-      const rules = await policy(new URL(searchUrl).origin);
-      if (rules.isAllowed(searchUrl, "DFMOA") !== true)
-        return { ...record, status: "disabled_by_policy", error: "robots_or_terms_restricted" };
+      // A store-wide rate limit pauses all routes. A denied search page must not
+      // consume every product's request budget or disable independent public listings.
+      if (rateLimited.has(store)) return { ...record, status: "error", error: "retailer_rate_limit" };
+      const search = !bottle && !detail;
+      if (search && deniedSearch.has(base)) {
+        return { ...record, status: "error", error: deniedSearch.get(base) };
+      }
+      await checkAccess(searchUrl);
       record.queryAttempted = true;
       record.attempted_queries.push(query);
       if (bottle) {
         if (!listing || Date.now() >= listing.expires) listing = { result: readListing(), expires: Date.now() + 300_000 };
         const { cards, fetchedAt: observedAt, httpStatus } = await listing.result;
         record.httpStatus = httpStatus;
+        if (httpStatus === 429) rateLimited.add(store);
         if (!cards) throw new Error("request_failed_" + httpStatus);
         const item = cards.get(bottle.ssgCode);
         return { ...record, fetchedAt: observedAt, items: item ? [item] : [], status: item ? "ok" : "error",
@@ -113,13 +112,22 @@ export function createRetailerCollector(request = fetch) {
       }
       const response = await get(searchUrl);
       record.httpStatus = response.status;
+      if (response.status === 429) rateLimited.add(store);
+      if (search && [401, 403, 406].includes(response.status)) {
+        deniedSearch.set(base, "request_failed_" + response.status);
+      }
       if (!response.ok) throw new Error("request_failed_" + response.status);
       const html = await response.text();
-      if (html.includes("/_fec_sbu/")) throw new Error("cookie_or_login_required");
+      if (html.includes("/_fec_sbu/")) {
+        if (search) deniedSearch.set(base, "cookie_or_login_required");
+        throw new Error("cookie_or_login_required");
+      }
       const observedAt = new Date().toISOString();
       const items = detail ? readShinsegaeDetail(html, product, observedAt) : parse(html, query, product, observedAt);
       return { ...record, fetchedAt: observedAt, items, status: items.length ? "ok" : "error", error: items.length ? null : "product_match_failed" };
     } catch (error) {
+      if (error.message === "robots_or_terms_restricted")
+        return { ...record, status: "disabled_by_policy", error: error.message };
       return { ...record, status: "error", error: error.message };
     }
   }));

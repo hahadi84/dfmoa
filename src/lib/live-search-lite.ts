@@ -1,5 +1,5 @@
 import { catalogSizes, matchesRequestedOptions, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
-import { readShillaSearchPage } from "./shilla-search-page.mjs";
+import { readShillaSearchPage, shillaProductIdentity } from "./shilla-search-page.mjs";
 import { createRetailerAccessCheck, retailerUserAgent } from "./retailer-access.mjs";
 import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } from "./guest-price.mjs";
 import { buildPriceRangeSummary } from "./price-display";
@@ -38,6 +38,8 @@ type ShillaAjaxProduct = {
   skuNo?: string;
   code?: string;
   refNo?: string;
+  prodAttrType?: { name?: string };
+  prodAttrValue?: string;
   name?: string;
   productNameForDisp?: string;
   brandName?: string;
@@ -1006,7 +1008,9 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
   for (const item of payload.results) {
     const skuNo = cleanText(item.skuNo);
     const code = cleanText(item.code);
-    const title = cleanText(item.productNameForDisp ?? item.name);
+    const identity = shillaProductIdentity(item);
+    if (!identity) continue;
+    const { title, manufacturerRef, rawTitle } = identity;
     const brand = cleanText(item.brandDisplayName || item.brandName || item.brandCategory?.displayName || item.brandCategory?.brandName || item.brandCategory?.enName);
     const prices = shillaResultPrice(item, exchangeRate, listingPrice);
     if (!skuNo || !title || !brand || !prices) {
@@ -1016,6 +1020,7 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
     offers.push({
       id: `shilla-${skuNo}`,
       storeId: "shilla",
+      manufacturerRef,
       title,
       brand,
       usdPrice: prices.priceUsd,
@@ -1031,7 +1036,7 @@ async function crawlShilla(query: string): Promise<StoreCrawlerResult> {
       pickupAirports: offerPickupAirports(store, `shilla-${skuNo}`),
       updatedAt,
       observedAt,
-      sourceUrl: "priceEvidenceUrl" in prices ? prices.priceEvidenceUrl : code ? `https://www.shilladfs.com/estore/kr/ko/search?text=${encodeURIComponent(title)}` : searchUrl,
+      sourceUrl: "priceEvidenceUrl" in prices ? prices.priceEvidenceUrl : code ? getShillaSearchUrl(rawTitle) : searchUrl,
       searchUrl,
       note: "공식 검색 결과 기준",
       eventBadges: buildShillaItemEventBadges(item, title, shillaEventMap),
