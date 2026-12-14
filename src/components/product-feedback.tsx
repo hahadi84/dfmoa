@@ -9,9 +9,7 @@ async function request(slug:string, input?:object):Promise<Feedback>{
   if(!r.ok) throw Error();
   return r.json();
 }
-export function ProductFeedback({slug}:{slug:string}){
-  const [target,setTarget]=useState<HTMLElement|null>(null);
-  useEffect(()=>{setTarget(document.getElementById("product-like-action"))},[]);
+export function ProductFeedback({slug, target}:{slug:string; target:HTMLSpanElement | null}){
   const [data,setData]=useState<Feedback|null>(null),[message,setMessage]=useState(""),[text,setText]=useState(""),[busy,setBusy]=useState(false);
   useEffect(()=>{let active=true;request(slug).then(d=>{if(active)setData(d)}).catch(()=>{if(active)setMessage("후기를 불러오지 못했습니다.")});return()=>{active=false}},[slug]);
   async function send(input:object,success:string){

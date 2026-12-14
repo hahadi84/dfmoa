@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   calculateEffectivePriceEstimate,
   defaultEffectivePricePreferences,
@@ -11,6 +11,9 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { formatKrw, getStoreById, type Product, type StoreId } from "@/lib/site-data";
 import type { SourcePrice } from "@/lib/search-types";
+
+// Hydration completes once. The client snapshot then stays true.
+const subscribeToHydration = () => () => {};
 
 const PREFERENCES_KEY = "dfmoa:effective-price-preferences";
 
@@ -70,7 +73,7 @@ export function EffectivePriceCalculator({
   sourcePrices: SourcePrice[];
   events?: import("@/lib/calculator-events").CalculatorEvent[];
 }) {
-  const [ready, setReady] = useState(false);
+  const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [preferences, setPreferences] = useState<EffectivePricePreferences>(() => readPreferences(product.slug));
   const pricedSources = sourcePrices.filter(
     (sourcePrice) => typeof sourcePrice.price === "number" && sourcePrice.status !== "low_confidence"
@@ -98,7 +101,6 @@ export function EffectivePriceCalculator({
   const inputStart = useRef("");
 
   useEffect(() => {
-    setReady(true);
     writePreferences(product.slug, preferences);
   }, [preferences, product.slug]);
 

@@ -76,6 +76,7 @@ export function ProductPageClient({
   const pilot = Boolean(pilotBottle(product.id));
   const collectedComparison = usesCollectedComparison(product.id);
   const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query).filter(other => other.volume === product.volume) : [];
+  const [likeTarget, setLikeTarget] = useState<HTMLSpanElement | null>(null);
   const [result, setResult] = useState<SearchApiResponse | null>(initialResult ?? null);
   const [isLoading, setIsLoading] = useState(!initialResult);
   const [error, setError] = useState<string | null>(null);
@@ -378,7 +379,7 @@ export function ProductPageClient({
           </div>
           <CategoryTravelNotice categorySlug={product.categorySlug} />
         </div>
-        <ProductFeedback key={product.slug} slug={product.slug} />
+        <ProductFeedback target={likeTarget} key={product.slug} slug={product.slug} />
       </div>
 
       <aside className="sticky-panel">
@@ -392,7 +393,7 @@ export function ProductPageClient({
             <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
               {getPriceStatusLabel(aggregateStatus)}
             </span>
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" /><FavoriteButton product={product} /></div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}><span id="product-like-action" ref={setLikeTarget} /><FavoriteButton product={product} /></div>
           </div>
           <p className="meta-kicker">{bottleComparison || isRoyalSalute ? "정기 수집 표시가" : storeCount > 1 ? "최저 확인가" : lowestOffer?.conditionalPriceKrw ? "로그인 전 표시가" : lowestOffer ? "최근 확인가" : "공개가 상태"}</p>
           <p className={`meta-value${lowestOffer ? "" : " is-state"}`}>
