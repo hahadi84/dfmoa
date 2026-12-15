@@ -52,7 +52,7 @@ export function KoreaShoppingStart({locale, context}: {locale: ShoppingLocale; c
   return <section className="intl-guide-section">
     <h2>{context === "home" ? t.title : t.question}</h2>
     <p>{t.decision}</p>
-    <div className="shopping-product-gallery">{beauty.map(item=><ShoppingActionLink key={item.id} locale={locale} source="shopping_gallery" kind="product" product={item.slug} href={`${internationalProductIds.includes(item.id)?`/${locale}`:""}/product/${item.slug}`}><SafeProductImage src={item.offers[0]?.imageUrl} alt={item.name} categorySlug={item.category} className="shopping-product-image"/><span>{item.name}{!internationalProductIds.includes(item.id) && <> · {{en:"Details in Korean",ja:"詳細は韓国語",zh:"韩文详情"}[locale]}</>}</span></ShoppingActionLink>)}</div>
+    <div className="shopping-product-gallery">{beauty.map(item=><ShoppingActionLink key={item.id} locale={locale} source="shopping_gallery" kind="product" product={item.slug} href={`${internationalProductIds.includes(item.id)?`/${locale}`:""}/product/${item.slug}`}><SafeProductImage src={item.productImageUrl} alt={item.name} categorySlug={item.category} className="shopping-product-image"/><span>{item.name}{!internationalProductIds.includes(item.id) && <> · {{en:"Details in Korean",ja:"詳細は韓国語",zh:"韩文详情"}[locale]}</>}</span></ShoppingActionLink>)}</div>
     <ul>{t.rows.map(([title, body, label, route]) => <li key={route}>
       <h3>{title}</h3><p>{body}</p><Link href={`/${locale}${route}`}>{label}</Link>
     </li>)}</ul>

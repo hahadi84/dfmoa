@@ -73,8 +73,10 @@ export function InternationalCatalog({ items, shelf, ranked, initialTime, locale
   const extras = usePriceCollections(extraIds);
   const lookup: PriceLookup = id => {
     const loaded = collections[id] ?? extras[id];
-    const rows = loaded?.result?.offers ?? items.find(item => item.id === id)?.offers ?? [];
-    return { offers: recentOffers(id, rows, now), unavailable: loaded?.unavailable };
+    const item = items.find(item => item.id === id);
+    const rows = loaded?.result?.offers ?? item?.offers ?? [];
+    const productImageUrl = loaded?.result?.productImageUrl ?? item?.productImageUrl;
+    return { offers: recentOffers(id, rows, now), productImageUrl, unavailable: loaded?.unavailable };
   };
 
   return <div className="airport-home intl-home"><div className="container">
@@ -99,11 +101,11 @@ export function InternationalCatalog({ items, shelf, ranked, initialTime, locale
         {slice.map(item => {
           const product = byId.get(item.id)!;
           const name = productName(product, locale);
-          const { offers, unavailable } = lookup(item.id);
+          const { offers, productImageUrl, unavailable } = lookup(item.id);
           const { representative: offer } = getPriceDisplay(offers);
           return <article key={item.id}>
             <ShoppingActionLink locale={locale} source="traveler_catalog" kind="product" product={item.slug} href={localizedProductPath(product, locale)}>
-              <SafeProductImage key={offer?.imageUrl} src={offer?.imageUrl ?? item.offers[0]?.imageUrl} alt="" categorySlug={item.category}/>
+              <SafeProductImage src={productImageUrl ?? offer?.imageUrl} alt="" categorySlug={item.category}/>
               <div><h3>{name}</h3>
                 {offer ? <><strong>{amount(offer, currency, locale)}</strong>
                   <small>{marketStores(locale)[offer.storeId].name} · <PriceTime offer={offer}/></small></> :

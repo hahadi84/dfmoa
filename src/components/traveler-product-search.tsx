@@ -18,7 +18,7 @@ import type { ShoppingLocale } from "@/lib/shopping-guides";
 
 const shortcuts = ["p29", "p17", "p20"].map(id => products.find(p => p.id === id)!);
 
-export type PriceLookup = (id: string) => { offers: LiveOffer[]; unavailable?: boolean };
+export type PriceLookup = (id: string) => { offers: LiveOffer[]; productImageUrl?: string; unavailable?: boolean };
 
 export function TravelerProductSearch({ locale, lookup, onResults }: {
   locale: ShoppingLocale; lookup: PriceLookup; onResults: (ids: string[]) => void;
@@ -130,13 +130,13 @@ export function TravelerProductSearch({ locale, lookup, onResults }: {
       </div>
       {!results.length && <p>{t.empty}</p>}
       {results.map(product => {
-        const { offers, unavailable } = lookup(product.id);
+        const { offers, productImageUrl, unavailable } = lookup(product.id);
         const name = productName(product, locale);
         const { representative } = getPriceDisplay(offers);
         return <div key={product.id} className="search-match">
           <ShoppingActionLink locale={locale} source="traveler_home_search" kind="product"
             product={product.slug} href={localizedProductPath(product, locale)}>
-            <SafeProductImage src={representative?.imageUrl} alt="" categorySlug={product.categorySlug}/>
+            <SafeProductImage src={productImageUrl ?? representative?.imageUrl} alt="" categorySlug={product.categorySlug}/>
             <span><strong>{name}</strong>
               {results.length > 1 && representative && <span>{formatKrw(representative.krwPrice)} · <PriceTime offer={representative}/></span>}
               <span>{internationalProductIds.includes(product.id) ? t.detail : t.korean}<ArrowRight size={16} aria-hidden/></span>

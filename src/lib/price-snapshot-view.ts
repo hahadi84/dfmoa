@@ -15,7 +15,6 @@ import type {
 } from "@/lib/search-types";
 import type { ProductPriceSnapshot, SnapshotSourceRecord } from "@/lib/price-snapshot-types";
 
-const IMAGE_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
 const FAILURE_MESSAGE = "가격 확인 준비 중 — 원본 면세점 확인";
 export function formatSnapshotTimestamp(value?: string | null) {
   if (!value) {
@@ -25,27 +24,8 @@ export function formatSnapshotTimestamp(value?: string | null) {
   return formatObservationTime(value);
 }
 
-function parseSnapshotDate(value?: string | null) {
-  if (!value) {
-    return null;
-  }
-
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
 export function isSnapshotStale(value?: string | null) {
   return observationState(value) !== 'recent';
-}
-
-export function isSnapshotImageFresh(value?: string | null) {
-  const parsed = parseSnapshotDate(value);
-
-  if (!parsed) {
-    return false;
-  }
-
-  return Date.now() - parsed.getTime() <= IMAGE_FRESH_MS;
 }
 
 function getSourceEntries(snapshot?: ProductPriceSnapshot | null) {
@@ -229,6 +209,7 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
 
   return {
     query: product.query,
+    productImageUrl: snapshot?.productImage?.imageUrl ?? offers.find(offer => offer.imageUrl)?.imageUrl,
     offers,
     ...(historicalOffers.length ? { historicalOffers } : {}),
     relatedOffers: [],
@@ -242,12 +223,13 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
 
 export function getSnapshotPriceLine(snapshot?: ProductPriceSnapshot | null) {
   const best = getSnapshotBestItem(snapshot);
+  const imageUrl = snapshot?.productImage?.imageUrl ?? best?.item.imageUrl ?? null;
 
   if (!best) {
     return {
       text: FAILURE_MESSAGE,
       observedAt: null,
-      imageUrl: null,
+      imageUrl,
     };
   }
 
@@ -258,7 +240,7 @@ export function getSnapshotPriceLine(snapshot?: ProductPriceSnapshot | null) {
   return {
     text: `${store?.shortName ?? best.sourceId} ${priceText} · ${timestamp} KST 관측`,
     observedAt: best.observedAt ?? null,
-    imageUrl: best.item.imageUrl ?? null,
+    imageUrl,
   };
 }
 

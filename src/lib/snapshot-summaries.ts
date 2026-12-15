@@ -35,19 +35,19 @@ export function getLowestPriceSummary(product: Product, snapshot?: ProductPriceS
     storeName: store?.shortName ?? bestItem.sourceId,
     priceKrw,
     priceLabel: `${formatKrw(priceKrw)}${observationState(observedAt) === 'historical' ? ' · 과거 관측가' : ''}`,
-    imageUrl: bestItem.item.imageUrl ?? null,
+    imageUrl: snapshot?.productImage?.imageUrl ?? bestItem.item.imageUrl ?? null,
     timestamp,
     observedAt,
   } satisfies LowestPriceSummary;
 }
 
-export function summarizeOffer(product: Product, offer: LiveOffer): LowestPriceSummary {
+export function summarizeOffer(product: Product, offer: LiveOffer, imageUrl = offer.imageUrl): LowestPriceSummary {
   return {
     product,
     storeName: getStoreById(offer.storeId)?.shortName ?? offer.storeId,
     priceKrw: offer.krwPrice,
     priceLabel: formatKrw(offer.krwPrice),
-    imageUrl: offer.imageUrl ?? null,
+    imageUrl: imageUrl ?? null,
     timestamp: offer.updatedAt,
     observedAt: offer.observedAt,
   };
@@ -62,8 +62,8 @@ export function getLowestPriceSummaries(
     .flatMap((product) => {
       const snapshot = priceSnapshotsByProductId[product.id];
       // Match the comparison window and evidence checks used on the product page.
-      const [offer] = buildSearchResultFromSnapshot(product, snapshot).offers;
-      return offer ? [summarizeOffer(product, offer)] : [];
+      const { offers: [offer], productImageUrl } = buildSearchResultFromSnapshot(product, snapshot);
+      return offer ? [summarizeOffer(product, offer, productImageUrl)] : [];
     })
     .sort((left, right) => left.priceKrw - right.priceKrw)
     .slice(0, limit);

@@ -36,8 +36,9 @@ export function HomePriceShelf({ items, ranked, now, collections, locale }: Omit
     const offers = collection?.result?.offers;
     const [offer] = offers ? recentOffers(id, offers, now) : [];
     const fallback = !offers && observationState(item.observedAt, now) === "recent" ? item : null;
-    const price = offer ? summarizeOffer(item.product, offer) : fallback;
-    return { product: item.product, imageUrl: offer?.imageUrl ?? item.imageUrl, price, unavailable: collection?.unavailable };
+    const imageUrl = collection?.result?.productImageUrl ?? item.imageUrl ?? offer?.imageUrl;
+    const price = offer ? summarizeOffer(item.product, offer, imageUrl) : fallback;
+    return { product: item.product, imageUrl, price, unavailable: collection?.unavailable };
   });
   if (order === "recent") {
     const time = (row: typeof sorted[number]) => row.price?.observedAt ? Date.parse(row.price.observedAt) : 0;

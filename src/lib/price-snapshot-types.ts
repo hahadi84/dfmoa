@@ -38,6 +38,12 @@ export type SnapshotSourceRecord = {
 export type ProductPriceSnapshot = {
   productId: string;
   productSlug: string;
+  /** Display only. Never use this as a price or stock observation. */
+  productImage?: Pick<SnapshotPriceItem, "brand" | "title" | "manufacturerRef" | "priceEvidenceUrl"> & {
+    storeId: StoreId;
+    id: string;
+    imageUrl: string;
+  };
   categorySlug: CategorySlug;
   query: string;
   fetchedAt?: string | null;

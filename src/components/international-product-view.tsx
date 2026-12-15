@@ -28,7 +28,7 @@ export function InternationalProductView({ product, item, title, specification, 
   const collection = useCollectedPrices(product.id);
   const offers = recentOffers(product.id, collection?.result?.offers ?? item.offers, now);
   const { representative, storeCount } = getPriceDisplay(offers);
-  const image = representative?.imageUrl ?? item.offers[0]?.imageUrl;
+  const image = collection?.result?.productImageUrl ?? item.productImageUrl ?? representative?.imageUrl;
   const seller = representative && marketStores(locale)[representative.storeId];
   const favorite = <FavoriteButton product={product} labels={{ name: title, add: t.add, remove: t.remove }}/>;
   const copy = locale === "en" ? {

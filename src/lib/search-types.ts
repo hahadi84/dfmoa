@@ -100,6 +100,7 @@ export type SearchPriceRangeSummary = {
 
 export type DutyFreeSearchResult = {
   query: string;
+  productImageUrl?: string;
   offers: LiveOffer[];
   historicalOffers?: LiveOffer[];
   relatedOffers?: LiveOffer[];

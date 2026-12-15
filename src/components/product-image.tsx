@@ -52,22 +52,26 @@ export function SafeProductImage({
   className = "",
   loading = "lazy",
 }: SafeProductImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string>();
 
-  if (!src || hasError) {
+  if (!src || src === failedSrc) {
     return <ProductImageFallback alt={alt} categorySlug={categorySlug} className={className} />;
   }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={image => {
+        // A cached error can arrive before React attaches the error handler.
+        if (image?.complete && image.naturalWidth === 0) setFailedSrc(src);
+      }}
       className={className}
       src={src}
       alt={alt}
       loading={loading}
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }

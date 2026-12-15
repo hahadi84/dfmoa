@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 import { FavoriteButton } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
-import { isSnapshotImageFresh, isSnapshotStale } from "@/lib/price-snapshot-view";
+import { isSnapshotStale } from "@/lib/price-snapshot-view";
 
 const STEP_SIZE = 12;
 
@@ -41,7 +41,7 @@ export function FeaturedProductGrid({ rows }: { rows: CategoryProduct[] }) {
               >
                 <div className="featured-product-image">
                   <SafeProductImage
-                    src={isSnapshotImageFresh(price.observedAt) ? price.imageUrl : null}
+                    src={price.imageUrl}
                     alt={`${product.brand} ${product.name} ${product.volume}`}
                     categorySlug={product.categorySlug}
                   />

@@ -54,7 +54,7 @@ export function RelatedProducts({ source, items, categoryName, now }: {
               product_id: item.id, product_slug: item.slug, position: index + 1, has_price: Boolean(priced),
             })}>
             <span className={styles.thumb} aria-hidden>
-              <SafeProductImage key={quote?.imageUrl} src={visible ? quote?.imageUrl : undefined} categorySlug={source.categorySlug} alt="" />
+              <SafeProductImage src={visible ? result?.productImageUrl ?? item.productImageUrl : undefined} categorySlug={source.categorySlug} alt="" />
             </span>
             <span className={styles.name}><strong>{item.label}</strong><small>{item.reason}</small></span>
             <span className={styles.price}>

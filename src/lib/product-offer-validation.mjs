@@ -178,9 +178,50 @@ export function filterVerifiedSnapshot(product, snapshot) {
  return /** @type {T} */ ({...snapshot,sources});
 }
 
+// Keep a verified product photo independently of any price, timestamp or stock state.
+// Recheck the saved identity on read, including variant/size and retailer SKU.
+function productPhoto(product, storeId, item) {
+ if (typeof item?.id !== "string" || !item.id.startsWith(storeId + "-") || typeof item.imageUrl !== "string" ||
+     !isVerifiedProductOffer(product, item) || !hasPublicPriceEvidence(product.id, storeId, item)) return;
+ const { id, title, brand, manufacturerRef, priceEvidenceUrl, imageUrl } = item;
+ const domain = { shilla: "shilladfs.com", shinsegae: "ssgdfs.com", lotte: "lottedfs.com", hyundai: "hddfs.com" }[storeId];
+ if (!domain || !URL.canParse(imageUrl)) return;
+ const url = new URL(imageUrl);
+ if (url.protocol !== "https:" || url.username || url.password ||
+     !(url.hostname === domain || url.hostname.endsWith("." + domain))) return;
+ return { storeId, id, title, brand, manufacturerRef, priceEvidenceUrl, imageUrl };
+}
+
+function snapshotPhoto(product, snapshot, previous) {
+ const saved = previous ?? snapshot.productImage;
+ const prior = saved && productPhoto(product, saved.storeId, saved);
+ const entries = Object.entries(snapshot.sources).flatMap(([storeId, source]) =>
+   source.items.filter(item => item.imageUrl).map(item => ({ storeId, item })));
+ // Refresh the URL for the same SKU. A different cheapest seller must not displace it.
+ if (prior) {
+   const current = entries.find(row => row.storeId === prior.storeId && row.item.id === prior.id);
+   return productPhoto(product, prior.storeId, current?.item) ?? prior;
+ }
+ for (const { storeId, item } of entries.sort((a, b) => a.item.priceKrw - b.item.priceKrw)) {
+   const photo = productPhoto(product, storeId, item);
+   if (photo) return photo;
+ }
+}
+
+// Daily collection may replace every store row. Migrate pre-existing snapshots on
+// their first refresh, before an empty result can discard the last verified photo.
+export function retainProductImage(product, current, previous) {
+ const verified = filterVerifiedSnapshot(product, current);
+ const prior = previous?.sources && previous.productId === product.id && previous.productSlug === product.slug
+   ? snapshotPhoto(product, filterVerifiedSnapshot(product, previous)) : undefined;
+ return { ...verified, productImage: snapshotPhoto(product, verified, prior) };
+}
+
 // Validate the feed before deciding whether a newer offer supersedes a review.
 /** @template T @param {{id:string,volume:string}} product @param {T} snapshot @param {number} [now] @returns {T} */
 export function preparePriceSnapshot(product, snapshot, now = Date.now()) {
  const verified = filterVerifiedSnapshot(product, snapshot);
- return filterVerifiedSnapshot(product, applyStoreChecks(verified, now));
+ if (!verified?.sources) return verified;
+ const productImage = snapshotPhoto(product, verified);
+ return filterVerifiedSnapshot(product, applyStoreChecks({ ...verified, productImage }, now));
 }

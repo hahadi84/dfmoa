@@ -55,12 +55,14 @@ export function readPriceSnapshotsByProductId(products: Product[]) {
 
 export function readSearchObservations() {
   const byProduct: Record<string, SearchObservation[]> = {};
+  const productImages: Record<string, string> = {};
   for (const product of products) {
     const snapshot = readProductPriceSnapshot(product.id);
     if (!snapshot || snapshot.productId !== product.id || snapshot.productSlug !== product.slug) continue;
     const result = buildSearchResultFromSnapshot(product, snapshot);
+    if (result.productImageUrl) productImages[product.id] = result.productImageUrl;
     const rows = getSearchObservations([...result.offers, ...(result.historicalOffers ?? [])], usesCollectedComparison(product.id));
     if (rows.length) byProduct[product.id] = rows;
   }
-  return byProduct;
+  return { observations: byProduct, productImages };
 }

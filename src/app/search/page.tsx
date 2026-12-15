@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <Suspense fallback={null}>
-      <SearchPageClient observations={readSearchObservations()} initialTime={initialTime} />
+      <SearchPageClient {...readSearchObservations()} initialTime={initialTime} />
     </Suspense>
   );
 }

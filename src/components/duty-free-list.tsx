@@ -46,10 +46,9 @@ export function DutyFreeList({locale}:{locale:ShoppingLocale}) {
   <nav className="intl-section-nav">{t.headings.map((heading,i)=><a key={heading} href={"#group-"+i}>{heading}</a>)}</nav>
   {groups.map((ids,i)=><section id={"group-"+i} key={ids[0]} className="intl-guide-section"><h2>{t.headings[i]}</h2><p>{t.tips[i]}</p>
    {items.filter(item=>ids.includes(item.id)).map(item=>{
-    const offer=item.offers[0];
     const translated=internationalProductIds.includes(item.id);
     return <div key={item.id} className="intl-product-row"><div className="intl-item-summary">
-     <SafeProductImage src={offer?.imageUrl} alt={item.name} className="intl-item-thumbnail" categorySlug={item.category}/>
+     <SafeProductImage src={item.productImageUrl} alt={item.name} className="intl-item-thumbnail" categorySlug={item.category}/>
      <div><h3 lang="en">{item.name}</h3>
      <GuidePrice item={item} locale={locale} label={t.observed} fallback={t.missing}/>
      <p>{item.volume}</p>

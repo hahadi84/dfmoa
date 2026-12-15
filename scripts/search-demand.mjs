@@ -27,6 +27,8 @@ export function mergeSnapshotAfterFailure(previous, current) {
       const detail = key === "shilla" ? shillaDetail(current.productId) : key === "shinsegae" && shinsegaeDetail(current.productId);
     if (detail && source.searchUrl !== detail.url) return [key, source];
     const error = source.error ?? "";
+    // A stock notice is a successful inventory observation, not a transport failure.
+    if (error === "sold_out" || error === "stock_unverified") return [key, source];
       const accessFailure = detail && /^(?:(?:request_failed_|HTTP )(?:401|403|406|429)|cookie_or_login_required)$/.test(error);
     const excluded = /match|policy|robots|cookie|login|403|406/.test(error) || (detail && /^request_failed_4\d\d$/.test(error));
       if ((excluded || (detail && /^HTTP 4\d\d$/.test(error))) && !accessFailure) return [key, source];

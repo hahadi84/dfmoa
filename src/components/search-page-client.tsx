@@ -73,7 +73,11 @@ function detailAction(product: Product, hasPrice: boolean) {
   return hasPrice ? "가격 기록과 예상 결제액 보기" : "상품 규격과 공식 판매처 보기";
 }
 
-export function SearchPageClient({ observations, initialTime }: { observations: Record<string, SearchObservation[]>; initialTime: number }) {
+export function SearchPageClient({ observations, productImages, initialTime }: {
+  observations: Record<string, SearchObservation[]>;
+  productImages: Record<string, string>;
+  initialTime: number;
+}) {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
   const [state, setState] = useState<{
@@ -290,6 +294,9 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
     ? searchProducts(query).filter(({ product }) => product.id !== catalogMatch?.id).slice(0, 3)
     : [];
   const primary = liveOffers[0];
+  const productImageUrl = catalogMatch
+    ? collection?.result?.productImageUrl ?? productImages[catalogMatch.id] ?? primary?.imageUrl ?? records[0]?.offer?.imageUrl
+    : undefined;
   const recentRecord = recordedPrices.find(row => observationState(row.observedAt, now) === "recent");
   const noRecentPrice = !comparablePrices.length && !recentRecord;
   const unavailableStores = catalogMatch && noRecentPrice ? soldOutChecks(catalogMatch.id, now) : [];
@@ -341,7 +348,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         {catalogMatch && (
           <div className="search-match">
             <Link href={`/product/${catalogMatch.slug}`} onClick={() => openProduct(catalogMatch, "exact_match")}>
-              <SafeProductImage key={catalogMatch.id} src={liveOffers[0]?.imageUrl ?? records[0]?.offer?.imageUrl} alt="" categorySlug={catalogMatch.categorySlug} />
+              <SafeProductImage key={catalogMatch.id} src={productImageUrl} alt="" categorySlug={catalogMatch.categorySlug} />
               <span>
                 <strong>{catalogMatch.query}</strong>
                 {primary && <span className="match-price">
@@ -487,7 +494,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
               {showSearchAd && <AdBanner placement="top" requestScope={searchSlot} />}
               {(!isLoading || collectedComparison) && <SourcePriceStatusPanel sourcePrices={sourcePrices} query={query} product={catalogMatch} page="search" showIntro={false} />}
               <BenefitApplicationPanel offers={liveOffers} productSlug={catalogMatch?.slug} productId={catalogMatch?.id} page="search" />
-              <OfferTable offers={liveOffers} productSlug={catalogMatch?.slug} productId={catalogMatch?.id} page="search" />
+              <OfferTable offers={liveOffers} productImageUrl={collectedComparison ? productImageUrl : undefined} productSlug={catalogMatch?.slug} productId={catalogMatch?.id} page="search" />
             </article>
           ) : null}
 

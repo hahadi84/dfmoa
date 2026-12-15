@@ -15,7 +15,8 @@ export function writeComparisonData() {
       const { items, status, fetchedAt, lastCheckedAt } = source;
       sources[store] = { items, status, fetchedAt, lastCheckedAt, store };
     }
-    if (Object.keys(sources).length) snapshots.push({ productId: snapshot.productId, productSlug: snapshot.productSlug, sources });
+    const { productId, productSlug, productImage } = snapshot;
+    if (productImage || Object.keys(sources).length) snapshots.push({ productId, productSlug, productImage, sources });
   }
   const data = ["{", '  "demand": ' + JSON.stringify(demand) + ",", '  "snapshots": [',
     snapshots.map(row => "    " + JSON.stringify(row)).join(",\n"), "  ]", "}", ""];

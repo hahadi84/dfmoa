@@ -15,7 +15,7 @@ export function comparisonData({ snapshots, demand }: Input) {
     const snapshot = entries.get(product.id);
     if (!snapshot || snapshot.productSlug !== product.slug) return [];
     const verified = preparePriceSnapshot(product, snapshot);
-    const { offers } = buildSearchResultFromSnapshot(product, verified);
+    const { offers, productImageUrl } = buildSearchResultFromSnapshot(product, verified);
     const quotes = offers.flatMap(({ storeId, observedAt, krwPrice }) =>
       observedAt ? [{ storeId, observedAt, krwPrice }] : []);
     if (!quotes.length) return [];
@@ -23,7 +23,7 @@ export function comparisonData({ snapshots, demand }: Input) {
     return [{
       id: product.id, name: product.query, slug: product.slug, category: product.categorySlug,
       volume: product.volume, count: Number.isSafeInteger(count) && count > 0 ? count : 0,
-      image: offers.find(offer => offer.imageUrl)?.imageUrl ?? null, quotes,
+      image: productImageUrl ?? null, quotes,
     }];
   });
   return { asOf: Date.now(), demandAt: demand.generatedAt, rows };

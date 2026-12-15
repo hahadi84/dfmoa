@@ -16,7 +16,7 @@ export function getEnglishCatalog(ids: string[] = internationalProductIds) {
     const result = buildSearchResultFromSnapshot(product, snapshot);
     const offers = recentOffers(product.id, result.offers, buildTimestamp);
     return { id, buildTimestamp, slug: product.slug, name: productName(product, "en"), brand: product.brand, category: product.categorySlug,
-      volume: product.volume, offers };
+      volume: product.volume, productImageUrl: result.productImageUrl, offers };
   });
 }
 export type EnglishCatalogItem = ReturnType<typeof getEnglishCatalog>[number];

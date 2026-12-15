@@ -28,7 +28,7 @@ export function ShoppingLinks({locale}: {locale: ShoppingLocale}) {
 function Serum({locale}: {locale: ShoppingLocale}) {
   const t = shoppingCopy[locale];
   const product = getEnglishCatalog(["p3"])[0];
-  return <><div className="intl-item-summary"><SafeProductImage src={product.offers[0]?.imageUrl} alt={product.name} categorySlug={product.category} className="intl-item-thumbnail"/><h2>{t.price}</h2></div><table><thead><tr>
+  return <><div className="intl-item-summary"><SafeProductImage src={product.productImageUrl} alt={product.name} categorySlug={product.category} className="intl-item-thumbnail"/><h2>{t.price}</h2></div><table><thead><tr>
     <th>{t.channel}</th><th>{t.amount}</th><th>{t.terms}</th>
   </tr></thead>
     <GuidePriceRows item={product} locale={locale}/>

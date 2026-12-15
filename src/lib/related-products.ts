@@ -5,10 +5,11 @@ import { getProductsByCategory, type Product } from "./site-data";
 import { readProductPriceSnapshot } from "./static-price-snapshots";
 import type { LiveOffer } from "./search-types";
 
-type Quote = Pick<LiveOffer, "storeId" | "observedAt" | "krwPrice" | "imageUrl">;
+type Quote = Pick<LiveOffer, "storeId" | "observedAt" | "krwPrice">;
 export type RelatedProduct = Pick<Product, "id" | "slug"> & {
   label: string;
   reason: string;
+  productImageUrl?: string;
   quote?: Quote;
 };
 
@@ -42,18 +43,19 @@ export function getRelatedProducts(product: Product, now: number): RelatedProduc
       const offer = result?.offers.filter(row => observationState(row.observedAt, now) === "recent")
         .sort((a, b) => Date.parse(b.observedAt!) - Date.parse(a.observedAt!))[0];
       const [score, reason] = affinity(product, other);
-      return { other, offer, reason, score: score + (offer ? 7 : 0) };
+      return { other, offer, productImageUrl: result?.productImageUrl, reason, score: score + (offer ? 7 : 0) };
     }).sort((a, b) => b.score - a.score);
   const seen = new Set<string>();
   const related: RelatedProduct[] = [];
-  for (const { other, offer, reason } of candidates) {
+  for (const { other, offer, reason, productImageUrl } of candidates) {
     const family = other.brand + "/" + (other.name.startsWith("Do Son ") ? "Do Son" : other.name);
     if (seen.has(family)) continue;
     seen.add(family);
     related.push({
       id: other.id, slug: other.slug, reason,
       label: /^[A-Z0-9-]+$/i.test(other.query) ? other.displayName : other.query,
-      quote: offer && { storeId: offer.storeId, krwPrice: offer.krwPrice, observedAt: offer.observedAt, imageUrl: offer.imageUrl },
+      productImageUrl,
+      quote: offer && { storeId: offer.storeId, krwPrice: offer.krwPrice, observedAt: offer.observedAt },
     });
     if (related.length === 3) break;
   }

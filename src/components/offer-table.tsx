@@ -15,6 +15,7 @@ import type { LiveOffer } from "@/lib/search-types";
 
 type OfferTableProps = {
   offers: LiveOffer[];
+  productImageUrl?: string;
   productSlug?: string;
   productId?: string;
   page?: "product" | "search";
@@ -22,7 +23,7 @@ type OfferTableProps = {
   relatedCandidates?: boolean;
 };
 
-export function OfferTable({ offers, productSlug, productId, page = "product", showAd = false, relatedCandidates = false }: OfferTableProps) {
+export function OfferTable({ offers, productImageUrl, productSlug, productId, page = "product", showAd = false, relatedCandidates = false }: OfferTableProps) {
   if (!offers.length) {
     return <p className="empty-state">현재 확인된 공개가가 없습니다. 공식 면세점 링크에서 판매 여부를 확인해 주세요.</p>;
   }
@@ -69,7 +70,7 @@ export function OfferTable({ offers, productSlug, productId, page = "product", s
                 </td>
                 <td title={`${offer.brand} ${offer.title}`}>
                   <div className="table-product">
-                    <SafeProductImage src={offer.imageUrl} alt={`${offer.brand} ${offer.title}`} className="product-thumb" />
+                    <SafeProductImage src={offer.imageUrl ?? productImageUrl} alt={`${offer.brand} ${offer.title}`} className="product-thumb" />
                     <div className="table-store">
                       <strong>{offer.brand}</strong>
                       <span>{offer.title}</span>

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { writeComparisonData } from "./write-comparison-data.mjs";
-import { filterVerifiedSnapshot, getOfferMatchReason } from "../src/lib/product-offer-validation.mjs";
+import { filterVerifiedSnapshot, getOfferMatchReason, retainProductImage } from "../src/lib/product-offer-validation.mjs";
 import { buildVerifiedHistoryRecord } from './verified-price-history.mjs';
 import path from "node:path";
 import vm from "node:vm";
@@ -277,6 +277,15 @@ function topUpSelectedWithFailures(selected, failures, productBySlug) {
   }
 }
 
+function saveSnapshot(product, snapshot) {
+  const file = path.join(PRICE_DIR, product.id + ".json");
+  const storedSnapshot = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  const previous = storedSnapshot?.productId === product.id && storedSnapshot.productSlug === product.slug ? storedSnapshot : null;
+  const merged = mergeSnapshotAfterFailure(previous, snapshot);
+  const stored = retainProductImage(product, merged, previous);
+  fs.writeFileSync(file, JSON.stringify(stored, null, 2) + "\n");
+}
+
 async function main() {
   const { products } = loadSiteData();
   const shillaSearchCache = loadShillaSearchCache();
@@ -285,9 +294,7 @@ async function main() {
     const product = products.find(item => item.slug === target);
     if (!product) throw new Error("Unknown product: " + target);
     const snapshot = filterVerifiedSnapshot(product, await collectProduct(product, shillaSearchCache));
-    const file = path.join(PRICE_DIR, product.id + ".json");
-    const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
-    fs.writeFileSync(file, JSON.stringify(filterVerifiedSnapshot(product, mergeSnapshotAfterFailure(previous, snapshot)), null, 2) + "\n");
+    saveSnapshot(product, snapshot);
     appendHistory(product, snapshot);
     writeComparisonData();
     console.log(JSON.stringify(snapshot, null, 2));
@@ -325,9 +332,7 @@ async function main() {
       }
     }
     const snapshot = filterVerifiedSnapshot(product, raw);
-    const filePath = path.join(PRICE_DIR, `${product.id}.json`);
-    const previous = fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, "utf8")) : null;
-    fs.writeFileSync(filePath, `${JSON.stringify(filterVerifiedSnapshot(product, mergeSnapshotAfterFailure(previous, snapshot)), null, 2)}\n`);
+    saveSnapshot(product, snapshot);
     appendHistory(product, snapshot);
     const successful = hasValidPrice(snapshot);
     if (successful) {

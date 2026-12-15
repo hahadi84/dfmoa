@@ -215,6 +215,7 @@ export function ProductPageClient({
       ? { ...status, offerCount: 0, state: "empty" as const, message: "비교 기간에 해당하는 공개가가 없습니다." } : status;
   });
   const { storeCount, representative: lowestOffer } = getPriceDisplay(offers);
+  const productImageUrl = daily?.productImageUrl ?? initialResult?.productImageUrl ?? lowestOffer?.imageUrl;
   const domesticResult = domesticState.query === product.query ? domesticState.result : null;
   const domesticError = domesticState.query === product.query ? domesticState.error : null;
   const isDomesticLoading = domesticState.query !== product.query;
@@ -355,7 +356,7 @@ export function ProductPageClient({
               {offers.length ? <PriceRangeSummary product={product} pilot={collectedComparison} offers={offers} /> : null}
               <SourcePriceStatusPanel sourcePrices={sourcePrices} query={product.query} showIntro={false} product={product} />
               {offers.length ? <BenefitApplicationPanel offers={offers} productSlug={product.slug} productId={product.id} /> : null}
-              {offers.length ? <OfferTable offers={offers} productSlug={product.slug} productId={product.id} showAd /> : null}
+              {offers.length ? <OfferTable offers={offers} productImageUrl={productImageUrl} productSlug={product.slug} productId={product.id} showAd /> : null}
             </>
           ) : null}
         </div>}
@@ -411,9 +412,9 @@ export function ProductPageClient({
 
       <aside className="sticky-panel">
         <div className="meta-panel">
-          {lowestOffer?.imageUrl ? (
+          {productImageUrl ? (
             <div className="detail-product-visual">
-              <SafeProductImage key={lowestOffer.imageUrl} src={lowestOffer.imageUrl} alt={`${product.displayName} 대표 이미지`} categorySlug={product.categorySlug} />
+              <SafeProductImage src={productImageUrl} alt={`${product.displayName} 대표 이미지`} categorySlug={product.categorySlug} />
             </div>
           ) : <strong className="meta-product-name">{product.query}</strong>}
           <div className="meta-action-row">

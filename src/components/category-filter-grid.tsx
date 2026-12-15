@@ -26,6 +26,7 @@ export function LiquorCategoryGrid({ rows, initialTime }: { rows: CategoryProduc
     const collection = collections[row.product.id];
     const offers = collection?.result?.offers ?? row.collectedOffers;
     const price = getWhiskyCategoryPrice(row.product.id, offers, now);
+    price.imageUrl = collection?.result?.productImageUrl ?? row.price.imageUrl ?? price.imageUrl;
     if (collection?.unavailable) price.text += " · 최신 수집본 조회 실패";
     return { ...row, price };
   });

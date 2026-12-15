@@ -42,14 +42,14 @@ export function CountryShoppingList({locale}: {locale:ShoppingLocale}) {
  })}</tbody></table></div></section>
  <nav className="intl-section-nav">{countrySelections[locale].map((id,i)=><a key={id} href={`#pick-${id}`}>{t.labels[i]}</a>)}</nav>
  <div className="country-shopping-grid">{countrySelections[locale].map((id,i)=>{
-  const product=catalog.find(p=>p.id===pickProduct[id]); const offer=product?.offers[0];
+  const product=catalog.find(p=>p.id===pickProduct[id]);
   const image=id==="ginseng" ? null : images[pickMedia[id] as keyof typeof images];
   const route=routes[id as keyof typeof routes];
   const fact=purchaseFacts[id as keyof typeof purchaseFacts];
   const shop = id === "mask" ? shops[0] : id === "tea" ? shops[1] : id === "busan" ? stationShop : undefined;
   return <Fragment key={id}><section className="country-shopping-item" id={`pick-${id}`} key={id}>
    <h3>{t.labels[i]}</h3>
-   {offer?.imageUrl ? <SafeProductImage src={offer.imageUrl} alt={product!.name} className="country-shopping-image" categorySlug={product!.category}/> : image && <figure>
+   {product?.productImageUrl ? <SafeProductImage src={product.productImageUrl} alt={product.name} className="country-shopping-image" categorySlug={product.category}/> : image && <figure>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={image.src} alt={`${t.photo} ${t.labels[i]}`} width="640" height="480" loading="lazy" className="country-shopping-image"/>
     <figcaption>{pickMedia[id]==="craft" ? t.historic : t.photo} <a href={image.source}>{image.author}</a> · <a href={image.licenseUrl}>{image.license}</a></figcaption>
