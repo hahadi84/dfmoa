@@ -1,52 +1,3 @@
-{"ts":"2026-07-30T02:10:13.905Z","shilla":53663,"shinsegae":null,"lotte":null}
-{"ts":"2026-07-31T02:38:17.978Z","shilla":53074,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-01T02:37:00.260Z","shilla":52744,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-02T02:35:46.807Z","shilla":52744,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-03T02:37:40.512Z","shilla":53609,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-04T02:22:02.102Z","shilla":53330,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-05T02:22:05.865Z","shilla":53192,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-06T02:24:44.341Z","shilla":53129,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-07T02:33:48.504Z","shilla":53003,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-08T01:23:35.441Z","shilla":52779,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-09T01:28:47.881Z","shilla":52779,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-10T01:38:49.182Z","shilla":52779,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-11T01:28:20.820Z","shilla":52828,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-12T01:46:17.862Z","shilla":null,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-13T01:48:40.064Z","shilla":52638,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-14T01:46:20.872Z","shilla":52638,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-15T01:06:16.970Z","shilla":52634,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-16T01:10:36.916Z","shilla":52634,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-17T01:07:51.942Z","shilla":52634,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-18T01:05:36.242Z","shilla":52634,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-19T01:06:33.594Z","shilla":52645,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-20T01:06:01.000Z","shilla":52489,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-21T01:10:01.192Z","shilla":52173,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-22T01:05:52.529Z","shilla":51820,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-23T01:11:48.604Z","shilla":51820,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-24T01:09:13.110Z","shilla":51820,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-25T01:07:47.951Z","shilla":51470,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-26T01:10:15.125Z","shilla":51358,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-27T07:20:11.389Z","shilla":51451,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-28T09:34:18.253Z","shilla":51507,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-29T05:40:16.019Z","shilla":51347,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-30T03:40:40.719Z","shilla":51347,"shinsegae":null,"lotte":null}
-{"ts":"2026-08-31T03:41:06.143Z","shilla":51347,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-01T03:36:24.511Z","shilla":51206,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-02T02:54:34.693Z","shilla":51098,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-03T02:58:14.210Z","shilla":50975,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-04T02:59:49.036Z","shilla":50942,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-05T02:58:51.672Z","shilla":50573,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-06T02:58:04.824Z","shilla":50573,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-07T02:55:50.520Z","shilla":50573,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-08T03:05:47.279Z","shilla":50413,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-09T03:06:51.242Z","shilla":49945,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-10T03:07:13.690Z","shilla":49889,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-11T03:02:18.837Z","shilla":49770,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-12T03:09:25.601Z","shilla":49781,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-13T03:12:03.483Z","shilla":49781,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-14T03:24:52.495Z","shilla":49781,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-15T03:26:13.096Z","shilla":50086,"shinsegae":null,"lotte":null}
-{"ts":"2026-09-16T03:22:10.501Z","shilla":50045,"shinsegae":null,"lotte":null}
 {"ts":"2026-09-17T03:28:01.720Z","shilla":50343,"shinsegae":null,"lotte":null}
 {"ts":"2026-09-18T03:13:52.641Z","shilla":50901,"shinsegae":null,"lotte":null}
 {"ts":"2026-09-19T03:10:16.130Z","shilla":51347,"shinsegae":null,"lotte":null}
@@ -94,3 +45,4 @@
 {"ts":"2026-10-28T01:02:22.042Z","shilla":null,"shinsegae":null,"lotte":null}
 {"ts":"2026-12-11T11:29:56.344Z","productId":"p20","validationVersion":"exact-product-v4","shilla":null,"shinsegae":79200,"lotte":null,"observations":{"shilla":null,"lotte":null,"shinsegae":{"fetchedAt":"2026-12-11T11:29:56.344Z","priceKrw":79200,"priceUsd":60,"priceBasis":"guest","priceEvidenceUrl":"https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240","manufacturerRef":"S0666100","observationMethod":"official_page_review","itemId":"shinsegae-104050100240","brand":"키엘","title":"울트라 훼이셜 크림 125ML","sourceUrl":"https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240"},"hyundai":null}}
 {"ts":"2026-12-15T08:56:49+09:00","productId":"p20","validationVersion":"exact-product-v5","shilla":79890,"shinsegae":null,"lotte":null,"observations":{"shilla":{"fetchedAt":"2026-12-15T08:56:49+09:00","priceKrw":79890,"priceUsd":60,"priceBasis":"guest","priceEvidenceUrl":"https://www.shilladfs.com/estore/kr/ko/p/4141165","manufacturerRef":"S0666105","itemId":"shilla-053810000378","brand":"키엘","title":"울트라 훼이셜 크림 125ml","sourceUrl":"https://www.shilladfs.com/estore/kr/ko/p/4141165"},"lotte":null,"shinsegae":null,"hyundai":null}}
+{"ts":"2026-12-16T00:58:09+09:00","productId":"p20","validationVersion":"exact-product-v5","shilla":79290,"shinsegae":null,"lotte":null,"observations":{"shilla":{"fetchedAt":"2026-12-16T00:58:09+09:00","priceKrw":79290,"priceUsd":60,"priceBasis":"guest","priceEvidenceUrl":"https://www.shilladfs.com/estore/kr/ko/p/4141165","manufacturerRef":"S0666105","itemId":"shilla-053810000378","brand":"키엘","title":"울트라 훼이셜 크림 125ml","sourceUrl":"https://www.shilladfs.com/estore/kr/ko/p/4141165"},"lotte":null,"shinsegae":null,"hyundai":null}}

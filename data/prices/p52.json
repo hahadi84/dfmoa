@@ -11,11 +11,12 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-14T19:06:47+09:00",
+      "fetchedAt": "2026-12-16T00:58:48+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "model_reference",
       "attempted_queries": [
-        "시티즌 츠요사 NJ015"
+        "NJ0150-81L",
+        "NJ0150-81Z"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -25,7 +26,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-14T10:06:47.336Z",
+      "fetchedAt": "2026-12-15T15:58:48.988Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,10 +38,13 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-14T10:06:47.336Z",
-      "queryAttempted": false,
+      "fetchedAt": "2026-12-15T15:58:48.988Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "시티즌 츠요사 NJ015"
+      ],
       "items": [],
       "error": "request_failed_406"
     },
@@ -49,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-14T10:06:47.336Z",
+      "fetchedAt": "2026-12-15T15:58:48.988Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

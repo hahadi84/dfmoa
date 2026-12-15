@@ -3,15 +3,15 @@
   "productSlug": "tomford-tf891k-5901a",
   "categorySlug": "eyewear",
   "query": "TF-891-K-5901A",
-  "fetchedAt": "2026-12-14T19:06:02+09:00",
-  "updatedAtLabel": "2026-12-14 19:06 기준",
+  "fetchedAt": "2026-12-16T01:09:43+09:00",
+  "updatedAtLabel": "2026-12-16 01:09 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
-      "fetchedAt": "2026-12-14T19:06:02+09:00",
+      "fetchedAt": "2026-12-16T01:09:43+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,16 +24,16 @@
           "title": "TF-891-K-5901A",
           "brand": "톰포드 아이웨어",
           "priceUsd": 345,
-          "priceKrw": 455262,
+          "priceKrw": 455918,
           "regularUsdPrice": 345,
           "discountRate": null,
           "priceBasis": "guest",
-          "conditionalPriceUsd": 179.4,
-          "conditionalPriceKrw": 236736,
+          "conditionalPriceUsd": 182.85,
+          "conditionalPriceKrw": 241636,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2023/05/10/052525001584_20230510_10101829_12_052525001584_1.JPG",
           "matchScore": 59,
-          "fetchedAt": "2026-12-14T19:06:02+09:00"
+          "fetchedAt": "2026-12-16T01:09:43+09:00"
         }
       ],
       "error": null
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=TF-891-K-5901A",
-      "fetchedAt": "2026-12-14T10:06:02.238Z",
+      "fetchedAt": "2026-12-15T16:09:43.512Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=TF-891-K-5901A",
-      "fetchedAt": "2026-12-14T10:06:02.238Z",
+      "fetchedAt": "2026-12-15T16:09:43.512Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,12 +67,20 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=TF-891-K-5901A",
-      "fetchedAt": "2026-12-14T10:06:02.238Z",
+      "fetchedAt": "2026-12-15T16:09:43.512Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-052525001584",
+    "title": "TF-891-K-5901A",
+    "brand": "톰포드 아이웨어",
+    "manufacturerRef": "TF-891-K-5901A",
+    "imageUrl": "https://image2.shilladfs.com/files/product2/2023/05/10/052525001584_20230510_10101829_12_052525001584_1.JPG"
   }
 }

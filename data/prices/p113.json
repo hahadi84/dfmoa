@@ -3,15 +3,15 @@
   "productSlug": "swarovski-connexus-5690042",
   "categorySlug": "jewelry",
   "query": "5690042",
-  "fetchedAt": "2026-12-14T19:07:37+09:00",
-  "updatedAtLabel": "2026-12-14 19:07 기준",
+  "fetchedAt": "2026-12-16T01:10:33+09:00",
+  "updatedAtLabel": "2026-12-16 01:10 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5690042",
-      "fetchedAt": "2026-12-14T19:07:37+09:00",
+      "fetchedAt": "2026-12-16T01:10:33+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,16 +24,16 @@
           "title": "CONNEXUS:PEND RONDEL BLU/RHS",
           "brand": "스와로브스키",
           "priceUsd": 159,
-          "priceKrw": 209816,
+          "priceKrw": 210119,
           "regularUsdPrice": 159,
           "discountRate": null,
           "priceBasis": "guest",
-          "conditionalPriceUsd": 112.89,
-          "conditionalPriceKrw": 148970,
+          "conditionalPriceUsd": 96.99,
+          "conditionalPriceKrw": 128172,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=CONNEXUS%3APEND%20RONDEL%20BLU%2FRHS",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/14/010723013759_20250114_16361630_12_010723013759_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-14T19:07:37+09:00"
+          "fetchedAt": "2026-12-16T01:10:33+09:00"
         }
       ],
       "error": null
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5690042",
-      "fetchedAt": "2026-12-14T10:07:37.261Z",
+      "fetchedAt": "2026-12-15T16:10:33.595Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5690042",
-      "fetchedAt": "2026-12-14T10:07:37.261Z",
+      "fetchedAt": "2026-12-15T16:10:33.595Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,12 +67,20 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5690042",
-      "fetchedAt": "2026-12-14T10:07:37.261Z",
+      "fetchedAt": "2026-12-15T16:10:33.595Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-010723013759",
+    "title": "CONNEXUS:PEND RONDEL BLU/RHS",
+    "brand": "스와로브스키",
+    "manufacturerRef": "5690042",
+    "imageUrl": "https://image1.shilladfs.com/files/product2/2025/01/14/010723013759_20250114_16361630_12_010723013759_1.JPG"
   }
 }

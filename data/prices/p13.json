@@ -11,20 +11,13 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-12-13T18:34:25+09:00",
+      "fetchedAt": "2026-12-16T01:00:48+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "디올 소바쥬 오 드 퍼퓸 100ml",
         "Dior Sauvage EDP 100ml",
-        "디올 소바쥬 오 드 빠르펭",
-        "DIOR SAUVAGE EAU DE PARFUM",
-        "Sauvage Eau de Parfum 100",
-        "디올소바쥬오드퍼퓸100ml",
-        "diorsauvageedp100ml",
-        "디올소바쥬오드빠르펭",
-        "diorsauvageeaudeparfum",
-        "sauvageeaudeparfum100"
+        "디올 소바쥬 오 드 빠르펭"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -34,7 +27,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-12-13T09:34:30.521Z",
+      "fetchedAt": "2026-12-15T16:00:48.570Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -46,13 +39,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-12-13T09:34:30.521Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-15T16:00:48.570Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "디올 소바쥬 오 드 퍼퓸 100ml"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -61,7 +51,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-12-13T09:34:30.521Z",
+      "fetchedAt": "2026-12-15T16:00:48.570Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
