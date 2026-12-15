@@ -1,10 +1,13 @@
 import { selectCollectedPrices, usesCollectedComparison } from "./price-display";
-import { observationState } from "./observation-policy.mjs";
+import { COMPARISON_WINDOW_MS, observationState } from "./observation-policy.mjs";
 import type { LiveOffer } from "./search-types";
 
 // Inputs are verified guest prices from the static build or the collected-prices endpoint.
 export function recentOffers(id: string, offers: LiveOffer[], now: number) {
   if (usesCollectedComparison(id)) return selectCollectedPrices(id, offers, now);
-  return offers.filter(row => observationState(row.observedAt, now) === "recent")
+  const eligible = offers.filter(row => Number.isFinite(row.krwPrice) && row.krwPrice > 0 &&
+    observationState(row.observedAt, now) === "recent");
+  const latest = Math.max(...eligible.map(row => Date.parse(row.observedAt!)));
+  return eligible.filter(row => latest - Date.parse(row.observedAt!) <= COMPARISON_WINDOW_MS)
     .sort((a, b) => a.krwPrice - b.krwPrice);
 }

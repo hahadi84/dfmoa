@@ -1,5 +1,4 @@
 import { formatKrw, getStoreById, type Product, type StoreId } from "@/lib/site-data";
-import { usesCollectedComparison } from "./price-display";
 import { buildSearchResultFromSnapshot, formatSnapshotTimestamp, getSnapshotBestItem } from "@/lib/price-snapshot-view";
 import type { LiveOffer } from "./search-types";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
@@ -63,12 +62,8 @@ export function getLowestPriceSummaries(
     .flatMap((product) => {
       const snapshot = priceSnapshotsByProductId[product.id];
       // Match the comparison window and evidence checks used on the product page.
-      if (usesCollectedComparison(product.id)) {
-        const [offer] = buildSearchResultFromSnapshot(product, snapshot).offers;
-        return offer ? [summarizeOffer(product, offer)] : [];
-      }
-      const item = getLowestPriceSummary(product, snapshot);
-      return item ? [item] : [];
+      const [offer] = buildSearchResultFromSnapshot(product, snapshot).offers;
+      return offer ? [summarizeOffer(product, offer)] : [];
     })
     .sort((left, right) => left.priceKrw - right.priceKrw)
     .slice(0, limit);

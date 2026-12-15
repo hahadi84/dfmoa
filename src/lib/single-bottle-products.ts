@@ -17,6 +17,24 @@ export type BottleComparison = {
 const creedShillaId = "shilla-162513000012";
 
 export const singleBottleProducts: Partial<Record<string, BottleComparison>> = {
+  "bleu-de-chanel-edp-100ml": {
+    headingId: "chanel-observed-prices",
+    specification: "블루 드 샤넬 EDP 100ml 스프레이 한 병 · 품번 107360",
+    conditionsHeading: "할인 조건",
+    storeOrder: ["shilla", "lotte"],
+    stores: {
+      shilla: {
+        offerId: "shilla-036913000101",
+        productUrl: "https://m.shilladfs.com/estore/kr/ko/p/370545",
+        purchaseNote: "회원 할인과 쿠폰 적용 여부는 결제 단계에서 확인",
+      },
+      lotte: {
+        offerId: "lotte-10002012173",
+        productUrl: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=10002012173",
+        purchaseNote: "샤넬 쿠폰·적립금 제외 조건 확인",
+      },
+    },
+  },
   "estee-lauder-anr-100ml": {
     headingId: "estee-prices-heading",
     specification: "어드밴스드 나이트 리페어 100ml 한 병 · PG5401",

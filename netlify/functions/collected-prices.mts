@@ -1,7 +1,7 @@
 import { products } from "../../src/lib/site-data";
 import { buildSearchResultFromSnapshot } from "../../src/lib/price-snapshot-view";
 import type { ProductPriceSnapshot } from "../../src/lib/price-snapshot-types";
-import { filterVerifiedSnapshot } from "../../src/lib/product-offer-validation.mjs";
+import { preparePriceSnapshot } from "../../src/lib/product-offer-validation.mjs";
 
 const source = "https://raw.githubusercontent.com/hahadi84/dfmoa/main/data/prices/";
 const headers = {
@@ -26,7 +26,7 @@ export default async function handler(request: Request) {
           !Object.values(raw.sources).every(store => Array.isArray(store?.items))) {
         throw new Error("Invalid product snapshot");
       }
-      snapshot = filterVerifiedSnapshot(product, raw);
+      snapshot = preparePriceSnapshot(product, raw);
     }
     return Response.json({ productId: product.id, result: buildSearchResultFromSnapshot(product, snapshot) }, { headers });
   } catch {

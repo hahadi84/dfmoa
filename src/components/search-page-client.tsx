@@ -42,6 +42,7 @@ import {
 import type { SearchApiResponse } from "@/lib/search-types";
 
 import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
+import { soldOutChecks } from "@/lib/store-checks.mjs";
 import { getSearchObservations, type SearchObservation } from "@/lib/search-observations";
 import { useCollectedPrices } from "./use-collected-prices";
 import { LivePriceUpdates } from "./live-price-updates";
@@ -226,7 +227,9 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const now = useObservationClock(initialTime, Boolean(query));
   const strengthChoices = catalogMatch ? [] : findStrengthChoices(query);
   const collection = useCollectedPrices(catalogMatch?.id);
-  const records = collection?.result ? getSearchObservations(collection.result.offers) : (catalogMatch && observations[catalogMatch.id]) || [];
+  const records = collection?.result
+    ? getSearchObservations([...collection.result.offers, ...(collection.result.historicalOffers ?? [])])
+    : (catalogMatch && observations[catalogMatch.id]) || [];
   const collectedOffers = collection?.result
     ? [...collection.result.offers, ...(collection.result.historicalOffers ?? [])]
     : records.flatMap(row => row.offer ? [row.offer] : []);
@@ -289,13 +292,14 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
   const primary = liveOffers[0];
   const recentRecord = recordedPrices.find(row => observationState(row.observedAt, now) === "recent");
   const noRecentPrice = !comparablePrices.length && !recentRecord;
+  const unavailableStores = catalogMatch && noRecentPrice ? soldOutChecks(catalogMatch.id, now) : [];
   const statusRows = collectedComparison ? collection?.result?.statuses : result?.statuses;
   const failedLookup = Boolean((collectedComparison ? collection?.unavailable : error)
     || statusRows?.some(row => row.state === "error"));
   const hasHistory = collectedOffers.some(row => observationState(row.observedAt, now) === "historical")
     || recordedPrices.some(row => observationState(row.observedAt, now) === "historical");
   const priceState = strengthChoices.length ? "choose_spec" : !noRecentPrice ? (comparablePrices.length > 1 ? "multiple" : "single")
-    : hasHistory ? "historical" : failedLookup ? "unavailable" : "unmatched";
+    : unavailableStores.length ? "sold_out" : hasHistory ? "historical" : failedLookup ? "unavailable" : "unmatched";
   const resolved = Boolean(query && !collectionPending && (strengthChoices.length || collectedComparison || !isLoading));
   const [searchSlot] = useState(() => ({}));
   const showSearchAd = hasSearchAdContent({
@@ -344,7 +348,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
                   {getStoreById(primary.storeId)?.shortName} {primary.conditionalPriceKrw ? "로그인 전" : "확인가"} {formatKrw(primary.krwPrice)}
                   <time dateTime={primary.observedAt}>{primary.updatedAt} KST</time>
                 </span>}
-                <span>{detailAction(catalogMatch, !noRecentPrice)} <ArrowRight size={15} aria-hidden /></span>
+                <span>{priceState === "sold_out" ? "품절 기록과 재입고 확인 경로 보기" : detailAction(catalogMatch, !noRecentPrice)} <ArrowRight size={15} aria-hidden /></span>
               </span>
             </Link>
             <FavoriteButton product={catalogMatch} sourcePage="search" />
@@ -408,9 +412,15 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         </section>}
         {showSearchAd && !liveOffers.length && <AdBanner placement="top" requestScope={searchSlot} />}
         {showPriceNotice && !strengthChoices.length && <section className="surface-card" aria-label="검색 결과 안내">
-          <h2 className="card-title">{priceState === "historical" ? "이전 확인가만 남아 있습니다"
+          <h2 className="card-title">{priceState === "sold_out" ? "공식몰 확인 당시 일시품절"
+            : priceState === "historical" ? "이전 확인가만 남아 있습니다"
             : failedLookup ? "일부 면세점에서 가격을 불러오지 못했습니다"
             : catalogMatch ? "같은 규격의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
+          {priceState === "sold_out" && <p className="section-copy">
+            {unavailableStores.map(row => stores.find(s => s.id === row.store)?.shortName + " " +
+              formatObservationTime(row.checkedAt).slice(5)).join(" · ")} (한국 시간)
+            <br />재고는 달라질 수 있습니다. 아래 공식몰에서 재입고 여부를 확인하세요.
+          </p>}
           {catalogMatch?.id === "p20" && <p>125ml 단품은 신라 S0666105, 신세계 S0666100입니다. 리필은 제외합니다.</p>}
           {catalogMatch?.id === "p9" && <p>EDT 75ml는 공식 규격을 확인하지 못했습니다. EDT 50ml·100ml 또는 EDP 75ml인지 확인하세요.</p>}
           {catalogMatch?.id === "p52" && <p>모델 번호 뒷자리와 다이얼 색상이 일치할 때만 비교하세요. 상세에서 모델별 공식 검색을 이용할 수 있습니다.</p>}

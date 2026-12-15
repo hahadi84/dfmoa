@@ -44,6 +44,7 @@ export function readShinsegaeDetail(html, product, fetchedAt) {
   $('[aria-hidden="true"]').remove();
   const info = $(".prInfo").filter((_, node) => $(node).find("h2.name").length > 0);
   if (info.length !== 1) return [];
+  if (/일시\s*품절|재입고\s*알림|판매\s*종료/.test(info.text())) return [];
   const name = info.find("h2.name");
   const brand = name.find("em a").clone().children().remove().end().text().trim();
   const title = name.children("span").text().trim();

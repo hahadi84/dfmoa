@@ -1,7 +1,7 @@
 import { englishStores } from "@/lib/international";
 import type { EnglishCatalogItem } from "@/lib/international-catalog";
 import { whiskyCopy, type WhiskyLocale } from "@/lib/international-whisky";
-import { formatObservationTime } from "@/lib/observation-policy.mjs";
+import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
 import { travelerCopy } from "@/lib/traveler-locales";
 import { jejuWhiskyCatalogue, royalSaluteLotte } from "@/lib/whisky-comparison-sources";
 import reviewedPrices from "../../data/reviewed-product-prices.json";
@@ -17,7 +17,7 @@ export function InternationalWhiskyProduct({ item, locale }: { item: EnglishCata
   const lotte = item.id === "p29" ? royalSaluteLotte : item.id === "p25" ? reviewedPrices.p25
     .filter(row => row.store === "lotte" && row.retailerProductId === "20000842405")
     .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))[0] : undefined;
-  if (lotte && !item.offers.some(offer => offer.storeId === "lotte")) prices.push({ seller: stores.lotte.name, krw: lotte.priceKrw, usd: lotte.priceUsd, at: lotte.checkedAt, source: lotte.url });
+  if (lotte && observationState(lotte.checkedAt) === "recent" && !item.offers.some(offer => offer.storeId === "lotte")) prices.push({ seller: stores.lotte.name, krw: lotte.priceKrw, usd: lotte.priceUsd, at: lotte.checkedAt, source: lotte.url });
   const onboard = item.id === "p25" || item.id === "p26" || item.id === "p29" ? jejuWhiskyCatalogue[item.id] : undefined;
   const amounts = (krw: number, usd: number | null) => <>
     <strong>₩{krw.toLocaleString(locale)}</strong>

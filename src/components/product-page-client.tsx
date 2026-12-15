@@ -1,7 +1,10 @@
 "use client";
 
 import { ProductFeedback } from "@/components/product-feedback";
-import { getPriceDisplay, selectCollectedPrices, usesCollectedComparison } from "@/lib/price-display";
+import { getPriceDisplay, usesCollectedComparison } from "@/lib/price-display";
+import { recentOffers } from "@/lib/recent-offers";
+import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
+import { soldOutChecks } from "@/lib/store-checks.mjs";
 import { findOtherSpecs } from "@/lib/catalog-variants";
 import { startTransition, useEffect, useState } from "react";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
@@ -44,7 +47,7 @@ import {
   getRoyalSaluteSearchLabel,
 } from "@/lib/source-policy";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { formatKrw, formatUsd, getStoreById, type Product } from "@/lib/site-data";
+import { formatKrw, formatUsd, getStoreById, stores, type Product } from "@/lib/site-data";
 import type { ContentContext } from "@/lib/context-content";
 import type { SearchApiResponse } from "@/lib/search-types";
 
@@ -198,13 +201,15 @@ export function ProductPageClient({
   const live = result && result !== initialResult ? result : null;
   const priceResult = daily ?? live;
   const collectedOffers = [...(daily?.offers ?? []), ...(daily?.historicalOffers ?? [])];
-  const selected = collectedComparison ? selectCollectedPrices(product.id, collectedOffers, now) : priceResult?.offers ?? [];
+  // A tab can outlive both the exported page and a successful price refresh.
+  const selected = daily ? recentOffers(product.id, collectedOffers, now) : live?.offers ?? [];
   // Until the visitor's clock is available, show dated records only, never a computed checkout price.
-  const datesPending = !ready && collectedComparison && !pilot && selected.length > 0;
+  const datesPending = !ready && !pilot && selected.length > 0;
   const offers = datesPending ? [] : selected;
+  const unavailableStores = soldOutChecks(product.id, now)
+    .filter(row => !selected.some(offer => offer.storeId === row.store));
   const blockingError = error && !daily;
   const statuses = (priceResult?.statuses ?? []).map(status => {
-    if (!collectedComparison) return status;
     const offer = offers.find(row => row.storeId === status.storeId);
     return status.offerCount && !offer
       ? { ...status, offerCount: 0, state: "empty" as const, message: "비교 기간에 해당하는 공개가가 없습니다." } : status;
@@ -215,22 +220,20 @@ export function ProductPageClient({
   const isDomesticLoading = domesticState.query !== product.query;
   const bestStore = lowestOffer ? getStoreById(lowestOffer.storeId) : undefined;
   const searchLabel = getRoyalSaluteSearchLabel(product.slug, lowestOffer?.sourceUrl);
-  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now: collectedComparison ? now : undefined });
-  const isChanelEdp = product.slug === "bleu-de-chanel-edp-100ml";
+  const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now });
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
   const isBallantines = product.slug === "ballantines-21-700ml";
   const hasComparisonIntro = isRoyalSalute || Boolean(bottleComparison) || isBallantines;
-  const calculatorPrices = isChanelEdp ? sourcePrices.map((source) =>
-    source.sourceId === "lotte" && (source.price == null || source.status === "low_confidence")
-      ? { ...source, price: 205433, currency: "KRW" as const, fetchedAt: "2026-11-28T23:21:00+09:00",
-          message: "2026년 11월 28일 23:21(KST) 공식 상품 페이지에서 확인한 판매가 기준",
-          status: "manual_only" as const }
-      : source
-  ) : sourcePrices;
+  const guide = product.categorySlug === "beauty" ? ["beauty", "화장품 국내 결제액과 비교하기"]
+    : product.categorySlug === "liquor" ? ["whisky", "21년 위스키 온라인·기내 가격 비교"]
+    : product.id === "p1" ? ["creed", "어벤투스 50ml와 100ml 비교"]
+    : ["p9", "p116", "p117", "p118"].includes(product.id) ? ["sizes", "도손 50ml와 100ml 비교"]
+    : product.categorySlug === "perfume" ? ["perfume", "다른 면세 향수 10ml당 가격 보기"] : null;
   const showCollectionUnavailableNotice = !datesPending && !isLoading && !offers.length;
   // An individual retailer can fail even when others simply have no matching strength.
   const strengthUnconfirmed = otherStrengths.length > 0 && showCollectionUnavailableNotice && !blockingError;
-  const historyOnly = collectedComparison && showCollectionUnavailableNotice && collectedOffers.length > 0;
+  const historyOnly = showCollectionUnavailableNotice &&
+    collectedOffers.some(row => observationState(row.observedAt, now) === "historical");
   const aggregateStatus = strengthUnconfirmed || historyOnly || datesPending ? "unavailable" : getAggregatePriceStatus(sourcePrices);
   const statusTitle = datesPending ? "확인 시각별 기록" : historyOnly ? "이전 확인가만 있음"
     : strengthUnconfirmed ? "공개가 미확인" : getAggregatePriceCopy(sourcePrices).title;
@@ -256,11 +259,11 @@ export function ProductPageClient({
       <RecentProductsTracker product={product} />
       <div>
         <div className="product-heading">
-          <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{product.id === "p9" ? " 규격 확인" : bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+          <h1 className={hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{product.id === "p9" ? " 규격 확인" : bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
           <FavoriteButton product={product} />
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
-        {!isChanelEdp && (!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
+        {(!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
         {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
           {tsuyosaModels.map(model => (
             <div key={model.ref}>
@@ -277,7 +280,14 @@ export function ProductPageClient({
         </section>}
         {product.id === "p9" && <a className="text-link product-reference" href="https://us.diptyqueparis.com/en-us/pages/do-son-collection"
           target="_blank" rel="noreferrer">딥티크 공식 컬렉션에서 규격 확인</a>}
-        {listing && !selected.length && (
+        {unavailableStores.length > 0 && <div className="product-collection-status">
+          <strong>확인 당시 품절 · 가격 비교에서 제외</strong>
+          <span>{unavailableStores.map(row =>
+            <a key={row.store} className="text-link" href={row.url} target="_blank" rel="noopener noreferrer">
+              {stores.find(store => store.id === row.store)?.shortName} {formatObservationTime(row.checkedAt).slice(5)} 확인{" "}
+            </a>)}</span>
+        </div>}
+        {listing && !selected.length && !bottleComparison && (
           <a className="text-link product-reference" href={listing.url} target="_blank" rel="noopener noreferrer"
             onClick={() => trackEvent("outbound_click_store", {
               product_id: product.id, product_slug: product.slug, store: "shinsegae",
@@ -297,32 +307,8 @@ export function ProductPageClient({
         </nav>}
         {(isRoyalSalute || isBallantines) && <WhiskyPriceComparison product={product} reviewedRows={reviewedRows} offers={selected} now={now} />}
         {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} datesPending={datesPending} />}
-        {isChanelEdp && (
-          <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
-            <h2 className="card-title" id="chanel-observed-prices">롯데·신라 면세 가격과 할인 조건</h2>
-            <p className="fragrance-spec">100ml 스프레이 1병 · 품번 107360</p>
-            <div className="fragrance-stores">
-            {[
-              { store: "lotte", name: "롯데", label: "판매가", note: "샤넬 제품에는 쿠폰 할인과 적립금이 적용되지 않으며 구매금액별 사은행사에서도 제외됩니다.", url: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=10002012173" },
-              { store: "shilla", name: "신라", label: "정상가", note: "상품 상세에는 정상가만 표시됐습니다. 회원·쿠폰 추가 할인 여부는 주문 시 확인하세요.", url: "https://m.shilladfs.com/estore/kr/ko/p/370545" },
-            ].map(({ store, name, label, note, url }) => (
-              <div key={store} className="fragrance-store">
-                <h3>{name}면세점</h3>
-                <div className="fragrance-price"><strong>US$153</strong><span>{label} · 205,433원</span></div>
-                <p>{note}</p>
-                <a className="fragrance-official" href={url} target="_blank" rel="noreferrer"
-                  onClick={() => trackEvent("outbound_click_store", {
-                    store, product_id: product.id, product_slug: product.slug, price_krw: 205433,
-                    source_status: "editorial_observation", page_type: "product", cta_type: "official_product",
-                  })}>{name} 공식몰에서 확인 <span aria-hidden="true">↗</span></a>
-              </div>
-            ))}
-            </div>
-            <footer className="fragrance-actions">
-              <small>한국어 공식몰 확인 · <time dateTime="2026-11-28T23:21:00+09:00">2026.11.28 23:21 KST</time></small>
-              {!isLoading && !blockingError && <a className="button is-primary" href="#effective-price">예상 결제액 계산</a>}
-            </footer>
-          </section>
+        {product.id === "p12" && offers.length > 0 && (
+          <a className="text-link product-reference" href="#effective-price">예상 결제액 계산</a>
         )}
 
         {showCollectionUnavailableNotice && !bottleComparison && !strengthUnconfirmed ? (
@@ -374,7 +360,7 @@ export function ProductPageClient({
           ) : null}
         </div>}
 
-        {collectedComparison && !historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
+        {!historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
         {pilot && <LivePriceUpdates productId={product.id} productSlug={product.slug} page="product" collected={collectedOffers} live={live?.offers ?? []} now={now} />}
         {!bottleComparison && reviewedRows.length > 0 && <details className="surface-card">
           <summary>{isRoyalSalute || isBallantines ? "롯데면세점 이전 확인가 보기" : "수동 확인 기록 보기"}</summary>
@@ -382,7 +368,7 @@ export function ProductPageClient({
         </details>}
 
         {!isLoading && !blockingError && !datesPending && !historyOnly ? (
-          <EffectivePriceCalculator events={events} product={product} sourcePrices={calculatorPrices} />
+          <EffectivePriceCalculator events={events} product={product} sourcePrices={sourcePrices} />
         ) : null}
 
 
@@ -397,6 +383,10 @@ export function ProductPageClient({
           />
         ) : null}
 
+        {guide && <Link className="text-link product-reference" href={"/price-compare#" + guide[0]}
+          onClick={() => trackEvent("shopping_compare_open", {
+            source_page: "product", product_id: product.id, product_slug: product.slug, placement: guide[0],
+          })}>{guide[1]}</Link>}
         {relatedProducts.length > 0 && <RelatedProducts source={product} categoryName={categoryName}
           items={relatedProducts} now={now} />}
 

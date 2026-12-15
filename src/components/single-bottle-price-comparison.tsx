@@ -28,7 +28,7 @@ export function SingleBottlePriceComparison({ product, comparison, reviewedRows,
       priceUsd: offer.usdPrice,
       priceKrw: offer.krwPrice,
       url: offer.sourceUrl,
-      method: "자동 확인",
+      method: offer.note === "공식 상품 페이지 확인" ? "수동 확인" : "자동 확인",
       sourceStatus: offer.status,
       note: offer.conditionalPriceKrw && offer.conditionalPriceKrw > 0
         ? `조건부 할인가 ${formatKrw(offer.conditionalPriceKrw)}. 로그인 후 적용 여부 확인`

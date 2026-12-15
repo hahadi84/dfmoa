@@ -1,5 +1,6 @@
 import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
+import { applyStoreChecks, matchesReviewedListing } from "./store-checks.mjs";
 import { isDoSon75ml, matchesDoSonReference, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
@@ -10,6 +11,7 @@ const DO_SON_EDP_SHILLA_ID = "shilla-064113000627";
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
 export function hasPublicPriceEvidence(productId, storeId, item) {
+ if (item.id?.startsWith("review-")) return matchesReviewedListing(productId, storeId, item);
  if (productId === "p17" && storeId === "shilla") return item.id === "shilla-001810000515" && item.manufacturerRef === "PG5401";
  if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
@@ -174,4 +176,11 @@ export function filterVerifiedSnapshot(product, snapshot) {
   return [id,{...source,items,...(source.items?.length && !items.length ? {status:'error',error:'product_match_failed'} : {})}];
  }));
  return /** @type {T} */ ({...snapshot,sources});
+}
+
+// Validate the feed before deciding whether a newer offer supersedes a review.
+/** @template T @param {{id:string,volume:string}} product @param {T} snapshot @param {number} [now] @returns {T} */
+export function preparePriceSnapshot(product, snapshot, now = Date.now()) {
+ const verified = filterVerifiedSnapshot(product, snapshot);
+ return filterVerifiedSnapshot(product, applyStoreChecks(verified, now));
 }

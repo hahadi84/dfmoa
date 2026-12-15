@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { products } from "@/lib/site-data";
-import { filterVerifiedSnapshot } from "@/lib/product-offer-validation.mjs";
+import { preparePriceSnapshot } from "@/lib/product-offer-validation.mjs";
 import { usesCollectedComparison } from "./price-display";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import { getSearchObservations, type SearchObservation } from "./search-observations";
@@ -21,7 +21,9 @@ export function readProductPriceSnapshot(productId: string) {
   try {
     const product = products.find(product => product.id === productId);
     if (!product) return null;
-    return filterVerifiedSnapshot(product, JSON.parse(fs.readFileSync(filePath, "utf8")) as ProductPriceSnapshot);
+    const snapshot = JSON.parse(fs.readFileSync(filePath, "utf8")) as ProductPriceSnapshot;
+    if (snapshot.productId !== product.id || snapshot.productSlug !== product.slug) return null;
+    return preparePriceSnapshot(product, snapshot);
   } catch {
     return null;
   }

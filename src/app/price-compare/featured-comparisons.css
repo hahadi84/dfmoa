@@ -1,3 +1,18 @@
+.comparison-page { max-width: 1040px; }
+.comparison-page .search-form { margin: 14px 0; width: 100%; max-width: 100%; }
+.comparison-page .page-description { max-width: none; }
+.comparison-page .page-title { font-weight: 700; }
+.compare-contents { display: flex; flex-wrap: wrap; margin-block: 14px; gap: 0 18px; }
+.compare-contents a { color: #155c75; font-size: 14px; font-weight: 600; padding-block: 9px; }
+.compare-contents a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .comparison-page .breadcrumb { margin-bottom: 8px; }
+  .comparison-page .page-description { display: none; }
+  .comparison-page .compare-contents { gap: 0 12px; margin-block: 8px; }
+  .comparison-page .compare-contents a { font-size: 13px; }
+  .comparison-page .search-form { margin: 10px 0; }
+}
+
 .featured-comparisons {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

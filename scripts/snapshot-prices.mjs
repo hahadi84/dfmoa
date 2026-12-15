@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { writeComparisonData } from "./write-comparison-data.mjs";
 import { filterVerifiedSnapshot, getOfferMatchReason } from "../src/lib/product-offer-validation.mjs";
 import { buildVerifiedHistoryRecord } from './verified-price-history.mjs';
 import path from "node:path";
@@ -288,6 +289,7 @@ async function main() {
     const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
     fs.writeFileSync(file, JSON.stringify(filterVerifiedSnapshot(product, mergeSnapshotAfterFailure(previous, snapshot)), null, 2) + "\n");
     appendHistory(product, snapshot);
+    writeComparisonData();
     console.log(JSON.stringify(snapshot, null, 2));
     return;
   }
@@ -403,6 +405,7 @@ async function main() {
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
   // Keep mismatched titles for review, without publishing their unverified prices.
   fs.writeFileSync(path.join(ROOT_DIR, "data/category-collection-review.json"), `${JSON.stringify({ generatedAt: manifest.generatedAt, rejectedOffers }, null, 2)}\n`);
+  writeComparisonData();
   writeLastError(failures, attempted.length);
   console.log(`[snapshot] selected ${selected.length}/${REQUIRED_TOTAL}`);
   const rate = attempted.length ? (100 * successfulSelectionCount / attempted.length).toFixed(1) + "%" : "n/a";

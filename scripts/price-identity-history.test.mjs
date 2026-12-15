@@ -109,6 +109,7 @@ function loadSnapshotView() {
   const stores = ["shilla", "shinsegae"].map(id => ({id, shortName: id, pickupAirports: []}));
   return loadModule("price-snapshot-view", {
     "./single-bottle-products": bottleProducts,
+    "./recent-offers": loadModule("recent-offers", { "./price-display": display, "./observation-policy.mjs": time }),
     "./price-display": display, "./whisky-pilot.mjs": { pilotBottle },
     "@/lib/source-policy": {buildOfficialSearchUrl: () => ""},
     "@/lib/site-data": {stores, getStoreById: id => stores.find(store => store.id === id)},

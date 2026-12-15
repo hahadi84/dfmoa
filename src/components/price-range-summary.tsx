@@ -41,6 +41,13 @@ export function PriceRangeSummary({ offers, pilot, product, page = "product" }: 
   const lowestStore = getStoreById(lowest.storeId);
   const highestStore = getStoreById(highest.storeId);
   const dollars = offers.map(offer => offer.usdPrice);
+  if (highest.krwPrice === lowest.krwPrice) {
+    return <div className="metric-card price-range-single">
+      <p className="metric-title">면세점 {storeCount}곳의 원화 표시가가 같습니다.</p>
+      <p className="metric-value">{formatKrw(lowest.krwPrice)}</p>
+      <p className="metric-copy">판매처별 확인 시각과 할인 조건을 확인하세요.</p>
+    </div>;
+  }
   return (
     <>
       <div className="price-range-grid">

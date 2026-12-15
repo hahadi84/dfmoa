@@ -1,4 +1,5 @@
-import { buildPriceRangeSummary, selectCollectedPrices, usesCollectedComparison } from "./price-display";
+import { buildPriceRangeSummary } from "./price-display";
+import { recentOffers } from "./recent-offers";
 import { pilotBottle } from "./whisky-pilot.mjs";
 import { offerPickupAirports } from "./single-bottle-products";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
@@ -142,6 +143,10 @@ function getEmptySnapshotStatus(
   if (restricted || legacyExcluded || source?.queryAttempted === false) {
     state = "blocked";
     message = restricted ? "상품 미조회 · 자동 수집 제한" : "상품 미조회 · 수집 제외 또는 접근 조건 미확인";
+  } else if (source?.error === "sold_out") {
+    message = "공식몰 확인 당시 일시품절 · 재입고 여부 확인";
+  } else if (source?.error === "stock_unverified") {
+    message = "판매처에서 재고와 가격을 다시 확인해 주세요.";
   } else if (source?.error === "listing_not_featured") {
     message = "공식 홈페이지에 현재 이 상품이 표시되지 않습니다.";
   } else if (source?.error === "product_match_failed") {
@@ -193,9 +198,8 @@ export function buildSearchResultFromSnapshot(product: Product, snapshot?: Produ
     .filter((offer): offer is LiveOffer => Boolean(offer))
     .sort((left, right) => left.krwPrice - right.krwPrice);
   const now = Date.now();
-  const collectedComparison = usesCollectedComparison(product.id);
-  const offers = collectedComparison ? selectCollectedPrices(product.id, observed, now) : observed;
-  const historicalOffers = collectedComparison && !pilotBottle(product.id)
+  const offers = recentOffers(product.id, observed, now);
+  const historicalOffers = !pilotBottle(product.id)
     ? observed.filter(offer => observationState(offer.observedAt, now) === "historical") : [];
   const firstFetchedAt = offers[0]?.updatedAt || formatSnapshotTimestamp(snapshot?.fetchedAt) || "";
   const statuses: StoreSearchStatus[] = stores.map((store) => {

@@ -17,7 +17,7 @@ const SITE_URL = SITE_OPERATOR.serviceUrl;
 // Actual date of the title/content revision; never substitute the build clock.
 const SEO_UPDATED_AT = "2026-10-25T00:00:00+09:00";
 const HOME_UPDATED = "2026-12-13T01:06:19+09:00";
-const PRICE_COMPARE_UPDATED = "2026-12-13T13:04:18+09:00";
+const PRICE_COMPARE_UPDATED = "2026-12-15T09:38:00+09:00";
 // The localized home and product templates shipped together, independently of Korean copy.
 const INTERNATIONAL_SHOPPING_UPDATED = "2026-12-13T10:56:32+09:00";
 
@@ -79,13 +79,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const product of products) {
     const observedAt = lastPriceObservation(snapshots[product.id]);
     priceDates.set(product.id, observedAt);
-    modified.set(`/product/${product.slug}`, latest([SEO_UPDATED_AT, product.contentUpdatedAt, observedAt]));
+    const comparisonRevision = ["beauty", "perfume", "liquor"].includes(product.categorySlug) ? PRICE_COMPARE_UPDATED : "";
+    modified.set(`/product/${product.slug}`, latest([SEO_UPDATED_AT, comparisonRevision, product.contentUpdatedAt, observedAt]));
   }
   const productDate = (id: string) => {
     const product = products.find(item => item.id === id);
     return product ? modified.get(`/product/${product.slug}`) ?? "" : "";
   };
   modified.set("", latest([HOME_UPDATED, ...priceDates.values()]));
+  modified.set("/price-compare", latest([PRICE_COMPARE_UPDATED, ...priceDates.values()]));
   modified.set("/deals", latest([SEO_UPDATED_AT, ...monthlyDealReports.map(report => report.updatedAt)]));
   for (const category of categories) {
     modified.set(`/category/${category.slug}`, latest(products.filter(product => product.categorySlug === category.slug).map(product => productDate(product.id))));

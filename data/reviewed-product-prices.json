@@ -1,4 +1,26 @@
 {
+  "p12": [
+    {
+      "store": "lotte",
+      "productName": "블루 드 샤넬 EDP 100ml 스프레이",
+      "retailerProductId": "10002012173",
+      "checkedAt": "2026-11-28T23:21:00+09:00",
+      "priceUsd": 153,
+      "priceKrw": 205433,
+      "note": "쿠폰과 적립금 적용 제외",
+      "url": "https://kor.lottedfs.com/kr/product/productDetail?prdNo=10002012173"
+    },
+    {
+      "store": "shilla",
+      "productName": "블루 드 샤넬 EDP 100ml 스프레이",
+      "retailerProductId": "370545",
+      "checkedAt": "2026-11-28T23:21:00+09:00",
+      "priceUsd": 153,
+      "priceKrw": 205433,
+      "note": "당시 상품 상세 정상가",
+      "url": "https://m.shilladfs.com/estore/kr/ko/p/370545"
+    }
+  ],
   "p17": [
     {
       "store": "lotte",
