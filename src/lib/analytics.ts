@@ -20,6 +20,7 @@ export type AnalyticsEventName =
   | "category_filter_apply"
   | "shopping_address_copy"
   | "shopping_product_open"
+  | "related_products_view"
   | "shopping_compare_open"
   | "shopping_pickup_open"
   | "shopping_catalog_open"

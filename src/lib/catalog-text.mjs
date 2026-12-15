@@ -2,7 +2,8 @@
 /** @param {string} text @returns {string} */
 export function normalizeLiquidSizes(text) {
   const withCounts = text.replace(/(\d\s*(?:ml|cl|l|kg|g|리터|그램))\s*x(?=\s*\d)/gi, "$1×");
-  return withCounts.replace(/(?<![\d.,∙])((?:[1-9]\d{0,2}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)\s*(밀리리터|미리리터|미리|밀리|ml|cl|리터|l)(?![a-z])/gi,
+  // The dial suffix in a reference such as NJ0150-81L is not a volume in litres.
+  return withCounts.replace(/(?<![\d.,∙])(?<![a-z]{1,4}\d{3,6}[-\s])((?:[1-9]\d{0,2}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)\s*(밀리리터|미리리터|미리|밀리|ml|cl|리터|l)(?![a-z])/gi,
     (_, value, unit) => {
       const [whole, fraction = ""] = value.replaceAll(",", "").split(".");
       const shift = /^(l|리터)$/i.test(unit) ? 3 : /^cl$/i.test(unit) ? 1 : 0;

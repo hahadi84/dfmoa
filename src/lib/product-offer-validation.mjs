@@ -1,6 +1,6 @@
 import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
-import { isDoSon75ml, matchesDoSonReference, shinsegaeDetail } from "./shinsegae-product-details.mjs";
+import { isDoSon75ml, matchesDoSonReference, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
 export const OFFER_VALIDATION_VERSION = 'exact-product-v5';
@@ -14,6 +14,9 @@ export function hasPublicPriceEvidence(productId, storeId, item) {
  if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
  if (productId === "p116" && storeId === "shilla") return item.id === DO_SON_EDP_SHILLA_ID;
+ const shilla = shillaDetail(productId);
+ if (shilla && storeId === "shilla") return item.id === "shilla-" + shilla.sku &&
+   item.manufacturerRef === shilla.ref && item.priceEvidenceUrl === shilla.url;
  const detail = shinsegaeDetail(productId);
  if (detail && storeId === "shinsegae") return item.id === "shinsegae-" + detail.code &&
    item.manufacturerRef === detail.ref && item.priceEvidenceUrl === detail.url;
@@ -25,6 +28,7 @@ export function hasPublicPriceEvidence(productId, storeId, item) {
 }
 const diptyqueBrands = ['Diptyque', '딥티크', '딥디크', '디프티크'];
 const brands = {
+ p117:diptyqueBrands,p118:diptyqueBrands,
  p1:['CREED','크리드'],p2:['Jo Malone','Jo Malone London','조말론','조말론런던'],p3:['Sulwhasoo','설화수'],p4:['SK-II','에스케이투'],p5:['Glenfiddich','글렌피딕'],
  p6:['Hibiki','히비키','Suntory','산토리'],p9:diptyqueBrands,p116:diptyqueBrands,p10:['Byredo','바이레도'],p11:['Le Labo','르 라보'],p12:['Chanel','샤넬'],p13:['Dior','디올'],p14:['Tom Ford','Tom Ford Beauty','톰 포드 뷰티'],
  p15:['Maison Margiela','Maison Margiela Fragrances','메종 마르지엘라 향수'],p16:['Penhaligons','펜할리곤스'],p17:['Estee Lauder','에스티 로더'],p18:['Lancome','랑콤'],p19:['Hera','헤라'],
@@ -34,6 +38,7 @@ const brands = {
 };
 const normalizeBrand = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/\p{Script=Latin}/gu, letter => letter.normalize('NFD').replace(/\p{M}/gu, '')).replace(/[^a-z0-9가-힣]/g, '');
 // One fail-closed matching policy for exported pages, live results and daily snapshots.
+const doSonEdt = { name: /do\s*son|도\s*손/i, variant: 'edt', reject: /limited|리미티드|한정|edition|에디션/i };
 const rules = {
  p1: { name: /aventus|어벤투스/i, reject: /cologne|코롱|absolu|앱솔루|압솔루|앱솔뤼|for\s*her|포\s*허/i },
  p2: { name: /english\s*pear.*freesia|잉글리쉬\s*페어.*프리지아/i, require: /cologne|코롱/i, reject: /diffuser|디퓨저|로션|바디|캔들|mist|미스트|트리오/i },
@@ -41,7 +46,7 @@ const rules = {
  p4: { name: /facial\s*treatment\s*essence|페이셜\s*트리트먼트\s*에센스|피테라/i, reject: /\bmen\b|맨\s*페이셜/i },
  p5: { name: /glenfiddich|글렌피딕/i, variant: '15년', require: /solera|솔레라/i, reject: /perpetual|퍼페추얼|sherry|셰리|쉐리/i },
  p6: { name: /(?:hibiki|히비키)\s*(?:japanese\s*harmony|재패니즈\s*하모니)/i, reject: /master|마스터|blend.er.s?\s*choice|블렌더|edition|에디션|limited|한정/i },
- p9: { name: /do\s*son|도\s*손/i, variant: 'edt' },
+ p9: doSonEdt, p117: doSonEdt, p118: doSonEdt,
  p116: { name: /do\s*son|도\s*손/i, variant: 'edp', reject: /limited|리미티드|한정|edition|에디션/i },
  p10: { name: /blanche|블랑쉬/i, variant: 'edp', reject: /absolu|앱솔뤼|압솔뤼|앱솔루/i },
  p11: { name: /santal\s*33|상탈\s*33/i, variant: 'edp' },
@@ -90,7 +95,7 @@ function matchesNamedVariant(rule, title) {
 
 // Related candidates may be special editions, but must still belong to the requested product family.
 export function isRelatedProductOffer(product, item) {
- if (isDoSon75ml(product.id)) return isVerifiedProductOffer(product, item);
+ if (isDoSon75ml(product.id) || rules[product.id] === doSonEdt) return isVerifiedProductOffer(product, item);
  if (!matchesBrand(product, item)) return false;
  const title = (item.title ?? '').normalize('NFKC');
  const rule = rules[product.id];
@@ -133,7 +138,10 @@ export function getOfferMatchReason(product, item) {
  if (!matchesDoSonReference(product.id, item.manufacturerRef)) return 'manufacturer_reference_not_verified';
  if (product.id === 'p116' && item.id?.startsWith('shilla-') && item.id !== DO_SON_EDP_SHILLA_ID) return 'different_or_unverified_model';
  const detail = shinsegaeDetail(product.id);
- if (detail && item.manufacturerRef && item.manufacturerRef !== detail.ref) return 'manufacturer_reference_not_verified';
+ const shilla = shillaDetail(product.id);
+ if (shilla && item.id?.startsWith('shilla-')) {
+   if (item.id !== 'shilla-' + shilla.sku || item.manufacturerRef !== shilla.ref) return 'manufacturer_reference_not_verified';
+ } else if (detail && item.manufacturerRef && item.manufacturerRef !== detail.ref) return 'manufacturer_reference_not_verified';
  if (detail && item.id?.startsWith('shinsegae-') &&
    (item.id !== 'shinsegae-' + detail.code || item.manufacturerRef !== detail.ref)) return 'manufacturer_reference_not_verified';
  if (product.id === 'p26' && !isStandardBlueLabel(title)) return 'different_or_unverified_model';

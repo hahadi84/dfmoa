@@ -1,4 +1,5 @@
 import { calculatorEvents } from "@/lib/calculator-events";
+import { royalSaluteLotte } from "@/lib/whisky-comparison-sources";
 import reviewedPrices from "../../../../data/reviewed-product-prices.json";
 import type { ComparisonObservation } from "@/components/reviewed-price-comparison";
 import type { Metadata } from "next";
@@ -10,10 +11,10 @@ import { buildBreadcrumbJsonLd, buildProductPageJsonLd, serializeJsonLd } from "
 import { buildSearchResultFromSnapshot } from "@/lib/price-snapshot-view";
 import { readProductPriceSnapshot, readScheduledHistory } from "@/lib/static-price-snapshots";
 import { buildProductMetadata } from "@/lib/seo-metadata";
+import { getRelatedProducts } from "@/lib/related-products";
 import {
   getCategoryBySlug,
   getProductBySlug,
-  getRelatedProducts,
   products,
 } from "@/lib/site-data";
 
@@ -55,11 +56,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const category = getCategoryBySlug(product.categorySlug);
-  const relatedProducts = getRelatedProducts(product.categorySlug, product.id);
+  const relatedProducts = getRelatedProducts(product, buildTime);
   const priceSnapshot = readProductPriceSnapshot(product.id);
   const initialResult = { ...buildSearchResultFromSnapshot(product, priceSnapshot), history: readScheduledHistory(product) };
   const reviews = reviewedPrices[product.id as keyof typeof reviewedPrices] ?? [];
   const comparison: ComparisonObservation[] = reviews.map(row => ({ ...row, method: "수동 확인" }));
+  if (product.id === "p29") comparison.push({
+    ...royalSaluteLotte, store: "lotte", method: "수동 확인", note: "시그니처 블렌드 700ml 한 병의 로그인 전 표시가입니다.",
+  });
   const productContext = readProductContext(product.slug);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "홈", path: "/" },

@@ -18,9 +18,9 @@ const specifications: Record<string, Record<ShoppingLocale, string>> = {
     zh: "仅比较125ml单罐装，不含补充装或套装。",
   },
   p9: {
-    en: "Eau de Toilette (EDT) 75ml. The Eau de Parfum has a separate price.",
-    ja: "オードトワレ（EDT）75mlです。オードパルファンとは別に比較します。",
-    zh: "仅限75ml淡香水（EDT），浓香水（EDP）单独比价。",
+    en: "We could verify 50ml and 100ml Eau de Toilette bottles only. For 75ml, check whether the label says Eau de Parfum.",
+    ja: "オードトワレで確認できたのは50mlと100mlです。75mlの場合はオードパルファンの表記をご確認ください。",
+    zh: "已核实的淡香水（EDT）规格为50ml和100ml。若为75ml，请确认瓶身是否标注浓香水（EDP）。",
   },
   p116: {
     en: "Eau de Parfum (EDP) 75ml. The Eau de Toilette has a separate price.",

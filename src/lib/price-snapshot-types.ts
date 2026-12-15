@@ -26,7 +26,7 @@ export type SnapshotSourceRecord = {
   source_status?: "ok" | "error" | "disabled_by_policy";
   searchUrl?: string | null;
   fetchedAt?: string | null;
-  matched_via?: "original" | "alias_en" | "alias_nospace" | null;
+  matched_via?: "original" | "alias_en" | "alias_nospace" | "product_detail" | "model_reference" | null;
   lastCheckedAt?: string;
   queryAttempted?: boolean;
   httpStatus?: number;

@@ -209,6 +209,17 @@ test("Kiehl's search fallback and daily response carry the same original amount,
   }
 });
 
+test("a cheaper historical Kiehl's observation does not hide a newer public amount", () => {
+  const view = loadSnapshotView();
+  const makeSource = (hours, priceKrw) => ({
+    status: "ok", fetchedAt: new Date(Date.now() - hours * 3600000).toISOString(), items: [{ priceKrw }],
+  });
+  const previous = makeSource(92, 79200);
+  const latest = makeSource(2, 79890);
+  assert.equal(view.getSnapshotBestItem({ sources: { shilla: latest, shinsegae: previous } }).item.priceKrw, 79890);
+  assert.equal(view.getSnapshotBestItem({ sources: { shinsegae: previous } }).item.priceKrw, 79200);
+});
+
 test("Jeju pickup is excluded only for the Shilla Aventus 50ml offer", () => {
   const shilla = { id: "shilla", pickupAirports: ["ICN T1", "GMP", "CJU"] };
   const pickup = id => bottleProducts.offerPickupAirports(shilla, id);

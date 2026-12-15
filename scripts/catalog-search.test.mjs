@@ -124,6 +124,9 @@ test("mixed Korean and English labels resolve to the same catalog item on submit
     ["딥디크 도손 오 드 뚜왈렛 75ml", "p9"], ["딥티크 도손 오 드 뚜왈렛 75ml", "p9"],
     ["딥티크 도손 EDP 75ml", "p116"], ["도손 EDP 75ml", "p116"], ["딥디크 도손 오드퍼퓸 75ml", "p116"],
     ["DOSONP75CV1", "p116"], ["키엘 125ml", "p20"], ["S0666100", "p20"],
+    ["S0666105", "p20"], ["DOSON50V2", "p117"], ["DOSON100V2", "p118"],
+    ["딥티크 도손 EDT 50ml", "p117"], ["도손 EDT 100ml", "p118"],
+    ["NJ0150-81L", "p52"], ["NJ0150-81Z", "p52"],
     ["SK2 피테라 에센스 230ml", "p4"], ["에스케이투 피테라 에센스 230ml", "p4"],
   ]) {
     assert.equal(catalog.findKnownProduct(query)?.id, id, query);
@@ -134,7 +137,8 @@ test("mixed Korean and English labels resolve to the same catalog item on submit
 
 test("an explicit age or fragrance concentration must match even for suggestions", () => {
   for (const query of ["발렌타인 1년 700ml", "발렌타인 1YO 70cl", "Dior Sauvage Parfum 100ml",
-    "디올 소바쥬 퍼퓸 100ml", "디올 소바쥬 EDT 100ml", "딥티크 도손 EDP 50ml", "딥티크 도손 EDT 50ml"]) {
+    "디올 소바쥬 퍼퓸 100ml", "디올 소바쥬 EDT 100ml", "딥티크 도손 EDP 50ml", "딥티크 도손 EDT 30ml",
+    "도손 EDP 100ml", "키엘 수분크림 리필 125ml"]) {
     assert.equal(catalog.findKnownProduct(query), undefined, query);
     assert.equal(catalog.searchProducts(query).length, 0, query);
     assert.equal(getSearchSuggestions(query).filter(row => row.type === "product").length, 0, query);
@@ -152,14 +156,18 @@ test("an explicit age or fragrance concentration must match even for suggestions
 });
 
 test("Do Son without a concentration offers a choice, and each 75ml detail links to its sibling", () => {
-  for (const q of ["도손", "딥티크 도손 75ml", "Diptyque Do Son 75ml"]) {
+  for (const q of ["딥티크 도손 75ml", "Diptyque Do Son 75ml"]) {
     assert.equal(catalog.findKnownProduct(q), undefined, q);
     assert.deepEqual(Array.from(variants.findStrengthChoices(q), product => product.id).sort(), ["p116", "p9"], q);
   }
   const edt = catalog.findKnownProduct("도손 EDT 75ml");
   const edp = catalog.findKnownProduct("도손 EDP 75ml");
-  assert.deepEqual(Array.from(variants.findOtherSpecs(edt.query), item => item.id), [edp.id]);
-  assert.deepEqual(Array.from(variants.findOtherSpecs(edp.query), item => item.id), [edt.id]);
+  assert.deepEqual(Array.from(variants.findOtherSpecs(edt.query), item => item.id), [edp.id, "p117", "p118"]);
+  assert.deepEqual(Array.from(variants.findOtherSpecs(edp.query), item => item.id), [edt.id, "p117", "p118"]);
+  assert.equal(catalog.findKnownProduct("도손"), undefined);
+  assert.deepEqual(Array.from(variants.findStrengthChoices("도손"), item => item.id), ["p116", "p117", "p118", "p9"]);
+  assert.equal(catalog.findKnownProduct("도손 EDT"), undefined);
+  assert.deepEqual(Array.from(variants.findStrengthChoices("도손 EDT"), item => item.id), ["p117", "p118", "p9"]);
 });
 
 test("retailer titles must establish the requested concentration before their prices can be compared", () => {

@@ -318,7 +318,7 @@ async function main() {
       const accepted = new Set(verified.sources[store].items);
       for (const item of source.items ?? []) {
         if (!accepted.has(item)) rejectedOffers.push({ productId: product.id, categorySlug: product.categorySlug,
-          store, sourceItemId: item.id ?? null, brand: item.brand ?? null, title: item.title,
+          store, sourceItemId: item.id ?? null, manufacturerRef: item.manufacturerRef, brand: item.brand ?? null, title: item.title,
           reason: getOfferMatchReason(product, item), observedAt: source.fetchedAt, sourceUrl: source.searchUrl });
       }
     }
@@ -340,11 +340,14 @@ async function main() {
     return successful;
   };
 
-  // Keep both standard whisky bottles in every scheduled comparison run.
+  // Keep priority comparisons and verified Do Son sizes independent of the daily demand order.
   await collect(productBySlug.get("ballantines-21-700ml"));
   await collect(productBySlug.get("johnnie-walker-blue-label-750ml"));
   await collect(productBySlug.get("kiehls-ultra-facial-cream-125ml"));
   await collect(productBySlug.get("diptyque-do-son-edp-75ml"));
+  await collect(productBySlug.get("diptyque-do-son-edt-50ml"));
+  await collect(productBySlug.get("diptyque-do-son-edt-100ml"));
+  await collect(productBySlug.get("citizen-tsuyosa-nj015"));
   for (const { productSlug } of searchDemand.products.slice(0, 30)) {
     const product = productBySlug.get(productSlug);
     if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);

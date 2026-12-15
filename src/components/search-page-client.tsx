@@ -314,7 +314,7 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
     });
   }, [resolved, query, catalogMatch, priceState, strengthChoices.length]);
   const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
-  const otherSpecs = showSpecOptions ? findOtherSpecs(query) : [];
+  const otherSpecs = showSpecOptions && !strengthChoices.length ? findOtherSpecs(query) : [];
   const requestable = showSpecOptions && !catalogMatch && !strengthChoices.length && collectionRequestQuery(query);
   const matchingBrands = showPriceNotice && !catalogMatch && !suggestedProducts.length ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
@@ -377,11 +377,11 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
         )}
 
         {strengthChoices.length > 0 && <section className="surface-card" aria-label="향수 농도 선택">
-          <h2 className="card-title">어떤 농도를 찾으세요?</h2>
+          <h2 className="card-title">농도와 용량을 선택하세요</h2>
           <div className="strength-choices">{strengthChoices.map(product => (
             <Link key={product.id} href={`/product/${product.slug}`} onClick={() => openProduct(product, "strength_choice")}>
               <strong>{product.query}</strong>
-              <span>{product.displayName}</span>
+              <span>{product.id === "p9" ? "EDT 75ml 규격 미확인 · 용량 구별법 보기" : product.displayName}</span>
               <ArrowRight size={16} aria-hidden />
             </Link>
           ))}</div>
@@ -411,8 +411,9 @@ export function SearchPageClient({ observations, initialTime }: { observations: 
           <h2 className="card-title">{priceState === "historical" ? "이전 확인가만 남아 있습니다"
             : failedLookup ? "일부 면세점에서 가격을 불러오지 못했습니다"
             : catalogMatch ? "같은 규격의 공개가를 확인하지 못했습니다" : "입력한 조건으로 비교할 가격을 찾지 못했습니다"}</h2>
-          {catalogMatch?.id === "p20" && <p>125ml 단품은 품번 S0666100을 확인하세요. 리필은 따로 판매되는 상품입니다.</p>}
-          {catalogMatch?.id === "p9" && <p>EDT 75ml만 비교합니다. 병에 Eau de Parfum이라고 적혀 있다면 EDP를 선택하세요.</p>}
+          {catalogMatch?.id === "p20" && <p>125ml 단품은 신라 S0666105, 신세계 S0666100입니다. 리필은 제외합니다.</p>}
+          {catalogMatch?.id === "p9" && <p>EDT 75ml는 공식 규격을 확인하지 못했습니다. EDT 50ml·100ml 또는 EDP 75ml인지 확인하세요.</p>}
+          {catalogMatch?.id === "p52" && <p>모델 번호 뒷자리와 다이얼 색상이 일치할 때만 비교하세요. 상세에서 모델별 공식 검색을 이용할 수 있습니다.</p>}
           <OfficialSourceLinks query={catalogMatch?.query ?? query} product={catalogMatch} compact />
           {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
             <Link className="text-link" href={brand ? `/brand/${brand.slug}` : "/brand"}>{brand ? `${brand.nameKo} 등록 상품 보기` : "브랜드별 등록 상품 보기"}</Link>

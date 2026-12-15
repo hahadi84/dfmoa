@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import { load } from "cheerio";
@@ -9,6 +9,66 @@ const origin = "https://www.dfmoa.com";
 const edt = "/product/diptyque-do-son-75ml";
 const edp = "/product/diptyque-do-son-edp-75ml";
 const page = path => load(readFileSync("out" + path + "/index.html", "utf8"));
+
+test("Do Son sizes have separate canonical addresses, references, and navigation", () => {
+  const edt50 = "/product/diptyque-do-son-edt-50ml";
+  const edt100 = "/product/diptyque-do-son-edt-100ml";
+  for (const path of [edt, edp, edt50, edt100]) {
+    const $ = page(path);
+    const description = $('meta[name="description"]').attr("content");
+    const web = $('script[type="application/ld+json"]').toArray().flatMap(el => JSON.parse($(el).text()))
+      .find(node => node["@type"] === "WebPage");
+    assert.equal(web.url, origin + path);
+    assert.equal(web.description, description);
+    assert.equal($('link[rel="canonical"]').attr("href"), origin + path);
+    const share = new URL($('meta[property="og:image"]').attr("content"));
+    assert.equal(share.origin, origin);
+    assert.ok(existsSync("out" + share.pathname), path);
+    const photo = new URL(web.image);
+    assert.equal(photo.protocol, "https:");
+    if (photo.origin === origin) assert.ok(existsSync("out" + photo.pathname), path);
+    if (path === edt50 || path === edt100) assert.match(description, path === edt50 ? /DOSON50V2/ : /DOSON100V2/);
+    const links = $(".product-spec-links a").toArray().map(el => $(el).attr("href"));
+    assert.deepEqual(links.slice().sort(), [edt, edp, edt50, edt100].filter(other => other !== path).sort());
+    if (path !== edt) assert.equal(links.at(-1), edt);
+    assert.doesNotMatch($("#public-prices").text(), path === edt50 ? /DOSON100V2|DOSONP75CV1/ : /DOSON50V2/);
+  }
+});
+
+test("product recommendations never link to themselves, repeat another size or lead to missing pages", () => {
+  const names = readdirSync("out/product", { withFileTypes: true }).filter(entry => entry.isDirectory());
+  assert.ok(names.length >= 118);
+  for (const { name } of names) {
+    const path = "/product/" + name;
+    const $ = page(path);
+    const recommendations = $('section[aria-labelledby="related-products"] a[href^="/product/"]');
+    const links = recommendations.toArray().map(el => $(el).attr("href"));
+    assert.equal(links.length, 3, path);
+    assert.equal(new Set(links).size, links.length, path);
+    for (const href of links) {
+      assert.notEqual(href, path);
+      assert.equal($('.product-spec-links a[href="' + href + '"]').length, 0, path);
+      assert.ok(existsSync("out" + href + "/index.html"), href);
+    }
+    assert.doesNotMatch($('meta[name="description"]').attr("content"), /용량·재고·최종 결제액/);
+  }
+});
+
+test("Citizen model suffixes lead to separate searches and dated whisky reviews stay outside current prices", () => {
+  const watch = page("/product/citizen-tsuyosa-nj015");
+  assert.match(watch('meta[name="description"]').attr("content"), /NJ0150-81L.*블루.*NJ0150-81Z.*옐로/);
+  for (const ref of ["NJ0150-81L", "NJ0150-81Z"]) {
+    const href = watch('.model-checks a[aria-label="' + ref + ' 신라면세점 검색"]').attr("href");
+    assert.equal(new URL(href).searchParams.get("text"), ref);
+  }
+  for (const [slug, previous] of [["royal-salute-21-700ml", "164,571"], ["ballantines-21-700ml", "148,907"]]) {
+    const $ = page("/product/" + slug);
+    assert.equal($("#purchase-comparison").length, 1);
+    assert.ok(!$("#purchase-comparison").text().includes(previous));
+    assert.doesNotMatch($("#purchase-comparison").text(), /2,571/);
+    assert.ok($("details").text().includes(previous));
+  }
+});
 
 test("beauty pages keep exact specifications, time labels and metadata consistent in exported HTML", () => {
   for (const [slug, ref, label] of [

@@ -52,7 +52,8 @@ function getSourceEntries(snapshot?: ProductPriceSnapshot | null) {
 }
 
 export function getSnapshotBestItem(snapshot?: ProductPriceSnapshot | null) {
-  return getSourceEntries(snapshot)
+  const now = Date.now();
+  const observations = getSourceEntries(snapshot)
     .flatMap(([sourceId, source]) =>
       source.items.map((item) => ({
         sourceId: sourceId as StoreId,
@@ -61,7 +62,9 @@ export function getSnapshotBestItem(snapshot?: ProductPriceSnapshot | null) {
         observedAt: item.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : null),
       }))
     )
-    .filter(({ item, observedAt }) => Number(item.priceKrw) > 0 && observationState(observedAt) !== 'unknown')
+    .filter(({ item, observedAt }) => Number(item.priceKrw) > 0 && observationState(observedAt, now) !== 'unknown');
+  const recent = observations.filter(row => observationState(row.observedAt, now) === "recent");
+  return (recent.length ? recent : observations)
     .sort((left, right) => (left.item.priceKrw ?? Number.MAX_SAFE_INTEGER) - (right.item.priceKrw ?? Number.MAX_SAFE_INTEGER))[0];
 }
 

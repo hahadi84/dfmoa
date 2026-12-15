@@ -6,6 +6,8 @@ import { findOtherSpecs } from "@/lib/catalog-variants";
 import { startTransition, useEffect, useState } from "react";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { CategoryTravelNotice } from "@/components/category-travel-notice";
+import { RelatedProducts } from "./related-products";
+import type { RelatedProduct } from "@/lib/related-products";
 import { ContentContextCard } from "@/components/content-context-card";
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import { EffectivePriceCalculator } from "@/components/effective-price-calculator";
@@ -17,6 +19,7 @@ import { useCollectedPrices } from "./use-collected-prices";
 import { LivePriceUpdates } from "./live-price-updates";
 import { useObservationTime } from "./use-observation-clock";
 import { shinsegaeDetail } from "@/lib/shinsegae-product-details.mjs";
+import { tsuyosaModels } from "@/lib/tsuyosa.mjs";
 import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { FavoriteButton, RecentProductsTracker } from "@/components/product-actions";
@@ -25,15 +28,15 @@ import { SourceHealthPanel } from "@/components/source-health-panel";
 import { SourcePriceStatusPanel } from "@/components/source-price-panel";
 import { StoreStatusList } from "@/components/store-status-list";
 import { trackEvent } from "@/lib/analytics";
-import { RoyalSaluteComparison } from "./royal-salute-comparison";
 import { SingleBottlePriceComparison } from "./single-bottle-price-comparison";
 import { singleBottleProducts } from "@/lib/single-bottle-products";
-import { BallantinesPriceComparison } from "./ballantines-price-comparison";
+import { WhiskyPriceComparison } from "./whisky-price-comparison";
 import { ReviewedPriceComparison, type ComparisonObservation } from "./reviewed-price-comparison";
 import { AdBanner } from "./ad-banner";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import {
   buildSourcePrices,
+  buildOfficialSearchUrl,
   getAggregatePriceCopy,
   getAggregatePriceStatus,
   getPriceStatusLabel,
@@ -61,7 +64,7 @@ type ProductPageClientProps = {
   initialTime: number;
   product: Product;
   productContext?: ContentContext | null;
-  relatedProducts: Product[];
+  relatedProducts: RelatedProduct[];
 };
 
 export function ProductPageClient({
@@ -76,7 +79,7 @@ export function ProductPageClient({
 }: ProductPageClientProps) {
   const pilot = Boolean(pilotBottle(product.id));
   const collectedComparison = usesCollectedComparison(product.id);
-  const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query).filter(other => other.volume === product.volume) : [];
+  const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query) : [];
   const [likeTarget, setLikeTarget] = useState<HTMLSpanElement | null>(null);
   const [result, setResult] = useState<SearchApiResponse | null>(initialResult ?? null);
   const [isLoading, setIsLoading] = useState(!initialResult);
@@ -188,7 +191,7 @@ export function ProductPageClient({
   }, [product.query, product.slug]);
 
   const bottleComparison = singleBottleProducts[product.slug];
-  const { now, ready } = useObservationTime(initialTime, collectedComparison || Boolean(bottleComparison));
+  const { now, ready } = useObservationTime(initialTime);
   const listing = shinsegaeDetail(product.id);
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
@@ -253,12 +256,28 @@ export function ProductPageClient({
       <RecentProductsTracker product={product} />
       <div>
         <div className="product-heading">
-          <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
+          <h1 className={isChanelEdp || hasComparisonIntro ? "fragrance-heading" : "page-title"}>{product.query}{product.id === "p9" ? " 규격 확인" : bottleComparison || isBallantines ? " 면세점 가격 비교" : " 면세 가격"}</h1>
           <FavoriteButton product={product} />
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {!isChanelEdp && (!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
-        {listing && !offers.some(offer => offer.storeId === "shinsegae") && (
+        {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
+          {tsuyosaModels.map(model => (
+            <div key={model.ref}>
+              <strong>{model.dial} · {model.ref}</strong>
+              <a href={model.url} target="_blank" rel="noreferrer" aria-label={model.ref + " 시티즌 공식 사양"}>공식 사양</a>
+              <a href={buildOfficialSearchUrl("shilla", model.ref) ?? undefined} target="_blank" rel="noreferrer"
+                aria-label={model.ref + " 신라면세점 검색"}
+                onClick={() => trackEvent("outbound_click_store", {
+                  product_id: product.id, product_slug: product.slug, store: "shilla", model_ref: model.ref,
+                  source_page: "product", source_status: "unavailable", cta_type: "official_search",
+                })}>신라 검색</a>
+            </div>
+          ))}
+        </section>}
+        {product.id === "p9" && <a className="text-link product-reference" href="https://us.diptyqueparis.com/en-us/pages/do-son-collection"
+          target="_blank" rel="noreferrer">딥티크 공식 컬렉션에서 규격 확인</a>}
+        {listing && !selected.length && (
           <a className="text-link product-reference" href={listing.url} target="_blank" rel="noopener noreferrer"
             onClick={() => trackEvent("outbound_click_store", {
               product_id: product.id, product_slug: product.slug, store: "shinsegae",
@@ -267,17 +286,16 @@ export function ProductPageClient({
             신세계면세점에서 품번 {listing.ref} 확인하기 ↗
           </a>
         )}
-        {otherStrengths.map(other => (
-          <p key={other.id}>
-            <Link className="text-link" href={`/product/${other.slug}`}>
-              {other.id === "p116" ? "도손 오 드 퍼퓸(EDP) 75ml 확인가 보기"
-                : other.id === "p9" ? "도손 오 드 뚜왈렛(EDT) 75ml 가격 확인하기"
-                : `다른 농도 보기 · ${other.displayName}`}
+        {otherStrengths.length > 0 && <nav aria-label="같은 향수의 다른 규격" className="product-spec-links">
+          {otherStrengths.sort((a, b) => Number(a.id === "p9") - Number(b.id === "p9")).map(other => (
+            <Link key={other.id} href={`/product/${other.slug}`} onClick={() => trackEvent("shopping_product_open", {
+              source_page: "product", placement: "other_spec", product_id: other.id, product_slug: other.slug, source_product_id: product.id,
+            })}>
+              {other.id === "p9" ? "EDT 75ml 규격 확인" : other.displayName.replace("Diptyque Do Son ", "") + " 가격 보기"}
             </Link>
-          </p>
-        ))}
-        {isRoyalSalute && <RoyalSaluteComparison product={product} />}
-        {isBallantines && <BallantinesPriceComparison product={product} reviewedRows={reviewedRows} offers={offers} now={now} />}
+          ))}
+        </nav>}
+        {(isRoyalSalute || isBallantines) && <WhiskyPriceComparison product={product} reviewedRows={reviewedRows} offers={selected} now={now} />}
         {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} datesPending={datesPending} />}
         {isChanelEdp && (
           <section className="surface-card fragrance-comparison" aria-labelledby="chanel-observed-prices">
@@ -359,7 +377,7 @@ export function ProductPageClient({
         {collectedComparison && !historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
         {pilot && <LivePriceUpdates productId={product.id} productSlug={product.slug} page="product" collected={collectedOffers} live={live?.offers ?? []} now={now} />}
         {!bottleComparison && reviewedRows.length > 0 && <details className="surface-card">
-          <summary>수동 확인 기록 보기</summary>
+          <summary>{isRoyalSalute || isBallantines ? "롯데면세점 이전 확인가 보기" : "수동 확인 기록 보기"}</summary>
           <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={reviewedRows} builtAt={initialTime} />
         </details>}
 
@@ -379,6 +397,9 @@ export function ProductPageClient({
           />
         ) : null}
 
+        {relatedProducts.length > 0 && <RelatedProducts source={product} categoryName={categoryName}
+          items={relatedProducts} now={now} />}
+
         {productContext && <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />}
 
         {!isLoading && !blockingError ? <PriceHistoryPanel history={result?.history} /> : null}
@@ -394,24 +415,7 @@ export function ProductPageClient({
           </div>
         </details>
 
-        <div className="split-grid" style={{ marginTop: 10 }}>
-          <div className="surface-card">
-            <p className="panel-title">관련 상품</p>
-            {categoryName && <Link className="text-link" href={`/category/${product.categorySlug}`}>{categoryName} 상품 더 보기</Link>}
-            <div className="subgrid" style={{ marginTop: 8 }}>
-              {relatedProducts.filter(related => !otherStrengths.some(other => other.id === related.id)).map((relatedProduct) => (
-                <Link key={relatedProduct.id} href={`/product/${relatedProduct.slug}`} className="list-item">
-                  <span className="list-number">{relatedProduct.brand}</span>
-                  <p className="list-copy">
-                    <strong>{relatedProduct.query}</strong>
-                    {relatedProduct.summary}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-          <CategoryTravelNotice categorySlug={product.categorySlug} />
-        </div>
+        <CategoryTravelNotice categorySlug={product.categorySlug} />
         <ProductFeedback target={likeTarget} key={product.slug} slug={product.slug} />
       </div>
 

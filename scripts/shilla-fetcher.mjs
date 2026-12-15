@@ -5,6 +5,9 @@ import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
+import { shillaDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { readShillaDetail } from "./shilla-detail.mjs";
+import { tsuyosaCandidate, tsuyosaModels } from "../src/lib/tsuyosa.mjs";
 
 // One scheduler per host for the form, its results and any public brand listing.
 const checkAccess = createRetailerAccessCheck();
@@ -108,6 +111,9 @@ function getMatchedVia(query, originalQuery) {
 }
 
 function buildQueryAttempts(originalQuery, product) {
+  if (product?.id === "p52") {
+    return tsuyosaModels.map(({ ref }) => ({ query: ref, matchedVia: "model_reference" }));
+  }
   const attempts = [];
   const seen = new Set();
   const push = (query, matchedVia = getMatchedVia(query, originalQuery)) => {
@@ -391,15 +397,16 @@ function scoreItem(item, query, product) {
 
 export function selectShillaItems(items, query, product, exchangeRate, imageMap, fetchedAt, listingPrice = null) {
   const validate = product && supportsOfferValidation(product);
+  const reviewWatch = product?.id === "p52";
   return items
     .map((item) => ({
       item,
       score: scoreItem(item, query, product),
     }))
-    .filter(({ score }) => validate || score >= 40)
+    .filter(({ score }) => reviewWatch || validate || score >= 40)
     .sort((left, right) => right.score - left.score)
     .map((rankedItem) => toPublicItem(rankedItem, exchangeRate, imageMap, query, fetchedAt, listingPrice))
-    .filter(item => item && (!validate || isVerifiedProductOffer(product, item)))
+    .filter(item => item && (reviewWatch ? tsuyosaCandidate(item) : !validate || isVerifiedProductOffer(product, item)))
     .slice(0, 3);
 }
 
@@ -561,6 +568,24 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
 }
 
 export async function fetchShillaPrices(query, options = {}) {
+  const detail = shillaDetail(options.product?.id);
+  if (detail) {
+    const result = { store: "shilla", query, searchUrl: detail.url, status: "error", items: [],
+      fetchedAt: nowKstIso(), matched_via: "product_detail", queryAttempted: false, attempted_queries: [] };
+    try {
+      const response = await fetchWithTimeout(detail.url, {}, () => {
+        result.queryAttempted = true;
+        result.attempted_queries.push(detail.ref);
+      });
+      const html = await response.text();
+      result.fetchedAt = nowKstIso();
+      const item = readShillaDetail(html, options.product, result.fetchedAt);
+      return item ? { ...result, status: "ok", items: [item], error: null } : { ...result, error: "product_match_failed" };
+    } catch (error) {
+      if (error.message === "robots_or_terms_restricted") result.status = "disabled_by_policy";
+      return { ...result, error: error.message };
+    }
+  }
   const attempts = buildQueryAttempts(query, options.product);
   const attemptedQueries = [];
   let lastResult = null;

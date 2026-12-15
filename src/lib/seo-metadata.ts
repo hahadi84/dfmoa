@@ -2,6 +2,7 @@ import { pilotBottle } from "./whisky-pilot.mjs";
 import type { Metadata } from "next";
 import { internationalProductIds, productLanguagePaths } from "@/lib/international";
 import { getSnapshotBestItem, formatSnapshotTimestamp } from "@/lib/price-snapshot-view";
+import { observationState } from "./observation-policy.mjs";
 import { SITE_OPERATOR } from "@/lib/site-operator";
 import { formatKrw, getStoreById, type Category, type Product } from "@/lib/site-data";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
@@ -65,8 +66,31 @@ export function buildSeoMetadata({
   };
 }
 
+const buyingChecks: Record<Product["categorySlug"], string> = {
+  watch: "전체 모델 번호, 다이얼 색상, 케이스 크기와 보증 조건",
+  eyewear: "안경테 모델 번호, 프레임 색상, 렌즈 종류와 사이즈",
+  jewelry: "제품 번호, 소재, 사이즈와 구성품",
+  fashion: "모델명, 색상, 소재와 사이즈",
+  electronics: "모델 번호, 세대, 구성품과 국내 보증 조건",
+  beauty: "단품과 리필 구분, 용량과 세트 구성",
+  perfume: "향수 농도, 한 병의 용량과 세트 구성",
+  liquor: "숙성 연수, 한 병의 용량과 에디션",
+  health: "제품명, 성분 함량과 포장 단위",
+  food: "포장별 중량, 수량과 보관 방법",
+};
+
 export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSnapshot | null) {
-  const best = getSnapshotBestItem(snapshot);
+  const observed = getSnapshotBestItem(snapshot);
+  const best = observationState(observed?.observedAt) === "recent" ? observed : undefined;
+  if (product.id === "p52" || product.id === "p117" || product.id === "p118") {
+    return {
+      title: product.id === "p52" ? "시티즌 츠요사 NJ015 면세 가격 확인과 다이얼별 모델 번호"
+        : `딥티크 도손 EDT ${product.volume} 면세 가격과 단품 품번`,
+      description: product.summary,
+      imagePath: product.id === "p52" ? "/og/category/watch.png" : "/og/category/perfume.png",
+      hasPrice: Boolean(best),
+    };
+  }
   if (product.id === "p17") {
     return {
       title: "에스티로더 갈색병 100ml 면세 가격과 회원 할인 조건",
@@ -87,7 +111,7 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
     return {
       title: product.id === "p116"
         ? "딥티크 도손 EDP 75ml 면세 가격과 단품 품번"
-        : "딥티크 도손 EDT 75ml 면세 가격과 EDP 구별법",
+        : "딥티크 도손 EDT 75ml 규격 확인과 EDP 구별법",
       description: product.summary,
       imagePath: product.id === "p116" ? "/og/category/perfume.png" : `/og/product/${product.slug}.png`,
       hasPrice: Boolean(best),
@@ -105,7 +129,7 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
 
   if (product.slug === "royal-salute-21-700ml") {
     return {
-      title: `${product.query} 면세 가격 · 롯데 온라인과 제주항공 기내 비교`,
+      title: `${product.query} 면세 가격 · 온라인 확인가와 기내 가격`,
       description: product.summary,
       imagePath: `/og/product/${product.slug}.png`,
       hasPrice: Boolean(best),
@@ -124,7 +148,7 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
   if (!best) {
     return {
       title: `${product.query} 면세점 가격 · 공식 판매처 확인`,
-      description: `${product.query}의 면세 가격을 확인할 수 있는 공식 판매처 링크와 구매 전 확인 사항을 정리했습니다. 현재 공개 가격이 없어 판매처에서 용량·재고·최종 결제액을 확인하세요.`,
+      description: `${product.query} 면세 가격을 비교할 때는 ${buyingChecks[product.categorySlug]}부터 확인하세요. 재고와 최종 결제액은 면세점별 공식 링크에서 확인하세요.`,
       imagePath: `/og/product/${product.slug}.png`,
       hasPrice: false,
     };

@@ -64,11 +64,12 @@ export function findOtherSpecs(query: string) {
 
 export function findStrengthChoices(query: string) {
   const match = lookupFamily(query);
-  if (!match || match.spec.strengths.length || match.family.items[0].categorySlug !== "perfume") return [];
-  const options = match.family.items.filter(product => !match.spec.sizes.length ||
-    match.spec.sizes.includes(normalizeCatalogQuery(product.volume)));
-  const strengths = new Set(options.flatMap(product => splitSpec(product.displayName).strengths));
-  return strengths.size > 1 ? options : [];
+  if (!match || match.family.items[0].categorySlug !== "perfume") return [];
+  const options = match.family.items.filter(product =>
+    (!match.spec.sizes.length || match.spec.sizes.includes(normalizeCatalogQuery(product.volume))) &&
+    (!match.spec.strengths.length || splitSpec(product.displayName).strengths.includes(match.spec.strengths[0])));
+  // The unverified 75ml EDT page is a size guide. Put confirmed products first.
+  return options.length > 1 ? options.sort((a, b) => Number(a.id === "p9") - Number(b.id === "p9")) : [];
 }
 
 export function collectionRequestQuery(input: string) {

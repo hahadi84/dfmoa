@@ -362,8 +362,8 @@ export const products: Product[] = [
     query: "딥티크 도손 오 드 뚜왈렛 75ml",
     volume: "75ml",
     categorySlug: "perfume",
-    summary: "이 페이지는 도손 오 드 뚜왈렛(EDT) 75ml 단품 기준입니다. 병이나 상자에 Eau de Toilette라고 적혀 있는지 확인하세요. Eau de Parfum은 오 드 퍼퓸(EDP)입니다.",
-    contentUpdatedAt: "2026-12-13T13:05:38+09:00",
+    summary: "도손 75ml를 찾으시나요? 딥티크 공식 컬렉션에서 확인한 Eau de Toilette(EDT)는 50ml와 100ml입니다. 75ml는 병에 Eau de Parfum(EDP)이라고 적혀 있는지 확인하세요.",
+    contentUpdatedAt: "2026-12-15T08:56:00+09:00",
     badge: "오 드 뚜왈렛",
     tags: ["딥티크", "도손", "EDT", "75ml"],
     searchTerms: ["diptyque", "do son", "도손", "오드뚜왈렛"],
@@ -384,6 +384,38 @@ export const products: Product[] = [
     tags: ["딥티크", "도손", "EDP", "75ml"],
     searchTerms: ["diptyque", "do son", "도손", "오드퍼퓸"],
     aliases: ["Diptyque Do Son EDP", "도손 EDP", "디프티크 도손", "딥티크 도손", "DOSONP75CV1", "Do Son Eau de Parfum 75"],
+  },
+  {
+    id: "p117",
+    slug: "diptyque-do-son-edt-50ml",
+    brand: "Diptyque",
+    name: "Do Son Eau de Toilette",
+    displayName: "Diptyque Do Son EDT 50ml",
+    query: "딥티크 도손 오 드 뚜왈렛 50ml",
+    volume: "50ml",
+    categorySlug: "perfume",
+    summary: "신라와 신세계에서 확인한 도손 오 드 뚜왈렛 50ml 단품의 품번은 DOSON50V2입니다. 두 병 세트와 100ml 한 병은 구성과 판매 조건이 달라 각각 확인해야 합니다.",
+    contentUpdatedAt: "2026-12-15T08:56:00+09:00",
+    badge: "오 드 뚜왈렛",
+    tags: ["딥티크", "도손", "EDT", "50ml"],
+    searchTerms: ["diptyque", "do son", "도손", "오드뚜왈렛"],
+    aliases: ["Diptyque Do Son EDT", "도손 EDT", "디프티크 도손", "딥디크 도손 오드뚜왈렛", "딥티크 도손", "DOSON50V2", "Do Son Eau de Toilette 50"],
+  },
+  {
+    id: "p118",
+    slug: "diptyque-do-son-edt-100ml",
+    brand: "Diptyque",
+    name: "Do Son Eau de Toilette",
+    displayName: "Diptyque Do Son EDT 100ml",
+    query: "딥티크 도손 오 드 뚜왈렛 100ml",
+    volume: "100ml",
+    categorySlug: "perfume",
+    summary: "도손 오 드 뚜왈렛 100ml 한 병은 품번 DOSON100V2로 확인할 수 있습니다. 50ml와 비교할 때는 같은 시각의 표시가를 기준으로 100ml 가격을 둘로 나눠 보세요.",
+    contentUpdatedAt: "2026-12-15T08:56:00+09:00",
+    badge: "오 드 뚜왈렛",
+    tags: ["딥티크", "도손", "EDT", "100ml"],
+    searchTerms: ["diptyque", "do son", "도손", "오드뚜왈렛"],
+    aliases: ["Diptyque Do Son EDT", "도손 EDT", "디프티크 도손", "딥디크 도손 오드뚜왈렛", "딥티크 도손", "DOSON100V2", "Do Son Eau de Toilette 100"],
   },
   {
     id: "p10",
@@ -538,12 +570,12 @@ export const products: Product[] = [
     query: "키엘 울트라 훼이셜 크림 125ml",
     volume: "125ml",
     categorySlug: "beauty",
-    summary: "키엘 수분크림 125ml 단품의 신세계면세점 품번은 S0666100입니다. 같은 용량이라도 상품명에 ‘리필’ 또는 ‘Refill’이 적힌 제품은 비교에서 제외합니다.",
-    contentUpdatedAt: "2026-12-15T01:03:00+09:00",
+    summary: "키엘 수분크림 125ml 단품은 신라면세점에서 S0666105, 신세계면세점에서 S0666100으로 표시됩니다. 같은 용량이라도 리필(Refill)과 세트는 비교에서 제외합니다.",
+    contentUpdatedAt: "2026-12-15T08:56:00+09:00",
     badge: "보습 크림",
     tags: ["키엘", "수분크림", "125ml"],
     searchTerms: ["kiehl", "ultra facial", "키엘", "수분 크림"],
-    aliases: ["키엘 수분크림", "S0666100"],
+    aliases: ["키엘 수분크림", "S0666100", "S0666105"],
   },
   {
     id: "p21",
@@ -670,7 +702,8 @@ export const products: Product[] = [
     query: "로얄살루트 21년 700ml",
     volume: "700ml",
     categorySlug: "liquor",
-    summary: "로얄살루트 21년 시그니처 블렌드 700ml의 롯데인터넷면세점 확인가와 제주항공 기내면세 카탈로그 가격을 비교합니다. 피티드 블렌드와 폴로 에디션은 별도 상품입니다.",
+      summary: "로얄살루트 21년 시그니처 블렌드 700ml 한 병의 온라인 면세점 확인가와 제주항공 기내 카탈로그 가격을 확인하세요. 피티드 블렌드와 폴로 에디션은 제외합니다.",
+      contentUpdatedAt: "2026-12-15T08:59:00+09:00",
     badge: "프리미엄",
     tags: ["로얄살루트", "21년", "700ml"],
     searchTerms: ["royal salute", "로얄살루트", "21", "위스키"],
@@ -960,7 +993,9 @@ export const products: Product[] = [
       displayName: "Citizen Tsuyosa NJ015",
       query: "시티즌 츠요사 NJ015",
       volume: "NJ015",
-      summary: "시티즌 츠요사는 NJ015 뒤에 붙는 모델 번호와 다이얼 색상까지 대조하세요. 전체 모델 번호가 일치할 때 같은 시계로 비교할 수 있습니다.",
+      summary: "시티즌 츠요사 NJ015는 모델 번호의 앞부분입니다. 40mm 모델 중 NJ0150-81L은 블루, NJ0150-81Z는 옐로 다이얼입니다. 면세점에서도 전체 모델 번호와 색상을 함께 확인하세요.",
+      contentUpdatedAt: "2026-12-15T08:57:00+09:00",
+      aliases: ["시티즌 츠요사", "NJ0150-81L", "NJ0150-81Z", "시티즌 NJ0150-81L", "시티즌 NJ0150-81Z"],
       badge: "컬러 다이얼",
     },
     {
@@ -1990,12 +2025,6 @@ export function getProductsByCategory(slug: string) {
 
 export function getFeaturedProducts(limit = 4) {
   return products.slice(0, limit);
-}
-
-export function getRelatedProducts(categorySlug: string, excludeProductId?: string) {
-  return getProductsByCategory(categorySlug)
-    .filter((product) => product.id !== excludeProductId)
-    .slice(0, 3);
 }
 
 export function getStatusLabel(status: OfferStatus) {
