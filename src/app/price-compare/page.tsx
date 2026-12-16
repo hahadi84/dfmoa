@@ -26,7 +26,7 @@ export default function PriceComparePage() {
         <div className="breadcrumb"><Link href="/">홈</Link><span>/</span><span>면세점 가격 비교</span></div>
         <h1 className="page-title">면세점 가격 비교</h1>
         <p className="page-description">상품명이나 용량으로 검색하고 면세점별 가격을 비교하세요.</p>
-        <SearchForm fromPriceCompare />
+        <SearchForm productLinkSource="price_compare" />
         <nav aria-label="비교 주제" className="compare-contents">
           <a href="#whisky">위스키</a><a href="#onboard">기내면세점</a>
           <a href="#sizes">향수 용량</a><a href="#perfume">향수 단가</a><a href="#beauty">화장품 국내가</a>

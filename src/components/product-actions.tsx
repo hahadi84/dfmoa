@@ -11,8 +11,7 @@ import {
   readRecentProducts,
   STORAGE_EVENT_NAME,
   toggleFavoriteProduct,
-  type FavoriteProduct,
-  type RecentProduct,
+  type StoredRetentionProduct,
 } from "@/lib/retention-storage";
 import type { Product } from "@/lib/site-data";
 
@@ -108,15 +107,22 @@ export function RecentProductsTracker({ product }: { product: Product }) {
 export function SavedProductsPanel({ products }: { products: Product[] }) {
   const favorites = useFavoriteProducts();
   const recentProducts = useRecentProducts();
-  const productBySlug = useMemo(() => new Map(products.map((product) => [product.slug, product])), [products]);
-  const favoriteItems = favorites
-    .map((item) => productBySlug.get(item.slug) ?? item)
-    .filter(Boolean)
-    .slice(0, 6);
-  const recentItems = recentProducts
-    .map((item) => productBySlug.get(item.slug) ?? item)
-    .filter(Boolean)
-    .slice(0, 6);
+  const catalog = useMemo(() => ({
+    byId: new Map(products.map(product => [product.id, product])),
+    bySlug: new Map(products.map(product => [product.slug, product])),
+  }), [products]);
+
+  function resolveSaved(items: StoredRetentionProduct[]) {
+    const result = new Set<Product>();
+    for (const item of items) {
+      const product = catalog.bySlug.get(item.slug) ?? catalog.byId.get(item.productId);
+      if (product) result.add(product);
+      if (result.size === 3) break;
+    }
+    return Array.from(result);
+  }
+  const favoriteItems = resolveSaved(favorites);
+  const recentItems = resolveSaved(recentProducts);
 
   if (!favoriteItems.length && !recentItems.length) {
     return null;
@@ -130,23 +136,26 @@ export function SavedProductsPanel({ products }: { products: Product[] }) {
   );
 }
 
-function getItemName(item: Product | FavoriteProduct | RecentProduct) {
-  return "query" in item ? item.query : item.name;
-}
-
 function SavedProductList({
   title,
   items,
 }: {
-  title: string;
-  items: Array<Product | FavoriteProduct | RecentProduct>;
+  title: "관심상품" | "최근 본 상품";
+  items: Product[];
 }) {
   return (
     <section>
       <h2>{title}</h2>
       <ul>
-        {items.slice(0, 3).map((item) => (
-          <li key={item.slug}><Link href={`/product/${item.slug}`}>{getItemName(item)}</Link></li>
+        {items.map((item) => (
+          <li key={item.slug}>
+            <Link href={`/product/${item.slug}`} onClick={() => trackEvent("shopping_product_open", {
+              language: "ko",
+              source_page: "home",
+              placement: title === "관심상품" ? "favorites" : "recent_products",
+              product_slug: item.slug,
+            })}>{item.query}</Link>
+          </li>
         ))}
       </ul>
       {title === "관심상품" && <Link href="/favorites">관심상품 전체 보기 →</Link>}

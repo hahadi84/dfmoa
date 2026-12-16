@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { findKnownProduct } from "@/lib/catalog-query";
+import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
 import { crossesAdChannel } from "@/lib/adsense-browser";
 import { getSearchSuggestions, type SearchSuggestion } from "@/lib/search-suggestions";
 import { SuggestionAvailability } from "./suggestion-availability";
@@ -12,7 +13,7 @@ import { SuggestionAvailability } from "./suggestion-availability";
 type SearchFormProps = {
   defaultValue?: string;
   compact?: boolean;
-  fromPriceCompare?: boolean;
+  productLinkSource?: "price_compare" | "search";
 };
 
 function getSuggestionMeta(suggestion: SearchSuggestion) {
@@ -31,7 +32,7 @@ function getSuggestionMeta(suggestion: SearchSuggestion) {
   return "인기 검색어";
 }
 
-export function SearchForm({ defaultValue = "", compact = false, fromPriceCompare = false }: SearchFormProps) {
+export function SearchForm({ defaultValue = "", compact = false, productLinkSource }: SearchFormProps) {
   const router = useRouter();
   const inputId = useId();
   const listboxId = `${inputId}-suggestions`;
@@ -97,10 +98,12 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
         navigate(`/${suggestion.type}/${suggestion.slug}`);
         return;
       }
-      if (fromPriceCompare && suggestion.type === "product" && suggestion.slug) {
+      if (productLinkSource && suggestion.type === "product" && suggestion.slug) {
+        // Direct navigation skips the search page's demand recording effect.
+        if (productLinkSource === "search") recordBrowserSearchDemand(nextQuery);
         trackEvent("shopping_product_open", {
-          language: "ko", source_page: "price_compare", placement: "autocomplete",
-          product_slug: suggestion.slug,
+          language: "ko", source_page: productLinkSource, placement: "autocomplete",
+          product_id: suggestion.productId, product_slug: suggestion.slug,
         });
         setIsOpen(false);
         navigate(`/product/${suggestion.slug}`);
@@ -194,7 +197,8 @@ export function SearchForm({ defaultValue = "", compact = false, fromPriceCompar
                 <span>
                   {getSuggestionMeta(suggestion)}
                   {suggestion.productId && <> · <SuggestionAvailability id={suggestion.productId} /></>}
-                  {fromPriceCompare && suggestion.type === "product" && " · 가격 보기"}
+                  {productLinkSource && suggestion.type === "product" && suggestion.slug &&
+                    (productLinkSource === "search" ? " · 상세 보기" : " · 가격 보기")}
                 </span>
               </button>
             ))}

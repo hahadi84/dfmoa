@@ -342,7 +342,7 @@ export function SearchPageClient({ observations, productImages, initialTime }: {
 
         <div className="search-heading">
           <h1 className="page-title">{query ? "가격 비교 결과" : "상품 검색"}</h1>
-          <SearchForm defaultValue={query} compact />
+          <SearchForm defaultValue={query} compact productLinkSource="search" />
         </div>
         {collection?.unavailable && <p role="status">최신 수집본을 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
         {catalogMatch && (
