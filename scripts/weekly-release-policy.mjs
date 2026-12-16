@@ -73,7 +73,8 @@ export function allowWeeklyBuild({ subject, context, currentCommit, previousComm
       'release(requested-product-comparisons): 2026-12-15',
       'release(requested-comparison-guides): 2026-12-15',
       'release(requested-product-photos): 2026-12-15',
-    ].includes(subject));
+    ].includes(subject)) ||
+    (releaseDay === '2026-12-16' && subject === 'release(requested-saved-search-links): 2026-12-16');
   return context === 'production' && (reviewedProductPricesRequested || productLanguagePricesAdsRequested || whiskyPilotRequested || searchRequested || featuredCompareRequested || homeSlimAdsRequested || calculatorReadyRequested || november28Requested || verifiedUpdatesRequested || mobileYenRequested || purchaseInfoRequested || priceSummaryRequested || scheduled || requested || adsRequested || airportRequested || searchAdRequested || unifiedAirportRequested || shoppingRequested || marketShoppingRequested || internationalAdsRequested || naverRequested || snippetsRequested || benefitTopicsRequested || brandDirectoryRequested || securityRequested || collectionRequested || searchAnalyticsRequested || shoppingFactsRequested || shoppingRoutingRequested || analyticsReceiptRequested || japanTravelRequested || guideLayoutRequested || japanSnippetsRequested || yenProductsRequested || koreaPricesRequested) &&
     /^[a-f0-9]{40}$/i.test(currentCommit ?? '') &&
     /^[a-f0-9]{40}$/i.test(previousCommit ?? '') && previousCommit !== currentCommit &&
