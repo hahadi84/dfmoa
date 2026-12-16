@@ -1382,6 +1382,18 @@
       "description": "SMN 26 홀리데이 쇼핑백 (소) 증정"
     },
     {
+      "id": "lotte:1056928",
+      "storeId": "lotte",
+      "title": "엔젯오리진",
+      "category": "행사·기타",
+      "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056928",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-31",
+      "checkedAt": "2026-12-16",
+      "linkType": "detail",
+      "description": "비타프레쉬 비타민C&D 15구미(5일분) 증정"
+    },
+    {
       "id": "lotte:1056936",
       "storeId": "lotte",
       "title": "LG프라엘",
@@ -1658,18 +1670,6 @@
       "description": "신규가입 혜택, 등급UP까지 한번에!"
     },
     {
-      "id": "shilla:E57886",
-      "storeId": "shilla",
-      "title": "멜론 회원 혜택 한눈에 보기!",
-      "category": "쿠폰·회원",
-      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=902761",
-      "startDate": "2020-05-12",
-      "endDate": "2026-12-31",
-      "checkedAt": "2026-12-16",
-      "linkType": "detail",
-      "description": "멜론회원의 모든 혜택 확인해보세요!"
-    },
-    {
       "id": "shilla:E62247",
       "storeId": "shilla",
       "title": "[여행] 와이파이 도시락 할인 혜택",
@@ -1740,18 +1740,6 @@
       "checkedAt": "2026-12-16",
       "linkType": "detail",
       "description": "$1 이상 구매 고객 최대 10% 할인 이벤트"
-    },
-    {
-      "id": "shilla:E74673",
-      "storeId": "shilla",
-      "title": "신라면세점 X 블루멤버스 포인트",
-      "category": "쿠폰·회원",
-      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E74673&affl_id=903689",
-      "startDate": "2024-11-11",
-      "endDate": "2026-12-31",
-      "checkedAt": "2026-12-16",
-      "linkType": "detail",
-      "description": "이제는 블루멤버스 포인트로 결제하세요♪"
     },
     {
       "id": "shilla:E75921",
@@ -1970,6 +1958,18 @@
       "description": "U+멤버십 모든 혜택 확인해보세요!"
     },
     {
+      "id": "shilla:E57886",
+      "storeId": "shilla",
+      "title": "멜론 회원 혜택 한눈에 보기!",
+      "category": "쿠폰·회원",
+      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?affl_id=902761",
+      "startDate": "2020-05-12",
+      "endDate": "2027-12-31",
+      "checkedAt": "2026-12-16",
+      "linkType": "detail",
+      "description": "멜론회원의 모든 혜택 확인해보세요!"
+    },
+    {
       "id": "shilla:E62640",
       "storeId": "shilla",
       "title": "T 멤버십 혜택 한눈에 보기!",
@@ -1992,6 +1992,18 @@
       "checkedAt": "2026-12-16",
       "linkType": "detail",
       "description": "공항 라운지 최대 2만원 혜택"
+    },
+    {
+      "id": "shilla:E74673",
+      "storeId": "shilla",
+      "title": "신라면세점 X 블루멤버스 포인트",
+      "category": "쿠폰·회원",
+      "url": "https://www.shilladfs.com/estore/kr/ko/event/eventView?eventId=E74673&affl_id=903689",
+      "startDate": "2024-11-11",
+      "endDate": "2027-12-31",
+      "checkedAt": "2026-12-16",
+      "linkType": "detail",
+      "description": "이제는 블루멤버스 포인트로 결제하세요♪"
     },
     {
       "id": "shilla:E79414",
@@ -2372,8 +2384,8 @@
       "sourceUrl": "https://kor.lottedfs.com/kr/eventmain/benefit?onOff=ON",
       "checkedAt": "2026-12-16",
       "status": "ok",
-      "count": 121,
-      "scannedCount": 280,
+      "count": 122,
+      "scannedCount": 277,
       "lastVerifiedAt": "2026-12-16",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },

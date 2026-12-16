@@ -11,27 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-12-07T12:12:43+09:00",
+      "fetchedAt": "2026-12-16T18:57:30+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "셀린느 트리옹프 CL40194U",
-        "Celine Triomphe CL40194U",
-        "Celine CL40194U",
-        "셀린느트리옹프 CL40194U",
-        "셀린느트리옹프cl40194u",
-        "celinetriomphecl40194u",
-        "celinecl40194u"
+        "셀린느 트리옹프 CL40194U"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-12-07T03:12:43.863Z",
+      "fetchedAt": "2026-12-16T09:57:30.106Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -43,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-12-07T03:12:43.863Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-16T09:57:30.106Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "셀린느 트리옹프 CL40194U"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -58,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%85%80%EB%A6%B0%EB%8A%90%20%ED%8A%B8%EB%A6%AC%EC%98%B9%ED%94%84%20CL40194U",
-      "fetchedAt": "2026-12-07T03:12:43.863Z",
+      "fetchedAt": "2026-12-16T09:57:30.106Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

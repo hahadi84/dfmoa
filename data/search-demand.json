@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:57:37.345Z",
+  "generatedAt": "2026-12-16T09:44:28.256Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -9,7 +9,7 @@
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 4
+      "count": 5
     },
     {
       "productSlug": "ballantines-21-700ml",

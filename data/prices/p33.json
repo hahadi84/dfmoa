@@ -11,27 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-07T12:12:13+09:00",
+      "fetchedAt": "2026-12-16T18:56:50+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "오클리 수트로 OO9406",
-        "Oakley Sutro OO9406",
-        "Oakley Sutro 9406",
-        "오클리수트로 OO9406",
-        "오클리수트로oo9406",
-        "oakleysutrooo9406",
-        "oakleysutro9406"
+        "오클리 수트로 OO9406"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-07T03:12:13.162Z",
+      "fetchedAt": "2026-12-16T09:56:50.174Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -43,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-07T03:12:13.162Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-16T09:56:50.174Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "오클리 수트로 OO9406"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -58,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-07T03:12:13.162Z",
+      "fetchedAt": "2026-12-16T09:56:50.175Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

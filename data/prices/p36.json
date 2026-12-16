@@ -11,15 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B5%AC%EC%B0%8C%20GG0061S%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-12-07T12:12:30+09:00",
+      "fetchedAt": "2026-12-16T18:57:20+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "구찌 GG0061S 선글라스",
-        "Gucci GG0061S",
-        "Gucci GG 0061S",
-        "구찌gg0061s선글라스",
-        "guccigg0061s"
+        "구찌 GG0061S 선글라스"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -29,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B5%AC%EC%B0%8C%20GG0061S%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-12-07T03:12:32.206Z",
+      "fetchedAt": "2026-12-16T09:57:20.066Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -41,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B5%AC%EC%B0%8C%20GG0061S%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-12-07T03:12:32.206Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-16T09:57:20.066Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "구찌 GG0061S 선글라스"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -56,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B5%AC%EC%B0%8C%20GG0061S%20%EC%84%A0%EA%B8%80%EB%9D%BC%EC%8A%A4",
-      "fetchedAt": "2026-12-07T03:12:32.206Z",
+      "fetchedAt": "2026-12-16T09:57:20.066Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
