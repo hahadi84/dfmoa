@@ -2,10 +2,16 @@ import { ADSENSE_PUBLISHER, adChannelForPath, isAdSenseHost } from "@/lib/adsens
 declare global { interface Window { adsbygoogle?: { push: (value: Record<string, never>) => unknown }; } }
 let scriptReady: Promise<void> | null = null;
 
-// Auto ads read the channel when the document's one loader is inserted.
-export function crossesAdChannel(pathname: string): boolean {
-  return isAdSenseHost(window.location.hostname)
-    && adChannelForPath(window.location.pathname) !== adChannelForPath(pathname);
+// Auto ads initialize once per document. Let a newly opened product load its
+// own layout and URL without reinserting the script or refreshing any slots.
+export function needsNewAdDocument(pathname: string): boolean {
+  const { hostname, pathname: current } = window.location;
+  if (!isAdSenseHost(hostname)) return false;
+  const destination = pathname.replace(/\/+$/, "") || "/";
+  const source = current.replace(/\/+$/, "") || "/";
+  if (source === destination) return false;
+  return adChannelForPath(source) !== adChannelForPath(destination)
+    || /^\/(?:en\/|ja\/|zh\/)?product\/[^/]+$/.test(destination);
 }
 
 export function loadAdSense(): Promise<void> {

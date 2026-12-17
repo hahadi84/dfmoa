@@ -2,7 +2,7 @@
 
 import NextLink, { type LinkProps } from "next/link";
 import { useRef, type AnchorHTMLAttributes, type PropsWithChildren } from "react";
-import { crossesAdChannel } from "@/lib/adsense-browser";
+import { needsNewAdDocument } from "@/lib/adsense-browser";
 
 type AppLinkProps = PropsWithChildren<
   LinkProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>
@@ -13,7 +13,7 @@ export default function Link({ children, onNavigate, ...props }: AppLinkProps) {
   return (
     <NextLink prefetch={false} {...props} ref={anchor} onNavigate={event => {
       const destination = anchor.current;
-      if (!destination || destination.origin !== window.location.origin || !crossesAdChannel(destination.pathname)) {
+      if (!destination || destination.origin !== window.location.origin || !needsNewAdDocument(destination.pathname)) {
         onNavigate?.(event);
         return;
       }

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { findKnownProduct } from "@/lib/catalog-query";
 import { recordBrowserSearchDemand } from "@/lib/record-search-demand";
-import { crossesAdChannel } from "@/lib/adsense-browser";
+import { needsNewAdDocument } from "@/lib/adsense-browser";
 import { getSearchSuggestions, type SearchSuggestion } from "@/lib/search-suggestions";
 import { SuggestionAvailability } from "./suggestion-availability";
 
@@ -76,7 +76,7 @@ export function SearchForm({ defaultValue = "", compact = false, productLinkSour
 
   function navigate(href: string) {
     window.__dfmoaHomeExplore?.(href);
-    if (crossesAdChannel(new URL(href, window.location.href).pathname)) window.location.assign(href);
+    if (needsNewAdDocument(new URL(href, window.location.href).pathname)) window.location.assign(href);
     else router.push(href);
   }
 
