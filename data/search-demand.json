@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:44:28.256Z",
+  "generatedAt": "2026-12-17T02:07:10.318Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -12,19 +12,15 @@
       "count": 5
     },
     {
-      "productSlug": "ballantines-21-700ml",
-      "count": 3
-    },
-    {
       "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "count": 3
     },
     {
-      "productSlug": "bleu-de-chanel-edp-100ml",
+      "productSlug": "ballantines-21-700ml",
       "count": 2
     },
     {
-      "productSlug": "diptyque-do-son-75ml",
+      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 2
     },
     {
@@ -48,6 +44,10 @@
       "count": 1
     },
     {
+      "productSlug": "hennessy-xo-700ml",
+      "count": 1
+    },
+    {
       "productSlug": "hera-black-cushion-15g",
       "count": 1
     },
@@ -56,7 +56,7 @@
       "count": 1
     },
     {
-      "productSlug": "royal-salute-21-700ml",
+      "productSlug": "longines-hydroconquest",
       "count": 1
     },
     {

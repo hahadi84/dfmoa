@@ -3,15 +3,15 @@
   "productSlug": "royal-salute-21-700ml",
   "categorySlug": "liquor",
   "query": "로얄살루트 21년 700ml",
-  "fetchedAt": "2026-12-16T18:48:30+09:00",
-  "updatedAtLabel": "2026-12-16 18:48 기준",
+  "fetchedAt": "2026-12-17T11:16:43+09:00",
+  "updatedAtLabel": "2026-12-17 11:16 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-16T18:48:30+09:00",
+      "fetchedAt": "2026-12-17T11:16:43+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,14 +24,14 @@
           "title": "로얄살루트 21년 700ml",
           "brand": "로얄살루트",
           "priceUsd": 167.2,
-          "priceKrw": 220955,
+          "priceKrw": 223329,
           "regularUsdPrice": 167.2,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/01/110231000020_20260801_11171311_12_110231000020_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-16T18:48:30+09:00"
+          "fetchedAt": "2026-12-17T11:16:43+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-16T09:48:30.096Z",
+      "fetchedAt": "2026-12-17T02:16:43.918Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-16T09:48:30.096Z",
+      "fetchedAt": "2026-12-17T02:16:43.918Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-16T09:48:30.096Z",
+      "fetchedAt": "2026-12-17T02:16:43.918Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
