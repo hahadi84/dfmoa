@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { FavoritesPageClient } from "@/components/favorites-page-client";
 import { products } from "@/lib/site-data";
+import { readProductImageUrls } from "@/lib/static-price-snapshots";
 
 export const metadata: Metadata = {
   title: "관심상품",
@@ -24,7 +25,7 @@ export default function FavoritesPage() {
           <span>/</span>
           <span>관심상품</span>
         </div>
-        <FavoritesPageClient popularProducts={products.slice(0, 12)} />
+        <FavoritesPageClient popularProducts={products.slice(0, 12)} productImages={readProductImageUrls(products)} />
       </div>
     </section>
   );

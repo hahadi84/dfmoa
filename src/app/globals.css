@@ -400,6 +400,12 @@
   height: 100%;
 }
 
+.favorite-product-visual > img,
+.content-product-head > img,
+.compact-product-row > img {
+  object-fit: contain;
+}
+
 .favorite-price-row {
   display: flex;
   justify-content: space-between;

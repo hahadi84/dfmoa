@@ -53,6 +53,16 @@ export function readPriceSnapshotsByProductId(products: Product[]) {
   }, {});
 }
 
+// Only expose verified photos. Stock and offer expiry do not change the product identity.
+export function readProductImageUrls(items: Product[]) {
+  const urls: Record<string, string> = {};
+  for (const { id } of items) {
+    const url = readProductPriceSnapshot(id)?.productImage?.imageUrl;
+    if (url) urls[id] = url;
+  }
+  return urls;
+}
+
 export function readSearchObservations() {
   const byProduct: Record<string, SearchObservation[]> = {};
   const productImages: Record<string, string> = {};

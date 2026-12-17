@@ -21,9 +21,10 @@ type FavoriteInsight = {
 
 type FavoritesPageClientProps = {
   popularProducts: Product[];
+  productImages: Record<string, string>;
 };
 
-export function FavoritesPageClient({ popularProducts }: FavoritesPageClientProps) {
+export function FavoritesPageClient({ popularProducts, productImages }: FavoritesPageClientProps) {
   const favorites = useFavoriteProducts();
   const recentProducts = useRecentProducts();
   const productBySlug = useMemo(() => new Map(products.map((product) => [product.slug, product])), []);
@@ -133,12 +134,13 @@ export function FavoritesPageClient({ popularProducts }: FavoritesPageClientProp
             <FavoriteInsightCard
               key={product.slug}
               product={product}
+              imageUrl={productImages[product.id]}
               insight={insights[product.slug]}
             />
           ))}
         </div>
       ) : (
-        <EmptyFavoritesState recentProducts={recentKnownProducts} popularProducts={popularProducts} />
+        <EmptyFavoritesState recentProducts={recentKnownProducts} popularProducts={popularProducts} productImages={productImages} />
       )}
 
       <div style={{ marginTop: 12 }}>
@@ -149,7 +151,7 @@ export function FavoritesPageClient({ popularProducts }: FavoritesPageClientProp
             <div className="compact-product-list">
               {recentKnownProducts.map((product) => (
                 <Link key={product.slug} className="compact-product-row" href={`/product/${product.slug}`}>
-                  <SafeProductImage alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
+                  <SafeProductImage src={productImages[product.id]} alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
                   <span>
                     <strong>{product.displayName}</strong>
                     <small>{product.brand} · {product.volume}</small>
@@ -169,9 +171,11 @@ export function FavoritesPageClient({ popularProducts }: FavoritesPageClientProp
 
 function FavoriteInsightCard({
   product,
+  imageUrl,
   insight,
 }: {
   product: Product;
+  imageUrl?: string;
   insight?: FavoriteInsight;
 }) {
   const sourcePrices = insight?.result
@@ -191,7 +195,7 @@ function FavoriteInsightCard({
     <article className="surface-card favorite-insight-card">
       <div className="favorite-card-head">
         <div className="favorite-product-visual">
-          <SafeProductImage alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
+          <SafeProductImage src={imageUrl} alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
         </div>
         <div>
           <span className="chip is-soft">{category?.name ?? product.categorySlug}</span>
@@ -272,9 +276,9 @@ function SourceStatusSummary({ sourcePrices }: { sourcePrices: SourcePrice[] }) 
 function EmptyFavoritesState({
   recentProducts,
   popularProducts,
-}: {
+  productImages,
+}: FavoritesPageClientProps & {
   recentProducts: Product[];
-  popularProducts: Product[];
 }) {
   return (
     <article className="surface-card empty-favorites-state">
@@ -301,7 +305,7 @@ function EmptyFavoritesState({
       <div className="compact-product-list">
         {[...recentProducts, ...popularProducts].slice(0, 8).map((product) => (
           <Link key={product.slug} className="compact-product-row" href={`/product/${product.slug}`}>
-            <SafeProductImage alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
+            <SafeProductImage src={productImages[product.id]} alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
             <span>
               <strong>{product.displayName}</strong>
               <small>{product.brand} · {product.volume}</small>

@@ -3,6 +3,7 @@ import { FavoriteButton } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { buildOfficialSearchUrl, dutyFreeSources, getSourceAccessLabel } from "@/lib/source-policy";
 import { getCategoryBySlug, type Product } from "@/lib/site-data";
+import { readProductImageUrls } from "@/lib/static-price-snapshots";
 
 type ContentProductGridProps = {
   products: Product[];
@@ -10,6 +11,7 @@ type ContentProductGridProps = {
 };
 
 export function ContentProductGrid({ products, title = "대표 상품" }: ContentProductGridProps) {
+  const productImages = readProductImageUrls(products);
   return (
     <div className="content-product-block">
       <div className="section-head">
@@ -29,7 +31,7 @@ export function ContentProductGrid({ products, title = "대표 상품" }: Conten
           return (
             <article key={product.id} className="content-product-card">
               <div className="content-product-head">
-                <SafeProductImage alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
+                <SafeProductImage src={productImages[product.id]} alt={`${product.displayName} 이미지`} categorySlug={product.categorySlug} />
                 <div>
                   <span className="chip is-soft">{category?.name ?? product.categorySlug}</span>
                   <h3 className="card-title">{product.displayName}</h3>
