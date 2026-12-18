@@ -33,7 +33,7 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - name: Check parsing, merge and failure handling
-        run: node --test scripts/airline-collection.test.mjs
+        run: node --test scripts/airline-collection.test.mjs scripts/airline-hosted.test.mjs
       - name: Read public promotion lists and confirm official terms
         run: node scripts/collect-airlines.mjs --apply
       - name: Validate updated feed

@@ -12,10 +12,18 @@ export async function collect(previous, fetchPage, now = Date.now()) {
   const reports = await Promise.all(carriers.map(async carrier => {
     const report = { carrier, links: 0, confirmed: 0, added: 0, closed: 0, pending: 0, skipped: 0, errors: [] };
     const known = new Map(previous.events.filter(e => e.airline === carrier).map(e => [e.url, e]));
+    // Some sites render the navigation shell before the promotion data. Retry
+    // only incomplete pages, once, with a fresh read. Do not retry access errors.
+    let retries = 3;
+    const retry = () => retries-- > 0;
     let links = [];
     try {
       const list = await fetchPage(carrier, pages[carrier]);
       links = discover(carrier, list.text);
+      if (!links.length && retry()) {
+        const fresh = await fetchPage(carrier, pages[carrier], true);
+        links = discover(carrier, fresh.text);
+      }
       report.links = links.length;
       if (!links.length) report.errors.push("empty list");
     } catch (error) {
@@ -30,9 +38,16 @@ export async function collect(previous, fetchPage, now = Date.now()) {
       const item = known.get(url);
       try {
         const page = await fetchPage(carrier, url);
-        const result = inspectNotice(carrier, url, page, item, day);
+        let result = inspectNotice(carrier, url, page, item, day);
+        if (!result && (item || !/20\d\d[.년-]\s?\d/.test(page.text)) && retry()) {
+          const fresh = await fetchPage(carrier, url, true);
+          result = inspectNotice(carrier, url, fresh, item, day);
+        }
         if (!result) {
-          if (item) report.pending++;
+          if (item) {
+            report.pending++;
+            report.errors.push(item.id + " terms not confirmed");
+          }
           else report.skipped++;
           continue;
         }

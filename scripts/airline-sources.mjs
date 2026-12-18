@@ -44,20 +44,22 @@ export function readPage(carrier, url, result) {
 export function reader(request = fetch) {
   let next = 0;
   let limited = false;
-  return async (carrier, url) => {
+  return async (carrier, url, retry = false) => {
     const target = sourceUrl(carrier, url);
     const start = Math.max(next, Date.now());
     next = start + 3650; // Under the unauthenticated 20 requests per minute.
     await wait(start - Date.now());
     if (limited) throw Error("reader limit");
     const list = pages[carrier] === url;
+    const defaultRender = list && carrier === "korean" && !retry;
     const ready = carrier === "korean" ? "main, article, iframe, .contents, .event-wrap"
-      : carrier === "jeju" ? "#eventContents, .event-detail img, .event-page img, #eventDetail img" : null;
+      : carrier === "jeju" ? "main img:not([src*=loading])" : null;
     const res = await request("https://r.jina.ai/" + target, {
-      signal: AbortSignal.timeout(40000), redirect: "error",
+      signal: AbortSignal.timeout(retry ? 53000 : 40000), redirect: "error",
       headers: {
-        Accept: "application/json", "X-Robots-Txt": "DFMOA", "X-Cache-Tolerance": "300",
-        "X-Timeout": "25", "User-Agent": "DFMOA/1.0 (+https://www.dfmoa.com)",
+        Accept: "application/json", "X-Robots-Txt": "DFMOA", "User-Agent": "DFMOA/1.0 (+https://www.dfmoa.com)",
+        ...(!defaultRender ? { "X-Cache-Tolerance": retry ? "0" : "300", "X-Timeout": retry ? "42" : "25" } : {}),
+        ...(retry || carrier === "jeju" ? { "X-Locale": "ko-KR" } : {}),
         ...(!list && ready ? { "X-Wait-For-Selector": ready } : {}),
         ...(list && ["korean", "trinity"].includes(carrier) ? { "X-Return-Format": "html" } : {}),
       },
