@@ -4,6 +4,8 @@ on:
   schedule:
     # Daily at 07:00 KST (22:00 UTC on the previous day).
     - cron: '0 22 * * *'
+    # At 19:00 KST revisit only eligible morning failures.
+    - cron: '0 10 * * *'
   workflow_dispatch: {}
 
 concurrency:
@@ -11,7 +13,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  recover:
+    if: github.event.schedule == '0 10 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - run: node --test scripts/shilla-search-retention.test.mjs scripts/price-recovery.test.mjs
+      - name: Recheck eligible stores without replacing unrelated observations
+        run: node scripts/snapshot-prices.mjs --recover
+        timeout-minutes: 30
+      - name: Publish recovered observations
+        run: |
+          git config user.name "dfmoa-bot"
+          git config user.email "bot@dfmoa.local"
+          git add data/prices/ data/history/ data/content/comparison-prices.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(price recovery): $(date -u +'%Y-%m-%dT%H:%MZ') [skip netlify]"
+            git push
+          fi
+
   snapshot:
+    if: github.event.schedule != '0 10 * * *'
     runs-on: ubuntu-latest
     permissions:
       contents: write
