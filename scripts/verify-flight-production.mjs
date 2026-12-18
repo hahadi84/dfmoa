@@ -190,7 +190,7 @@ const events = feed.events.filter(e => e.checked <= day && e.period[0] <= day &&
 const counts = Object.fromEntries(carriers.map(id => [names[id], events.filter(e => e.airline === id).length]));
 const result = { release, day, updatedAt: feed.updatedAt, collected: feed.events.length, visible: events.length, counts, screens: [] };
 console.log(result);
-const browser = await chromium.launch({ channel: process.env.GITHUB_ACTIONS ? undefined : "chrome" });
+const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [1440, 390]) {
     try {

@@ -14,8 +14,8 @@ jobs:
     # Smoke-test the workflow once at installation, then wait for Dec 21's release.
     if: >-
       startsWith(github.event.head_commit.message, 'release(weekly): 2026-12-21') ||
-      startsWith(github.event.head_commit.message, 'Verify live flights after the December 21 release [skip netlify]')
-    runs-on: ubuntu-latest
+      startsWith(github.event.head_commit.message, 'Use Ubuntu 24.04 and installed Chrome for live flight checks [skip netlify]')
+    runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
       - uses: actions/checkout@v4
@@ -23,10 +23,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: Prepare Chromium with Korean fonts
+      - name: Check Chrome and install Korean fonts
         run: |
-          npx playwright install --with-deps chromium
-          sudo apt-get install -y fonts-noto-cjk
+          google-chrome --version
+          if ! fc-list :lang=ko | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y fonts-noto-cjk
+          fi
       - name: Wait for publication and check both screen sizes against main
         env:
           EXPECT_RELEASE_SHA: ${{ startsWith(github.event.head_commit.message, 'release(weekly)') && github.sha || '' }}
