@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const appDir = path.resolve(".next", "server", "app");
@@ -62,6 +62,12 @@ async function main() {
 
     await mkdir(path.dirname(targetPath), { recursive: true });
     await copyFile(sourcePath, targetPath);
+  }
+
+  // Verify the actual production revision before checking the live flight board.
+  const revision = process.env.COMMIT_REF;
+  if (process.env.CONTEXT === "production" && /^[a-f0-9]{40}$/.test(revision ?? "")) {
+    await writeFile(path.join(outDir, "flight-deals", "revision.txt"), revision + "\n");
   }
 }
 
