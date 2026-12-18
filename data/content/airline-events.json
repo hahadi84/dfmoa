@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:39:32.770Z",
+  "updatedAt": "2026-12-18T05:45:16.488Z",
   "events": [
     {
       "id": "trinity-early-dec26",
@@ -302,6 +302,24 @@
       "target": "공항에서 증빙 서류 원본 확인 · 국제선은 한국 출발에 한정",
       "conditions": "노선과 운임 등급별 할인율 및 제외일이 다릅니다. 예약 전 프로모션 할인 코드를 삭제하고 탑승 당일 필요한 원본 서류를 확인하세요.",
       "url": "https://www.trinityairways.com/app/promotion/event/retrieve/p2O0vlJ77PySOOxsebWTkw%3D%3D/being/n?langCode=ko-KR&regionCode=KR",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "auto-korean-7fc055d302a41b",
+      "airline": "korean",
+      "type": "항공 운임",
+      "period": [
+        "2026-12-10",
+        "2027-01-31"
+      ],
+      "travel": [
+        "2027-01-01",
+        "2027-04-30"
+      ],
+      "title": "인천 출발 마닐라·세부행 일반석 운임 할인 쿠폰",
+      "target": "대한항공 홈페이지 회원 · 대상 노선 편도·왕복",
+      "conditions": "결제 단계에서 쿠폰을 발급받으세요. 목적지와 예약 등급별 할인율, 제외일을 확인하세요. 마일리지 항공권과 다구간 여정, 공동운항편은 제외됩니다.",
+      "url": "https://www.koreanair.com/contents/promotion/list/2026/phl2026",
       "checked": "2026-12-18"
     }
   ]
