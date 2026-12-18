@@ -3,15 +3,15 @@
   "productSlug": "diptyque-do-son-edt-50ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 뚜왈렛 50ml",
-  "fetchedAt": "2026-12-16T18:45:07+09:00",
-  "updatedAtLabel": "2026-12-16 18:45 기준",
+  "fetchedAt": "2026-12-18T21:40:05+09:00",
+  "updatedAtLabel": "2026-12-18 21:40 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
-      "fetchedAt": "2026-12-16T18:45:07+09:00",
+      "fetchedAt": "2026-12-18T21:40:05+09:00",
       "queryAttempted": true,
       "matched_via": "product_detail",
       "attempted_queries": [
@@ -24,15 +24,14 @@
           "brand": "딥티크",
           "title": "오 드 뚜왈렛 도손 50ml",
           "priceUsd": 126,
-          "priceKrw": 166509,
+          "priceKrw": 170200,
           "priceBasis": "guest",
           "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
-          "fetchedAt": "2026-12-16T18:45:07+09:00"
+          "fetchedAt": "2026-12-18T21:40:05+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-18T10:18:16+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

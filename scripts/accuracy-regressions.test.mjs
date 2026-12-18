@@ -25,6 +25,10 @@ test('official product identity requires the exact retailer ID, brand and full t
       const product = {id,volume:''};
       assert.equal(isVerifiedProductOffer(product, offer), true);
       assert.equal(isVerifiedProductOffer(product, {...offer, id:'shilla-wrong-sku'}), false);
+      if (offer.manufacturerRef) {
+        assert.equal(isVerifiedProductOffer(product, {...offer, manufacturerRef:'other'}), false);
+        assert.equal(isVerifiedProductOffer(product, {...offer, manufacturerRef:undefined}), false);
+      }
       assert.equal(isVerifiedProductOffer(product, {...offer, brand:'다른 브랜드'}), false);
       assert.equal(isVerifiedProductOffer(product, {...offer, title:offer.title+' 2개입'}), false);
     }

@@ -163,5 +163,137 @@
         "brand": "고디바"
       }
     ]
+  },
+  "p54": {
+    "verifiedAt": "2026-12-18T21:47:29+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=GA-2100-1A1DR",
+    "offers": [
+      {
+        "id": "shilla-020622002548",
+        "title": "G-SHOCK_GA-2100-1A1DR",
+        "brand": "지샥",
+        "manufacturerRef": "GA-2100-1A1DR"
+      }
+    ]
+  },
+  "p33": {
+    "verifiedAt": "2026-12-18T21:47:49+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=0OO9406A940634",
+    "offers": [
+      {
+        "id": "shilla-031525001907",
+        "title": "0OO9406A940634",
+        "brand": "오클리",
+        "manufacturerRef": "0OO9406A940634"
+      }
+    ]
+  },
+  "p41": {
+    "verifiedAt": "2026-12-18T21:47:59+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=L2605089218",
+    "offers": [
+      {
+        "id": "shilla-000814009676",
+        "title": "르 플리아쥬 오리지널 숄더백 M / L2605089218",
+        "brand": "롱샴",
+        "manufacturerRef": "2605089218 26F"
+      }
+    ]
+  },
+  "p75": {
+    "verifiedAt": "2026-12-18T21:48:39+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A9%94%EA%B0%80%EB%A7%A8%20180%EC%A0%95",
+    "offers": [
+      {
+        "id": "shilla-050628000526",
+        "title": "[27년 8월] 메가맨 180정 Mega Men (남성, 멀티, 종합, 비타민)",
+        "brand": "GNC",
+        "manufacturerRef": "206455"
+      }
+    ]
+  },
+  "p80": {
+    "verifiedAt": "2026-12-18T21:48:58+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B9%84%ED%83%80%EB%AF%BCC1000%20120%EC%A0%95",
+    "offers": [
+      {
+        "id": "shilla-719328000532",
+        "title": "비타민C1000 120정",
+        "brand": "고려은단",
+        "manufacturerRef": "(고려은단)비타민C1000 120정"
+      }
+    ]
+  },
+  "p62": {
+    "verifiedAt": "2026-12-18T21:49:08+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8C%90%EB%8F%84%EB%9D%BC%20%EB%AA%A8%EB%A9%98%EC%B8%A0%20%EB%B2%A0%EB%9F%B4%20%ED%81%B4%EB%9D%BC%EC%8A%B5",
+    "offers": [
+      {
+        "id": "shilla-072523007536",
+        "title": "판도라 모멘츠 베럴 클라습 스네이크 체인 브레이슬릿",
+        "brand": "판도라",
+        "manufacturerRef": "594596C00-16"
+      }
+    ]
+  },
+  "p63": {
+    "verifiedAt": "2026-12-18T21:49:19+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=Basic%20Tiara%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
+    "offers": [
+      {
+        "id": "shilla-861823000013",
+        "title": "Basic Tiara 목걸이",
+        "brand": "제이에스티나",
+        "manufacturerRef": "JJT1NI8AN371SR420"
+      }
+    ]
+  },
+  "p66": {
+    "verifiedAt": "2026-12-18T21:49:29+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=MATRIX%3APE%20HOOP",
+    "offers": [
+      {
+        "id": "shilla-010723012906",
+        "title": "MATRIX:PE HOOP M WHI/RHS",
+        "brand": "스와로브스키",
+        "manufacturerRef": "5647715"
+      }
+    ]
+  },
+  "p68": {
+    "verifiedAt": "2026-12-18T21:49:39+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%20%ED%81%AC%EB%A0%88%EC%84%BC%ED%8A%B8%20%EB%AC%B8%20%EC%B0%B8",
+    "offers": [
+      {
+        "id": "shilla-072523007303",
+        "title": "스파클링 크레센트 문 참",
+        "brand": "판도라",
+        "manufacturerRef": "794254C01"
+      }
+    ]
+  },
+  "p72": {
+    "verifiedAt": "2026-12-18T21:49:49+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9D%B4%EB%AE%A8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
+    "offers": [
+      {
+        "id": "shilla-156028000028",
+        "title": "오쏘몰 이뮨 멀티비타민 구강 용해 파우더 ODP (30일분)",
+        "brand": "오쏘몰",
+        "manufacturerRef": "ORTHOMOL IMMUN ODP 30"
+      }
+    ]
+  },
+  "p88": {
+    "verifiedAt": "2026-12-18T21:49:59+09:00",
+    "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%A3%BC%EA%B0%90%EA%B7%A4%EC%B4%88%EC%BD%9C%EB%A6%BF",
+    "offers": [
+      {
+        "id": "shilla-886027000074",
+        "title": "에프앤씨 FOOD 제주감귤초콜릿",
+        "brand": "에프앤씨글로벌",
+        "manufacturerRef": "제주감귤초콜릿"
+      }
+    ]
   }
 }

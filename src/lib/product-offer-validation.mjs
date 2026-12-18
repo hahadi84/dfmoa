@@ -131,7 +131,9 @@ export function getOfferMatchReason(product, item) {
  const identity = verifiedIdentities[product.id];
  if (identity) {
    const normalize = value => String(value ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
-   return identity.offers.some(offer => item.id === offer.id && normalize(item.brand) === normalize(offer.brand) && normalize(title) === normalize(offer.title)) ? null : 'different_or_unverified_model';
+   return identity.offers.some(offer => item.id === offer.id &&
+     normalize(item.brand) === normalize(offer.brand) && normalize(title) === normalize(offer.title) &&
+     (!("manufacturerRef" in offer) || item.manufacturerRef === offer.manufacturerRef)) ? null : 'different_or_unverified_model';
  }
  const rule = rules[product.id];
  if (!rule) return 'model_not_verified';

@@ -3,22 +3,38 @@
   "productSlug": "stscott-brenta-st5088rrbr",
   "categorySlug": "watch",
   "query": "ST5088RRBR",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-18T21:44:13+09:00",
+  "updatedAtLabel": "2026-12-18 21:44 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST5088RRBR",
-      "fetchedAt": "2026-12-18T10:25:51+09:00",
+      "fetchedAt": "2026-12-18T21:44:13+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "ST5088RRBR"
       ],
-      "items": [],
-      "error": "HTTP 403"
+      "items": [
+        {
+          "id": "shilla-930722000002",
+          "manufacturerRef": "ST5088RRBR",
+          "title": "#Rose / BRENTA LEATHER WATCH",
+          "brand": "세인트스코트",
+          "priceUsd": 23.8,
+          "priceKrw": 32149,
+          "regularUsdPrice": 23.8,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%23Rose%20%2F%20BRENTA%20LEATHER%20WATCH",
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000002_20251028_16244925_12_930722000002_1.JPG",
+          "matchScore": 0,
+          "fetchedAt": "2026-12-18T21:44:13+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

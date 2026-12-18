@@ -3,22 +3,40 @@
   "productSlug": "longchamp-le-pliage-medium",
   "categorySlug": "fashion",
   "query": "롱샴 르 플리아쥬 미디엄",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-18T21:47:59+09:00",
+  "updatedAtLabel": "2026-12-18 21:47 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-12-18T10:23:26+09:00",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=L2605089218",
+      "fetchedAt": "2026-12-18T21:47:59+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "롱샴 르 플리아쥬 미디엄"
+        "L2605089218"
       ],
-      "items": [],
-      "error": "HTTP 403"
+      "items": [
+        {
+          "id": "shilla-000814009676",
+          "manufacturerRef": "2605089218 26F",
+          "title": "르 플리아쥬 오리지널 숄더백 M / L2605089218",
+          "brand": "롱샴",
+          "priceUsd": 162,
+          "priceKrw": 218830,
+          "regularUsdPrice": 162,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 153.9,
+          "conditionalPriceKrw": 207888,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EC%88%84%EB%8D%94%EB%B0%B1%20M%20%2F%20L2605089218",
+          "imageUrl": "https://image2.shilladfs.com/files/product3/2026/09/10/000814009676_20260910_11080355_12_000814009676_1.JPG",
+          "matchScore": 59,
+          "fetchedAt": "2026-12-18T21:47:59+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
@@ -56,5 +74,13 @@
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-000814009676",
+    "title": "르 플리아쥬 오리지널 숄더백 M / L2605089218",
+    "brand": "롱샴",
+    "manufacturerRef": "2605089218 26F",
+    "imageUrl": "https://image2.shilladfs.com/files/product3/2026/09/10/000814009676_20260910_11080355_12_000814009676_1.JPG"
   }
 }
