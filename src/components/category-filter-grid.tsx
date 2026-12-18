@@ -4,51 +4,35 @@ import { Suspense, useEffect, useMemo, useRef, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { FeaturedProductGrid } from "@/components/featured-product-grid";
 import { trackEvent } from "@/lib/analytics";
-import { categoryWhiskyIds, getWhiskyCategoryPrice, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
-import { usePriceCollections } from "./use-collected-prices";
-import { useObservationClock } from "./use-observation-clock";
-
-type CategoryFilterGridProps = {
-  rows: CategoryProduct[];
-};
+import { categoryRows, type CatalogEntry, type CategoryProduct } from "@/lib/category-products";
+import type { ComparisonData } from "@/lib/comparison-data";
+import { useComparisonPrices } from "./use-comparison-prices";
 
 function unique(values: string[]) {
   return Array.from(new Set(values.filter(Boolean))).sort((left, right) => left.localeCompare(right));
 }
 
-const whiskyIds = Object.values(categoryWhiskyIds);
-
-export function LiquorCategoryGrid({ rows, initialTime }: { rows: CategoryProduct[]; initialTime: number }) {
-  const now = useObservationClock(initialTime);
-  const collections = usePriceCollections(whiskyIds);
-  const currentRows = rows.map(row => {
-    if (!row.collectedOffers) return row;
-    const collection = collections[row.product.id];
-    const offers = collection?.result?.offers ?? row.collectedOffers;
-    const price = getWhiskyCategoryPrice(row.product.id, offers, now);
-    price.imageUrl = collection?.result?.productImageUrl ?? row.price.imageUrl ?? price.imageUrl;
-    if (collection?.unavailable) price.text += " · 최신 수집본 조회 실패";
-    return { ...row, price };
-  });
-
-  return (
-    <Suspense fallback={<FeaturedProductGrid rows={currentRows} />}>
-      <CategoryFilterGrid rows={currentRows} />
+export function CategoryGrid({ catalog, initial }: { catalog: CatalogEntry[]; initial: ComparisonData }) {
+  const { rows: prices, failed } = useComparisonPrices(initial);
+  const rows = useMemo(() => categoryRows(catalog, prices), [catalog, prices]);
+  return <>
+    {failed && <p role="alert">최신 가격을 불러오지 못했습니다. 상품별 확인 시각을 참고하세요.</p>}
+    <Suspense fallback={<FeaturedProductGrid rows={rows} />}>
+      <CategoryFilterGrid rows={rows} />
     </Suspense>
-  );
+  </>;
 }
 
-export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
+function CategoryFilterGrid({ rows }: { rows: CategoryProduct[] }) {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const brand = searchParams.get("brand") ?? "";
   const size = searchParams.get("size") ?? "";
   const sort = searchParams.get("sort") ?? "popular";
-  const listed = useMemo(() => rows.filter(isListedCategoryProduct), [rows]);
-  const brands = useMemo(() => unique(listed.map(({ product }) => product.brand)), [listed]);
-  const sizes = useMemo(() => unique(listed.map(({ product }) => product.volume)), [listed]);
+  const brands = useMemo(() => unique(rows.map(({ product }) => product.brand)), [rows]);
+  const sizes = useMemo(() => unique(rows.map(({ product }) => product.volume)), [rows]);
   const filteredProducts = useMemo(() => {
-    const filtered = listed.filter(({ product }) => {
+    const filtered = rows.filter(({ product }) => {
       if (brand && product.brand !== brand) {
         return false;
       }
@@ -61,7 +45,7 @@ export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
     });
 
     if (sort === "recent") {
-      const time = (row: CategoryProduct) => row.price.observedAt ? Date.parse(row.price.observedAt) : 0;
+      const time = (row: CategoryProduct) => row.price ? Date.parse(row.price.quotes[0].observedAt) : 0;
       return filtered.sort((left, right) => time(right) - time(left));
     }
 
@@ -76,8 +60,8 @@ export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
 
       return 0;
     });
-  }, [brand, listed, size, sort]);
-  const pricedCount = filteredProducts.filter(row => row.price.observedAt).length;
+  }, [brand, rows, size, sort]);
+  const pricedCount = filteredProducts.filter(row => row.price).length;
   const resultCount = filteredProducts.length;
   const pendingEvent = useRef<{ query: string; key: string; hasValue: boolean } | null>(null);
   const query = searchParams.toString();
@@ -152,7 +136,7 @@ export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
           <label>
             정렬
             <select value={sort} onChange={(event) => updateFilter("sort", event.target.value)}>
-              <option value="popular">기본순</option>
+              <option value="popular">가격 확인 상품 우선</option>
               <option value="recent">최근 가격 확인순</option>
               <option value="brand">브랜드명순</option>
               <option value="name">상품명순</option>
@@ -165,12 +149,12 @@ export function CategoryFilterGrid({ rows }: CategoryFilterGridProps) {
       </details>
 
       <p className="section-copy" role="status">
-        {isPending ? "필터 적용 중" : `상품 ${resultCount}개 · 가격 확인 ${pricedCount}개`}
+        {isPending ? "필터 적용 중" : `${brand || size ? "검색 결과" : "전체"} ${resultCount}개 · 가격 확인 ${pricedCount}개`}
       </p>
       {resultCount ? <FeaturedProductGrid rows={filteredProducts} /> : (
         <div className="surface-card">
-          <p>{listed.length ? "이 조건에 맞는 상품이 없습니다." : "현재 가격을 확인한 상품이 없습니다."}</p>
-          {listed.length > 0 && <button type="button" className="ghost-button" onClick={resetFilters}>모든 상품 보기</button>}
+          <p>{rows.length ? "이 조건에 맞는 상품이 없습니다." : "등록된 상품이 없습니다."}</p>
+          {rows.length > 0 && <button type="button" className="ghost-button" onClick={resetFilters}>모든 상품 보기</button>}
         </div>
       )}
     </div>

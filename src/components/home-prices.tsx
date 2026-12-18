@@ -31,7 +31,8 @@ function useHomeData() {
 
 export function HomeCategoryCount({ slug }: { slug: CategorySlug }) {
   const count = useHomeData().rows.filter(row => row.category === slug).length;
-  return <small>{count ? `가격 확인 상품 ${count}개` : "등록 상품 보기"}</small>;
+  const total = products.filter(product => product.categorySlug === slug).length;
+  return <small><span>전체 {total}개</span> <span>가격 확인 {count}개</span></small>;
 }
 
 export function HomePriceShelf({ locale }: { locale?: ShoppingLocale }) {

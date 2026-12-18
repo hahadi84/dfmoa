@@ -1,17 +1,20 @@
-import { Suspense } from "react";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/app-link";
-import { FeaturedProductGrid } from "@/components/featured-product-grid";
-import { CategoryFilterGrid, LiquorCategoryGrid } from "@/components/category-filter-grid";
-import { categoryWhiskyIds, isListedCategoryProduct, type CategoryProduct } from "@/lib/category-products";
-import { buildSearchResultFromSnapshot, getSnapshotPriceLine } from "@/lib/price-snapshot-view";
+import { CategoryGrid } from "@/components/category-filter-grid";
+import { categoryRows, categoryTitle, type CatalogEntry } from "@/lib/category-products";
+import { quoteRows } from "@/lib/compare-board";
+import { comparisonData } from "@/lib/comparison-data";
+import demand from "../../../../data/search-demand.json";
+import photos from "@/lib/category-photos.json";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
 import { categories, getCategoryBySlug, getGuideBySlug, getProductsByCategory } from "@/lib/site-data";
-import { readProductPriceSnapshot } from "@/lib/static-price-snapshots";
+import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
 
-const buildTime = Date.now();
+const references: Record<string, { slug: string; image: string; title: string; code?: string; ssgCode?: string }> = photos;
 
 type CategoryPageProps = {
   params: Promise<{
@@ -48,29 +51,35 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const categoryProducts = getProductsByCategory(category.slug);
-  const rows: CategoryProduct[] = categoryProducts.map(product => {
-    const snapshot = readProductPriceSnapshot(product.id);
-    const row = { product, price: getSnapshotPriceLine(snapshot) };
-    return category.slug === "liquor" && Object.values(categoryWhiskyIds).includes(product.id)
-      ? { ...row, collectedOffers: buildSearchResultFromSnapshot(product, snapshot).offers }
-      : row;
+  const snapshots = readPriceSnapshotsByProductId(categoryProducts);
+  const initial = comparisonData({ snapshots: Object.values(snapshots).flatMap(s => s ? [s] : []), demand });
+  const catalog: CatalogEntry[] = categoryProducts.map(product => {
+    const image = snapshots[product.id]?.productImage?.imageUrl;
+    const entry = references[product.id];
+    const reference = entry?.slug === product.slug ? entry : undefined;
+    const illustration = "/images/catalog/" + product.slug + ".webp";
+    return {
+      product,
+      imageUrl: image ?? reference?.image,
+      example: image ? undefined : reference?.title,
+      illustration: existsSync(path.join(process.cwd(), "public", illustration)) ? illustration : undefined,
+      officialCode: reference?.code,
+      ssgCode: reference?.ssgCode,
+    };
   });
-  if (category.slug === "liquor") {
-    rows.sort((left, right) => Number(right.collectedOffers !== undefined) - Number(left.collectedOffers !== undefined));
-  }
+  const rows = categoryRows(catalog, quoteRows(initial.rows, initial.asOf));
   const guide = getGuideBySlug(category.guideSlug);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "홈", path: "/" },
     { name: "카테고리", path: "/category" },
     { name: category.name, path: `/category/${category.slug}` },
   ]);
-  const listedProducts = rows.filter(isListedCategoryProduct).map(row => row.product);
   const itemListJsonLd = buildItemListJsonLd(
-    listedProducts.slice(0, 12).map((product) => ({
-      name: product.query,
+    rows.map(({ product }) => ({
+      name: categoryTitle(product),
       path: `/product/${product.slug}`,
     })),
-    `${category.name} 대표 상품`
+    `${category.name} 등록 상품`
   );
 
   return (
@@ -101,13 +110,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
         <h2 className="category-list-title">{category.name} 상품</h2>
 
-        {category.slug === "liquor" ? (
-          <LiquorCategoryGrid rows={rows} initialTime={buildTime} />
-        ) : (
-          <Suspense fallback={<FeaturedProductGrid rows={rows} />}>
-            <CategoryFilterGrid rows={rows} />
-          </Suspense>
-        )}
+        <CategoryGrid catalog={catalog} initial={initial} />
 
         <div className="split-grid" style={{ marginTop: 12 }}>
           <div className="surface-card">

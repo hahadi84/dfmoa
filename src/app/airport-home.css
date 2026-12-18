@@ -164,6 +164,8 @@ body:has(.airport-home) { background: #fff; }
 .home-category strong, .home-category small { display: block; }
 .home-category strong { font-size: 17px; }
 .home-category small { margin-top: 3px; font-size: 14px; color: var(--color-text-muted); }
+.home-category small span { white-space: nowrap; }
+.home-category small span + span::before { content: "· "; }
 .airport-home .category-inline-ad { grid-column: 1 / -1; min-width: 0; }
 .home-articles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
 .home-articles a { color: inherit; border-top: 2px solid var(--airport-navy); padding-top: 14px; }
@@ -224,6 +226,8 @@ body:has(.airport-home) { background: #fff; }
   .home-category .category-picture { width: clamp(44px, 12vw, 60px); }
   .home-category strong { font-size: 15px; }
   .home-category small { font-size: 12px; }
+  .home-category small span { display: block; }
+  .home-category small span + span::before { content: none; }
   .home-category > svg { display: none; }
   .home-history section { gap: 2px 10px; }
   .home-history ul { display: contents; }

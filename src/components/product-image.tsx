@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { CategorySlug } from "@/lib/site-data";
 
 type SafeProductImageProps = {
@@ -9,6 +10,7 @@ type SafeProductImageProps = {
   categorySlug?: CategorySlug;
   className?: string;
   loading?: "eager" | "lazy";
+  fallback?: ReactNode;
 };
 
 const PLACEHOLDER_BY_CATEGORY: Record<CategorySlug, string> = {
@@ -58,11 +60,12 @@ export function SafeProductImage({
   categorySlug,
   className = "",
   loading = "lazy",
+  fallback,
 }: SafeProductImageProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
 
   if (!src || src === failedSrc) {
-    return <ProductImageFallback alt={alt} categorySlug={categorySlug} className={className} />;
+    return fallback ?? <ProductImageFallback alt={alt} categorySlug={categorySlug} className={className} />;
   }
 
   return (
