@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, Tickets } from "lucide-react";
 import Link from "@/components/app-link";
 import { useFareClock } from "@/components/use-fare-clock";
 import {
-  airlineIds, airlines, eventBoundaries, eventTypes, listedEvents, periodText, type AirlineEvent,
+  airlineIds, airlines, boundaries, eventTypes, initialFeed, listedEvents, newerFeed, periodText, type AirlineEvent,
 } from "@/lib/airline-events";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./events.module.css";
@@ -43,10 +43,40 @@ function Promotion({ item }: { item: AirlineEvent }) {
 }
 
 export function AirlinePromotions() {
-  const now = useFareClock(eventBoundaries);
+  const [feed, setFeed] = useState(initialFeed);
+  const deadlines = useMemo(() => boundaries(feed.events), [feed]);
+  const now = useFareClock(deadlines);
+  useEffect(() => {
+    const controller = new AbortController();
+    let lastAttempt = 0;
+    async function refresh() {
+      if (document.hidden || Date.now() - lastAttempt < 300000) return;
+      lastAttempt = Date.now();
+      try {
+        const response = await fetch("/api/airline-events", {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
+        });
+        if (!response.ok) return;
+        const incoming = await response.json();
+        if (!controller.signal.aborted) setFeed(current => newerFeed(current, incoming));
+      } catch {
+        // Keep the last verified snapshot. Its per-event expiry still applies.
+      }
+    }
+    void refresh();
+    const timer = window.setInterval(refresh, 3600000);
+    window.addEventListener("pageshow", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      window.removeEventListener("pageshow", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   const [carrier, setCarrier] = useState("");
   const [type, setType] = useState("");
-  const current = now === null ? [] : listedEvents(now);
+  const current = now === null ? [] : listedEvents(now, feed.events);
   const matches = current.filter(item => (!carrier || item.airline === carrier) && (!type || item.type === type));
   return (
     <section className={styles.events} id="airline-events" aria-labelledby="airline-title">
@@ -54,7 +84,7 @@ export function AirlinePromotions() {
         <h2 id="airline-title"><Tickets size={22} aria-hidden />항공사 이벤트</h2>
         <Link href="/benefits">면세점 혜택 보기 →</Link>
       </header>
-      <p>항공사 공지의 행사 기간을 한국 시간 기준으로 정리했습니다. 선착순 혜택은 일찍 끝날 수 있으며 할인액은 항공료 계산기에 자동으로 반영되지 않습니다.</p>
+      <p>최근 7일 이내에 공식 공지에서 확인한 행사입니다. 기간은 한국 시간 기준이며 선착순 혜택은 일찍 끝날 수 있습니다. 계산기에는 할인액을 자동으로 반영하지 않습니다.</p>
       {now === null ? (
         <noscript><p>아래 항공사 공식 사이트에서 진행 중인 이벤트를 확인하세요.</p></noscript>
       ) : current.length === 0 ? (
