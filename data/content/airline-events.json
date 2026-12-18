@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:02:36.147Z",
+  "updatedAt": "2026-12-18T05:39:32.770Z",
   "events": [
     {
       "id": "trinity-early-dec26",
@@ -230,6 +230,78 @@
       ],
       "conditions": "공식 홈페이지나 앱에서 회원으로 로그인한 뒤 결제 단계에서 쿠폰을 적용하세요. 왕복은 양쪽 모두 대상 등급으로 예약해야 합니다. 공동운항편, 다구간 여정, 마일리지 항공권은 제외됩니다.",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/kmq2026",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "auto-jeju-1156720f7ae5ba",
+      "airline": "jeju",
+      "period": [
+        "2026-12-14",
+        "2026-12-31"
+      ],
+      "travel": [
+        "2026-12-14",
+        "2027-03-27"
+      ],
+      "type": "결제 할인",
+      "title": "토스페이 항공권 결제 즉시 할인",
+      "target": "제주항공 공식 채널에서 토스페이로 결제하는 고객 · 선착순",
+      "conditions": "결제 전 최소 금액과 대상 결제 수단을 확인하세요. 신규 가입 적립이나 카드 혜택은 중복 적용 여부를 별도로 확인하세요.",
+      "url": "https://www.jejuair.net/ko/event/eventDetail.do?eventNo=0000004254",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "auto-jeju-1bc87444105b96",
+      "airline": "jeju",
+      "period": [
+        "2026-12-01",
+        "2026-12-31"
+      ],
+      "travel": [
+        "2026-12-01",
+        "2027-03-27"
+      ],
+      "type": "결제 할인",
+      "title": "우리카드 유니온페이 항공권 캐시백",
+      "target": "개인 신용·체크카드 첫 결제 1회 · 기한 내 탑승 완료 필요",
+      "conditions": "제주항공 홈페이지나 앱에서 결제하세요. 카드 종류별 환급 한도와 지급일을 확인하세요. 법인·선불·기프트카드 및 우리WON페이 외 간편결제는 제외됩니다.",
+      "url": "https://www.jejuair.net/ko/event/eventDetail.do?eventNo=0000004519",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "auto-trinity-311087e9e7d5fb",
+      "airline": "trinity",
+      "type": "항공 운임",
+      "period": [
+        "2026-12-10",
+        "2026-12-23"
+      ],
+      "travel": [
+        "2026-12-10",
+        "2027-02-28"
+      ],
+      "title": "지역 공항 출발 국내선·국제선 할인 쿠폰",
+      "target": "국내선은 부산·대구·청주·광주 출발, 국제선은 부산·대구·청주·제주 출발",
+      "conditions": "국내선 15만 원 이상, 국제선 40만 원 이상 결제 시 적용됩니다. 선착순 발급으로 제외 기간과 항공편을 확인하세요.",
+      "url": "https://www.trinityairways.com/app/promotion/event/retrieve/FK9bZzal9ngRYesktkJwlQ%3D%3D/being/n?langCode=ko-KR&regionCode=KR",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "auto-trinity-d46adf27668010",
+      "airline": "trinity",
+      "type": "항공 운임",
+      "period": [
+        "2026-11-12",
+        "2027-01-31"
+      ],
+      "travel": [
+        "2026-11-20",
+        "2027-02-21"
+      ],
+      "title": "2027학년도 수능 수험생과 동반 1인 운임 할인",
+      "target": "공항에서 증빙 서류 원본 확인 · 국제선은 한국 출발에 한정",
+      "conditions": "노선과 운임 등급별 할인율 및 제외일이 다릅니다. 예약 전 프로모션 할인 코드를 삭제하고 탑승 당일 필요한 원본 서류를 확인하세요.",
+      "url": "https://www.trinityairways.com/app/promotion/event/retrieve/p2O0vlJ77PySOOxsebWTkw%3D%3D/being/n?langCode=ko-KR&regionCode=KR",
       "checked": "2026-12-18"
     }
   ]
