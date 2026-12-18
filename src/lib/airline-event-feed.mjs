@@ -6,6 +6,9 @@ const notices = {
   peach: /^https:\/\/www\.flypeach\.com\/kr\/(?:um\/specials|others|campaign)\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/,
 };
 export const carriers = Object.keys(notices);
+export function isNotice(airline, url) {
+  return carriers.includes(airline) && typeof url === "string" && notices[airline].test(url);
+}
 export const types = /** @type {const} */ (["항공 운임", "결제 할인", "수하물", "면세 제휴"]);
 const dayMs = 86400000;
 export const koreanDay = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
@@ -41,7 +44,7 @@ export function validateFeed(feed, now = Date.now()) {
     if (!item || Object.keys(item).length !== fields.length || !fields.every(k => Object.hasOwn(item, k))
         || typeof item.id !== "string" || !/^[a-z0-9-]{3,80}$/.test(item.id) || ids.has(item.id)
         || !carriers.includes(item.airline) || !types.includes(item.type)
-        || typeof item.url !== "string" || !notices[item.airline].test(item.url) || urls.has(item.url)
+        || !isNotice(item.airline, item.url) || urls.has(item.url)
         || !plain(item.title, 100) || !plain(item.target, 180) || !plain(item.conditions, 500)
         || !validDay(item.checked) || item.checked > koreanDay(stamp)
         || !period(item.period) || item.period[1] < item.checked

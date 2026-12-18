@@ -1,44 +1,99 @@
 import { load } from "cheerio";
-import { readFile } from "node:fs/promises";
-import { createRetailerAccessCheck, retailerUserAgent } from "../src/lib/retailer-access.mjs";
-import { validateFeed } from "../src/lib/airline-event-feed.mjs";
+import { setTimeout as wait } from "node:timers/promises";
+import { isNotice } from "../src/lib/airline-event-feed.mjs";
 
-const pages = {
-  korean: "https://www.koreanair.com/contents/promotion/list",
+const region = "?langCode=ko-KR&regionCode=KR";
+const koreanList = "https://www.koreanair.com/contents/promotion/list";
+const trinityBase = "https://www.trinityairways.com/app/promotion/event/";
+export const pages = {
+  korean: koreanList + "?hc=kr&hl=ko",
   jeju: "https://www.jejuair.net/ko/event/event.do",
-  trinity: "https://www.trinityairways.com/app/promotion/event/list",
+  trinity: trinityBase + "being" + region,
   peach: "https://www.flypeach.com/kr",
 };
 
-const feed = validateFeed(JSON.parse(await readFile("data/content/airline-events.json","utf8")));
-const access = createRetailerAccessCheck();
-async function inspect(url, id) {
-  await access(url);
-  const res = await fetch(url, {
-    headers: { "user-agent": retailerUserAgent, "accept-language": "ko-KR,ko;q=0.9" },
-    signal: AbortSignal.timeout(12500), redirect: "manual",
-  });
-  if (!res.ok) {
-    console.log(id, res.status);
-    return;
-  }
-  const $ = load(await res.text());
-  $("script,style,noscript,header,footer").remove();
-  const content = $("body").text().replace(/\s+/g," ");
-  const links = $("a[href]").filter((_,a)=>/event|promotion|specials/i.test($(a).attr("href"))).length;
-  console.log(id, res.status, JSON.stringify($("title").text().trim().slice(0,65)), "links", links, "chars",content.length,
-    "dated", (content.match(/20\d\d[년.-]\s?\d/g)||[]).length,
-    "labels", content.match(/구매일|탑승기간|출발일|할인 기간|판매기간|운임의|쿠폰 할인|진행 기간|종료된 이벤트/g)?.slice(0,9));
+// Only public, allowlisted promotion pages. Never send account, booking or repository data.
+export function sourceUrl(carrier, url) {
+  if (url === pages[carrier]) return url;
+  if (!isNotice(carrier, url)) throw Error("unrecognised notice");
+  return carrier === "korean" ? url + "?hc=kr&hl=ko" : url;
 }
-await Promise.all(Object.entries(pages).map(async ([carrier, url]) => {
-  try {
-    await inspect(url, carrier);
-    const event = feed.events.find(e=>e.airline === carrier);
-    if (event) {
-      await new Promise(resolve=>setTimeout(resolve,1500));
-      await inspect(event.url, event.id);
+
+export function readPage(carrier, url, result) {
+  const expected = sourceUrl(carrier, url);
+  const data = result?.data;
+  const canonical = value => {
+    const parsed = new URL(value);
+    if (carrier === "korean") {
+      parsed.searchParams.delete("hc");
+      parsed.searchParams.delete("hl");
     }
-  } catch (error) {
-    console.log(carrier, error.message);
+    return parsed.href.replaceAll("%3D", "=").replace(/\?$/, "");
+  };
+  if (result?.code !== 200 || data?.httpStatus !== 200 ||
+      canonical(data.url) !== canonical(expected) || canonical(data.finalUrl || data.url) !== canonical(expected)) {
+    throw Error("unavailable or redirected notice");
   }
-}));
+  const text = data.html || data.content;
+  if (typeof text !== "string" || !text.trim() || /JEJUAIR ERROR|page cannot be found|access denied|페이지에 오류/i.test(data.title + text.slice(0, 300))) {
+    throw Error("missing public content");
+  }
+  return { text, title: data.title || "" };
+}
+
+export function reader(request = fetch) {
+  let next = 0;
+  let limited = false;
+  return async (carrier, url) => {
+    const target = sourceUrl(carrier, url);
+    const start = Math.max(next, Date.now());
+    next = start + 3650; // Under the unauthenticated 20 requests per minute.
+    await wait(start - Date.now());
+    if (limited) throw Error("reader limit");
+    const list = pages[carrier] === url;
+    const ready = carrier === "korean" ? "main, article, iframe, .contents, .event-wrap"
+      : carrier === "jeju" ? "#eventContents, .event-detail img, .event-page img, #eventDetail img" : null;
+    const res = await request("https://r.jina.ai/" + target, {
+      signal: AbortSignal.timeout(40000), redirect: "error",
+      headers: {
+        Accept: "application/json", "X-Robots-Txt": "DFMOA", "X-Cache-Tolerance": "300",
+        "X-Timeout": "25", "User-Agent": "DFMOA/1.0 (+https://www.dfmoa.com)",
+        ...(!list && ready ? { "X-Wait-For-Selector": ready } : {}),
+        ...(list && ["korean", "trinity"].includes(carrier) ? { "X-Return-Format": "html" } : {}),
+      },
+    });
+    if (res.status === 429) limited = true;
+    if (!res.ok) throw Error("reader HTTP " + res.status);
+    return readPage(carrier, url, await res.json());
+  };
+}
+
+// List items are leads only. The detail page must independently identify the promotion and its dates.
+export function discover(carrier, text) {
+  const links = new Set();
+  function add(url) {
+    if (isNotice(carrier, url)) links.add(url);
+  }
+  if (carrier === "korean") {
+    const $ = load(text);
+    $("kc-image-card_1").each((_, card) => {
+      if (!/항공권|일반석|운임/.test($(card).text())) return;
+      const src = $(card).find("kc-img_1[src]").attr("src") || "";
+      const slug = src.match(/\/promotion\/list\/(20\d\d)\/.*\/([a-z0-9_-]+)_small\.jpg$/i);
+      if (slug) add(koreanList + "/" + slug[1] + "/" + slug[2]);
+    });
+  } else if (carrier === "trinity") {
+    const $ = load(text);
+    $("a[data-addinfo]").each((_, card) => {
+      if (!/할인|쿠폰|특가|면세|혜택|수하물/.test($(card).text())) return;
+      const key = $(card).attr("data-addinfo").replaceAll("/", "_").replaceAll("+", "-").replaceAll("=", "%3D");
+      add(trinityBase + "retrieve/" + key + "/being/n" + region);
+    });
+  }
+  for (const line of text.split("\n")) {
+    if (carrier === "peach" && !/specials\/|campaign\/|특가|할인|세일/.test(line)) continue;
+    if (carrier === "jeju" && !/결제|면세|항공운임|수하물|캐시백|페이|카드|항공권/.test(line)) continue;
+    for (const hit of line.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)) add(hit[1]);
+  }
+  return [...links];
+}

@@ -1,26 +1,54 @@
 name: Airline event collection
 
 on:
+  schedule:
+    # Daily at 06:15 KST on a GitHub-hosted runner.
+    - cron: '15 21 * * *'
   workflow_dispatch: {}
   push:
     branches: [main]
     paths:
       - '.github/workflows/airline-events.yml'
       - 'scripts/airline-sources.mjs'
+      - 'scripts/airline-notices.mjs'
+      - 'scripts/collect-airlines.mjs'
 
-permissions:
-  contents: read
+concurrency:
+  group: airline-event-collection
+  cancel-in-progress: false
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: node scripts/airline-sources.mjs
+      - name: Check parsing, merge and failure handling
+        run: node --test scripts/airline-collection.test.mjs
+      - name: Read public promotion lists and confirm official terms
+        run: node scripts/collect-airlines.mjs --apply
+      - name: Validate updated feed
+        run: node scripts/airline-collection.mjs --audit
+      - name: Save only verified airline event changes
+        run: |
+          git add -- data/content/airline-events.json
+          if git diff --cached --quiet; then
+            echo "No verified changes"
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name dfmoa-bot
+          git config user.email bot@dfmoa.local
+          git commit -m "chore(airlines): $(TZ=Asia/Seoul date +'%F') [skip netlify]"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:refs/heads/main

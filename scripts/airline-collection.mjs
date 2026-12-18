@@ -56,21 +56,26 @@ export function audit(feed, now = Date.now()) {
   });
 }
 
+export async function applyBatch(previous, batch, save) {
+  const feed = mergeCollection(previous, batch);
+  if (save && feed !== previous) {
+    const tmp = new URL(file.href + "." + process.pid + ".tmp");
+    try {
+      await writeFile(tmp, JSON.stringify(feed, null, 2) + "\n", { flag: "wx" });
+      await rename(tmp, file);
+    } finally {
+      await rm(tmp, { force: true });
+    }
+  }
+  return feed;
+}
+
 async function main() {
   const [mode, path] = process.argv.slice(2);
   const previous = await read(file);
   let feed = previous;
   if (mode === "--apply" || mode === "--dry-run") {
-    feed = mergeCollection(previous, await read(path));
-    if (mode === "--apply" && feed !== previous) {
-      const tmp = new URL(file.href + "." + process.pid + ".tmp");
-      try {
-        await writeFile(tmp, JSON.stringify(feed, null, 2) + "\n", { flag: "wx" });
-        await rename(tmp, file);
-      } finally {
-        await rm(tmp, { force: true });
-      }
-    }
+    feed = await applyBatch(previous, await read(path), mode === "--apply");
   } else if (mode !== "--audit") throw Error("Use --audit, --dry-run FILE or --apply FILE");
   const rows = audit(feed);
   console.log("Airline notices", feed.updatedAt);
