@@ -1,0 +1,112 @@
+.page {
+  color: var(--color-text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.inner { max-width: 1060px; }
+.page h2, .page h3, .page p { margin: 0; }
+.page h2 { font-size: 21px; line-height: 1.4; font-weight: 700; }
+.page p { font-size: 15px; line-height: 1.65; color: var(--color-text-secondary); }
+.page .intro { margin: 8px 0 20px; font-size: 16px; }
+.page button { cursor: pointer; }
+.cards, .tickets, .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.route, .calculator, .products > a { background: white; border: 1px solid var(--color-border); border-radius: 10px; }
+.route { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.route header {
+  display: flex; align-items: center; gap: 14px; background: var(--airport-navy); color: white;
+  padding: 14px 22px; font-size: 15px;
+}
+.route header svg { color: var(--airport-yellow); transform: rotate(45deg); flex-shrink: 0; }
+.route header h2 { font-size: 19px; color: inherit; }
+.route header h2 span { font-size: 15px; }
+.route > :not(header) { margin-inline: 22px; }
+.price, .actions, .titleRow, .ticketHead, .total {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.price { margin-block: 18px 6px; color: var(--color-text-secondary); font-size: 15px; }
+.price strong { color: var(--airport-navy); font-size: 25px; line-height: 1.35; }
+.route .empty { padding-block: 24px; }
+.route details { font-size: 14px; margin-block: 4px 8px; }
+.route summary { color: var(--color-accent); font-weight: 600; cursor: pointer; padding-block: 9px; }
+.route ul { margin: 0; padding: 0 0 0 18px; line-height: 1.65; color: var(--color-text-secondary); }
+.route li + li { margin-top: 6px; }
+.route small { color: var(--color-text-muted); font-size: 13px; margin-top: auto; }
+.actions { padding-block: 13px 16px; margin-top: 14px; border-top: 1px dashed var(--color-border-strong); }
+.actions > a, .reset, .titleRow h2 { display: inline-flex; gap: 5px; align-items: center; }
+.actions > a { min-height: 44px; color: var(--color-accent); font-weight: 600; font-size: 14px; }
+.actions > button { min-height: 44px; padding: 0 14px; font-weight: 600; font-size: 14px; color: var(--airport-navy); background: var(--airport-yellow); }
+.actions a:hover, .links a:hover, .products a:hover span { text-decoration: underline; }
+.page .note { margin: 10px 0 24px; color: var(--color-text-muted); font-size: 14px; }
+.calculator { padding: 20px 24px 24px; }
+.titleRow h2 { gap: 8px; scroll-margin-block-start: 22px; }
+.reset { color: var(--color-text-secondary); padding: 8px 0 8px 6px; background: none; border: none; font-size: 14px; min-height: 44px; }
+.options { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; margin: 12px 0; }
+.options > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.options span { margin-right: 4px; font-size: 14px; font-weight: 600; }
+.options button {
+  padding: 8px 12px; min-height: 42px; color: var(--color-text-secondary); font-size: 14px;
+  border-radius: 6px; border: 1px solid var(--color-border); background: white;
+}
+.options button[aria-pressed=true] { color: white; background: var(--color-accent); border-color: var(--color-accent); }
+.options button:hover { border-color: var(--color-accent); }
+.tickets { margin-block: 16px; }
+.ticket { min-width: 0; padding: 16px 18px; background: var(--color-bg-subtle); border-radius: 8px; display: flex; flex-direction: column; gap: 14px; }
+.ticketHead h3 { font-size: 17px; font-weight: 600; }
+.ticketHead select { width: auto; padding-inline: 10px; font-size: 14px; background: white; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px,100%),1fr)); gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--color-text-secondary); min-width: 0; }
+.field small { font-size: 13px; color: #a02624; }
+.money { position: relative; display: block; }
+.money span { position: absolute; pointer-events: none; top: 50%; transform: translateY(-50%); right: 12px; }
+.field .money input[type=text] { width: 100%; min-width: 0; font-size: 16px; text-align: right; background: white; padding: 9px 33px 9px 8px; border-color: var(--color-border-strong); }
+.field .money input[aria-invalid=true] { border-color: #b23832; }
+.money input::placeholder { font-size: 14px; color: #617483; }
+.total { border-top: 1px solid var(--color-border); margin-top: auto; padding-top: 14px; font-size: 15px; }
+.total strong { font-size: 20px; }
+.calculator .result { padding: 15px; background: var(--color-accent-subtle); color: var(--color-accent); text-align: center; border-radius: 8px; }
+.calculator .result[data-complete=true] { font-weight: 700; font-size: 18px; color: #11573e; background: #e4f5ed; }
+.shop { margin-top: 36px; }
+.shop > p { margin-top: 8px; }
+.products { grid-template-columns: repeat(3, minmax(0,1fr)); margin: 18px 0; gap: 12px; }
+.products > a { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 12px; font-size: 15px; font-weight: 600; color: var(--color-text); }
+.products .thumb { width: 64px; height: 64px; flex: none; object-fit: contain; }
+.products > a > svg { margin-left: auto; flex: none; color: var(--color-accent); }
+.links { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.links + .links { border-top: 1px solid var(--color-border); margin-top: 12px; padding-top: 12px; }
+.links > a { display: inline-flex; align-items: center; font-size: 14px; min-height: 42px; padding: 0; background: transparent; border: 0; color: var(--color-accent); font-weight: 600; }
+@media (max-width: 840px) {
+  .cards, .tickets, .products { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .options { display: grid; }
+  .route header { padding: 12px 16px; gap: 10px; }
+  .route > :not(header) { margin-inline: 16px; }
+  .route header h2 { font-size: 18px; }
+  .price { margin-top: 12px; }
+  .price strong { font-size: 22px; }
+  .actions { padding-block: 10px 12px; margin-top: 10px; }
+  .products .thumb { width: 54px; height: 54px; }
+  .calculator { padding: 14px; }
+  .ticket { padding: 12px; }
+}
+@media (max-width: 530px) {
+  .page h2 { font-size: 18px; }
+  .page .intro { margin-bottom: 16px; }
+  .page .intro, .page p { font-size: 14px; }
+  .route summary { padding-block: 8px; }
+  .price { gap: 3px 10px; }
+  .price > span { font-size: 14px; }
+  .actions > button { padding: 0 10px; }
+  .actions > a { gap: 2px; }
+  .options > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .options span { grid-column: 1/-1; }
+  .options button { min-height: 44px; padding: 6px; }
+  .titleRow h2 svg { display: none; }
+  .ticketHead select { font-size: 16px; }
+  .titleRow h2 { font-size: 17px; }
+  .reset { font-size: 13px; }
+  .shop { margin-top: 24px; }
+  .links { gap: 0 15px; }
+}
+@media (max-width: 390px) {
+  .price { align-items: flex-start; flex-direction: column; }
+}

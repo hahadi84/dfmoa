@@ -4,6 +4,8 @@ import { analyticsPageFields } from "./analytics-bootstrap";
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? SITE_OPERATOR.analyticsMeasurementId;
 
 export type AnalyticsEventName =
+  | "flight_airline_open"
+  | "flight_compare_complete"
   | "outbound_click_store"
   | "outbound_dutyfree_click"
   | "affiliate_domestic_click"

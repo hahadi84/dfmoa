@@ -36,6 +36,7 @@ export default function AirportIndexPage() {
         <h1 className="page-title">공항별 면세 수령 가이드</h1>
         <p className="page-description">
           출국 공항과 터미널에 따라 면세품 수령 위치, 마감 시간, 반입 확인 포인트가 달라질 수 있습니다.
+          {" "}<Link href="/japan/flight-deals" className="text-link">인천 출발 오사카·도쿄 항공권 특가와 수하물 비용 비교</Link>
         </p>
 
         <div className="airport-index-grid">

@@ -19,7 +19,7 @@ export default function JapanPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd([buildBreadcrumbJsonLd([{ name: '홈', path: '/' }, { name: '일본 여행 쇼핑', path: '/japan' }])]) }} />
     <div className="breadcrumb"><Link href="/">홈</Link><span>/</span><span>일본 여행 쇼핑</span></div>
     <h1 className="page-title">일본 여행 쇼핑 가이드</h1>
-    <p className="page-description">귀국편 공항에서 살 선물과 매장을 고르고, 현지 가격을 원화로 비교하세요. <a href="#yen-tools">엔화 계산기 바로가기</a></p>
+    <p className="page-description">귀국편 공항에서 살 선물과 매장을 고르고, 현지 가격을 원화로 비교하세요. <a href="#yen-tools">엔화 계산기 바로가기</a> · <Link className="text-link" href="/japan/flight-deals">일본 항공권 특가와 수하물 비용 비교</Link></p>
     <div className="japan-shopping-layout">
     <section id="departure-gifts" className="japan-next">
       <h2 className="section-title">한국으로 돌아오는 날, 일본 공항에서 살 면세 선물</h2>
