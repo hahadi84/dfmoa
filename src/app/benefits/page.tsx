@@ -37,6 +37,6 @@ export default function BenefitsPage() {
       </details>;
     })}
     <p className="section-copy" style={{marginTop:24}}>회원·신규 가입·웨딩·항공권·통신사 등 대상 조건이 다릅니다. 할인율이나 최대 금액을 모든 구매에 적용하지 않으며, 적립금과 카드 할인은 중복 사용 및 제외 브랜드를 확인하세요.</p>
-    <div className="chip-row"><Link className="text-link" href="/price-compare">상품 가격 비교</Link><Link className="text-link" href="/deals">월간 기록</Link><Link className="text-link" href={'/benefit-reports/'+latestBenefitReport.slug}>주간 기록</Link></div>
+    <div className="chip-row"><Link className="text-link" href="/flight-deals#airline-events">항공사 이벤트</Link><Link className="text-link" href="/price-compare">상품 가격 비교</Link><Link className="text-link" href="/deals">월간 기록</Link><Link className="text-link" href={'/benefit-reports/'+latestBenefitReport.slug}>주간 기록</Link></div>
   </div></section>;
 }

@@ -39,7 +39,10 @@ export default function JapanFlightDealsPage() {
           <Link href="/">홈</Link><span>/</span><Link href="/japan">일본 여행 쇼핑</Link><span>/</span><span>일본 항공권 특가</span>
         </nav>
         <h1 className="page-title">인천 출발 일본 항공권 특가</h1>
-        <p className={styles.intro}>오사카·도쿄 항공권에 귀국할 때 부칠 짐값까지 더해 비교하세요.</p>
+        <p className={styles.intro}>
+          오사카·도쿄 항공권에 귀국할 때 부칠 짐값까지 더해 비교하세요.{" "}
+          <Link className="text-link" href="/flight-deals#airline-events">항공사 이벤트 보기</Link>
+        </p>
         <FlightComparison />
         <p className={styles.note}>
           피치항공 Minimum은 위탁수하물이 별도입니다. 예약 시점에 따라 금액이 달라지니 결제 전 <a href={peachBaggage} className="text-link" target="_blank" rel="noopener noreferrer">피치항공 수하물 요금표의 Zone A</a>를 확인하세요.

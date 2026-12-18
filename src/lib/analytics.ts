@@ -5,6 +5,7 @@ export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? SI
 
 export type AnalyticsEventName =
   | "flight_airline_open"
+  | "flight_event_open"
   | "flight_compare_complete"
   | "outbound_click_store"
   | "outbound_dutyfree_click"
