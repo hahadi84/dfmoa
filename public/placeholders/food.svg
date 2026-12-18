@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" role="img" aria-label="Food placeholder">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#fff7ed"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-  <rect width="160" height="96" rx="18" fill="url(#g)"/>
-  <path d="M46 74h68M58 74c-12-28 5-49 22-49s34 21 22 49" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M68 37c7 4 17 4 24 0" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#233d53" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m9 39 23 12 23-12v8L32 59 9 47z" fill="#ddb16c"/>
+  <path d="m9 39 23-12 23 12-23 12z" fill="#ffedbf"/>
+  <path d="M16 30q0-11 10-11 0-7 11-8 10-1 10 9 8 1 8 10v5H16z" fill="#efd297"/>
+  <path d="m26 19 9 6m12-5-6 4m-12 9 6-8 5 8M32 51v7"/>
 </svg>

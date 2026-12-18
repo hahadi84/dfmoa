@@ -28,6 +28,13 @@ function getPlaceholderSrc(categorySlug?: CategorySlug) {
   return categorySlug ? PLACEHOLDER_BY_CATEGORY[categorySlug] : PLACEHOLDER_BY_CATEGORY.fashion;
 }
 
+// Original illustrations identify a category only. Never use them as SKU photos.
+export function CategoryPicture({ slug }: { slug: CategorySlug }) {
+  return <span className="category-picture" aria-hidden="true">
+    <SafeProductImage src={`/images/categories/${slug}.webp`} categorySlug={slug} alt="" />
+  </span>;
+}
+
 export function ProductImageFallback({
   alt,
   categorySlug,

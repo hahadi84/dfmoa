@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" role="img" aria-label="Perfume placeholder">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-  <rect width="160" height="96" rx="18" fill="url(#g)"/>
-  <path d="M70 17h20v12H70zM62 33h36c7 9 11 21 11 36 0 10-10 16-29 16s-29-6-29-16c0-15 4-27 11-36z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M70 50h20v18H70z" fill="none" stroke="#60a5fa" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#233d53" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#dce7ef" d="M26 7h12l4 5-5 6H27l-5-6z"/>
+  <path fill="#e9bd61" d="M26 18h12v7H26z"/>
+  <rect x="13" y="25" width="38" height="32" rx="8" fill="#fff"/>
+  <path fill="#f8d58a" stroke="none" d="M17 37h30v12q0 4-4 4H21q-4 0-4-4z"/>
+  <path d="M24 40h16v7H24z" fill="#fff"/>
+  <path d="M19 34v-1q0-3 3-3" stroke="#93acbe"/>
 </svg>

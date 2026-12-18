@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
+import { CategoryPicture } from "@/components/product-image";
 import { categories } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function CategoryIndexPage() {
         <div className="cards-grid category-index-grid" style={{ marginTop: 14 }}>
           {categories.map((category) => (
             <Link key={category.slug} href={`/category/${category.slug}`} className="store-card category-card">
-              <h2 className="directory-name">{category.name}</h2>
+              <h2 className="directory-name"><CategoryPicture slug={category.slug} />{category.name}</h2>
               <div className="store-meta">
                 <div className="store-name-row">
                   <strong className="card-title">{category.headline}</strong>

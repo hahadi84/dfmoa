@@ -9,6 +9,8 @@ const names: Record<string, { ja: string; zh: string; en?: string }> = {
   p3: { ja: "雪花秀 ユンジョエッセンス 90ml", zh: "雪花秀润致焕活肌底精华露 90ml" },
   p9: { ja: "ディプティック ド ソン EDT 75ml", zh: "蒂普提克 杜桑淡香水 EDT 75ml" },
   p116: { ja: "ディプティック ド ソン EDP 75ml", zh: "蒂普提克 杜桑浓香水 EDP 75ml" },
+  p117: { ja: "ディプティック ド ソン EDT 50ml", zh: "蒂普提克 杜桑淡香水 EDT 50ml" },
+  p118: { ja: "ディプティック ド ソン EDT 100ml", zh: "蒂普提克 杜桑淡香水 EDT 100ml" },
   p10: { ja: "バイレード ブランシュ EDP 100ml", zh: "拜里朵 纯白之境 EDP 100ml" },
   p11: { ja: "ル ラボ サンタル 33 EDP 50ml", zh: "勒拉博 檀香 33 EDP 50ml" },
   p12: { ja: "ブルー ドゥ シャネル EDP 100ml", zh: "香奈儿蔚蓝男士浓香水 EDP 100ml" },

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { SafeProductImage } from "./product-image";
-import { HomePriceShelf } from "./home-prices";
+import { HomePriceProvider, HomePriceShelf } from "./home-prices";
 import { FavoriteButton, useFavoriteProducts, useRecentProducts } from "./product-actions";
 import { TravelerProductSearch, type PriceLookup } from "./traveler-product-search";
 import { ShoppingActionLink } from "./shopping-actions";
@@ -16,7 +16,7 @@ import { getPriceDisplay } from "@/lib/price-display";
 import { recentOffers } from "@/lib/recent-offers";
 import { products, type Product } from "@/lib/site-data";
 import type { EnglishCatalogItem } from "@/lib/international-catalog";
-import type { LowestPriceSummary } from "@/lib/snapshot-summaries";
+import type { ComparisonData } from "@/lib/comparison-data";
 import type { ShoppingLocale } from "@/lib/shopping-guides";
 
 const byId = new Map(products.map(product => [product.id, product]));
@@ -40,8 +40,8 @@ function Saved({ locale }: { locale: ShoppingLocale }) {
   </aside>;
 }
 
-export function InternationalCatalog({ items, shelf, ranked, initialTime, locale }: {
-  items: EnglishCatalogItem[]; shelf: LowestPriceSummary[]; ranked: boolean; initialTime: number; locale: ShoppingLocale;
+export function InternationalCatalog({ items, initial, locale }: {
+  items: EnglishCatalogItem[]; initial: ComparisonData; locale: ShoppingLocale;
 }) {
   const t = market[locale];
   const [category, setCategory] = useState("all");
@@ -54,7 +54,7 @@ export function InternationalCatalog({ items, shelf, ranked, initialTime, locale
   const visible = useMemo(() => items.filter(item => category === "all" || item.category === category), [category, items]);
   const pages = Math.ceil(visible.length / pageSize);
   const slice = useMemo(() => visible.slice(page * pageSize, (page + 1) * pageSize), [visible, page]);
-  const now = useObservationClock(initialTime);
+  const now = useObservationClock(initial.asOf);
 
   useEffect(() => {
     const node = catalog.current;
@@ -64,15 +64,13 @@ export function InternationalCatalog({ items, shelf, ranked, initialTime, locale
     return () => observer.disconnect();
   }, []);
 
-  // Share one collection per SKU across the shelf, search results and the visible catalogue page.
-  const shelfIds = useMemo(() => shelf.map(item => item.product.id), [shelf]);
-  const collections = usePriceCollections(shelfIds);
-  const extraIds = useMemo(() => Array.from(new Set([
+  // Only the search and visible catalogue need full offers, including USD.
+  const ids = useMemo(() => Array.from(new Set([
     ...matches, ...(inView ? slice.map(item => item.id) : []),
-  ])).filter(id => !shelfIds.includes(id)), [matches, shelfIds, inView, slice]);
-  const extras = usePriceCollections(extraIds);
+  ])), [matches, inView, slice]);
+  const collections = usePriceCollections(ids);
   const lookup: PriceLookup = id => {
-    const loaded = collections[id] ?? extras[id];
+    const loaded = collections[id];
     const item = items.find(item => item.id === id);
     const rows = loaded?.result?.offers ?? item?.offers ?? [];
     const productImageUrl = loaded?.result?.productImageUrl ?? item?.productImageUrl;
@@ -81,7 +79,7 @@ export function InternationalCatalog({ items, shelf, ranked, initialTime, locale
 
   return <div className="airport-home intl-home"><div className="container">
     <TravelerProductSearch locale={locale} lookup={lookup} onResults={setMatches}/>
-    {shelf.length > 0 && <HomePriceShelf items={shelf} ranked={ranked} now={now} collections={collections} locale={locale}/>}
+    <HomePriceProvider initial={initial}><HomePriceShelf locale={locale}/></HomePriceProvider>
     <Saved locale={locale}/>
     <section className="home-section intl-catalog" ref={catalog} aria-labelledby={anchor}>
       <div className="home-section-head">

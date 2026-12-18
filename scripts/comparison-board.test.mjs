@@ -15,7 +15,7 @@ const exports = {};
 runInNewContext(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports, require: id => { assert.equal(id, "./observation-policy.mjs"); return policy; } });
-const { quoteRows, filteredRows, gapBetween } = exports;
+const { quoteRows, filteredRows, gapBetween, homePriceItems } = exports;
 const now = Date.parse("2026-12-15T10:00:00+09:00");
 const hour = 3600000;
 const item = (id, prices, count = 0, volume = "50ml") => ({
@@ -23,6 +23,36 @@ const item = (id, prices, count = 0, volume = "50ml") => ({
   quotes: prices.map(([storeId, krwPrice, hours]) => ({
     storeId, krwPrice, observedAt: new Date(now - hours * hour).toISOString()
   })),
+});
+
+test("home keeps searched products first and fills six places with the latest other valid prices", () => {
+  const rows = quoteRows([
+    item("a", [["shilla", 300, 3]], 2), item("b", [["shilla", 200, 2]], 1),
+    item("c", [["shilla", 700, 8]], 5), item("no-price", [], 100),
+    item("old", [["shilla", 100, 73]], 25), item("free", [["shilla", 0, 1]], 20),
+    ...[1, 3, 8, 7].map(n => item("p" + n, [["shilla", 100 - n, n]])),
+  ], now);
+  const { items, ranked, mixed } = homePriceItems(rows, new Date(now).toISOString(), now);
+  assert.equal(ranked, true);
+  assert.equal(mixed, true);
+  assert.deepEqual(Array.from(items, r => r.id), ["c", "a", "b", "p1", "p3", "p7"]);
+  assert.equal(rows.length, 7);
+});
+
+test("home drops expired search ranking and never fills gaps with missing or expired prices", () => {
+  const rows = quoteRows([item("a", [["shilla", 10, 72]], 100), item("b", [["shilla", 20, 1]], 1)], now);
+  for (const date of [null, new Date(now - 48 * hour).toISOString(), new Date(now + hour).toISOString()]) {
+    const result = homePriceItems(rows, date, now);
+    assert.equal(result.ranked, false);
+    assert.equal(result.mixed, false);
+    assert.deepEqual(Array.from(result.items, r => r.id), ["b", "a"]);
+  }
+  const demand = new Date(now).toISOString();
+  const smaller = homePriceItems(quoteRows(rows, now + 1), demand, now + 1);
+  assert.equal(smaller.ranked, true);
+  assert.equal(smaller.mixed, false);
+  assert.equal(smaller.items.length, 1);
+  assert.equal(homePriceItems([], demand, now).items.length, 0);
 });
 
 test("only current per-store observations can create a price difference", () => {

@@ -23,6 +23,24 @@ export function quoteRows(items: ComparisonItem[], now: number) {
 
 export type BoardRow = ReturnType<typeof quoteRows>[number];
 
+export function hasRecentSearches(rows: BoardRow[], demandAt: string | null, now: number) {
+  const age = now - Date.parse(demandAt ?? "");
+  return age >= 0 && age < 48 * 3600000 && rows.some(row => row.count > 0);
+}
+
+// Choose the six products before applying the visitor's display sort.
+// A SKU with a current price remains eligible even if it had no searches.
+export function homePriceItems(rows: BoardRow[], demandAt: string | null, now: number) {
+  const ranked = hasRecentSearches(rows, demandAt, now);
+  const ordered = [...rows].sort((a, b) => {
+    if (ranked && (a.count || b.count)) return b.count - a.count || a.slug.localeCompare(b.slug);
+    return Date.parse(b.quotes[0].observedAt) - Date.parse(a.quotes[0].observedAt)
+      || a.slug.localeCompare(b.slug);
+  });
+  const items = ordered.slice(0, 6);
+  return { items, ranked, mixed: ranked && items.some(item => !item.count) };
+}
+
 export function filteredRows(items: BoardRow[], category: string, budget: number, multiple: boolean, order: string) {
   return items.filter(item => (!category || item.category === category) &&
     (!budget || item.price <= budget) && (!multiple || item.difference !== null))

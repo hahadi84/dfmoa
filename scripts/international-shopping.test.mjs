@@ -15,7 +15,7 @@ function readModule(name, dependencies = {}) {
   return exports;
 }
 
-const { products } = readModule("site-data");
+const { categories, products } = readModule("site-data");
 const intl = readModule("international");
 const names = readModule("international-products", {
   "./international": intl, "./international-whisky": readModule("international-whisky"),
@@ -38,6 +38,20 @@ test("international product queries respect strength, exact size and model", () 
       assert.doesNotMatch(label, /[가-힣]/);
       assert.deepEqual(Array.from(searchTravelProducts(label, products), p => p.id), [product.id], label);
     }
+  }
+});
+
+test("each category keeps its own local artwork even when it has no current price", () => {
+  const home = html("");
+  const directory = html("/category");
+  for (const { slug } of categories) {
+    const src = "/images/categories/" + slug + ".webp";
+    const link = 'a[href="/category/' + slug + '"] .category-picture img';
+    assert.equal(home(".home-categories " + link).attr("src"), src);
+    assert.equal(directory(".category-index-grid " + link).attr("src"), src);
+    assert.equal(readFileSync("out" + src).toString("ascii", 8, 12), "WEBP");
+    assert.match(readFileSync("out/placeholders/" + slug + ".svg", "utf8"), /<svg\s/);
+    assert.equal(home('.home-shelf img[src="' + src + '"]').length, 0);
   }
 });
 

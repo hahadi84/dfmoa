@@ -5740,6 +5740,24 @@ textarea:focus,
 }
 
 .directory-name { margin: 0; font-size: 1.5rem; }
+.category-index-grid .directory-name { display: flex; gap: 16px; align-items: center; }
+.category-picture {
+  display: block;
+  width: 72px;
+  aspect-ratio: 1;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f6f7f9;
+}
+.category-picture img, .category-picture .product-image-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+.category-picture img { mix-blend-mode: multiply; }
 .category-directory .card-title,
 .category-directory .section-copy,
 .category-directory .featured-product-price {

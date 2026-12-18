@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" role="img" aria-label="Eyewear placeholder">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#f1f5f9"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-  <rect width="160" height="96" rx="18" fill="url(#g)"/>
-  <path d="M24 45c22-11 36-10 56-1 20-9 34-10 56 1" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-  <path d="M31 50c4 21 29 24 40 9 4-6 3-14-2-19-18-5-33-1-38 10zM129 50c-4 21-29 24-40 9-4-6-3-14 2-19 18-5 33-1 38 10z" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#233d53" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m7 31 7-14q1-2 4-2h4m35 16-7-14q-1-2-4-2h-4"/>
+  <path fill="#cddfea" d="M6 29q10-4 22 1v5c0 15-21 16-22 0zM36 30q12-5 22-1v6c-1 16-22 15-22 0z"/>
+  <path d="M28 32q4-3 8 0M4 30h3m50 0h3"/>
+  <path d="m12 36 4-4m26 4 4-4" stroke="#fff" stroke-width="3"/>
+  <path d="M18 47h-3m34 0h-3" stroke="#d29e40"/>
 </svg>

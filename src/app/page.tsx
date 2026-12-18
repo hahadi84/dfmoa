@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 import { ArrowRight, ChevronRight, Plane, Tickets } from "lucide-react";
-import { HomePrices } from "@/components/home-prices";
+import { HomeCategoryCount, HomePriceProvider, HomePriceShelf } from "@/components/home-prices";
 import type { Metadata } from "next";
 import "./airport-home.css";
 import Link from "@/components/app-link";
 import { PriceCompareProductLinks } from "@/components/price-compare-product-links";
 import { AdBanner } from "@/components/ad-banner";
 import { SavedProductsPanel } from "@/components/product-actions";
-import { SafeProductImage } from "@/components/product-image";
+import { CategoryPicture } from "@/components/product-image";
 import { SearchForm } from "@/components/search-form";
 import { latestBenefitReport } from "@/lib/benefit-report-generator";
 import {
@@ -16,7 +16,6 @@ import {
   buildWebsiteJsonLd,
   serializeJsonLd,
 } from "@/lib/json-ld";
-import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
 import { buildSeoMetadata, HOME_OG_IMAGE } from "@/lib/seo-metadata";
 import { categories, guides, products } from "@/lib/site-data";
 import { getHomePriceList } from "@/lib/home-price-list";
@@ -36,18 +35,16 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  return <HomePriceProvider initial={getHomePriceList()}><HomeContent /></HomePriceProvider>;
+}
+
+function HomeContent() {
   const featuredGuides = guides.slice(0, 3);
-  const priceSnapshotsByProductId = readPriceSnapshotsByProductId(products);
-  const { buildTimestamp, prices, lowestPriceItems, hasRankedPrices } = getHomePriceList(priceSnapshotsByProductId);
   const shortcuts = [
     { slug: "royal-salute-21-700ml", label: "로얄살루트 21년" },
     { slug: "estee-lauder-anr-100ml", label: "갈색병 100ml" },
     { slug: "kiehls-ultra-facial-cream-125ml", label: "키엘 크림 125ml" },
   ];
-  const categorySummaries = categories.map(category => {
-    const available = prices.filter(item => item.product.categorySlug === category.slug);
-    return { category, lowestItem: available[0], pricedCount: available.length };
-  });
 
   return (
     <div className="airport-home">
@@ -78,7 +75,7 @@ export default function Home() {
           <Plane size={19} aria-hidden /><strong>항공권 특가</strong>
           <span>{flightSummary}</span><ChevronRight size={17} aria-hidden />
         </Link>
-        {lowestPriceItems.length > 0 && <HomePrices items={lowestPriceItems} ranked={hasRankedPrices} initialTime={buildTimestamp} />}
+        <HomePriceShelf />
       </div>
 
       <div className="container home-recent-price-ad"><AdBanner placement="results" compact /></div>
@@ -97,19 +94,17 @@ export default function Home() {
             <Link href="/category">전체 보기<ChevronRight size={16} aria-hidden /></Link>
           </div>
           <div className="home-categories">
-            {categorySummaries.map(({ category, lowestItem, pricedCount }, index) => (
+            {categories.map((category, index) => (
               <Fragment key={category.slug}>
                 <Link href={`/category/${category.slug}`} className="home-category">
-                  <span className="home-category-art">
-                    <SafeProductImage src={lowestItem?.imageUrl} alt="" categorySlug={category.slug} />
-                  </span>
+                  <CategoryPicture slug={category.slug} />
                   <span>
                     <strong>{category.name}</strong>
-                    <small>{pricedCount ? `가격 확인 상품 ${pricedCount}개` : "등록 상품 보기"}</small>
+                    <HomeCategoryCount slug={category.slug} />
                   </span>
                   <ChevronRight size={18} aria-hidden />
                 </Link>
-                {index === 5 && categorySummaries.length > 6 && (
+                {index === 5 && categories.length > 6 && (
                   <div className="category-inline-ad"><AdBanner placement="results" compact /></div>
                 )}
               </Fragment>

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" role="img" aria-label="Liquor placeholder">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#fffbeb"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-  <rect width="160" height="96" rx="18" fill="url(#g)"/>
-  <path d="M70 12h20v25l10 13v30c0 8-8 12-30 12s-30-4-30-12V50l10-13z" transform="translate(10)" fill="none" stroke="#92400e" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M68 60h24v16H68z" fill="none" stroke="#f59e0b" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#233d53" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="24" y="5" width="16" height="8" rx="2" fill="#dfae54"/>
+  <path fill="#fff" d="M26 13h12v10c0 7 11 6 11 15v15q0 5-5 5H20q-5 0-5-5V38c0-9 11-8 11-15z"/>
+  <path fill="#e5a441" stroke="none" d="M19 36h26v17H19z"/>
+  <path d="m15 45 34-9v9l-34 9z" fill="#fff5da"/>
+  <path d="M26 19h12"/>
 </svg>

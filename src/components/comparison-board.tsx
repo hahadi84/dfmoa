@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "./app-link";
 import { SafeProductImage } from "./product-image";
-import { useObservationClock } from "./use-observation-clock";
+import { useComparisonPrices } from "./use-comparison-prices";
 import { categories, formatKrw, getStoreById } from "@/lib/site-data";
 import { formatObservationTime } from "@/lib/observation-policy.mjs";
 import type { ComparisonData } from "@/lib/comparison-data";
-import { filteredRows, quoteRows, type BoardRow } from "@/lib/compare-board";
+import { filteredRows, hasRecentSearches, type BoardRow } from "@/lib/compare-board";
 import { ComparisonGuides } from "./comparison-guides";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./comparison-board.module.css";
@@ -42,8 +42,7 @@ function PriceList({ rows, demandAt, now }: { rows: BoardRow[]; demandAt: string
   const [multiple, setMultiple] = useState(false);
   const [order, setOrder] = useState("popular");
   const [limit, setLimit] = useState(6);
-  const age = now - Date.parse(demandAt ?? "");
-  const ranked = age >= 0 && age < 48 * 3600000 && rows.some(row => row.count > 0);
+  const ranked = hasRecentSearches(rows, demandAt, now);
   const sort = !ranked && order === "popular" ? "price" : order;
   const matches = filteredRows(rows, category, budget, multiple, sort);
   function filter(action: string, value: string | number | boolean) {
@@ -98,36 +97,10 @@ function PriceList({ rows, demandAt, now }: { rows: BoardRow[]; demandAt: string
 }
 
 export function ComparisonBoard({ initial, builtAt }: { initial: ComparisonData; builtAt: number }) {
-  const now = useObservationClock(builtAt);
-  const [data, setData] = useState(initial);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const controller = new AbortController();
-    let pending = false;
-    async function refresh() {
-      if (document.hidden || pending) return;
-      pending = true;
-      try {
-        const response = await fetch("/api/comparison-prices", { signal: controller.signal });
-        if (!response.ok) throw new Error("No comparison data");
-        const next: ComparisonData = await response.json();
-        if (!Array.isArray(next.rows)) throw new Error("Invalid comparison data");
-        if (!controller.signal.aborted) { setData(next); setFailed(false); }
-      } catch {
-        if (!controller.signal.aborted) setFailed(true);
-      } finally {
-        pending = false;
-      }
-    }
-    refresh();
-    const interval = setInterval(refresh, 300000);
-    document.addEventListener("visibilitychange", refresh);
-    return () => { controller.abort(); clearInterval(interval); document.removeEventListener("visibilitychange", refresh); };
-  }, []);
-  const rows = useMemo(() => quoteRows(data.rows, now), [data.rows, now]);
+  const { rows, now, demandAt, failed } = useComparisonPrices(initial, builtAt);
   return <div className={styles.board}>
     {failed && <p role="status" className={styles.hint}>가격을 새로 불러오지 못했습니다. 저장된 가격의 확인 시각을 확인하세요.</p>}
-    <PriceList rows={rows} now={now} demandAt={data.demandAt} />
+    <PriceList rows={rows} now={now} demandAt={demandAt} />
     <ComparisonGuides rows={rows} now={now} />
   </div>;
 }

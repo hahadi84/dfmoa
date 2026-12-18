@@ -1,10 +1,8 @@
 import { PriceCompareProductLinks } from "@/components/price-compare-product-links";
 import { ComparisonBoard } from "@/components/comparison-board";
-import { comparisonData } from "@/lib/comparison-data";
-import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
-import { categories, products } from "@/lib/site-data";
+import { getHomePriceList } from "@/lib/home-price-list";
+import { categories } from "@/lib/site-data";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/json-ld";
-import demand from "../../../data/search-demand.json";
 import { preservedMetadata } from "@/lib/preserved-pages";
 import Link from "@/components/app-link";
 import "./featured-comparisons.css";
@@ -16,8 +14,7 @@ export const metadata = {
 };
 
 export default function PriceComparePage() {
-  const snapshots = Object.values(readPriceSnapshotsByProductId(products)).flatMap(item => item ? [item] : []);
-  const data = comparisonData({ snapshots, demand });
+  const data = getHomePriceList();
   const breadcrumb = buildBreadcrumbJsonLd([{ name: "홈", path: "/" }, { name: "면세점 가격 비교", path: "/price-compare" }]);
   return <PriceCompareProductLinks>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />

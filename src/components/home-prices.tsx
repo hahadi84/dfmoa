@@ -1,82 +1,84 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import Link from "@/components/app-link";
 import { PriceCompareProductLinks } from "@/components/price-compare-product-links";
 import { FavoriteButton } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
-import { usePriceCollections } from "./use-collected-prices";
-import { useObservationClock } from "./use-observation-clock";
-import { recentOffers } from "@/lib/recent-offers";
-import { stores } from "@/lib/site-data";
+import { useComparisonPrices } from "./use-comparison-prices";
+import type { ComparisonData } from "@/lib/comparison-data";
+import { homePriceItems } from "@/lib/compare-board";
+import { formatKrw, getStoreById, products, type CategorySlug } from "@/lib/site-data";
 import { market, marketStores } from "@/lib/international-copy";
 import { productName, localizedProductPath } from "@/lib/international-products";
 import type { ShoppingLocale } from "@/lib/shopping-guides";
-import { observationState } from "@/lib/observation-policy.mjs";
-import { summarizeOffer, type LowestPriceSummary } from "@/lib/snapshot-summaries";
+import { formatObservationTime } from "@/lib/observation-policy.mjs";
 
-type HomePricesProps = { items: LowestPriceSummary[]; ranked: boolean; initialTime: number };
+const byId = new Map(products.map(product => [product.id, product]));
+const HomeData = createContext<ReturnType<typeof useComparisonPrices> | null>(null);
 
-export function HomePrices({ items, ranked, initialTime }: HomePricesProps) {
-  const ids = useMemo(() => items.map(item => item.product.id), [items]);
-  const collections = usePriceCollections(ids);
-  const now = useObservationClock(initialTime);
-  return <HomePriceShelf {...{ items, ranked, collections, now }} />;
+export function HomePriceProvider({ initial, children }: { initial: ComparisonData; children: ReactNode }) {
+  const current = useComparisonPrices(initial);
+  return <HomeData.Provider value={current}>{children}</HomeData.Provider>;
 }
 
-export function HomePriceShelf({ items, ranked, now, collections, locale }: Omit<HomePricesProps, "initialTime"> & {
-  now: number; collections: ReturnType<typeof usePriceCollections>; locale?: ShoppingLocale;
-}) {
-  const [order, setOrder] = useState(ranked ? "popular" : "price");
+function useHomeData() {
+  const data = useContext(HomeData);
+  if (!data) throw new Error("Missing HomePriceProvider");
+  return data;
+}
+
+export function HomeCategoryCount({ slug }: { slug: CategorySlug }) {
+  const count = useHomeData().rows.filter(row => row.category === slug).length;
+  return <small>{count ? `가격 확인 상품 ${count}개` : "등록 상품 보기"}</small>;
+}
+
+export function HomePriceShelf({ locale }: { locale?: ShoppingLocale }) {
+  const { rows, demandAt, now, failed } = useHomeData();
+  const { items, ranked, mixed } = homePriceItems(rows, demandAt, now);
+  const [selection, setSelection] = useState("popular");
+  const order = !ranked && selection === "popular" ? "recent" : selection;
   const t = locale && market[locale];
-  const sorted = items.map(item => {
-    const id = item.product.id;
-    const collection = collections[id];
-    const offers = collection?.result?.offers;
-    const [offer] = offers ? recentOffers(id, offers, now) : [];
-    const fallback = !offers && observationState(item.observedAt, now) === "recent" ? item : null;
-    const imageUrl = collection?.result?.productImageUrl ?? item.imageUrl ?? offer?.imageUrl;
-    const price = offer ? summarizeOffer(item.product, offer, imageUrl) : fallback;
-    return { product: item.product, imageUrl, price, unavailable: collection?.unavailable };
-  });
-  if (order === "recent") {
-    const time = (row: typeof sorted[number]) => row.price?.observedAt ? Date.parse(row.price.observedAt) : 0;
-    sorted.sort((a, b) => time(b) - time(a));
-  }
-  if (order === "price") sorted.sort((a, b) => (a.price?.priceKrw ?? Number.MAX_VALUE) - (b.price?.priceKrw ?? Number.MAX_VALUE));
+  const heading = !ranked ? t?.latest ?? "최근 확인한 면세 가격" :
+    mixed ? t?.mixed ?? "인기검색·최근 확인가" : t?.popular ?? "인기검색 상품 최근 가격";
+  if (order === "recent") items.sort((a, b) => Date.parse(b.quotes[0].observedAt) - Date.parse(a.quotes[0].observedAt));
+  if (order === "price") items.sort((a, b) => a.price - b.price);
 
   return (
     <section className="home-section home-prices" aria-labelledby="home-prices-heading">
       <div className="home-section-head">
-        <h2 id="home-prices-heading">{ranked ? t?.popular ?? "인기검색 상품 최근 가격" : t?.latest ?? "최근 확인한 면세 가격"}</h2>
+        <h2 id="home-prices-heading">{heading}</h2>
         {items.length > 1 && <label className="home-price-sort">
           <span className="sr-only">{t?.sort ?? "상품 정렬"}</span>
-          <select value={order} onChange={event => setOrder(event.target.value)}>
-            {ranked && <option value="popular">{t?.rank ?? "인기순"}</option>}
+          <select value={order} onChange={event => setSelection(event.target.value)}>
+            {ranked && <option value="popular">{t?.rank ?? (mixed ? "인기검색 우선" : "인기순")}</option>}
             <option value="price">{t?.low ?? "낮은 가격순"}</option>
             <option value="recent">{t?.recent ?? "최근 확인순"}</option>
           </select>
           <ChevronDown size={16} aria-hidden />
         </label>}
       </div>
+      {failed && <p role="status">{t?.failure ?? "새 가격을 불러오지 못했습니다. 저장된 가격의 확인 시각을 참고하세요."}</p>}
+      {!items.length && <p>{t?.unavailable ?? "최근 확인된 가격이 없습니다."}</p>}
       <PriceCompareProductLinks className="home-shelf" locale={locale} homePlacement="recent_prices">
-        {sorted.map(({ product, imageUrl, price, unavailable }) => {
-          const name = locale ? productName(product, locale) : product.query;
-          const store = stores.find(row => row.shortName === price?.storeName);
-          const label = locale && store ? marketStores(locale)[store.id].name.replace(/^(The )| Duty Free$/g, "") : price?.storeName;
+        {items.map(item => {
+          const product = byId.get(item.id)!;
+          const name = locale ? productName(product, locale) :
+            /^[A-Z0-9-]+$/i.test(product.query) ? product.displayName : product.query;
+          const quote = item.quotes[0];
+          const store = getStoreById(quote.storeId)!;
+          const label = locale ? marketStores(locale)[store.id].name.replace(/^(The )| Duty Free$/g, "") : store.shortName;
+          const timestamp = formatObservationTime(quote.observedAt);
           return (
             <article key={product.id}>
               <Link href={locale ? localizedProductPath(product, locale) : `/product/${product.slug}`}>
                 <div className="home-shelf-art">
-                  <SafeProductImage key={imageUrl} src={imageUrl} alt="" categorySlug={product.categorySlug} />
+                  <SafeProductImage src={item.image} alt="" categorySlug={product.categorySlug} />
                 </div>
                 <h3>{name}</h3>
-                {price ? <>
-                  <strong>{price.priceLabel}</strong>
-                  <p>{label} · <time dateTime={price.observedAt ?? undefined} title={`${price.timestamp} KST`}>{price.timestamp.slice(5)}{locale && " KST"}</time>{!locale && " 확인"}</p>
-                </> : <strong className="home-price-empty">{t?.unavailable ?? "최근 확인가 없음"}</strong>}
-                {unavailable && <p>{t?.failure ?? "최신 수집본 조회 실패"}</p>}
+                <strong>{formatKrw(quote.krwPrice)}</strong>
+                <p>{label} · <time dateTime={quote.observedAt} title={`${timestamp} KST`}>{timestamp.slice(5)}{locale && " KST"}</time>{!locale && " 확인"}</p>
               </Link>
               <FavoriteButton product={product} sourcePage="home" labels={t && { name, add: t.add, remove: t.remove }} />
             </article>
