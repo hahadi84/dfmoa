@@ -11,12 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%EB%9E%84%EB%B9%84%20iO%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209",
-      "fetchedAt": "2026-12-13T18:37:46+09:00",
+      "fetchedAt": "2026-12-18T10:22:51+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "오랄비 iO 시리즈 9",
-        "오랄비io시리즈9"
+        "오랄비 iO 시리즈 9"
       ],
       "items": [],
       "error": "HTTP 403"
@@ -26,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%98%A4%EB%9E%84%EB%B9%84%20iO%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209",
-      "fetchedAt": "2026-12-13T09:37:46.492Z",
+      "fetchedAt": "2026-12-18T01:22:56.265Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%98%A4%EB%9E%84%EB%B9%84%20iO%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209",
-      "fetchedAt": "2026-12-13T09:37:46.492Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:22:56.265Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "오랄비 iO 시리즈 9"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%98%A4%EB%9E%84%EB%B9%84%20iO%20%EC%8B%9C%EB%A6%AC%EC%A6%88%209",
-      "fetchedAt": "2026-12-13T09:37:46.492Z",
+      "fetchedAt": "2026-12-18T01:22:56.265Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

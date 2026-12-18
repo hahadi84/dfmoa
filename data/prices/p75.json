@@ -11,12 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-07T12:10:50+09:00",
+      "fetchedAt": "2026-12-18T10:24:06+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "GNC 메가맨",
-        "gnc메가맨"
+        "GNC 메가맨"
       ],
       "items": [],
       "error": "HTTP 403"
@@ -26,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-07T03:10:50.447Z",
+      "fetchedAt": "2026-12-18T01:24:11.251Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-07T03:10:50.447Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:24:11.251Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "GNC 메가맨"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-07T03:10:50.447Z",
+      "fetchedAt": "2026-12-18T01:24:11.251Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

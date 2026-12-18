@@ -3,46 +3,29 @@
   "productSlug": "byredo-blanche-100ml",
   "categorySlug": "perfume",
   "query": "바이레도 블랑쉬 100ml",
-  "fetchedAt": "2026-12-13T18:34:04+09:00",
-  "updatedAtLabel": "2026-12-13 18:34 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-13T18:34:04+09:00",
+      "fetchedAt": "2026-12-18T10:19:01+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "바이레도 블랑쉬 100ml"
       ],
-      "items": [
-        {
-          "id": "shilla-163113000265",
-          "title": "Blanche EDP 100ML",
-          "brand": "바이레도",
-          "priceUsd": 253,
-          "priceKrw": 333859,
-          "regularUsdPrice": 253,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "conditionalPriceUsd": 215.05,
-          "conditionalPriceKrw": 283780,
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Blanche%20EDP%20100ML",
-          "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/11/163113000265_20261111_08231503_12_163113000265_9.JPG",
-          "matchScore": 111,
-          "fetchedAt": "2026-12-13T18:34:04+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-13T09:34:06.009Z",
+      "fetchedAt": "2026-12-18T01:19:06.262Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -54,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-13T09:34:06.009Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:19:06.262Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "바이레도 블랑쉬 100ml"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -69,12 +49,19 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-13T09:34:06.009Z",
+      "fetchedAt": "2026-12-18T01:19:06.262Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-163113000265",
+    "title": "Blanche EDP 100ML",
+    "brand": "바이레도",
+    "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/11/163113000265_20261111_08231503_12_163113000265_9.JPG"
   }
 }

@@ -11,53 +11,50 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-11-29T11:59:23+09:00",
-      "matched_via": "alias_nospace",
-      "attempted_queries": [
-        "롱샴 르 플리아쥬 미디엄",
-        "Longchamp Le Pliage Medium",
-        "Longchamp Le Pliage Original Medium",
-        "롱샴르플리아쥬 미디엄",
-        "롱샴르플리아쥬미디엄",
-        "longchamplepliagemedium",
-        "longchamplepliageoriginalmedium"
-      ],
-      "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-11-29T02:59:25.279Z",
+      "fetchedAt": "2026-12-18T10:23:26+09:00",
+      "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "롱샴 르 플리아쥬 미디엄",
-        "Longchamp Le Pliage Medium",
-        "Longchamp Le Pliage Original Medium",
-        "롱샴르플리아쥬 미디엄",
-        "Longchamp Le Pliage Original Medium Medium"
+        "롱샴 르 플리아쥬 미디엄"
       ],
       "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-11-29T02:59:25.279Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "롱샴 르 플리아쥬 미디엄",
-        "Longchamp Le Pliage Medium",
-        "Longchamp Le Pliage Original Medium",
-        "롱샴르플리아쥬 미디엄",
-        "Longchamp Le Pliage Original Medium Medium"
-      ],
+      "fetchedAt": "2026-12-18T01:23:31.251Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
+      "fetchedAt": "2026-12-18T01:23:31.251Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
+      "fetchedAt": "2026-12-18T01:23:31.251Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

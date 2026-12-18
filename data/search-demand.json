@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-17T02:07:10.318Z",
+  "generatedAt": "2026-12-18T01:18:00.494Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
-      "productSlug": "creed-aventus-50ml",
-      "count": 6
+      "productSlug": "dior-sauvage-edp-100ml",
+      "count": 9
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
       "count": 5
     },
     {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "count": 3
+      "productSlug": "creed-aventus-50ml",
+      "count": 4
     },
     {
       "productSlug": "ballantines-21-700ml",
@@ -24,11 +24,7 @@
       "count": 2
     },
     {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
-      "count": 2
-    },
-    {
-      "productSlug": "tom-ford-oud-wood-50ml",
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
       "count": 2
     },
     {
@@ -36,11 +32,7 @@
       "count": 1
     },
     {
-      "productSlug": "dior-sauvage-edp-100ml",
-      "count": 1
-    },
-    {
-      "productSlug": "gentle-monster-dear-01",
+      "productSlug": "byredo-blanche-100ml",
       "count": 1
     },
     {
@@ -57,6 +49,18 @@
     },
     {
       "productSlug": "longines-hydroconquest",
+      "count": 1
+    },
+    {
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "count": 1
+    },
+    {
+      "productSlug": "tiffany-return-to-tiffany-bracelet",
+      "count": 1
+    },
+    {
+      "productSlug": "tom-ford-oud-wood-50ml",
       "count": 1
     },
     {

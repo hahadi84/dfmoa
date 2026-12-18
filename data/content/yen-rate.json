@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "base": "JPY",
   "quote": "KRW",
-  "rate": 8.3419,
+  "rate": 8.3416,
   "provider": "ECB via Frankfurter",
   "sourceUrl": "https://api.frankfurter.dev/v2/rate/JPY/KRW?providers=ECB"
 }

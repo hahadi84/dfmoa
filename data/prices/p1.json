@@ -3,47 +3,29 @@
   "productSlug": "creed-aventus-50ml",
   "categorySlug": "perfume",
   "query": "크리드 어벤투스 50ml",
-  "fetchedAt": "2026-12-17T11:08:33+09:00",
-  "updatedAtLabel": "2026-12-17 11:08 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4",
-      "fetchedAt": "2026-12-17T11:08:33+09:00",
+      "fetchedAt": "2026-12-18T10:18:36+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "크리드 어벤투스"
       ],
-      "items": [
-        {
-          "id": "shilla-162513000012",
-          "manufacturerRef": "1105042",
-          "title": "AVENTUS 50ml",
-          "brand": "크리드",
-          "priceUsd": 300,
-          "priceKrw": 400710,
-          "regularUsdPrice": 300,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "conditionalPriceUsd": 270,
-          "conditionalPriceKrw": 360639,
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=AVENTUS%2050ml",
-          "imageUrl": "https://image2.shilladfs.com/files/product2/2025/04/28/162513000012_20250428_21314438_12_162513000012_3.JPG",
-          "matchScore": 103,
-          "fetchedAt": "2026-12-17T11:08:33+09:00"
-        }
-      ],
-      "error": null
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-17T02:08:33.336Z",
+      "fetchedAt": "2026-12-18T01:18:41.255Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-17T02:08:33.337Z",
+      "fetchedAt": "2026-12-18T01:18:41.255Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -70,7 +52,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-17T02:08:33.337Z",
+      "fetchedAt": "2026-12-18T01:18:41.255Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -11,12 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%95%84%EC%BB%A4%20%EC%BD%B0%EB%93%9C%EB%9D%BC%ED%8B%B0%EB%8B%88",
-      "fetchedAt": "2026-12-13T18:41:31+09:00",
+      "fetchedAt": "2026-12-18T10:28:06+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "로아커 콰드라티니",
-        "로아커콰드라티니"
+        "로아커 콰드라티니"
       ],
       "items": [],
       "error": "product_match_failed"
@@ -26,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%9C%EC%95%84%EC%BB%A4%20%EC%BD%B0%EB%93%9C%EB%9D%BC%ED%8B%B0%EB%8B%88",
-      "fetchedAt": "2026-12-13T09:41:32.308Z",
+      "fetchedAt": "2026-12-18T01:28:06.565Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%95%84%EC%BB%A4%20%EC%BD%B0%EB%93%9C%EB%9D%BC%ED%8B%B0%EB%8B%88",
-      "fetchedAt": "2026-12-13T09:41:32.308Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:28:06.566Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "로아커 콰드라티니"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%9C%EC%95%84%EC%BB%A4%20%EC%BD%B0%EB%93%9C%EB%9D%BC%ED%8B%B0%EB%8B%88",
-      "fetchedAt": "2026-12-13T09:41:32.308Z",
+      "fetchedAt": "2026-12-18T01:28:06.566Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

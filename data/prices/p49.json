@@ -11,44 +11,50 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8E%98%EB%9D%BC%EA%B0%80%EB%AA%A8%20%EB%A6%AC%EB%B2%84%EC%8B%9C%EB%B8%94%20%EB%B2%A8%ED%8A%B8",
-      "fetchedAt": "2026-11-29T11:59:55+09:00",
-      "matched_via": "alias_nospace",
-      "attempted_queries": [
-        "페라가모 리버시블 벨트",
-        "페라가모리버시블벨트"
-      ],
-      "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%8E%98%EB%9D%BC%EA%B0%80%EB%AA%A8%20%EB%A6%AC%EB%B2%84%EC%8B%9C%EB%B8%94%20%EB%B2%A8%ED%8A%B8",
-      "fetchedAt": "2026-11-29T02:59:56.742Z",
+      "fetchedAt": "2026-12-18T10:23:41+09:00",
+      "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "페라가모 리버시블 벨트",
-        "Ferragamo Reversible Belt",
-        "Ferragamo Reversible Belt Belt"
+        "페라가모 리버시블 벨트"
       ],
       "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%8E%98%EB%9D%BC%EA%B0%80%EB%AA%A8%20%EB%A6%AC%EB%B2%84%EC%8B%9C%EB%B8%94%20%EB%B2%A8%ED%8A%B8",
-      "fetchedAt": "2026-11-29T02:59:56.742Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "페라가모 리버시블 벨트",
-        "Ferragamo Reversible Belt",
-        "Ferragamo Reversible Belt Belt"
-      ],
+      "fetchedAt": "2026-12-18T01:23:46.250Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%8E%98%EB%9D%BC%EA%B0%80%EB%AA%A8%20%EB%A6%AC%EB%B2%84%EC%8B%9C%EB%B8%94%20%EB%B2%A8%ED%8A%B8",
+      "fetchedAt": "2026-12-18T01:23:46.250Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%8E%98%EB%9D%BC%EA%B0%80%EB%AA%A8%20%EB%A6%AC%EB%B2%84%EC%8B%9C%EB%B8%94%20%EB%B2%A8%ED%8A%B8",
+      "fetchedAt": "2026-12-18T01:23:46.250Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

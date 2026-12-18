@@ -11,23 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-12-17T11:12:23+09:00",
+      "fetchedAt": "2026-12-18T10:20:41+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_en",
+      "matched_via": "original",
       "attempted_queries": [
-        "SK-II 피테라 에센스 230ml",
-        "skii피테라에센스230ml",
-        "SK-II 피테라 에센스"
+        "SK-II 피테라 에센스 230ml"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-12-17T02:12:23.218Z",
+      "fetchedAt": "2026-12-18T01:20:46.256Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-12-17T02:12:23.219Z",
+      "fetchedAt": "2026-12-18T01:20:46.256Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-12-17T02:12:23.219Z",
+      "fetchedAt": "2026-12-18T01:20:46.256Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

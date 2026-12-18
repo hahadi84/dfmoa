@@ -11,21 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-16T18:57:50+09:00",
+      "fetchedAt": "2026-12-18T10:25:41+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "마우이짐 피아히 B202"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-16T09:57:50.058Z",
+      "fetchedAt": "2026-12-18T01:25:46.250Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-16T09:57:50.058Z",
+      "fetchedAt": "2026-12-18T01:25:46.250Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -49,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A7%88%EC%9A%B0%EC%9D%B4%EC%A7%90%20%ED%94%BC%EC%95%84%ED%9E%88%20B202",
-      "fetchedAt": "2026-12-16T09:57:50.058Z",
+      "fetchedAt": "2026-12-18T01:25:46.250Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -9,46 +9,52 @@
     "shilla": {
       "store": "shilla",
       "status": "error",
-      "source_status": "ok",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8C%A4%EC%86%8C%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%97%90%EB%B3%B4%EC%95%84%20%EC%BA%90%EB%A6%AC%EC%96%B4",
-      "fetchedAt": "2026-11-29T11:59:03+09:00",
+      "fetchedAt": "2026-12-18T10:23:16+09:00",
+      "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
-        "쌤소나이트 에보아 캐리어",
-        "쌤소나이트에보아캐리어"
+        "쌤소나이트 에보아 캐리어"
       ],
       "items": [],
-      "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8C%A4%EC%86%8C%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%97%90%EB%B3%B4%EC%95%84%20%EC%BA%90%EB%A6%AC%EC%96%B4",
-      "fetchedAt": "2026-11-29T02:59:05.574Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "쌤소나이트 에보아 캐리어",
-        "Samsonite Evoa Spinner",
-        "Samsonite Evoa Spinner Spinner"
-      ],
-      "items": [],
-      "error": "cookie_or_login_required"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8C%A4%EC%86%8C%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%97%90%EB%B3%B4%EC%95%84%20%EC%BA%90%EB%A6%AC%EC%96%B4",
-      "fetchedAt": "2026-11-29T02:59:05.574Z",
-      "matched_via": "original",
-      "attempted_queries": [
-        "쌤소나이트 에보아 캐리어",
-        "Samsonite Evoa Spinner",
-        "Samsonite Evoa Spinner Spinner"
-      ],
+      "fetchedAt": "2026-12-18T01:23:21.249Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [],
-      "error": "disabled_by_policy"
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8C%A4%EC%86%8C%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%97%90%EB%B3%B4%EC%95%84%20%EC%BA%90%EB%A6%AC%EC%96%B4",
+      "fetchedAt": "2026-12-18T01:23:21.249Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8C%A4%EC%86%8C%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%97%90%EB%B3%B4%EC%95%84%20%EC%BA%90%EB%A6%AC%EC%96%B4",
+      "fetchedAt": "2026-12-18T01:23:21.249Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   }
 }

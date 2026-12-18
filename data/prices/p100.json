@@ -11,12 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%82%BC%EC%84%B1%20%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EB%B2%84%EC%A6%882%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-12-13T18:37:57+09:00",
+      "fetchedAt": "2026-12-18T10:22:56+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "삼성 갤럭시 버즈2 프로",
-        "삼성갤럭시버즈2프로"
+        "삼성 갤럭시 버즈2 프로"
       ],
       "items": [],
       "error": "HTTP 403"
@@ -26,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%82%BC%EC%84%B1%20%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EB%B2%84%EC%A6%882%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-12-13T09:37:57.291Z",
+      "fetchedAt": "2026-12-18T01:23:01.253Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%82%BC%EC%84%B1%20%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EB%B2%84%EC%A6%882%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-12-13T09:37:57.291Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:23:01.254Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "삼성 갤럭시 버즈2 프로"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%82%BC%EC%84%B1%20%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EB%B2%84%EC%A6%882%20%ED%94%84%EB%A1%9C",
-      "fetchedAt": "2026-12-13T09:37:57.291Z",
+      "fetchedAt": "2026-12-18T01:23:01.254Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

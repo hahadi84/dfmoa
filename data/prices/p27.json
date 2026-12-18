@@ -11,23 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A7%A5%EC%BA%98%EB%9E%80%2012%EB%85%84%20%EB%8D%94%EB%B8%94%20%EC%BA%90%EC%8A%A4%ED%81%AC%20700ml",
-      "fetchedAt": "2026-12-17T11:16:03+09:00",
+      "fetchedAt": "2026-12-18T10:21:41+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "맥캘란 12년 더블 캐스크 700ml",
-        "Macallan 12 Double Cask",
-        "맥캘란 12년 더블 캐스크"
+        "맥캘란 12년 더블 캐스크 700ml"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A7%A5%EC%BA%98%EB%9E%80%2012%EB%85%84%20%EB%8D%94%EB%B8%94%20%EC%BA%90%EC%8A%A4%ED%81%AC%20700ml",
-      "fetchedAt": "2026-12-17T02:16:03.184Z",
+      "fetchedAt": "2026-12-18T01:21:46.252Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A7%A5%EC%BA%98%EB%9E%80%2012%EB%85%84%20%EB%8D%94%EB%B8%94%20%EC%BA%90%EC%8A%A4%ED%81%AC%20700ml",
-      "fetchedAt": "2026-12-17T02:16:03.184Z",
+      "fetchedAt": "2026-12-18T01:21:46.252Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A7%A5%EC%BA%98%EB%9E%80%2012%EB%85%84%20%EB%8D%94%EB%B8%94%20%EC%BA%90%EC%8A%A4%ED%81%AC%20700ml",
-      "fetchedAt": "2026-12-17T02:16:03.184Z",
+      "fetchedAt": "2026-12-18T01:21:46.252Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -11,12 +11,11 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-12-13T18:37:17+09:00",
+      "fetchedAt": "2026-12-18T10:22:21+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "다이슨 슈퍼소닉 드라이어",
-        "다이슨슈퍼소닉드라이어"
+        "다이슨 슈퍼소닉 드라이어"
       ],
       "items": [],
       "error": "HTTP 403"
@@ -26,7 +25,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-12-13T09:37:17.606Z",
+      "fetchedAt": "2026-12-18T01:22:26.254Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,13 +37,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-12-13T09:37:17.606Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-18T01:22:26.254Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "다이슨 슈퍼소닉 드라이어"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -53,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%96%B4",
-      "fetchedAt": "2026-12-13T09:37:17.606Z",
+      "fetchedAt": "2026-12-18T01:22:26.254Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
