@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import { writeComparisonData } from "./write-comparison-data.mjs";
-import { filterVerifiedSnapshot, getOfferMatchReason, retainProductImage } from "../src/lib/product-offer-validation.mjs";
+import { filterVerifiedSnapshot, getOfferMatchReason, retainProductImage, supportsOfferValidation } from "../src/lib/product-offer-validation.mjs";
 import { buildVerifiedHistoryRecord } from './verified-price-history.mjs';
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import ts from "typescript";
@@ -10,7 +11,9 @@ import { fetchShillaPrices } from "./shilla-fetcher.mjs";
 import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
+import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
 const collectRetailers = createRetailerCollector();
+const collectShilla = scheduledShilla(fetchShillaPrices);
 
 const ROOT_DIR = process.cwd();
 const require = createRequire(import.meta.url);
@@ -135,15 +138,7 @@ function buildErrorResult(sourceId, product, error) {
   };
 }
 
-async function fetchSource(sourceId, fetcher, product) {
-  try {
-    return await fetcher(product.query, { product });
-  } catch (error) {
-    return buildErrorResult(sourceId, product, error);
-  }
-}
-
-async function collectProduct(product, shillaSearchCache) {
+async function collectProduct(product, shillaSearchCache, stores) {
   const cachedQuery = shillaSearchCache[product.slug];
   const shillaProduct = cachedQuery
     ? {
@@ -151,11 +146,16 @@ async function collectProduct(product, shillaSearchCache) {
         aliases: dedupe([product.query, ...(product.aliases ?? [])]),
       }
     : product;
-  const shillaResult = await fetchSource("shilla", fetchShillaPrices, {
-    ...shillaProduct,
-    query: cachedQuery || product.query,
-  });
-  return buildSnapshot(product, [shillaResult, ...await collectRetailers(product)]);
+  const results = [];
+  if (!stores || stores.includes("shilla")) {
+    const target = { ...shillaProduct, query: cachedQuery || product.query };
+    try {
+      results.push(await collectShilla(target));
+    } catch (error) {
+      results.push(buildErrorResult("shilla", target, error));
+    }
+  }
+  return buildSnapshot(product, [...results, ...await collectRetailers(product, stores)]);
 }
 
 function appendHistory(product, snapshot) {
@@ -281,21 +281,50 @@ function saveSnapshot(product, snapshot) {
   const file = path.join(PRICE_DIR, product.id + ".json");
   const storedSnapshot = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
   const previous = storedSnapshot?.productId === product.id && storedSnapshot.productSlug === product.slug ? storedSnapshot : null;
-  const merged = mergeSnapshotAfterFailure(previous, snapshot);
+  const merged = mergeSnapshotAfterFailure(previous, snapshot, product);
   const stored = retainProductImage(product, merged, previous);
   fs.writeFileSync(file, JSON.stringify(stored, null, 2) + "\n");
+}
+
+export function recordObservation(product, raw) {
+  const snapshot = filterVerifiedSnapshot(product, raw);
+  saveSnapshot(product, snapshot);
+  // Append only fresh observations, never older or untouched stores from the merge.
+  appendHistory(product, snapshot);
+  return snapshot;
+}
+
+export { buildSnapshot };
+
+async function recover(products, cache) {
+  const totals = { eligible: 0, attempted: 0, fresh: 0 };
+  for (const product of products) {
+    const file = path.join(PRICE_DIR, product.id + ".json");
+    if (!fs.existsSync(file)) continue;
+    const stores = recoveryStores(product, JSON.parse(fs.readFileSync(file, "utf8")));
+    if (!stores.length) continue;
+    totals.eligible++;
+    const raw = await collectProduct(product, cache, stores);
+    for (const [store, source] of Object.entries(raw.sources)) {
+      if (!source.queryAttempted) delete raw.sources[store];
+    }
+    if (!Object.keys(raw.sources).length) continue;
+    totals.attempted++;
+    if (hasValidPrice(recordObservation(product, raw))) totals.fresh++;
+  }
+  if (totals.attempted) writeComparisonData();
+  console.log("[recovery]", totals);
 }
 
 async function main() {
   const { products } = loadSiteData();
   const shillaSearchCache = loadShillaSearchCache();
+  if (process.argv.includes("--recover")) return recover(products, shillaSearchCache);
   const target = process.argv.find(arg => arg.startsWith("--product="))?.slice(10);
   if (target) {
     const product = products.find(item => item.slug === target);
     if (!product) throw new Error("Unknown product: " + target);
-    const snapshot = filterVerifiedSnapshot(product, await collectProduct(product, shillaSearchCache));
-    saveSnapshot(product, snapshot);
-    appendHistory(product, snapshot);
+    const snapshot = recordObservation(product, await collectProduct(product, shillaSearchCache));
     writeComparisonData();
     console.log(JSON.stringify(snapshot, null, 2));
     return;
@@ -331,9 +360,7 @@ async function main() {
           reason: getOfferMatchReason(product, item), observedAt: source.fetchedAt, sourceUrl: source.searchUrl });
       }
     }
-    const snapshot = filterVerifiedSnapshot(product, raw);
-    saveSnapshot(product, snapshot);
-    appendHistory(product, snapshot);
+    const snapshot = recordObservation(product, raw);
     const successful = hasValidPrice(snapshot);
     if (successful) {
       const [sourceId, source] = getPrimarySourceEntry(snapshot);
@@ -360,10 +387,19 @@ async function main() {
     if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);
   }
 
+  // Within each quota prefer validated models due for a refresh. Rotate by
+  // observation time so the same first forty don't starve the rest.
+  const priority = new Map(products.map(product => {
+    if (!supportsOfferValidation(product)) return [product.slug, Infinity];
+    const file = path.join(PRICE_DIR, product.id + ".json");
+    const prior = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+    return [product.slug, Date.parse(prior?.fetchedAt) || 0];
+  }));
+  const oldestFirst = (a, b) => priority.get(a) - priority.get(b);
   for (const [group, quota] of Object.entries(CATEGORY_QUOTAS)) {
     let accepted = selected.filter((item) => item.categorySlug === group).length;
 
-    for (const slug of CATEGORY_POOLS[group]) {
+    for (const slug of [...CATEGORY_POOLS[group]].sort(oldestFirst)) {
       if (accepted >= quota || selected.length >= REQUIRED_TOTAL) {
         break;
       }
@@ -378,6 +414,11 @@ async function main() {
     }
   }
 
+  // An empty category must not consume a slot that could hold a verified price.
+  for (const slug of [...priority.keys()].sort(oldestFirst)) {
+    if (selected.length >= REQUIRED_TOTAL || priority.get(slug) === Infinity) break;
+    if (!attempted.includes(slug)) await collect(productBySlug.get(slug));
+  }
   topUpSelectedWithFailures(selected, failures, productBySlug);
   const selectedFailureCount = selected.filter((item) => !item.priceKrw && !item.priceUsd).length;
   const successfulSelectionCount = selected.length - selectedFailureCount;
@@ -423,7 +464,7 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });

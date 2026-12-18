@@ -130,6 +130,7 @@ export const CATEGORY_POOLS = {
     "godiva-napolitains-400g",
     "godiva-carres-dark-72-36",
     "godiva-gold-collection",
+    "jeju-orange-chocolate",
     "royce-nama-chocolate",
     "lindt-swiss-luxury-selection",
     "haribo-goldbears",

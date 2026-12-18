@@ -11,15 +11,16 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%84%A4%EC%8B%9C%20XO%20700ml",
-      "fetchedAt": "2026-12-18T10:19:16+09:00",
+      "fetchedAt": "2026-12-18T22:03:08+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "alias_en",
       "attempted_queries": [
         "헤네시 XO 700ml",
-        "헤네시xo700ml"
+        "헤네시xo700ml",
+        "헤네시 XO"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",

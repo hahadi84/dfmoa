@@ -18,15 +18,21 @@ function readModule(name) {
 const { categories, products } = readModule("site-data");
 const { categoryRows } = readModule("category-products");
 
-test("supplemental model photos match a catalog slug and retailer identifier, without prices", () => {
-  const photos = JSON.parse(readFileSync("src/lib/category-photos.json", "utf8"));
+const photos = JSON.parse(readFileSync("src/lib/category-photos.json", "utf8"));
+test("supplemental model photos match a catalog slug and a documented source, without prices", () => {
   for (const [id, photo] of Object.entries(photos)) {
     assert.equal(products.find(p => p.id === id)?.slug, photo.slug);
     const url = new URL(photo.image);
     assert.equal(url.protocol, "https:");
     assert.ok(photo.title);
     assert.ok(!("price" in photo) && !("quotes" in photo));
-    if (photo.ssgCode) {
+    assert.ok(!url.username && !url.password);
+    if (photo.sourceUrl) {
+      const page = new URL(photo.sourceUrl);
+      assert.equal(page.protocol, "https:");
+      assert.ok(!page.username && !page.password);
+      assert.deepEqual(Object.keys(photo).sort(), ["image", "slug", "sourceUrl", "title"]);
+    } else if (photo.ssgCode) {
       assert.match(photo.ssgCode, /^\d{12}$/);
       assert.equal(url.hostname, "img.ssgdfs.com");
     } else {
@@ -96,7 +102,14 @@ test("each registered SKU is visible once without JS, with matching structured d
       } else {
         assert.equal(new URL(src).protocol, "https:");
         const host = new URL(src).hostname;
-        assert.ok(stores.some(store => host === store || host.endsWith("." + store)), src);
+        if (!stores.some(store => host === store || host.endsWith("." + store))) {
+          const photo = photos[product.id];
+          assert.ok(photo?.sourceUrl && photo.slug === product.slug, href);
+          assert.equal(src, photo.image);
+          assert.equal(link.find(".category-model").text(), "모델 예시");
+          assert.equal(link.find(".featured-product-image img").attr("alt"), photo.title);
+          assert.equal(link.find(".featured-product-image img").attr("referrerpolicy"), "no-referrer");
+        }
       }
       assert.match($(card).find(".category-official summary").text(), /공식몰 확인/);
       const urls = $(card).find(".category-official a").toArray().map(a => {

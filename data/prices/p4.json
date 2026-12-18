@@ -11,14 +11,16 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SK-II%20%ED%94%BC%ED%85%8C%EB%9D%BC%20%EC%97%90%EC%84%BC%EC%8A%A4%20230ml",
-      "fetchedAt": "2026-12-18T10:20:41+09:00",
+      "fetchedAt": "2026-12-18T21:58:38+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_en",
       "attempted_queries": [
-        "SK-II 피테라 에센스 230ml"
+        "SK-II 피테라 에센스 230ml",
+        "skii피테라에센스230ml",
+        "SK-II 피테라 에센스"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",

@@ -83,7 +83,7 @@ export function createRetailerCollector(request = fetch) {
     const fetchedAt = new Date().toISOString();
     return { httpStatus: response.status, cards: readShinsegaePilotListing(html, fetchedAt), fetchedAt };
   }
-  return (product) => Promise.all(retailers.map(async ([store, base, parse]) => {
+  return (product, only) => Promise.all(retailers.filter(([store]) => !only || only.includes(store)).map(async ([store, base, parse]) => {
     const query = product.query;
     const bottle = store === "shinsegae" && pilotBottle(product.id);
     const detail = store === "shinsegae" && shinsegaeDetail(product.id);

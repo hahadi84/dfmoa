@@ -11,15 +11,16 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BC%EB%A9%94%EB%A5%B4%20%ED%81%AC%EB%A0%98%20%EB%93%9C%20%EB%9D%BC%20%EB%A9%94%EB%A5%B4%2060ml",
-      "fetchedAt": "2026-12-18T10:21:16+09:00",
+      "fetchedAt": "2026-12-18T22:00:38+09:00",
       "queryAttempted": true,
       "matched_via": "alias_nospace",
       "attempted_queries": [
         "라메르 크렘 드 라 메르 60ml",
-        "라메르크렘드라메르60ml"
+        "라메르크렘드라메르60ml",
+        "라메르 크렘 드 라 메르"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",

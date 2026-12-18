@@ -6,6 +6,21 @@
   "fetchedAt": "2026-12-18T21:39:39+09:00",
   "updatedAtLabel": "2026-12-18 21:39 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
+      "fetchedAt": "2026-12-18T12:58:13.175Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "크리드 어벤투스 50ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -49,21 +64,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-18T01:18:41.255Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "크리드 어벤투스 50ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",

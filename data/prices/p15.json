@@ -6,6 +6,21 @@
   "fetchedAt": "2026-12-18T21:40:59+09:00",
   "updatedAtLabel": "2026-12-18 21:40 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=113340400004",
+      "fetchedAt": "2026-12-18T12:59:38.743Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "메종 마르지엘라 레이지 선데이 모닝 100ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -49,21 +64,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=113340400004",
-      "fetchedAt": "2026-12-18T01:18:56.675Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "메종 마르지엘라 레이지 선데이 모닝 100ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",
