@@ -6,6 +6,7 @@ import ts from 'typescript';
 import { load } from 'cheerio';
 function readTs(file) { const sandbox = { exports: {} }; vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, sandbox); return sandbox.exports; }
 import { isVerifiedProductOffer as matches } from '../src/lib/product-offer-validation.mjs';
+import { observationState } from '../src/lib/observation-policy.mjs';
 const { products } = readTs('src/lib/site-data.ts');
 test('exact volume and identity are required; cheaper wrong products and bundles are rejected', () => {
  const item = title => ({ title, priceKrw: 10000 });
@@ -45,8 +46,21 @@ test('exported English pages with no verified offers explain that prices are unc
      if (['p25', 'p26', 'p29'].includes(id)) {
        const $ = load(html);
        assert.equal($('#purchase-comparison a[href$="#page=8"]').length, 1);
-       if (id === 'p26') assert.ok($('#purchase-comparison').text().includes('No comparable online price was verified'));
-       else assert.ok($('#purchase-comparison tr:has(a[href*="lottedfs.com"]) time[datetime]').length);
+       // Reviewed Lotte prices can expire between daily builds, independently of the catalogue.
+       const reviewed = id === 'p29' ? readTs('src/lib/whisky-comparison-sources.ts').royalSaluteLotte
+         : id === 'p25' ? JSON.parse(fs.readFileSync('data/reviewed-product-prices.json', 'utf8')).p25
+           .filter(row => row.store === 'lotte' && row.retailerProductId === '20000842405')
+           .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))[0] : undefined;
+       const exportedAt = fs.statSync(`out/en/product/${product.slug}.html`).mtimeMs;
+       const row = $('#purchase-comparison tr:has(a[href*="lottedfs.com"])');
+       const unconfirmed = $('#purchase-comparison').text().includes('No comparable online price was verified');
+       if (reviewed && observationState(reviewed.checkedAt, exportedAt) === 'recent') {
+         assert.equal(row.find('time').attr('datetime'), reviewed.checkedAt, id);
+         assert.equal(unconfirmed, false, id);
+       } else {
+         assert.equal(row.length, 0, id);
+         assert.equal(unconfirmed, true, id);
+       }
      } else {
        assert.ok(html.includes('No price has been confirmed. Use the official websites below.'), product.slug);
      }
