@@ -1,7 +1,5 @@
 export const FLIGHTS_PATH = "/japan/flight-deals";
 export const FLIGHTS_UPDATED = "2026-12-18";
-export const destinations = ["KIX", "NRT"] as const;
-export type Destination = typeof destinations[number];
 
 export const peachFares = "https://www.flypeach.com/kr/others/discover_japan";
 export const peachBaggage = "https://www.flypeach.com/kr/lm/fares/fees_and_charges";
@@ -35,6 +33,9 @@ export const routes = {
     fallback: "https://flights.zipair.net/en-kr/flights-from-seoul-to-tokyo",
   },
 } as const;
+
+export type Destination = keyof typeof routes;
+export const destinations = Object.keys(routes) as Destination[];
 
 export function hasPublishedFare(code: Destination, now: number) {
   const route = routes[code];

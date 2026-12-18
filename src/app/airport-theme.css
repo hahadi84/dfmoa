@@ -108,6 +108,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   white-space: nowrap;
 }
 .shopping-header .topnav a:hover, .shopping-header a:hover, .header-group summary:hover { color: #126196; }
+.shopping-header .topnav .header-flights { color: #115d88; }
+.shopping-header .header-flights:is(:hover, [aria-current="page"]) { text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 1101px) and (max-width: 1210px) {
+  .korean-header .topbar-inner, .korean-header .topnav { gap: 14px; }
+  .korean-header .brand { margin-right: 0; }
+}
 .shopping-header :is(a, button, summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .header-favorite { margin-left: auto; }
 .header-group { position: relative; }

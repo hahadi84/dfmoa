@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ArrowRight, ChevronRight, Tickets } from "lucide-react";
+import { ArrowRight, ChevronRight, Plane, Tickets } from "lucide-react";
 import { HomePrices } from "@/components/home-prices";
 import type { Metadata } from "next";
 import "./airport-home.css";
@@ -20,6 +20,7 @@ import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
 import { buildSeoMetadata, HOME_OG_IMAGE } from "@/lib/seo-metadata";
 import { categories, guides, products } from "@/lib/site-data";
 import { getHomePriceList } from "@/lib/home-price-list";
+import { flightSummary } from "@/lib/flight-categories";
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
@@ -73,6 +74,10 @@ export default function Home() {
             </PriceCompareProductLinks>
           </div>
         </section>
+        <Link className="home-flights" href="/flight-deals">
+          <Plane size={19} aria-hidden /><strong>항공권 특가</strong>
+          <span>{flightSummary}</span><ChevronRight size={17} aria-hidden />
+        </Link>
         {lowestPriceItems.length > 0 && <HomePrices items={lowestPriceItems} ranked={hasRankedPrices} initialTime={buildTimestamp} />}
       </div>
 

@@ -1,0 +1,50 @@
+.page { word-break: keep-all; color: var(--color-text); }
+.page > div { max-width: 1060px; }
+.page h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.page p { margin: 8px 0 0; color: var(--color-text-secondary); font-size: 15px; line-height: 1.65; }
+.board { margin-top: 24px; background: #fff; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; }
+.board header, .board h2, .board header a, .compare { display: flex; align-items: center; gap: 6px; }
+.board header { justify-content: space-between; flex-wrap: wrap; padding: 10px 22px; background: var(--airport-navy); color: #fff; }
+.board header h2 { gap: 10px; color: inherit; }
+.board h2 svg { color: var(--airport-yellow); }
+.board header a { color: white; font-size: 14px; min-height: 42px; }
+.board header a:hover, .guide a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.board a:focus-visible { outline: 3px solid #d49b00; outline-offset: -3px; }
+.row {
+  display: grid; align-items: center; gap: 6px 24px;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  grid-template-areas: "place fare compare" "info fare compare";
+  padding: 24px 22px; color: var(--color-text);
+}
+.row + .row { border-top: 1px solid var(--color-border); }
+.row:is(:focus-visible,:hover) { background: #f2f8fc; }
+.place { grid-area: place; align-self: end; font-size: 16px; }
+.place b { margin-left: 4px; font-size: 14px; color: var(--color-text-muted); }
+.place strong, .fare strong { font-size: 22px; color: var(--airport-navy); }
+.place strong { margin-right: 4px; }
+.info { grid-area: info; align-self: start; color: var(--color-text-secondary); font-size: 14px; line-height: 1.6; }
+.fare { grid-area: fare; display: grid; gap: 4px; text-align: right; font-size: 14px; color: var(--color-text-secondary); }
+.fare small { font-size: 13px; color: var(--color-text-muted); }
+.compare { grid-area: compare; justify-content: center; min-height: 44px; padding: 8px 14px; font-weight: 600; font-size: 14px; background: var(--airport-yellow); border-radius: 6px; }
+.page .basis { margin-top: 12px; font-size: 14px; }
+.guide { margin-top: 36px; }
+.guide div { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
+.guide a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--color-accent); }
+@media (max-width: 760px) {
+  .board header { padding: 6px 14px; }
+  .board header a { font-size: 13px; gap: 2px; }
+  .board h2 { font-size: 16px; gap: 6px; }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: "place fare" "info info" "compare compare"; gap: 12px 8px; padding: 18px 14px; }
+  .place { align-self: center; font-size: 14px; }
+  .place strong { display: block; margin-bottom: 4px; }
+  .fare { font-size: 13px; }
+  .place strong, .fare strong { font-size: 19px; }
+  .page p { font-size: 14px; }
+  .guide { margin-top: 28px; }
+}
+@media (max-width: 365px) {
+  .board header { padding: 6px 10px; }
+  .board header h2 svg { display: none; }
+  .fare { font-size: 12px; }
+  .row { padding-inline: 10px; }
+}

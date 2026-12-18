@@ -17,7 +17,7 @@ import { carePath, locales as careLocales, topics as careTopics } from "@/lib/ja
 const SITE_URL = SITE_OPERATOR.serviceUrl;
 // Actual date of the title/content revision; never substitute the build clock.
 const SEO_UPDATED_AT = "2026-10-25T00:00:00+09:00";
-const HOME_UPDATED = "2026-12-13T01:06:19+09:00";
+const HOME_UPDATED = "2026-12-18";
 const PRICE_COMPARE_UPDATED = "2026-12-15T09:38:00+09:00";
 // The localized home and product templates shipped together, independently of Korean copy.
 const INTERNATIONAL_SHOPPING_UPDATED = "2026-12-13T10:56:32+09:00";
@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["ja", "zh"].flatMap(locale => [`/${locale}`, `/${locale}/compare`, `/${locale}/privacy`, `/${locale}/guide/incheon-duty-free-pickup`]),
     "/airport",
     FLIGHTS_PATH,
+    "/flight-deals",
     "/best-seller-examples",
     "/benefits",
     "/benefits/discounts",
@@ -72,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...monthlyDealReports.map(report => [`/deals/${report.slug}`, report.updatedAt] as [string, string]),
     ...staticPages.filter(path => path.startsWith("/japan/clinics")).map(path => [path,"2026-11-28"] as [string,string]),
     [FLIGHTS_PATH, FLIGHTS_UPDATED],
+    ["/flight-deals", FLIGHTS_UPDATED],
     ["/japan", latest([yenRate.date, "2026-12-18"])],
     ["/airport", "2026-12-18"],
     ['/deals', monthlyDealReports[0].updatedAt],
@@ -142,13 +144,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(productAlternates.has(path) ? { alternates: { languages: productAlternates.get(path)! } } : {}),
     ...(modified.get(path) ? { lastModified: new Date(modified.get(path)!) } : {}),
     changeFrequency:
-      path.startsWith("/product") || path.startsWith("/benefit-reports") || path.startsWith("/deals")
+      path.startsWith("/product") || path.startsWith("/benefit-reports") || path.startsWith("/deals") || path === "/flight-deals"
         ? "weekly"
         : "monthly",
     priority:
       path === ""
         ? 1
-        : path.startsWith("/category") ||
+        : path.startsWith("/category") || path === "/flight-deals" ||
             path.startsWith("/benefit-reports") ||
             path.startsWith("/brand") ||
             path.startsWith("/airport")

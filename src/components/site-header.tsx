@@ -1,5 +1,5 @@
 "use client";
-import { ChevronDown, Globe2, Star } from "lucide-react";
+import { ChevronDown, Globe2, Plane, Star } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { AirportNavigation } from "@/components/airport-navigation";
 
@@ -79,6 +79,9 @@ export function SiteHeader({ translatedProductSlugs }: { translatedProductSlugs:
           <Link href="/category">카테고리</Link>
           <Link href="/brand">브랜드</Link>
           <Link href="/benefits">할인·적립금</Link>
+          <Link className="header-flights" href="/flight-deals" aria-current={path === "/flight-deals" ? "page" : undefined}>
+            <Plane size={17} aria-hidden />항공권 특가
+          </Link>
           <Link href="/japan">일본 여행·엔화</Link>
           <Link href="/airport">공항 가이드</Link>
           <details className="header-group" name="ko-header-group">

@@ -3,6 +3,7 @@
 import { ArrowUpRight, Calculator, Plane, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { useFareClock } from "@/components/use-fare-clock";
 import {
   applyFare, compareTickets, destinations, emptyTicket, hasPublishedFare, parseWon, routes, totals, won,
   type Bags, type Destination, type Ticket,
@@ -14,30 +15,8 @@ const letters = ["A", "B"] as const;
 type Letter = typeof letters[number];
 const blank = () => ({ A: emptyTicket(), B: emptyTicket(), bags: "return" as Bags, preset: false });
 
-// Static exports must not leave a past promotion in the initial HTML.
-// Check again on back/forward restoration and when a background tab reopens.
-function useFareClock() {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    let timer: number;
-    function refresh() {
-      window.clearTimeout(timer);
-      const time = Date.now();
-      setNow(time);
-      const deadlines = destinations.map(code => Date.parse(routes[code].until)).filter(t => t > time);
-      timer = window.setTimeout(refresh, Math.min(3600000, ...deadlines.map(t => t - time)));
-    }
-    refresh();
-    document.addEventListener("visibilitychange", refresh);
-    window.addEventListener("pageshow", refresh);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", refresh);
-      window.removeEventListener("pageshow", refresh);
-    };
-  }, []);
-  return now;
-}
+const expirations = destinations.map(code => Date.parse(routes[code].until));
+const initialForms = () => Object.fromEntries(destinations.map(code => [code, blank()])) as Record<Destination, ReturnType<typeof blank>>;
 
 function MoneyField({ name, label, value, fee = false, update }: {
   name: Letter; label: string; value: string; fee?: boolean; update: (v: string) => void;
@@ -91,9 +70,9 @@ function TicketFields({ name, ticket, bags, update }: {
 }
 
 export function FlightComparison() {
-  const now = useFareClock();
-  const [code, setCode] = useState<Destination>("KIX");
-  const [forms, setForms] = useState({ KIX: blank(), NRT: blank() });
+  const now = useFareClock(expirations);
+  const [code, setCode] = useState<Destination>(destinations[0]);
+  const [forms, setForms] = useState(initialForms);
   const heading = useRef<HTMLHeadingElement>(null);
   const sent = useRef(new Set<Destination>());
   const current = forms[code];
@@ -104,6 +83,23 @@ export function FlightComparison() {
   const a = totals(A, bags);
   const b = totals(B, bags);
   const complete = a.total !== null && b.total !== null;
+
+  // Only take the airport code from the category link. Amounts always come
+  // from the verified local route and are checked again after hydration.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("route");
+    const dest = destinations.find(item => item === requested);
+    if (!dest) return;
+    const frame = requestAnimationFrame(() => {
+      setCode(dest);
+      if (hasPublishedFare(dest, Date.now())) {
+        setForms(prev => ({ ...prev, [dest]: { ...prev[dest], preset: true } }));
+      }
+      heading.current?.focus();
+      heading.current?.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (!complete || sent.current.has(code)) return;

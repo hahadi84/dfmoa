@@ -74,3 +74,20 @@ test("static page stays accessible without ads or stale promotional markup", () 
   assert.equal(links.length, 8);
   links.each((_, a) => assert.ok(readPage($(a).attr("href"))("h1").length));
 });
+
+test("Korean home exposes the flight category and links every listed airport to its calculator", () => {
+  const home = load(fs.readFileSync("out/index.html", "utf8"));
+  assert.equal(home('.topnav > a[href="/flight-deals"]').text().trim(), "항공권 특가");
+  assert.equal(home('main .home-flights[href="/flight-deals"]').length, 1);
+  assert.equal(home('.home-shortcuts a[href="/flight-deals"]').length, 0);
+  const board = load(fs.readFileSync("out/flight-deals/index.html", "utf8"));
+  assert.equal(board('link[rel="canonical"]').attr("href"), "https://www.dfmoa.com/flight-deals");
+  assert.equal(isAdContentPath("/flight-deals"), false);
+  assert.doesNotMatch(board("main").clone().find("script").remove().end().text(), /161,500|90,800/);
+  for (const code of flight.destinations) {
+    const row = board(`main a[href="${FLIGHTS_PATH}?route=${code}#flight-cost"]`);
+    assert.equal(row.length, 1);
+    assert.ok(row.text().includes(flight.routes[code].city));
+  }
+  assert.ok(fs.readFileSync("out/sitemap.xml", "utf8").includes("<loc>https://www.dfmoa.com/flight-deals</loc>"));
+});
