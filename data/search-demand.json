@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:18:00.494Z",
+  "generatedAt": "2026-12-19T01:04:17.899Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -9,7 +9,7 @@
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 5
+      "count": 6
     },
     {
       "productSlug": "creed-aventus-50ml",
@@ -24,15 +24,15 @@
       "count": 2
     },
     {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "count": 2
-    },
-    {
       "productSlug": "aesop-resurrection-hand-balm-75ml",
       "count": 1
     },
     {
       "productSlug": "byredo-blanche-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "goldendew-diamond-necklace",
       "count": 1
     },
     {
@@ -52,7 +52,11 @@
       "count": 1
     },
     {
-      "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "productSlug": "pandora-sparkling-charm",
+      "count": 1
+    },
+    {
+      "productSlug": "sony-wh-ch720n",
       "count": 1
     },
     {

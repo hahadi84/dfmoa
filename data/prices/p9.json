@@ -11,22 +11,23 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%A5%EB%94%94%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-12-18T10:20:26+09:00",
+      "fetchedAt": "2026-12-19T10:09:39+09:00",
       "queryAttempted": true,
       "matched_via": "alias_en",
       "attempted_queries": [
         "딥디크 도손 오 드 뚜왈렛 75ml",
-        "딥티크 도손 오 드 뚜왈렛 75ml"
+        "딥티크 도손 오 드 뚜왈렛 75ml",
+        "Diptyque Do Son EDT"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-12-18T01:20:31.248Z",
+      "fetchedAt": "2026-12-19T01:09:39.121Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -38,7 +39,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-12-18T01:20:31.248Z",
+      "fetchedAt": "2026-12-19T01:09:39.123Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -50,7 +51,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2075ml",
-      "fetchedAt": "2026-12-18T01:20:31.248Z",
+      "fetchedAt": "2026-12-19T01:09:39.123Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

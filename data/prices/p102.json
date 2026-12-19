@@ -3,15 +3,15 @@
   "productSlug": "sony-wh-ch720n",
   "categorySlug": "electronics",
   "query": "소니 WH-CH720N",
-  "fetchedAt": "2026-12-18T21:43:23+09:00",
-  "updatedAtLabel": "2026-12-18 21:43 기준",
+  "fetchedAt": "2026-12-19T10:08:29+09:00",
+  "updatedAtLabel": "2026-12-19 10:08 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=CH720N",
-      "fetchedAt": "2026-12-18T21:43:23+09:00",
+      "fetchedAt": "2026-12-19T10:08:29+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,14 +24,14 @@
           "title": "WH-CH720N/W",
           "brand": "소니",
           "priceUsd": 123.48,
-          "priceKrw": 166797,
+          "priceKrw": 166686,
           "regularUsdPrice": 123.48,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=WH-CH720N%2FW",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/02/03/284429000023_20250203_18551665_12_284429000023_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-18T21:43:23+09:00"
+          "fetchedAt": "2026-12-19T10:08:29+09:00"
         }
       ],
       "error": null
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-18T01:22:21.249Z",
+      "fetchedAt": "2026-12-19T01:08:29.108Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-18T01:22:21.249Z",
+      "fetchedAt": "2026-12-19T01:08:29.108Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%8C%EB%8B%88%20WH-CH720N",
-      "fetchedAt": "2026-12-18T01:22:21.249Z",
+      "fetchedAt": "2026-12-19T01:08:29.108Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

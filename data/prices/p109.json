@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST8005-SSB",
       "fetchedAt": "2026-12-18T21:44:33+09:00",
       "queryAttempted": true,
@@ -34,14 +34,15 @@
           "fetchedAt": "2026-12-18T21:44:33+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-19T10:17:28+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST8005-SSB",
-      "fetchedAt": "2026-12-18T01:26:06.252Z",
+      "fetchedAt": "2026-12-19T01:17:33.662Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST8005-SSB",
-      "fetchedAt": "2026-12-18T01:26:06.252Z",
+      "fetchedAt": "2026-12-19T01:17:33.662Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +66,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST8005-SSB",
-      "fetchedAt": "2026-12-18T01:26:06.252Z",
+      "fetchedAt": "2026-12-19T01:17:33.662Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

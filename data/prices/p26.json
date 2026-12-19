@@ -3,15 +3,15 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-18T21:41:46+09:00",
-  "updatedAtLabel": "2026-12-18 21:41 기준",
+  "fetchedAt": "2026-12-19T10:04:46+09:00",
+  "updatedAtLabel": "2026-12-19 10:04 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-18T21:41:46+09:00",
+      "fetchedAt": "2026-12-19T10:04:46+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,7 +24,7 @@
           "title": "조니워커 블루 750ml",
           "brand": "조니워커",
           "priceBasis": "guest",
-          "priceKrw": 214689,
+          "priceKrw": 214545,
           "priceUsd": 158.93,
           "regularUsdPrice": 227,
           "discountRate": 30,
@@ -32,7 +32,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/06/04/046331000002_20260604_09370658_12_046331000002_14.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-18T21:41:46+09:00"
+          "fetchedAt": "2026-12-19T10:04:46+09:00"
         }
       ],
       "error": null
@@ -42,7 +42,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-18T01:18:06.250Z",
+      "fetchedAt": "2026-12-19T01:04:46.299Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,8 +51,8 @@
     },
     "shinsegae": {
       "store": "shinsegae",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
       "fetchedAt": "2026-12-18T01:18:01.964Z",
       "queryAttempted": true,
@@ -76,14 +76,15 @@
           "fetchedAt": "2026-12-18T01:18:01.964Z"
         }
       ],
-      "error": null
+      "error": "listing_not_featured",
+      "lastCheckedAt": "2026-12-19T01:04:31.217Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-18T01:18:06.250Z",
+      "fetchedAt": "2026-12-19T01:04:46.299Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
