@@ -32,7 +32,22 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-19T10:04:59+09:00"
+      "lastCheckedAt": "2026-12-20T00:21:29+09:00"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
+      "fetchedAt": "2026-12-19T15:21:29.959Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "딥티크 도손 오 드 뚜왈렛 50ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
     },
     "lotte": {
       "store": "lotte",
@@ -45,21 +60,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
-      "fetchedAt": "2026-12-19T01:05:03.673Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "딥티크 도손 오 드 뚜왈렛 50ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",
