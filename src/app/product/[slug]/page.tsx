@@ -12,6 +12,7 @@ import { buildSearchResultFromSnapshot } from "@/lib/price-snapshot-view";
 import { readProductPriceSnapshot, readScheduledHistory } from "@/lib/static-price-snapshots";
 import { buildProductMetadata } from "@/lib/seo-metadata";
 import { getRelatedProducts } from "@/lib/related-products";
+import { getCatalogPhoto } from "@/lib/catalog-photo";
 import {
   getCategoryBySlug,
   getProductBySlug,
@@ -59,6 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const relatedProducts = getRelatedProducts(product, buildTime);
   const priceSnapshot = readProductPriceSnapshot(product.id);
   const initialResult = { ...buildSearchResultFromSnapshot(product, priceSnapshot), history: readScheduledHistory(product) };
+  const model = initialResult.productImageUrl ? undefined : getCatalogPhoto(product);
   const reviews = reviewedPrices[product.id as keyof typeof reviewedPrices] ?? [];
   const comparison: ComparisonObservation[] = reviews.map(row => ({ ...row, method: "수동 확인" }));
   if (product.id === "p29") comparison.push({
@@ -93,6 +95,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           events={calculatorEvents(product)}
           categoryName={category?.name}
           initialResult={initialResult}
+          modelPhoto={model && { image: model.image, title: model.title }}
           initialTime={buildTime}
           product={product}
           productContext={productContext}

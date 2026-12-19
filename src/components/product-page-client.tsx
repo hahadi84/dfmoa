@@ -64,6 +64,7 @@ type ProductPageClientProps = {
   reviewedRows?: ComparisonObservation[];
   categoryName?: string;
   initialResult?: SearchApiResponse;
+  modelPhoto?: { image: string; title: string };
   initialTime: number;
   product: Product;
   productContext?: ContentContext | null;
@@ -75,6 +76,7 @@ export function ProductPageClient({
   reviewedRows = [],
   events,
   initialResult,
+  modelPhoto,
   initialTime,
   product,
   productContext,
@@ -216,6 +218,9 @@ export function ProductPageClient({
   });
   const { storeCount, representative: lowestOffer } = getPriceDisplay(offers);
   const productImageUrl = daily?.productImageUrl ?? initialResult?.productImageUrl ?? lowestOffer?.imageUrl;
+  // A model example is for identification only. Never pass it to offer rows or price data.
+  const example = productImageUrl ? undefined : modelPhoto;
+  const nameFallback = <strong className="meta-product-name">{product.query}</strong>;
   const domesticResult = domesticState.query === product.query ? domesticState.result : null;
   const domesticError = domesticState.query === product.query ? domesticState.error : null;
   const isDomesticLoading = domesticState.query !== product.query;
@@ -412,11 +417,17 @@ export function ProductPageClient({
 
       <aside className="sticky-panel">
         <div className="meta-panel">
-          {productImageUrl ? (
+          {productImageUrl || example ? (
             <div className="detail-product-visual">
-              <SafeProductImage src={productImageUrl} alt={`${product.displayName} 대표 이미지`} categorySlug={product.categorySlug} />
+              <SafeProductImage
+                src={productImageUrl ?? example?.image}
+                alt={example ? `${product.displayName} 모델 예시 · ${example.title}` : `${product.displayName} 대표 이미지`}
+                categorySlug={product.categorySlug}
+                fallback={example && nameFallback}
+              />
+              {example && <small>모델 예시 · 색상과 구성은 다를 수 있습니다.</small>}
             </div>
-          ) : <strong className="meta-product-name">{product.query}</strong>}
+          ) : nameFallback}
           <div className="meta-action-row">
             <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
               {datesPending ? "저장 기록" : historyOnly ? "이전 확인가" : getPriceStatusLabel(aggregateStatus)}

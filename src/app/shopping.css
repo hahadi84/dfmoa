@@ -60,8 +60,10 @@ details.benefit-application-panel { margin-block: 16px; background: #f7f9fb; pad
 .benefit-application-panel[open] > :not(summary) { margin-top: 14px; }
 :is(.detail-grid, .search-results-page) .eyebrow { display: none; }
 .detail-grid .sticky-panel { top: 88px; border: 0; }
-.detail-grid .detail-product-visual { border: 0; background: #f5f7f9; }
+.detail-grid .detail-product-visual { flex-direction: column; border: 0; background: #f5f7f9; }
 .detail-grid .detail-product-visual > img { mix-blend-mode: multiply; }
+.detail-grid .detail-product-visual small { padding: 0 8px 10px; font-size: 13px; color: #46596b; text-align: center; word-break: keep-all; }
+.detail-grid .detail-product-visual .meta-product-name + small { display: none; }
 .detail-grid .price-subtle { font-family: inherit; font-size: 14px; }
 .detail-grid .page-title, .detail-grid .fragrance-heading { margin: 0; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.4; letter-spacing: -.035em; text-wrap: pretty; }
 .detail-grid .page-description { margin-block: 12px 20px; font-size: 16px; line-height: 1.65; word-break: keep-all; }

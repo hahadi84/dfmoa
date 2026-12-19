@@ -8,13 +8,11 @@ import { categoryRows, categoryTitle, type CatalogEntry } from "@/lib/category-p
 import { quoteRows } from "@/lib/compare-board";
 import { comparisonData } from "@/lib/comparison-data";
 import demand from "../../../../data/search-demand.json";
-import photos from "@/lib/category-photos.json";
+import { getCatalogPhoto } from "@/lib/catalog-photo";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
 import { categories, getCategoryBySlug, getGuideBySlug, getProductsByCategory } from "@/lib/site-data";
 import { readPriceSnapshotsByProductId } from "@/lib/static-price-snapshots";
-
-const references: Record<string, { slug: string; image: string; title: string; code?: string; ssgCode?: string }> = photos;
 
 type CategoryPageProps = {
   params: Promise<{
@@ -55,8 +53,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const initial = comparisonData({ snapshots: Object.values(snapshots).flatMap(s => s ? [s] : []), demand });
   const catalog: CatalogEntry[] = categoryProducts.map(product => {
     const image = snapshots[product.id]?.productImage?.imageUrl;
-    const entry = references[product.id];
-    const reference = entry?.slug === product.slug ? entry : undefined;
+    const reference = getCatalogPhoto(product);
     const illustration = "/images/catalog/" + product.slug + ".webp";
     return {
       product,

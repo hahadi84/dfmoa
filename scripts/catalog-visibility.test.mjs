@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { load } from "cheerio";
+import { preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
 
 function readModule(name) {
   const exports = {};
@@ -40,6 +41,35 @@ test("supplemental model photos match a catalog slug and a documented source, wi
       assert.match(url.hostname, /^image[12]\.shilladfs\.com$/);
       assert.ok(url.pathname.includes(photo.sku), photo.slug);
       if (photo.code) assert.match(photo.code, /^\d+$/);
+    }
+  }
+});
+
+test("Korean detail pages keep exact photos first and label model examples only in the summary", () => {
+  for (const product of products) {
+    const file = "data/prices/" + product.id + ".json";
+    const snapshot = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+    const exact = snapshot?.productId === product.id && snapshot.productSlug === product.slug
+      ? preparePriceSnapshot(product, snapshot).productImage?.imageUrl : undefined;
+    const model = photos[product.id];
+    const $ = load(readFileSync("out/product/" + product.slug + "/index.html", "utf8"));
+    const panel = $(".meta-panel");
+    const image = panel.find(".detail-product-visual img");
+    const caption = panel.find(".detail-product-visual small");
+    if (exact) {
+      assert.equal(image.attr("src"), exact, product.slug);
+      assert.equal(caption.length, 0);
+    } else if (model?.slug === product.slug) {
+      assert.equal(image.attr("src"), model.image, product.slug);
+      assert.equal(image.attr("referrerpolicy"), "no-referrer");
+      assert.match(image.attr("alt"), /모델 예시/);
+      assert.match(caption.text(), /모델 예시.*구성/);
+      assert.equal($("img").filter((_, el) => $(el).attr("src") === model.image).length, 1);
+      assert.ok(!$('script[type="application/ld+json"]').text().includes(model.image));
+    } else {
+      assert.equal(image.length, 0, product.slug);
+      assert.equal(caption.length, 0);
+      assert.equal(panel.find(".meta-product-name").text(), product.query);
     }
   }
 });
