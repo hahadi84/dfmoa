@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages.filter(path => path.startsWith("/japan/clinics")).map(path => [path,"2026-11-28"] as [string,string]),
     [FLIGHTS_PATH, FLIGHTS_UPDATED],
     ["/flight-deals", latest([FLIGHTS_UPDATED, ...airlineEvents.map(event => event.checked)])],
-    ["/japan", latest([yenRate.date, "2026-12-18"])],
+    ["/japan", latest([yenRate.date, "2026-12-20"])],
     ["/airport", "2026-12-18"],
     ['/deals', monthlyDealReports[0].updatedAt],
     ['/benefit-reports', benefitReports[0].updatedAt],

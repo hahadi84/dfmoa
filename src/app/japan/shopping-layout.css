@@ -1,5 +1,19 @@
 .japan-shopping-layout { display:grid; gap:18px; align-items:start; }
 .japan-shopping-layout > * { min-width:0; }
+.japan-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.japan-shortcuts a { display: flex; justify-content: center; align-items: center; padding: 6px 14px; min-height: 44px; background: #fff; border: 1px solid #c6d4df; border-radius: 8px; color: #234359; text-align: center; word-break: keep-all; }
+.japan-shortcuts a:first-child, .japan-shortcuts a:hover { background: #183b53; color: #fff; }
+@media (max-width: 640px) {
+  .japan-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .japan-shortcuts a { font-size: .9rem; padding-inline: 4px; }
+}
+.japan-gifts { margin-top: 28px; }
+.japan-gifts ul { list-style: none; padding: 0; margin: 14px 0; border-top: 1px solid #d5dde2; }
+.japan-gifts li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid #d5dde2; }
+.japan-gifts strong { color: #20587c; font-variant-numeric: tabular-nums; }
+.japan-gifts h3, .japan-gifts strong { margin: 0; line-height: 1.5; font-size: 1.05rem; }
+.japan-gifts p { margin: 5px 0 0; line-height: 1.65; color: #465d6f; word-break: keep-all; overflow-wrap: anywhere; }
+.japan-gifts .button { margin-top: 14px; min-height: 44px; }
 .japan-shopping-layout article { padding:16px 0; border-bottom:1px solid #d5dde2; }
 .japan-shopping-layout article p { margin-block:8px; line-height:1.65; }
 .japan-shopping-layout :is(#departure-gifts,#yen-tools) { scroll-margin-top:6rem; }

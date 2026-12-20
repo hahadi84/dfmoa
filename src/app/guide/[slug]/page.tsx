@@ -9,6 +9,8 @@ import { guides, getGuideBySlug } from "@/lib/site-data";
 import { JapanRefundVisual } from "@/components/japan-refund-visual";
 import { JapanPriceExamples } from "@/components/japan-price-examples";
 import { JapanShoppingLink } from "@/components/japan-shopping-link";
+import { JapanShoppingList } from "@/components/japan-shopping-list";
+import yenRate from "../../../../data/content/yen-rate.json";
 import styles from "./guide.module.css";
 
 type GuidePageProps = {
@@ -102,6 +104,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <p className={styles.intro}>{guide.excerpt}</p>
         {["yen-rate-duty-free-comparison", "japan-shopping-price-checklist"].includes(slug) ? (
           <nav className={styles.quickLinks} aria-label="쇼핑 가격 비교 도구">
+            {slug === "japan-shopping-price-checklist" && <Link className="ghost-button" href="#japan-price-examples-title">향수·화장품·위스키 가격표</Link>}
             <JapanShoppingLink href="/japan#yen-calculator-title" kind="compare" source={slug === "japan-shopping-price-checklist" ? "japan_shopping_checklist" : slug}>엔화 금액을 원화로 계산</JapanShoppingLink>
             <Link className="ghost-button" href="/price-compare">같은 상품의 면세 가격 확인</Link>
             {slug === "japan-shopping-price-checklist" && <Link className="ghost-button" href="#japan-liquid-baggage">기내·위탁 수하물 확인</Link>}
@@ -117,7 +120,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
         {slug === "japan-mounjaro-travel-checklist" && <p className="section-copy"><Link href="/japan/clinics/mounjaro">일본 마운자로 상담 병원과 초진·서류 비용 확인</Link></p>}
         {slug === "japan-tax-refund-2026" ? <JapanRefundVisual /> : null}
-        {slug === "japan-shopping-price-checklist" ? <JapanPriceExamples source="japan_shopping_checklist" /> : null}
+        {slug === "japan-shopping-price-checklist" && <>
+          <JapanShoppingList rate={yenRate.rate} rateDate={yenRate.date} />
+          <JapanPriceExamples source="japan_shopping_checklist" />
+        </>}
         {slug === "yen-rate-duty-free-comparison" ? <p className="section-copy"><Link href="/guide/japan-shopping-price-checklist#japan-price-examples-title">디올·SK-II·히비키의 규격과 일본 가격 확인 자료 보기</Link></p> : null}
         <div className={styles.layout}>
           <nav className={styles.contents} aria-label="이 글의 목차">

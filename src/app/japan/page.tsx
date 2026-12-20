@@ -4,23 +4,47 @@ import Link from '@/components/app-link';
 import { YenComparisonCalculator } from '@/components/yen-comparison-calculator';
 import { JapanShoppingLink } from '@/components/japan-shopping-link';
 import { japanGuides } from '@/lib/japan-guides';
+import shopping from '@/lib/japan-shopping-list.json';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/json-ld';
 import rate from '../../../data/content/yen-rate.json';
 
 export const metadata = buildSeoMetadata({
-  title: '일본 공항 면세 쇼핑 가이드 | 나리타·간사이 선물과 엔화 계산기',
-  description: '나리타 제2터미널과 간사이 제1터미널의 국제선 면세 매장 위치, 도쿄바나나와 시로이코이비토 포장 구성을 확인하고 엔화 가격을 원화로 환산하세요.',
+  title: '일본 여행 쇼핑 가이드 | 추천 선물과 엔화 계산기',
+  description: '일본 쇼핑리스트 16종과 예산별 선물 조합, 나리타·간사이 공항 면세 매장 위치를 확인하고 현지 가격을 원화로 환산하세요.',
   path: '/japan',
   image: { path: '/og/default.png', alt: '면세모아 DFMOA' },
 });
+
+const giftIdeas = [
+  { title: '다이어리를 쓰는 친구에게', description: '프릭션 라이트 3색과 마일드라이너 한 자루, 모노 지우개를 한 세트로 묶어 보세요.', items: ['pilot', 'zebra', 'mono'] },
+  { title: '요리를 즐기는 가족에게', description: '무인양품 실리콘 조리 스푼과 마나 키와미 밥주걱을 하나씩 골랐어요.', items: ['spoon', 'marna'] },
+  { title: '동료 10명에게 한 봉씩', description: '가루비 자가포쿠루 소금맛 한 상자에 18g짜리 과자가 10봉 들어 있어요.', items: ['jaga'] },
+];
 
 export default function JapanPage() {
   return <section className="page-section is-tight japan-page"><div className="container">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd([buildBreadcrumbJsonLd([{ name: '홈', path: '/' }, { name: '일본 여행 쇼핑', path: '/japan' }])]) }} />
     <div className="breadcrumb"><Link href="/">홈</Link><span>/</span><span>일본 여행 쇼핑</span></div>
     <h1 className="page-title">일본 여행 쇼핑 가이드</h1>
-    <p className="page-description">귀국편 공항에서 살 선물과 매장을 고르고, 현지 가격을 원화로 비교하세요. <a href="#yen-tools">엔화 계산기 바로가기</a> · <Link className="text-link" href="/japan/flight-deals">일본 항공권 특가와 수하물 비용 비교</Link></p>
+    <nav className="japan-shortcuts" aria-label="일본 여행 쇼핑 바로가기">
+      <Link href="/guide/japan-shopping-price-checklist#japan-shopping-list">쇼핑리스트 16선</Link>
+      <a href="#yen-tools">엔화 계산기</a>
+      <a href="#departure-gifts">공항 면세 선물</a>
+      <Link href="/japan/flight-deals">항공권·수하물 비교</Link>
+    </nav>
     <div className="japan-shopping-layout">
+    <section className="japan-gifts" aria-labelledby="japan-gifts-title">
+      <h2 className="section-title" id="japan-gifts-title">일본에서 사 올 선물, 예산별로 고르기</h2>
+      <ul>{giftIdeas.map(idea => {
+        const total = idea.items.reduce((sum, id) => sum + shopping.items.find(item => item.id === id)!.yen, 0);
+        return <li key={idea.title}>
+          <strong>{total.toLocaleString('ko-KR')}엔</strong>
+          <div><h3>{idea.title}</h3><p>{idea.description}</p></div>
+        </li>;
+      })}</ul>
+      <p className="section-copy">공식 참고가 기준 · {shopping.checked} 확인. 매장별 가격과 재고는 다를 수 있어요.</p>
+      <Link className="button" href="/guide/japan-shopping-price-checklist#japan-shopping-list">일본어 상품명 보고 내 목록에 담기</Link>
+    </section>
     <section id="departure-gifts" className="japan-next">
       <h2 className="section-title">한국으로 돌아오는 날, 일본 공항에서 살 면세 선물</h2>
       <p className="section-copy">탑승권에서 출발 터미널을 먼저 확인하세요. 아래 두 매장은 국제선 보안검사를 마친 뒤 이용할 수 있습니다.</p>
@@ -32,7 +56,7 @@ export default function JapanPage() {
       <article><h3>오사카 간사이(KIX) 제1터미널 · 시로이코이비토</h3>
       <p>여럿이 나눌 과자를 찾는다면 2층 TASTE OF JAPAN 関西旅日記에서 시로이코이비토(白い恋人)를 찾아보세요. 초콜릿을 선호하는 사람에게는 같은 지점에서 취급하는 로이스(ROYCE’)도 선택지입니다. 포장 수량과 보관 방법을 보고 고르세요.</p>
       <p><strong>여럿이 나눌 때</strong> 시로이코이비토는 얇은 랑그드샤 쿠키 사이에 초콜릿을 넣은 과자입니다. 여섯 명이 두 가지 맛을 각각 두 장씩 맛보려면 화이트·블랙 혼합 24매입이 맞습니다. 제조사 구성은 각 12장입니다. 당일 이 구성이 있는지 매장에서 확인하세요.</p>
-      <a className="text-link" href="https://shop.ishiya.co.jp/products/shiroi-koibito_24_whiteblack">이시야 혼합 상자 구성 보기</a> · <a className="text-link" href="https://www.kansai-airport.or.jp/shop/s189">간사이공항 공식 매장 위치 보기</a>
+      <a className="text-link" href="https://shop.ishiya.co.jp/products/shiroikoibito_24wb">이시야 혼합 상자 구성 보기</a> · <a className="text-link" href="https://www.kansai-airport.or.jp/shop/s189">간사이공항 공식 매장 위치 보기</a>
       </article>
       <p className="section-copy">공항 공식 매장 안내 확인일 2026-11-29 · 당일 재고와 판매 가격은 매장에서 확인하세요.</p>
     </section>

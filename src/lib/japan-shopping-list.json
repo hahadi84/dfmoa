@@ -1,0 +1,165 @@
+{
+  "checked": "2026-12-20",
+  "items": [
+    {
+      "id": "jaga",
+      "category": "간식·차",
+      "name": "가루비 자가포쿠루",
+      "japanese": "じゃがポックル オホーツクの塩味",
+      "pack": "소금맛 18g × 10봉",
+      "yen": 1211,
+      "tip": "10명에게 한 봉씩 나누면 1인당 약 121엔이에요. 옥수수맛도 10봉이라 상자에서 ‘塩味’를 찾으세요.",
+      "url": "https://shop.calbee.jp/marche/shop/g/gMR21001/"
+    },
+    {
+      "id": "banana",
+      "category": "간식·차",
+      "name": "도쿄바나나 오리지널",
+      "japanese": "東京ばな奈「見ぃつけたっ」",
+      "pack": "커스터드 케이크 8개",
+      "yen": 1296,
+      "tip": "네 명에게 두 개씩 준다면 4개입 두 상자보다 8개입 한 상자가 86엔 저렴해요. 선물할 날짜와 포장에 적힌 기한을 비교하세요.",
+      "url": "https://www.tokyobanana.jp/products/banana.html"
+    },
+    {
+      "id": "ishiya",
+      "category": "간식·차",
+      "name": "이시야 시로이코이비토",
+      "japanese": "白い恋人 ホワイト＆ブラック",
+      "pack": "화이트 12장 + 블랙 12장",
+      "yen": 2289,
+      "tip": "열두 명에게 화이트와 블랙을 한 장씩 나누면 1인당 약 191엔이에요. 같은 24장짜리 중 화이트만 든 상자와 구분하세요.",
+      "url": "https://shop.ishiya.co.jp/products/shiroikoibito_24wb"
+    },
+    {
+      "id": "royce",
+      "category": "간식·차",
+      "name": "로이스 포테이토칩 초콜릿",
+      "japanese": "ポテトチップチョコレート オリジナル",
+      "pack": "오리지널 190g",
+      "yen": 1188,
+      "tip": "짭짤한 간식을 좋아하는 가족과 함께 먹기 좋아요. 제조사 보관 기준이 25℃ 이하여서 더운 날 오래 이동한다면 다른 간식이 편해요.",
+      "url": "https://www.royce.com/goods/detail/?in_category=C506&in_sort=2&o_no=8400&p=1"
+    },
+    {
+      "id": "ippodo",
+      "category": "간식·차",
+      "name": "잇포도 호지차 티백",
+      "japanese": "一保堂茶舗 ほうじ茶ティーバッグ",
+      "pack": "1잔용 12봉",
+      "yen": 1080,
+      "tip": "단 과자보다 구수한 차를 즐기는 분께 추천해요. 찻주전자가 없어도 한 잔씩 우릴 수 있어요.",
+      "url": "https://www.ippodo-tea.co.jp/collections/bancha/products/bancha5069111"
+    },
+    {
+      "id": "canmake",
+      "category": "뷰티",
+      "name": "캔메이크 크림 치크",
+      "japanese": "クリームチーク 16 アーモンドテラコッタ",
+      "pack": "16호 아몬드 테라코타",
+      "yen": 638,
+      "tip": "따뜻한 갈색이 감도는 블러셔를 찾을 때 골라 보세요. 손등에 얇게 펴 본 뒤 평소 쓰는 립 색과 맞춰 보세요.",
+      "url": "https://www.canmake.com/item/detail/cream-cheek/"
+    },
+    {
+      "id": "cezanne",
+      "category": "뷰티",
+      "name": "세잔느 펄 글로우 하이라이터",
+      "japanese": "パールグロウハイライト 01 シャンパンベージュ",
+      "pack": "01호 샴페인 베이지 · 브러시 포함",
+      "yen": 660,
+      "tip": "작은 화장품 파우치를 쓰는 분께 잘 맞아요. 분홍빛인 04호와 헷갈리기 쉬워 뒷면 번호를 확인하세요.",
+      "url": "https://www.cezanne.co.jp/lineup/4939553041122/"
+    },
+    {
+      "id": "lululun",
+      "category": "뷰티",
+      "name": "루루룬 하이드라 V 마스크",
+      "japanese": "ルルルン ハイドラ V マスク",
+      "pack": "7매입 1팩",
+      "yen": 880,
+      "tip": "한 종류를 먼저 써 보고 싶을 때 고르세요. 포장에 적힌 V와 7枚를 함께 보면 EX나 대용량과 구분하기 쉬워요.",
+      "url": "https://lululun.com/shop/information/20260901-01"
+    },
+    {
+      "id": "shiseido",
+      "category": "뷰티",
+      "name": "시세이도 메이크업 뷰러",
+      "japanese": "SHISEIDO メーキャップ アイラッシュカーラー",
+      "pack": "뷰러 본품 1개",
+      "yen": 1980,
+      "tip": "짙은 색조를 잘 쓰지 않는 분의 선물로도 좋아요. ‘替えゴム’만 적힌 상품은 교체용 고무예요.",
+      "url": "https://brand.shiseido.co.jp/products/makeup/tools-and-accessories/eyelash-curler/"
+    },
+    {
+      "id": "pilot",
+      "category": "문구",
+      "name": "파일럿 프릭션 라이트",
+      "japanese": "フリクションライト 3色セット",
+      "pack": "기본 3색 · SFL-30SL-3C",
+      "yen": 396,
+      "tip": "책에 표시한 부분을 자주 수정하는 분께 추천해요. 소프트·내추럴 색상 세트도 있어 품번 끝을 확인하세요.",
+      "url": "https://webcatalog.pilot.co.jp/products/DispDetail.do?itemID=t000100003643&volumeName=00004"
+    },
+    {
+      "id": "zebra",
+      "category": "문구",
+      "name": "제브라 마일드라이너",
+      "japanese": "マイルドライナー",
+      "pack": "양쪽 굵기가 다른 마커 1자루",
+      "yen": 132,
+      "tip": "다이어리를 꾸미는 분께는 자주 쓰는 색 한 자루가 실용적이에요. 넓은 쪽은 4mm, 가는 쪽은 1~1.4mm예요.",
+      "url": "https://www.zebra.co.jp/pro/detail/mildliner/"
+    },
+    {
+      "id": "mono",
+      "category": "문구",
+      "name": "톰보 모노 지우개",
+      "japanese": "モノ消しゴム",
+      "pack": "PE-01A 1개",
+      "yen": 77,
+      "tip": "작은 필통에 넣거나 문구 선물에 하나씩 곁들이기 좋아요. 포장 색이 같은 다른 크기도 있으니 PE-01A를 찾으세요.",
+      "url": "https://www.tombow.com/products/mono/"
+    },
+    {
+      "id": "spoon",
+      "category": "생활용품",
+      "name": "무인양품 실리콘 조리 스푼",
+      "japanese": "シリコーン 調理スプーン",
+      "pack": "기본형 약 26cm",
+      "yen": 490,
+      "tip": "카레를 젓고 바로 그릇에 덜 때 편해요. 검은색 기본형과 스몰, 나무 손잡이 제품은 가격이 달라요.",
+      "url": "https://www.muji.com/jp/ja/shop/045835/articles/muji-staff/1649441"
+    },
+    {
+      "id": "marna",
+      "category": "생활용품",
+      "name": "마나 키와미 밥주걱",
+      "japanese": "極しゃもじ ノーマル ホワイト",
+      "pack": "흰색 기본형 · K650W",
+      "yen": 528,
+      "tip": "밥을 자주 짓는 집에 줄 실용적인 선물이에요. 작은 사이즈와 프리미엄도 있어 K650W 표기를 확인하세요.",
+      "url": "https://marna.jp/shop/g/gK650W/"
+    },
+    {
+      "id": "cloth",
+      "category": "생활용품",
+      "name": "무인양품 휴대용 안경닦이",
+      "japanese": "携帯用メガネ拭き",
+      "pack": "125 × 150mm · 14매",
+      "yen": 80,
+      "tip": "안경이나 휴대폰 화면을 자주 닦는 분께 추천해요. 여행 중 한 장씩 꺼내 쓰기 좋은 부직포예요.",
+      "url": "https://www.muji.com/jp/ja/store/cmdty/detail/4550584465499"
+    },
+    {
+      "id": "brush",
+      "category": "생활용품",
+      "name": "무인양품 접이식 헤어브러시",
+      "japanese": "ポリプロピレン折りたたみヘアブラシ",
+      "pack": "접으면 9.8cm · 펼치면 18.4cm",
+      "yen": 190,
+      "tip": "파우치 길이가 10cm 정도라면 접은 크기부터 비교해 보세요. 여행 중에도 긴 손잡이를 쓸 수 있어요.",
+      "url": "https://www.muji.com/jp/ja/store/cmdty/detail/4550182202847"
+    }
+  ]
+}
