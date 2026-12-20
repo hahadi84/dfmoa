@@ -1,5 +1,6 @@
 import { shoppingPaths } from "@/lib/international";
 import { FLIGHTS_PATH, FLIGHTS_UPDATED } from "@/lib/japan-flights";
+import { destinationsPath, destinationsUpdated } from "@/lib/japan-destinations";
 import { airlineEvents } from "@/lib/airline-events";
 import { jaGimhaePickup, stationStatusCheckedAt } from "@/lib/busan-guides";
 import type { MetadataRoute } from "next";
@@ -39,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["ja", "zh"].flatMap(locale => [`/${locale}`, `/${locale}/compare`, `/${locale}/privacy`, `/${locale}/guide/incheon-duty-free-pickup`]),
     "/airport",
     FLIGHTS_PATH,
+    destinationsPath,
     "/flight-deals",
     "/best-seller-examples",
     "/benefits",
@@ -73,7 +75,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...benefitReports.map(report => [`/benefit-reports/${report.slug}`, report.updatedAt] as [string, string]),
     ...monthlyDealReports.map(report => [`/deals/${report.slug}`, report.updatedAt] as [string, string]),
     ...staticPages.filter(path => path.startsWith("/japan/clinics")).map(path => [path,"2026-11-28"] as [string,string]),
-    [FLIGHTS_PATH, FLIGHTS_UPDATED],
+    [FLIGHTS_PATH, latest([FLIGHTS_UPDATED, destinationsUpdated])],
+    [destinationsPath, destinationsUpdated],
     ["/flight-deals", latest([FLIGHTS_UPDATED, ...airlineEvents.map(event => event.checked)])],
     ["/japan", latest([yenRate.date, "2026-12-20"])],
     ["/airport", "2026-12-18"],

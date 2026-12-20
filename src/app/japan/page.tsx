@@ -4,13 +4,14 @@ import Link from '@/components/app-link';
 import { YenComparisonCalculator } from '@/components/yen-comparison-calculator';
 import { JapanShoppingLink } from '@/components/japan-shopping-link';
 import { japanGuides } from '@/lib/japan-guides';
+import { destinationsPath } from '@/lib/japan-destinations';
 import shopping from '@/lib/japan-shopping-list.json';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/json-ld';
 import rate from '../../../data/content/yen-rate.json';
 
 export const metadata = buildSeoMetadata({
   title: '일본 여행 쇼핑 가이드 | 추천 선물과 엔화 계산기',
-  description: '일본 쇼핑리스트 16종과 예산별 선물 조합, 나리타·간사이 공항 면세 매장 위치를 확인하고 현지 가격을 원화로 환산하세요.',
+  description: '일본 여행지 6곳의 하루 코스와 쇼핑리스트 16종, 나리타·간사이 공항 면세 매장 위치를 확인하고 현지 가격을 원화로 환산하세요.',
   path: '/japan',
   image: { path: '/og/default.png', alt: '면세모아 DFMOA' },
 });
@@ -28,9 +29,11 @@ export default function JapanPage() {
     <h1 className="page-title">일본 여행 쇼핑 가이드</h1>
     <nav className="japan-shortcuts" aria-label="일본 여행 쇼핑 바로가기">
       <Link href="/guide/japan-shopping-price-checklist#japan-shopping-list">쇼핑리스트 16선</Link>
+      <Link href={destinationsPath}>여행지 6곳과 지도</Link>
       <a href="#yen-tools">엔화 계산기</a>
       <a href="#departure-gifts">공항 면세 선물</a>
       <Link href="/japan/flight-deals">항공권·수하물 비교</Link>
+      <Link href="/guide/japan-tax-refund-2026">소비세 환급 안내</Link>
     </nav>
     <div className="japan-shopping-layout">
     <section className="japan-gifts" aria-labelledby="japan-gifts-title">

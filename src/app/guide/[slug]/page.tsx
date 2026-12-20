@@ -104,6 +104,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <p className={styles.intro}>{guide.excerpt}</p>
         {["yen-rate-duty-free-comparison", "japan-shopping-price-checklist"].includes(slug) ? (
           <nav className={styles.quickLinks} aria-label="쇼핑 가격 비교 도구">
+            {slug === "japan-shopping-price-checklist" && <Link className="ghost-button" href="/japan/destinations">여행지 6곳과 지도</Link>}
             {slug === "japan-shopping-price-checklist" && <Link className="ghost-button" href="#japan-price-examples-title">향수·화장품·위스키 가격표</Link>}
             <JapanShoppingLink href="/japan#yen-calculator-title" kind="compare" source={slug === "japan-shopping-price-checklist" ? "japan_shopping_checklist" : slug}>엔화 금액을 원화로 계산</JapanShoppingLink>
             <Link className="ghost-button" href="/price-compare">같은 상품의 면세 가격 확인</Link>

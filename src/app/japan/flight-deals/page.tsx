@@ -68,6 +68,7 @@ export default function JapanFlightDealsPage() {
           <div className={styles.links}>
             <JapanShoppingLink href="/price-compare" kind="compare" source="japan_flight_deals">면세 가격 비교</JapanShoppingLink>
             <Link href="/guide/japan-shopping-price-checklist#japan-shopping-list">일본 쇼핑리스트 16선</Link>
+            <Link href="/japan/destinations">일본 여행지 6곳과 도보 지도</Link>
             <Link href="/guide/japan-shopping-price-checklist#japan-liquid-baggage">향수·화장품·위스키 짐 싸는 법</Link>
             <Link href="/japan#yen-tools">엔화 계산기</Link>
             <JapanShoppingLink href="/airport/icn-t1" kind="pickup" source="japan_flight_deals">인천 T1 면세품 수령</JapanShoppingLink>
