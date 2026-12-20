@@ -115,7 +115,11 @@ export default async function DealsPage({ params }: DealsPageProps) {
             const benefits=report.benefits?.filter(b=>b.storeId===source.storeId) ?? [];
             return benefits.length?<section key={source.storeId} id={`benefits-${source.storeId}`} className="report-section">
               <h3 className="section-title">{source.name}</h3>
-              <BenefitEventList benefits={benefits.map(b=>({title:b.title,type:b.category ?? '공식 행사',url:b.url,description:`${b.startDate} ~ ${b.endDate} · ${b.checkedAt} 목록 확인 · ${b.description}`}))} />
+              <BenefitEventList benefits={benefits.map(b => ({
+                title: b.title, type: b.category ?? '공식 행사', url: b.url,
+                startDate: b.startDate, endDate: b.endDate,
+                description: `${b.startDate} ~ ${b.endDate} · ${b.checkedAt} 목록 확인 · ${b.description}`,
+              }))} />
             </section>:null;
           })}
           <div className="deal-rule-grid">

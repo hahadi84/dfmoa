@@ -32,7 +32,10 @@ export default function BenefitsPage() {
       const benefits=latest.benefits.filter(b=>b.storeId===source.storeId);
       return <details key={source.storeId} id={'benefits-'+source.storeId} className="surface-card" style={{marginTop:16,padding:20}}>
         <summary style={{cursor:'pointer',fontWeight:600}}>{source.name} · {benefits.length}개 기간 확인 행사</summary>
-        {benefits.length?<BenefitEventList benefits={benefits.map(b=>({title:b.title,type:b.category,url:b.url,description:b.startDate+' ~ '+b.endDate+' · '+b.checkedAt+' 목록 확인 · '+b.description}))} />:<p className="section-copy">현재 확인된 행사가 없습니다. 위 확인 상태와 공식 목록을 확인하세요.</p>}
+        {benefits.length ? <BenefitEventList benefits={benefits.map(b => ({
+          title: b.title, type: b.category, url: b.url, startDate: b.startDate, endDate: b.endDate,
+          description: `${b.startDate} ~ ${b.endDate} · ${b.checkedAt} 목록 확인 · ${b.description}`,
+        }))} /> : <p className="section-copy">현재 확인된 행사가 없습니다. 위 확인 상태와 공식 목록을 확인하세요.</p>}
         <a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.name} 공식 혜택 목록</a>
       </details>;
     })}

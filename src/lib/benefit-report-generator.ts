@@ -9,6 +9,8 @@ export type BenefitReportBenefit = {
   type: string;
   description: string;
   url: string;
+  startDate?: string;
+  endDate?: string;
 };
 
 export type BenefitReportStoreSection = {
@@ -180,6 +182,7 @@ export const benefitReports: BenefitReport[] = [
       summary: '공식 목록에서 기간이 확인된 행사입니다. 각 회원·결제수단·지점 조건은 원본에서 확인하세요.',
       benefitTypes: ['기간 확인'], benefits: report.benefits.filter(item=>item.storeId===source.storeId).map(item => ({
         title: item.title, type: 'category' in item?String(item.category):'공식 행사', url: item.url,
+        startDate: item.startDate, endDate: item.endDate,
         description: `${item.startDate} ~ ${item.endDate} · ${item.checkedAt} 목록 확인 · ${item.description}`,
       })),
       checkPoints: ['지난 호의 행사에는 종료된 혜택이 포함될 수 있습니다.', '수집 시점의 목록 노출은 개인별 할인 적용을 보장하지 않습니다.'],

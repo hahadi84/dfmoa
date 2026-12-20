@@ -5592,6 +5592,15 @@ textarea:focus,
 .benefit-current-page nav { gap: 8px 16px; margin: 16px 0; }
 .benefit-events .benefit-link-copy { gap: 6px; }
 .benefit-events .benefit-link-copy small { line-height: 1.6; }
+.benefit-expiry-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.benefit-expiry-filter input { width: 18px; height: 18px; margin: 0; }
 
 .country-purchase-table { overflow-x: auto; margin-block: 1rem 1.5rem; }
 .country-purchase-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
