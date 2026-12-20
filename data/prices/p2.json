@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
       "fetchedAt": "2026-12-19T10:09:49+09:00",
       "queryAttempted": true,
@@ -36,14 +36,15 @@
           "fetchedAt": "2026-12-19T10:09:49+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-20T09:40:28+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-19T01:09:49.093Z",
+      "fetchedAt": "2026-12-20T00:40:33.543Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +56,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-19T01:09:49.093Z",
+      "fetchedAt": "2026-12-20T00:40:33.543Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-19T01:09:49.093Z",
+      "fetchedAt": "2026-12-20T00:40:33.543Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

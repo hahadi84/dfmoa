@@ -3,15 +3,15 @@
   "productSlug": "byredo-blanche-100ml",
   "categorySlug": "perfume",
   "query": "바이레도 블랑쉬 100ml",
-  "fetchedAt": "2026-12-19T10:06:39+09:00",
-  "updatedAtLabel": "2026-12-19 10:06 기준",
+  "fetchedAt": "2026-12-20T09:36:59+09:00",
+  "updatedAtLabel": "2026-12-20 09:36 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-19T10:06:39+09:00",
+      "fetchedAt": "2026-12-20T09:36:59+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -33,7 +33,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Blanche%20EDP%20100ML",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/11/163113000265_20261111_08231503_12_163113000265_9.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-19T10:06:39+09:00"
+          "fetchedAt": "2026-12-20T09:36:59+09:00"
         }
       ],
       "error": null
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-19T01:06:39.163Z",
+      "fetchedAt": "2026-12-20T00:36:59.137Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-19T01:06:39.163Z",
+      "fetchedAt": "2026-12-20T00:36:59.137Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-19T01:06:39.164Z",
+      "fetchedAt": "2026-12-20T00:36:59.137Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

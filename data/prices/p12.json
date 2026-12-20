@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
       "fetchedAt": "2026-12-19T10:06:19+09:00",
       "queryAttempted": true,
@@ -34,14 +34,15 @@
           "fetchedAt": "2026-12-19T10:06:19+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-20T09:37:28+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-19T01:06:19.114Z",
+      "fetchedAt": "2026-12-20T00:37:33.561Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-19T01:06:19.114Z",
+      "fetchedAt": "2026-12-20T00:37:33.561Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +66,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-19T01:06:19.114Z",
+      "fetchedAt": "2026-12-20T00:37:33.561Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

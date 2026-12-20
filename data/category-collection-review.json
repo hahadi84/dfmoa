@@ -1,41 +1,4 @@
 {
-  "generatedAt": "2026-12-19T01:20:04.081Z",
-  "rejectedOffers": [
-    {
-      "productId": "p53",
-      "categorySlug": "watch",
-      "store": "shilla",
-      "sourceItemId": "shilla-006722002894",
-      "manufacturerRef": "T137.407.17.041.00",
-      "brand": "티쏘",
-      "title": "PRX 파워매틱 80 40mm",
-      "reason": "model_not_verified",
-      "observedAt": "2026-12-19T10:17:59+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080"
-    },
-    {
-      "productId": "p53",
-      "categorySlug": "watch",
-      "store": "shilla",
-      "sourceItemId": "shilla-006722003063",
-      "manufacturerRef": "T931.407.41.031.00",
-      "brand": "티쏘",
-      "title": "PRX 40mm 파워매틱 80 스틸 & 18K 골드 베젤",
-      "reason": "bundle_or_refill",
-      "observedAt": "2026-12-19T10:17:59+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080"
-    },
-    {
-      "productId": "p53",
-      "categorySlug": "watch",
-      "store": "shilla",
-      "sourceItemId": "shilla-006722002978",
-      "manufacturerRef": "T137.407.11.091.01",
-      "brand": "티쏘",
-      "title": "PRX 파워매틱 80 40mm",
-      "reason": "model_not_verified",
-      "observedAt": "2026-12-19T10:17:59+09:00",
-      "sourceUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080"
-    }
-  ]
+  "generatedAt": "2026-12-20T00:40:33.881Z",
+  "rejectedOffers": []
 }

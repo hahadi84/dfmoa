@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%A3%BC%EA%B0%90%EA%B7%A4%EC%B4%88%EC%BD%9C%EB%A6%BF",
       "fetchedAt": "2026-12-18T21:49:59+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "제주감귤초콜릿"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-886027000074",
@@ -34,7 +32,45 @@
           "fetchedAt": "2026-12-18T21:49:59+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-20T00:40:33.876Z",
+      "lastCheckedAt": "2026-12-18T21:49:59+09:00"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
+      "fetchedAt": "2026-12-20T00:40:33.876Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
+      "fetchedAt": "2026-12-20T00:40:33.876Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "request_failed_406"
+    },
+    "hyundai": {
+      "store": "hyundai",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
+      "fetchedAt": "2026-12-20T00:40:33.876Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     }
   },
   "productImage": {

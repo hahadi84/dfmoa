@@ -1,35 +1,27 @@
 {
-  "generatedAt": "2026-12-19T01:04:17.899Z",
+  "generatedAt": "2026-12-20T00:35:37.871Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
+    {
+      "productSlug": "byredo-blanche-100ml",
+      "count": 9
+    },
     {
       "productSlug": "dior-sauvage-edp-100ml",
       "count": 9
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 6
-    },
-    {
-      "productSlug": "creed-aventus-50ml",
-      "count": 4
-    },
-    {
-      "productSlug": "ballantines-21-700ml",
-      "count": 2
+      "count": 5
     },
     {
       "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 2
     },
     {
-      "productSlug": "aesop-resurrection-hand-balm-75ml",
-      "count": 1
-    },
-    {
-      "productSlug": "byredo-blanche-100ml",
-      "count": 1
+      "productSlug": "hera-black-cushion-15g",
+      "count": 2
     },
     {
       "productSlug": "goldendew-diamond-necklace",
@@ -40,11 +32,11 @@
       "count": 1
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "jbl-flip-6",
       "count": 1
     },
     {
-      "productSlug": "jbl-flip-6",
+      "productSlug": "lindt-swiss-luxury-selection",
       "count": 1
     },
     {
@@ -53,6 +45,10 @@
     },
     {
       "productSlug": "pandora-sparkling-charm",
+      "count": 1
+    },
+    {
+      "productSlug": "seiko-presage-cocktail-time",
       "count": 1
     },
     {
@@ -69,10 +65,6 @@
     },
     {
       "productSlug": "tumi-search-232789d",
-      "count": 1
-    },
-    {
-      "productSlug": "vivienne-westwood-wallet",
       "count": 1
     }
   ]

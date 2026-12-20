@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9D%B4%EB%AE%A8%20%EB%A9%80%ED%8B%B0%EB%B9%84%ED%83%80%EB%AF%BC",
       "fetchedAt": "2026-12-18T21:49:49+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "이뮨 멀티비타민"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-156028000028",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-18T21:49:49+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-20T00:40:33.848Z",
+      "lastCheckedAt": "2026-12-18T21:49:49+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%98%A4%EC%8F%98%EB%AA%B0%20%EC%9D%B4%EB%AE%A8",
-      "fetchedAt": "2026-12-18T01:24:21.253Z",
+      "fetchedAt": "2026-12-20T00:40:33.848Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%98%A4%EC%8F%98%EB%AA%B0%20%EC%9D%B4%EB%AE%A8",
-      "fetchedAt": "2026-12-18T01:24:21.253Z",
+      "fetchedAt": "2026-12-20T00:40:33.848Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%98%A4%EC%8F%98%EB%AA%B0%20%EC%9D%B4%EB%AE%A8",
-      "fetchedAt": "2026-12-18T01:24:21.253Z",
+      "fetchedAt": "2026-12-20T00:40:33.848Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

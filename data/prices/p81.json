@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98",
       "fetchedAt": "2026-12-19T10:18:39+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "골드 컬렉션"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-056427000460",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-19T10:18:39+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-20T00:40:33.877Z",
+      "lastCheckedAt": "2026-12-19T10:18:39+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-19T01:18:39.468Z",
+      "fetchedAt": "2026-12-20T00:40:33.877Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-19T01:18:39.468Z",
+      "fetchedAt": "2026-12-20T00:40:33.877Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EA%B3%A0%EB%94%94%EB%B0%94%20%EA%B3%A8%EB%93%9C%20%EC%BB%AC%EB%A0%89%EC%85%98%2015%EC%A1%B0%EA%B0%81",
-      "fetchedAt": "2026-12-19T01:18:39.468Z",
+      "fetchedAt": "2026-12-20T00:40:33.877Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
