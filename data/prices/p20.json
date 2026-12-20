@@ -32,19 +32,7 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-20T09:36:06+09:00"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
-      "fetchedAt": "2026-12-20T00:36:08.529Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
+      "lastCheckedAt": "2026-12-21T00:33:34+09:00"
     },
     "shinsegae": {
       "store": "shinsegae",
@@ -74,7 +62,19 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-20T00:36:08.529Z"
+      "lastCheckedAt": "2026-12-20T15:33:38.787Z"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%20125ml",
+      "fetchedAt": "2026-12-20T00:36:08.529Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "hyundai": {
       "store": "hyundai",

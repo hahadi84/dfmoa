@@ -11,12 +11,15 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2015%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-20T00:40:33.829Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-21T00:33:04+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
+      "attempted_queries": [
+        "글렌피딕 15년 700ml",
+        "글렌피딕15년700ml"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",

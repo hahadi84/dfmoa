@@ -3,18 +3,20 @@
   "productSlug": "sulwhasoo-first-care-serum-90ml",
   "categorySlug": "beauty",
   "query": "설화수 윤조에센스 90ml",
-  "fetchedAt": "2026-12-19T10:12:29+09:00",
-  "updatedAtLabel": "2026-12-19 10:12 기준",
+  "fetchedAt": "2026-12-21T00:32:49+09:00",
+  "updatedAtLabel": "2026-12-21 00:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%2090ml",
-      "fetchedAt": "2026-12-19T10:12:29+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-21T00:32:49+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "설화수 윤조에센스 90ml"
+      ],
       "items": [
         {
           "id": "shilla-670610001167",
@@ -31,12 +33,10 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%206%EC%84%B8%EB%8C%80%2090ml",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2026/02/20/670610001167_20260220_09155236_12_670610001167_1.JPG",
           "matchScore": 103,
-          "fetchedAt": "2026-12-19T10:12:29+09:00"
+          "fetchedAt": "2026-12-21T00:32:49+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-20T00:40:33.826Z",
-      "lastCheckedAt": "2026-12-19T10:12:29+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

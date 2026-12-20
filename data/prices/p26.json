@@ -3,9 +3,38 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-20T09:36:06+09:00",
-  "updatedAtLabel": "2026-12-20 09:36 기준",
+  "fetchedAt": "2026-12-20T15:33:39.980Z",
+  "updatedAtLabel": "2026-12-21 00:33 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
+      "fetchedAt": "2026-12-20T15:33:39.980Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "조니워커 블루라벨 750ml"
+      ],
+      "items": [
+        {
+          "id": "shinsegae-102447200008",
+          "title": "조니워커 블루라벨 750ml",
+          "brand": "조니워커",
+          "priceUsd": 158.9,
+          "priceKrw": 214499,
+          "priceBasis": "guest",
+          "regularUsdPrice": 227,
+          "imageUrl": "https://img.ssgdfs.com/upload/C00001/goos/org/747/261204001412747.png?RS=500&SF=webp",
+          "url": "https://www.ssgdfs.com/kr/main/initMain",
+          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
+          "fetchedAt": "2026-12-20T15:33:39.980Z"
+        }
+      ],
+      "error": null
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -48,36 +77,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-18T01:18:01.964Z",
-      "queryAttempted": true,
-      "httpStatus": 200,
-      "matched_via": null,
-      "attempted_queries": [
-        "조니워커 블루라벨 750ml"
-      ],
-      "items": [
-        {
-          "id": "shinsegae-102447200008",
-          "title": "조니워커 블루라벨 750ml",
-          "brand": "조니워커",
-          "priceUsd": 158.9,
-          "priceKrw": 214642,
-          "priceBasis": "guest",
-          "regularUsdPrice": 227,
-          "imageUrl": "https://img.ssgdfs.com/upload/C00001/goos/org/747/261204001412747.png?RS=500&SF=webp",
-          "url": "https://www.ssgdfs.com/kr/main/initMain",
-          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
-          "fetchedAt": "2026-12-18T01:18:01.964Z"
-        }
-      ],
-      "error": "listing_not_featured",
-      "lastCheckedAt": "2026-12-20T00:35:52.188Z"
     },
     "hyundai": {
       "store": "hyundai",
