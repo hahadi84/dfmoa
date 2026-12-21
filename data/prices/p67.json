@@ -35,7 +35,7 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-20T00:40:33.872Z",
+      "pausedAt": "2026-12-21T00:59:39.490Z",
       "lastCheckedAt": "2026-12-19T10:18:14+09:00"
     },
     "lotte": {
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-20T00:40:33.872Z",
+      "fetchedAt": "2026-12-21T00:59:39.490Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-20T00:40:33.872Z",
+      "fetchedAt": "2026-12-21T00:59:39.490Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-20T00:40:33.872Z",
+      "fetchedAt": "2026-12-21T00:59:39.491Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

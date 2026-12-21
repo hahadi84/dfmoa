@@ -35,7 +35,7 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-20T00:40:33.827Z",
+      "pausedAt": "2026-12-21T00:59:39.450Z",
       "lastCheckedAt": "2026-12-19T10:12:39+09:00"
     },
     "lotte": {
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EA%B0%88%EC%83%89%EB%B3%91%20100ml",
-      "fetchedAt": "2026-12-20T00:40:33.827Z",
+      "fetchedAt": "2026-12-21T00:59:39.450Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EA%B0%88%EC%83%89%EB%B3%91%20100ml",
-      "fetchedAt": "2026-12-20T00:40:33.827Z",
+      "fetchedAt": "2026-12-21T00:59:39.450Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EA%B0%88%EC%83%89%EB%B3%91%20100ml",
-      "fetchedAt": "2026-12-20T00:40:33.827Z",
+      "fetchedAt": "2026-12-21T00:59:39.450Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

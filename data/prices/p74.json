@@ -33,7 +33,7 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-20T00:40:33.850Z",
+      "pausedAt": "2026-12-21T00:59:39.470Z",
       "lastCheckedAt": "2026-12-19T10:16:29+09:00"
     },
     "lotte": {
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-20T00:40:33.850Z",
+      "fetchedAt": "2026-12-21T00:59:39.470Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-20T00:40:33.850Z",
+      "fetchedAt": "2026-12-21T00:59:39.470Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%86%94%EA%B0%80%20%EB%B9%84%ED%83%80%EB%AF%BCD3%201000%2090%EC%A0%95",
-      "fetchedAt": "2026-12-20T00:40:33.850Z",
+      "fetchedAt": "2026-12-21T00:59:39.470Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

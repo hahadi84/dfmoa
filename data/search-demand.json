@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T00:35:37.871Z",
+  "generatedAt": "2026-12-21T00:59:13.171Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -13,15 +13,19 @@
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 5
+      "count": 4
     },
     {
       "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 2
     },
     {
-      "productSlug": "hera-black-cushion-15g",
-      "count": 2
+      "productSlug": "ballantines-21-700ml",
+      "count": 1
+    },
+    {
+      "productSlug": "coach-tabby-shoulder-bag",
+      "count": 1
     },
     {
       "productSlug": "goldendew-diamond-necklace",
@@ -32,7 +36,7 @@
       "count": 1
     },
     {
-      "productSlug": "jbl-flip-6",
+      "productSlug": "hera-black-cushion-15g",
       "count": 1
     },
     {
@@ -44,7 +48,15 @@
       "count": 1
     },
     {
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "count": 1
+    },
+    {
       "productSlug": "pandora-sparkling-charm",
+      "count": 1
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
       "count": 1
     },
     {

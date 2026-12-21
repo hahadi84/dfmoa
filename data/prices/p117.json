@@ -32,14 +32,26 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-21T00:33:24+09:00"
+      "lastCheckedAt": "2026-12-21T09:59:29+09:00"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2050ml",
+      "fetchedAt": "2026-12-21T00:59:33.855Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
-      "fetchedAt": "2026-12-20T15:33:28.805Z",
+      "fetchedAt": "2026-12-21T00:59:33.855Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -49,24 +61,12 @@
       "items": [],
       "error": "request_failed_406"
     },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2050ml",
-      "fetchedAt": "2026-12-20T00:36:23.556Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
-    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%2050ml",
-      "fetchedAt": "2026-12-20T00:36:23.556Z",
+      "fetchedAt": "2026-12-21T00:59:33.855Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

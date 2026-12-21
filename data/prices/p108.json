@@ -33,7 +33,7 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-20T00:40:33.867Z",
+      "pausedAt": "2026-12-21T00:59:39.486Z",
       "lastCheckedAt": "2026-12-19T10:17:28+09:00"
     },
     "lotte": {
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST7120-SSS",
-      "fetchedAt": "2026-12-20T00:40:33.867Z",
+      "fetchedAt": "2026-12-21T00:59:39.486Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST7120-SSS",
-      "fetchedAt": "2026-12-20T00:40:33.867Z",
+      "fetchedAt": "2026-12-21T00:59:39.486Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST7120-SSS",
-      "fetchedAt": "2026-12-20T00:40:33.867Z",
+      "fetchedAt": "2026-12-21T00:59:39.486Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

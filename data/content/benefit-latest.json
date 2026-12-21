@@ -170,6 +170,18 @@
       "description": "환율(Spread) 최대 90% 우대혜택"
     },
     {
+      "id": "lotte:1056987",
+      "storeId": "lotte",
+      "title": "브랜든",
+      "category": "행사·기타",
+      "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056987",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-21",
+      "checkedAt": "2026-12-21",
+      "linkType": "detail",
+      "description": "슈즈 파우치 라이트 증정"
+    },
+    {
       "id": "lotte:1057088",
       "storeId": "lotte",
       "title": "빌리프",
@@ -2348,8 +2360,8 @@
       "sourceUrl": "https://kor.lottedfs.com/kr/eventmain/benefit?onOff=ON",
       "checkedAt": "2026-12-21",
       "status": "ok",
-      "count": 119,
-      "scannedCount": 276,
+      "count": 120,
+      "scannedCount": 277,
       "lastVerifiedAt": "2026-12-21",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },
