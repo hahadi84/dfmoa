@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { FavoriteButton } from "@/components/product-actions";
-import { SafeProductImage } from "@/components/product-image";
+import { ProductImageFallback, SafeProductImage } from "@/components/product-image";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import Link from "@/components/app-link";
@@ -73,9 +73,10 @@ function detailAction(product: Product, hasPrice: boolean) {
   return hasPrice ? "가격 기록과 예상 결제액 보기" : "상품 규격과 공식 판매처 보기";
 }
 
-export function SearchPageClient({ observations, productImages, initialTime }: {
+export function SearchPageClient({ observations, productImages, modelPhotos, initialTime }: {
   observations: Record<string, SearchObservation[]>;
   productImages: Record<string, string>;
+  modelPhotos: Record<string, { image: string; title: string }>;
   initialTime: number;
 }) {
   const searchParams = useSearchParams();
@@ -297,6 +298,7 @@ export function SearchPageClient({ observations, productImages, initialTime }: {
   const productImageUrl = catalogMatch
     ? collection?.result?.productImageUrl ?? productImages[catalogMatch.id] ?? primary?.imageUrl ?? records[0]?.offer?.imageUrl
     : undefined;
+  const example = catalogMatch && !productImageUrl ? modelPhotos[catalogMatch.id] : undefined;
   const recentRecord = recordedPrices.find(row => observationState(row.observedAt, now) === "recent");
   const noRecentPrice = !comparablePrices.length && !recentRecord;
   const unavailableStores = catalogMatch && noRecentPrice ? soldOutChecks(catalogMatch.id, now) : [];
@@ -348,9 +350,16 @@ export function SearchPageClient({ observations, productImages, initialTime }: {
         {catalogMatch && (
           <div className="search-match">
             <Link href={`/product/${catalogMatch.slug}`} onClick={() => openProduct(catalogMatch, "exact_match")}>
-              <SafeProductImage key={catalogMatch.id} src={productImageUrl} alt="" categorySlug={catalogMatch.categorySlug} />
+              <SafeProductImage
+                key={catalogMatch.id}
+                src={productImageUrl ?? example?.image}
+                alt={example ? `${example.title} 모델 예시` : ""}
+                categorySlug={catalogMatch.categorySlug}
+                fallback={example && <ProductImageFallback alt="" categorySlug={catalogMatch.categorySlug} />}
+              />
               <span>
                 <strong>{catalogMatch.query}</strong>
+                {example && <small className="match-model-note">모델 예시 · 색상과 구성은 다를 수 있습니다.</small>}
                 {primary && <span className="match-price">
                   {getStoreById(primary.storeId)?.shortName} {primary.conditionalPriceKrw ? "로그인 전" : "확인가"} {formatKrw(primary.krwPrice)}
                   <time dateTime={primary.observedAt}>{primary.updatedAt} KST</time>

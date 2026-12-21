@@ -6,13 +6,16 @@ import ts from "typescript";
 import { load } from "cheerio";
 import { preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
 
-function readModule(name) {
+function readModule(name, imports = {}) {
   const exports = {};
   const source = readFileSync("src/lib/" + name + ".ts", "utf8");
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
-  runInNewContext(outputText, { exports });
+  runInNewContext(outputText, { exports, require: id => {
+    assert.ok(Object.hasOwn(imports, id), id);
+    return imports[id];
+  } });
   return exports;
 }
 
@@ -20,6 +23,30 @@ const { categories, products } = readModule("site-data");
 const { categoryRows } = readModule("category-products");
 
 const photos = JSON.parse(readFileSync("src/lib/category-photos.json", "utf8"));
+const { searchModelPhotos } = readModule("catalog-photo", { "./category-photos.json": { default: photos } });
+
+test("search examples require the exact catalog ID and slug and carry only the photo and caption", () => {
+  const examples = searchModelPhotos(products, {});
+  for (const product of products) {
+    const photo = photos[product.id];
+    if (!photo || photo.slug !== product.slug) {
+      assert.equal(examples[product.id], undefined);
+      continue;
+    }
+    const example = examples[product.id];
+    assert.deepEqual(Object.keys(example).sort(), ["image", "title"]);
+    assert.equal(example.image, photo.image);
+    assert.equal(example.title, photo.title);
+    const different = { ...product, slug: product.slug + "-set" };
+    assert.equal(searchModelPhotos([different], {})[product.id], undefined);
+  }
+});
+
+test("a saved photo takes precedence in search even when there is no current offer", () => {
+  const saved = Object.fromEntries(products.map(p => [p.id, "/saved/" + p.slug + ".jpg"]));
+  assert.equal(Object.keys(searchModelPhotos(products, saved)).length, 0);
+});
+
 test("supplemental model photos match a catalog slug and a documented source, without prices", () => {
   for (const [id, photo] of Object.entries(photos)) {
     assert.equal(products.find(p => p.id === id)?.slug, photo.slug);

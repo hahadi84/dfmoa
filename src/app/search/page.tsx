@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SearchPageClient } from "@/components/search-page-client";
+import { searchModelPhotos } from "@/lib/catalog-photo";
+import { products } from "@/lib/site-data";
 import { readSearchObservations } from "@/lib/static-price-snapshots";
 
 const initialTime = Date.now();
@@ -19,9 +21,10 @@ export const metadata: Metadata = {
 };
 
 export default function SearchPage() {
+  const search = readSearchObservations();
   return (
     <Suspense fallback={null}>
-      <SearchPageClient {...readSearchObservations()} initialTime={initialTime} />
+      <SearchPageClient {...search} modelPhotos={searchModelPhotos(products, search.productImages)} initialTime={initialTime} />
     </Suspense>
   );
 }
