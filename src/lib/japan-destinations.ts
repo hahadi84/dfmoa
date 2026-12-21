@@ -1,7 +1,9 @@
+import type photos from './japan-destination-photos.json';
+
 export const destinationsPath = '/japan/destinations';
 export const destinationsUpdated = '2026-12-20';
 
-type Stop = [name: string, japanese: string, suggestion: string];
+type Stop = [name: keyof typeof photos, japanese: string, suggestion: string];
 type Destination = {
   slug: string;
   name: string;
@@ -9,6 +11,7 @@ type Destination = {
   theme: string;
   location: string;
   stops: [Stop, Stop, Stop];
+  coverStop: 0 | 1 | 2;
   short: string;
   gift: string;
   sources: [label: string, url: string][];
@@ -17,6 +20,7 @@ type Destination = {
 export const destinations: Destination[] = [
   {
     slug: 'tokyo', name: '도쿄', area: '아사쿠사', theme: '전통 간식과 강변 산책', location: '東京都台東区',
+    coverStop: 1,
     stops: [
       ['나카미세 거리', '仲見世商店街', '가미나리몬의 붉은 제등 아래에서 출발해요. 참배길을 따라 걸으며 전통 부채와 간식 가게를 둘러보세요.'],
       ['센소지', '浅草寺', '호조몬을 지나 본당까지 걸어 보세요. 다시 같은 길로 돌아오기보다 동쪽 골목을 거쳐 강변으로 나가면 풍경이 달라져요.'],
@@ -30,6 +34,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'osaka', name: '오사카', area: '미나미', theme: '빈티지 쇼핑과 야경', location: '大阪市中央区',
+    coverStop: 2,
     stops: [
       ['아메리카무라', 'アメリカ村 三角公園', '삼각공원을 기준으로 골목의 빈티지 옷 가게를 먼저 둘러보세요. 입어 볼 옷이 많다면 이곳에 시간을 가장 넉넉하게 두세요.'],
       ['신사이바시스지', '心斎橋筋商店街', '상점가를 따라 남쪽으로 내려오며 화장품과 일용품을 비교해 보세요. 도톤보리 쪽으로 걸으면 왔던 길을 되짚을 필요가 없어요.'],
@@ -44,6 +49,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'kyoto', name: '교토', area: '히가시야마', theme: '사찰과 돌길 산책', location: '京都市東山区',
+    coverStop: 0,
     stops: [
       ['기요미즈데라', '清水寺', '사찰을 먼저 둘러보고 언덕 아래로 내려오는 순서예요. 일찍 도착했다면 상점이 열리기 전에 본당 주변 전망을 즐기세요.'],
       ['산넨자카', '産寧坂', '돌계단을 내려가 니넨자카 쪽으로 이어 가세요. 야사카탑을 바라보며 걷다가 찻집에서 쉬어 가기 좋은 구간이에요.'],
@@ -57,6 +63,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'fukuoka', name: '후쿠오카', area: '하카타', theme: '비 오는 날의 상점가', location: '福岡市博多区',
+    coverStop: 2,
     stops: [
       ['가와바타 상점가', '川端通商店街', '나카스카와바타역 쪽부터 지붕이 있는 상점가를 걸어 보세요. 하카타 인형을 구경하고 식당에서 점심을 해결하기 좋은 구간이에요.'],
       ['구시다 신사', '櫛田神社', '하카타의 전통을 만날 수 있는 신사예요. 비가 계속 오면 맞은편 하카타 마치야 향토관에서 옛 생활상을 살펴보세요.'],
@@ -70,6 +77,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'sapporo', name: '삿포로', area: '오도리', theme: '공원과 눈 오는 날 쇼핑', location: '札幌市中央区',
+    coverStop: 0,
     stops: [
       ['오도리 공원', '大通公園', '공원을 따라 산책하다가 남쪽의 다누키코지로 향하세요. 눈이나 비가 오면 오도리역에서 지하상가 폴타운을 이용해 이동할 수 있어요.'],
       ['다누키코지 상점가', '狸小路商店街', '지붕이 있는 긴 상점가예요. 빈티지 의류가 궁금하면 1초메 쪽으로, 일본차를 찾는다면 7초메 쪽으로 방향을 잡으세요.'],
@@ -84,6 +92,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'naha', name: '오키나와 나하', area: '국제거리', theme: '도자기와 현지 시장', location: '沖縄県那覇市',
+    coverStop: 2,
     stops: [
       ['쓰보야 야치문 거리', '壺屋やちむん通り', '오키나와 도자기 가게들이 모인 돌길이에요. 마음에 드는 그릇을 발견하면 지름과 깊이를 함께 비교해 보세요.'],
       ['마키시 공설시장', '第一牧志公設市場', '시장 구경과 점심을 한 번에 즐기기 좋아요. 1층에서 고른 재료를 2층에서 조리하려면 주문 전에 조리비와 이용 방법을 물어보세요.'],

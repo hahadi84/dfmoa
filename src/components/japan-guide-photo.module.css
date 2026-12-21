@@ -1,0 +1,56 @@
+.frame {
+  position: relative;
+  align-self: center;
+  border-radius: 10px;
+  background: #fff;
+}
+.frame > img, .unavailable { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: contain; }
+.unavailable { display: grid; place-items: center; padding: 8px; font-size: .82rem; text-align: center; line-height: 1.5; color: #536878; background: #eff4f7; }
+.frame .zoom, .frame .zoom:hover {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 5px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+.frame .zoom { display: none; }
+.frame > img + .zoom { display: flex; }
+@media (scripting: none), print {
+  .frame > img + .zoom { display: none; }
+}
+.zoom svg { padding: 5px; border-radius: 50%; background: #ffffffeb; color: #173b53; box-shadow: 0 1px 5px #0d243933; }
+.zoom:hover svg { background: #173b53; color: #fff; }
+.frame .zoom:focus-visible, .viewer :is(button,a):focus-visible { outline: 3px solid #196ea7; outline-offset: 3px; }
+.viewer {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  margin: auto;
+  width: min(94vw, 760px);
+  max-height: 94dvh;
+  color: #172d3d;
+  background: white;
+  overscroll-behavior: contain;
+}
+.viewer::backdrop { background: #0d233cc2; }
+.content { padding: 12px 16px 16px; text-align: center; line-height: 1.6; }
+.content form { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 1.1rem; text-align: left; }
+.viewer .content button {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: #f0f5f9;
+  border: 0;
+  border-radius: 50%;
+  color: #173b53;
+  cursor: pointer;
+}
+.content img { display: block; width: 100%; height: auto; max-height: min(58dvh, 560px); object-fit: contain; margin: 10px 0; }
+.content [lang] { font-weight: 600; word-break: normal; }
+.content a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: #175c88; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }

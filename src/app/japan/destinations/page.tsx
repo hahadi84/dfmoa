@@ -1,5 +1,8 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, MapPinned } from 'lucide-react';
+import Image from 'next/image';
 import Link from '@/components/app-link';
+import { JapanGuidePhoto } from '@/components/japan-guide-photo';
+import photos from '@/lib/japan-destination-photos.json';
 import { destinations, destinationsPath, destinationsUpdated, walkingDirections } from '@/lib/japan-destinations';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/json-ld';
 import { buildSeoMetadata, DEFAULT_OG_IMAGE } from '@/lib/seo-metadata';
@@ -30,6 +33,9 @@ export default function JapanDestinationsPage() {
       <p className={styles.lead}>관심 있는 도시를 고르면 같은 지역에서 걸어서 둘러볼 세 곳을 볼 수 있어요. 도착일이나 귀국일에는 반나절 코스를 참고하세요.</p>
       <nav id="cities" aria-label="도시별 코스 바로가기" className={styles.cities}>
         {destinations.map(city => <a key={city.slug} href={'#' + city.slug}>
+          <div className={styles.cover}>
+            <Image src={photos[city.stops[city.coverStop][0]].src} fill unoptimized alt="" />
+          </div>
           <strong>{city.name}<ArrowDown size={16} aria-hidden /></strong>
           <span>{city.theme}</span>
         </a>)}
@@ -46,6 +52,8 @@ export default function JapanDestinationsPage() {
           {city.stops.map(([name, local, tip], index) => <li key={local}>
             <span className={styles.number} aria-hidden>{index + 1}</span>
             <div><h3>{name} <span lang="ja">{local}</span></h3><p>{tip}</p></div>
+            <JapanGuidePhoto className={styles.photo} src={photos[name].src} alt={photos[name].alt}
+              name={name} japanese={local} />
           </li>)}
         </ol>
         <dl className={styles.tips}>
@@ -56,6 +64,19 @@ export default function JapanDestinationsPage() {
           {city.sources.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={14} aria-hidden /></a>)}
           <a href="#cities">도시 목록 <ArrowUp size={14} aria-hidden /></a>
         </div>
+        <details className={styles.credits}>
+          <summary>사진 출처와 이용 조건</summary>
+          <ul>
+            {city.stops.map(([name]) => {
+              const { source, author, license, licenseUrl } = photos[name];
+              return <li key={name}>
+                <a href={source} target="_blank" rel="noreferrer">{name} · {author}</a>
+                {' · Wikimedia Commons · '}
+                {licenseUrl ? <a href={licenseUrl} target="_blank" rel="noreferrer">{license}</a> : '퍼블릭 도메인'}
+              </li>;
+            })}
+          </ul>
+        </details>
       </section>)}
       <nav className={styles.next} aria-label="일본 여행 예산과 쇼핑">
         <Link className="button" href="/guide/japan-shopping-price-checklist#japan-shopping-list">쇼핑리스트 16선과 예산 계산</Link>

@@ -19,6 +19,26 @@ test('each city has its own anchor, a half-day alternative and an official sourc
   }
 });
 
+test('city covers reuse attributed stop photos that ship with the static site', () => {
+  const photos = JSON.parse(readFileSync('src/lib/japan-destination-photos.json', 'utf8'));
+  const files = new Set();
+  for (const city of guide.destinations) {
+    assert.ok(city.stops[city.coverStop], city.slug);
+    for (const [name] of city.stops) {
+      const photo = photos[name];
+      assert.ok(photo.alt && photo.author && photo.license, name);
+      assert.match(photo.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      if (photo.license !== 'Public domain') {
+        assert.equal(new URL(photo.licenseUrl).origin, 'https://creativecommons.org');
+      }
+      assert.match(photo.src, /^\/images\/japan\/[a-z-]+\.jpg$/);
+      assert.equal(readFileSync('public' + photo.src).readUInt16BE(), 0xffd8, name);
+      assert.ok(!files.has(photo.src), name);
+      files.add(photo.src);
+    }
+  }
+});
+
 test('city walking directions keep all three Japanese stops in the displayed order', () => {
   for (const city of guide.destinations) {
     const url = new URL(guide.walkingDirections(city));

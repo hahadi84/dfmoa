@@ -27,3 +27,11 @@ test('per-recipient estimates and Tokyo Banana size comparison agree with the ci
   const fourPackYen = 691;
   assert.ok(eight.tip.includes((2 * fourPackYen - eight.yen) + '엔'));
 });
+
+test('Japan checklist photos each have a distinct image and a public source', () => {
+  assert.equal(new Set(items.map(item => item.image)).size, items.length);
+  for (const item of items) {
+    assert.equal(new URL(item.image).protocol, 'https:', item.id);
+    assert.equal(new URL(item.imageSource ?? item.url).protocol, 'https:', item.id);
+  }
+});

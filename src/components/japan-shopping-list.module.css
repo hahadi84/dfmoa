@@ -29,7 +29,8 @@
 .tools label, .tools textarea { display: block; width: 100%; }
 .tools textarea { margin-top: 8px; padding: 10px; font: inherit; }
 .rows { padding: 0; margin: 14px 0 0; list-style: none; border-top: 1px solid #cbd9e2; }
-.item { display: grid; grid-template-columns: minmax(0, 1fr) 195px; gap: 24px; padding: 20px 0 10px; border-bottom: 1px solid #d8e2e9; }
+.item { display: grid; grid-template-columns: clamp(108px, 14vw, 140px) minmax(0, 1fr) 172px; gap: 20px; padding: 20px 0; border-bottom: 1px solid #d8e2e9; }
+.thumbnail { width: 100%; aspect-ratio: 1; border: 1px solid #d8e2e9; }
 .product h4, .cost strong { margin: 0; font-size: 1.125rem; font-weight: 650; line-height: 1.5; }
 .product [lang], .cost > span { display: block; margin-top: 3px; color: #526776; font-size: .9rem; line-height: 1.55; }
 .product [lang] { word-break: normal; }
@@ -44,15 +45,16 @@
 .groupTitle, .staticTitle { margin: 22px 0 8px; font-size: 1.1rem; }
 .staticTitle, .inactive { display: none; }
 @media (max-width: 640px) {
-  .item { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 18px 0 14px; }
+  .item { grid-template-columns: clamp(84px, 27vw, 120px) minmax(0, 1fr) auto; gap: 3px 10px; padding: 18px 0 14px; }
+  .thumbnail { grid-area: 1 / 1 / 5 / 2; }
   .cost, .product { display: contents; }
-  .product h4 { grid-area: 1 / 1; }
-  .cost strong { grid-area: 1 / 2; }
-  .product [lang] { grid-area: 2 / 1 / auto / 3; }
-  .cost > span { grid-area: 3 / 1 / auto / 3; text-align: left; margin-top: 0; }
-  .product p { grid-area: 4 / 1 / auto / 3; margin: 3px 0 7px; font-size: .96rem; }
-  .product a { grid-area: 5 / 1; justify-self: start; }
-  .controls { grid-area: 5 / 2; margin: 0; }
+  .product h4 { grid-area: 1 / 2 / auto / -1; font-size: 1.05rem; }
+  .product [lang] { grid-area: 2 / 2 / auto / -1; margin: 0; }
+  .cost > span { grid-area: 3 / 2 / auto / -1; text-align: left; margin: 0; }
+  .cost strong { grid-area: 4 / 2 / auto / -1; text-align: left; }
+  .product p { grid-area: 5 / 1 / auto / -1; margin: 6px 0; font-size: .96rem; }
+  .product a { grid-area: 6 / 1 / auto / 3; justify-self: start; }
+  .controls { grid-area: 6 / 3; margin: 0; }
   .basket { flex-wrap: wrap; padding: 14px; }
   .basket button { flex: 1 0 auto; }
   .filters { gap: 5px; }
