@@ -3,38 +3,22 @@
   "productSlug": "sony-wh-ch720n",
   "categorySlug": "electronics",
   "query": "소니 WH-CH720N",
-  "fetchedAt": "2026-12-20T09:39:33+09:00",
-  "updatedAtLabel": "2026-12-20 09:39 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=CH720N",
-      "fetchedAt": "2026-12-20T09:39:33+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [
-        {
-          "id": "shilla-284429000023",
-          "manufacturerRef": "92485311",
-          "title": "WH-CH720N/W",
-          "brand": "소니",
-          "priceUsd": 123.48,
-          "priceKrw": 166686,
-          "regularUsdPrice": 123.48,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=WH-CH720N%2FW",
-          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/02/03/284429000023_20250203_18551665_12_284429000023_1.JPG",
-          "matchScore": 0,
-          "fetchedAt": "2026-12-20T09:39:33+09:00"
-        }
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5521557",
+      "fetchedAt": "2026-12-22T16:31:26+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "92485311"
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-22T03:07:48.437Z",
-      "lastCheckedAt": "2026-12-20T09:39:33+09:00"
+      "items": [],
+      "error": "sold_out"
     },
     "lotte": {
       "store": "lotte",

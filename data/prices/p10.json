@@ -3,41 +3,35 @@
   "productSlug": "byredo-blanche-100ml",
   "categorySlug": "perfume",
   "query": "바이레도 블랑쉬 100ml",
-  "fetchedAt": "2026-12-20T09:36:59+09:00",
-  "updatedAtLabel": "2026-12-20 09:36 기준",
+  "fetchedAt": "2026-12-22T16:30:50+09:00",
+  "updatedAtLabel": "2026-12-22 16:30 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-20T09:36:59+09:00",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
+      "fetchedAt": "2026-12-22T16:30:50+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "product_detail",
       "attempted_queries": [
-        "바이레도 블랑쉬 100ml"
+        "65204847"
       ],
       "items": [
         {
           "id": "shilla-163113000265",
           "manufacturerRef": "65204847",
-          "title": "Blanche EDP 100ML",
           "brand": "바이레도",
+          "title": "Blanche EDP 100ML",
           "priceUsd": 253,
-          "priceKrw": 341525,
-          "regularUsdPrice": 253,
-          "discountRate": null,
+          "priceKrw": 339247,
           "priceBasis": "guest",
-          "conditionalPriceUsd": 215.05,
-          "conditionalPriceKrw": 290296,
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Blanche%20EDP%20100ML",
-          "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/11/163113000265_20261111_08231503_12_163113000265_9.JPG",
-          "matchScore": 111,
-          "fetchedAt": "2026-12-20T09:36:59+09:00"
+          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
+          "fetchedAt": "2026-12-22T16:30:50+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-22T12:07:43+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
