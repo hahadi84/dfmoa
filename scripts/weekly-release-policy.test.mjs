@@ -351,6 +351,7 @@ for (const [subject, previousSubject] of [
   ['release(requested-benefit-period-photos): 2026-12-20', 'release(requested-catalog-recovery): 2026-12-18'],
   ['release(requested-japan-shopping-travel): 2026-12-20', 'release(requested-benefit-period-photos): 2026-12-20'],
   ['release(requested-search-model-photos): 2026-12-21', 'release(weekly): 2026-12-21'],
+  ['release(requested-price-collection): 2026-12-22', 'release(requested-search-model-photos): 2026-12-21'],
 ]) {
   test(`${subject} can publish once on its requested Korean date`, () => {
     const dayStart = Date.parse(subject.slice(-10) + 'T00:00:00+09:00');
