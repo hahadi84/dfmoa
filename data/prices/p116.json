@@ -6,36 +6,6 @@
   "fetchedAt": "2026-12-20T09:36:19+09:00",
   "updatedAtLabel": "2026-12-20 09:36 기준",
   "sources": {
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
-      "fetchedAt": "2026-12-11T11:30:16.879Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "딥티크 도손 오 드 퍼퓸 75ml"
-      ],
-      "items": [
-        {
-          "id": "shinsegae-103988000079",
-          "manufacturerRef": "DOSONP75CV1",
-          "observationMethod": "official_page_review",
-          "title": "오 드 퍼퓸 도손 75ml",
-          "brand": "딥티크",
-          "priceKrw": 271920,
-          "priceUsd": 206,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
-          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
-          "fetchedAt": "2026-12-11T11:30:16.879Z"
-        }
-      ],
-      "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-21T19:39:50.163Z"
-    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -65,26 +35,56 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-21T09:59:23+09:00"
+      "lastCheckedAt": "2026-12-22T12:07:23+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-21T00:59:28.869Z",
+      "fetchedAt": "2026-12-22T03:07:28.427Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
     },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+      "fetchedAt": "2026-12-11T11:30:16.879Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "딥티크 도손 오 드 퍼퓸 75ml"
+      ],
+      "items": [
+        {
+          "id": "shinsegae-103988000079",
+          "manufacturerRef": "DOSONP75CV1",
+          "observationMethod": "official_page_review",
+          "title": "오 드 퍼퓸 도손 75ml",
+          "brand": "딥티크",
+          "priceKrw": 271920,
+          "priceUsd": 206,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000079",
+          "fetchedAt": "2026-12-11T11:30:16.879Z"
+        }
+      ],
+      "error": "request_failed_406",
+      "lastCheckedAt": "2026-12-22T03:07:28.427Z"
+    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-21T00:59:28.869Z",
+      "fetchedAt": "2026-12-22T03:07:28.428Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

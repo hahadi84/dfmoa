@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T00:59:13.171Z",
+  "generatedAt": "2026-12-22T03:07:02.714Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -9,18 +9,22 @@
     },
     {
       "productSlug": "dior-sauvage-edp-100ml",
-      "count": 9
+      "count": 8
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 4
+      "count": 3
     },
     {
-      "productSlug": "bleu-de-chanel-edp-100ml",
+      "productSlug": "sony-wh-ch720n",
       "count": 2
     },
     {
       "productSlug": "ballantines-21-700ml",
+      "count": 1
+    },
+    {
+      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 1
     },
     {
@@ -29,6 +33,10 @@
     },
     {
       "productSlug": "goldendew-diamond-necklace",
+      "count": 1
+    },
+    {
+      "productSlug": "hamilton-khaki-field-mechanical",
       "count": 1
     },
     {
@@ -64,19 +72,11 @@
       "count": 1
     },
     {
-      "productSlug": "sony-wh-ch720n",
-      "count": 1
-    },
-    {
       "productSlug": "tiffany-return-to-tiffany-bracelet",
       "count": 1
     },
     {
-      "productSlug": "tom-ford-oud-wood-50ml",
-      "count": 1
-    },
-    {
-      "productSlug": "tumi-search-232789d",
+      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]
