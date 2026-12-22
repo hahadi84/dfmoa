@@ -15,7 +15,7 @@ const examples = [
   [{ id: "p118", brand: "Diptyque", volume: "100ml" }, "딥티크", "오 드 뚜왈렛 도손 100ml", "DOSON100V2", "064113000599"],
 ];
 
-function fixture([, brand, title, ref, sku]) {
+function fixture([product, brand, title, ref, sku]) {
   return `<div class="pro_detail"><div class="pro_info">
     <div class="brand-info"><span class="bname-ko">${brand}</span></div>
     <p class="info_name">${title}</p>
@@ -27,7 +27,10 @@ function fixture([, brand, title, ref, sku]) {
     <div class="product_info_number"><div class="product_number"><ul>
       <li><strong class="number_title">REF.NO</strong><span class="number_text">${ref}</span></li>
       <li><strong class="number_title">SKU.NO</strong><span class="number_text">${sku}</span></li>
-    </ul></div></div>`;
+    </ul></div></div>
+    <div class="pro_top_btnarea"><div class="pro_total_info">
+      <div class="add_remove code${shillaDetail(product.id).code}"></div><div class="total_sum"></div>
+    </div><button>바로구매</button></div>`;
 }
 
 test("Shilla public detail requires one visible guest amount and the registered reference, SKU, size and brand", () => {

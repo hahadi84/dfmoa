@@ -1,6 +1,7 @@
 import { reportPilotComparison } from "./pilot-comparison.mjs";
 import fs from "node:fs";
-import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
+import { filterVerifiedSnapshot, preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
+import { observationState } from "../src/lib/observation-policy.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
@@ -25,7 +26,7 @@ const CATEGORY_LABELS = {
   other: "기타",
 };
 const SOURCE_ORDER = ["shilla", "lotte", "hyundai", "shinsegae"];
-const MATCHED_VIA_ORDER = ["original", "alias_en", "alias_nospace"];
+const MATCHED_VIA_ORDER = ["original", "alias_en", "alias_nospace", "product_detail"];
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -110,10 +111,10 @@ function summarize(records) {
 function printSummary(title, summary) {
   console.log(title);
   console.log(`총 상품: ${summary.total}`);
-  console.log(`최소 1건 성공: ${summary.success}`);
-  console.log(`전부 실패: ${summary.failures.length}`);
+  console.log(`보관 가격 있음 ${summary.success}`);
+  console.log(`보관 가격 없음 ${summary.failures.length}`);
   console.log("");
-  console.log("카테고리별 성공률:");
+  console.log("카테고리별 보관 가격 비율");
   for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
     const stat = summary.categories[category];
 
@@ -121,7 +122,7 @@ function printSummary(title, summary) {
       continue;
     }
 
-    const suffix = stat.failures.length ? ` (실패: ${stat.failures.join(", ")})` : "";
+    const suffix = stat.failures.length ? ` (없음 ${stat.failures.join(", ")})` : "";
     console.log(`  ${label} ${stat.success}/${stat.total}${suffix}`);
   }
   console.log("");
@@ -182,8 +183,16 @@ const allProductSummary = summarize(allProductRecords);
 const missingSnapshotCount = allProductRecords.filter((record) => !record.snapshot).length;
 
 console.log("== DFMOA Price Coverage Report ==");
-printSummary("대표 수집 상품", selectedSummary);
-console.log("소스별 성공 건수(중복 포함):");
+const now = Date.now();
+const recentCount = products.filter(product => {
+  const snapshot = preparePriceSnapshot(product, snapshotBySlug.get(product.slug), now);
+  return getSourceEntries(snapshot).some(([, source]) =>
+    getValidItems(source).some(item => observationState(item.fetchedAt ?? source.fetchedAt, now) === "recent"));
+}).length;
+console.log(`일일 수집 신규 확인 ${manifest.successfulCount}/${manifest.attemptedCount}개 · ${manifest.generatedAtKst} KST`);
+console.log(`최근 72시간 검증 가격 보유 ${recentCount}/${products.length}개 · 수동 확인 포함`);
+printSummary("자동 수집 보관 자료 · 유효기간 적용 전", selectedSummary);
+console.log("소스별 보관 건수(중복 포함)");
 for (const sourceId of SOURCE_ORDER) {
   console.log(`  ${sourceId}: ${String(selectedSummary.sources[sourceId] ?? 0).padStart(4, " ")}`);
 }
@@ -193,16 +202,16 @@ for (const key of MATCHED_VIA_ORDER) {
   console.log(`  ${key}: ${String(selectedSummary.matchedVia[key] ?? 0).padStart(5, " ")}`);
 }
 console.log("");
-console.log(`수집 시도 상품: ${attemptedSummary.total}`);
-console.log(`수집 시도 중 최소 1건 성공: ${attemptedSummary.success}`);
-console.log(`수집 시도 중 전부 실패: ${attemptedSummary.failures.length}`);
+console.log(`일일 대상 상품 ${attemptedSummary.total}`);
+console.log(`대상 중 보관 가격 있음 ${attemptedSummary.success}`);
+console.log(`대상 중 보관 가격 없음 ${attemptedSummary.failures.length}`);
 console.log("");
 console.log(`전체 상품 페이지: ${allProductSummary.total}`);
-console.log(`전체 상품 페이지 중 offers 있음: ${allProductSummary.success}`);
-console.log(`전체 상품 페이지 중 offers 없음: ${allProductSummary.failures.length}`);
+console.log(`전체 상품 중 보관 가격 있음 ${allProductSummary.success}`);
+console.log(`전체 상품 중 보관 가격 없음 ${allProductSummary.failures.length}`);
 console.log(`스냅샷 미생성 상품: ${missingSnapshotCount}`);
 console.log("");
-console.log("전체 상품 페이지 카테고리별 offers:");
+console.log("전체 상품 카테고리별 보관 가격");
 for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
   const stat = allProductSummary.categories[category];
 
@@ -213,7 +222,7 @@ for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
   console.log(`  ${label} ${stat.success}/${stat.total}`);
 }
 console.log("");
-console.log("수집 시도 실패 상품 목록:");
+console.log("보관 가격이 없는 대상 상품");
 if (!attemptedSummary.failures.length) {
   console.log("  - 없음");
 } else {

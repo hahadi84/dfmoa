@@ -1,6 +1,6 @@
 import { formatObservationTime, observationState } from "../src/lib/observation-policy.mjs";
 import { pilotBottle } from "../src/lib/whisky-pilot.mjs";
-import { shillaDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { shillaCollectionDetail, shillaDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 import { hasPublicPriceEvidence, preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
 export function validateSearchDemand(value, knownSlugs, now = Date.now()) {
   if (!value || value.windowDays !== 7 || value.metric !== "daily_tab_product_searches" ||
@@ -50,11 +50,29 @@ export function mergeSnapshotAfterFailure(previous, current, product) {
     const prior = previous?.sources?.[key];
     if (source.status !== "error" || source.items?.length || !prior?.items?.length) return [key, source];
     // A failed anonymous detail request does not invalidate a previously observed public sale price.
-    const detail = key === "shilla" ? shillaDetail(current.productId) : key === "shinsegae" && shinsegaeDetail(current.productId);
+    const route = key === "shilla" && shillaCollectionDetail(current.productId);
+    const detail = key === "shilla" ? (route?.url === source.searchUrl ? route : shillaDetail(current.productId)) :
+      key === "shinsegae" && shinsegaeDetail(current.productId);
     if (detail && source.searchUrl !== detail.url) return [key, source];
     const error = source.error ?? "";
     // A stock notice is a successful inventory observation, not a transport failure.
     if (error === "sold_out" || error === "stock_unverified") return [key, source];
+    // A paused route is not a new inventory check. For a search-to-detail
+    // migration, carry over only the same verified SKU within its original TTL.
+    const paused = error === "detail_paused" && source.queryAttempted === false;
+    if (detail && key === "shilla" && (paused || !shillaDetail(current.productId))) {
+      const now = Date.parse(source.fetchedAt);
+      if (!product || prior.store !== key || source.store !== key ||
+          ![previous, current].every(s => s.productId === product.id && s.productSlug === product.slug) ||
+          !(Date.parse(prior.fetchedAt) <= now) ||
+          !(paused || (source.queryAttempted && /^(?:HTTP (?:403|406|429|5\d\d)|fetch failed|타임아웃|The operation was aborted due to timeout)$/.test(error)))) return [key, source];
+      const items = preparePriceSnapshot(product, previous, now).sources.shilla.items.filter(item =>
+        !item.observationMethod && item.id === "shilla-" + detail.sku && item.manufacturerRef === detail.ref &&
+        Date.parse(item.fetchedAt) <= now && observationState(item.fetchedAt, now) === "recent");
+      const checked = paused ? { pausedAt: source.fetchedAt, lastCheckedAt: prior.lastCheckedAt ?? prior.fetchedAt }
+        : { lastCheckedAt: source.fetchedAt };
+      return [key, items.length ? { ...source, ...checked, items, fetchedAt: prior.fetchedAt } : source];
+    }
     if (!detail && key === "shilla" && (error === "HTTP 403" || error === "search_paused")) {
       const items = recentShillaSearchItems(product, previous, current);
       const checked = error === "search_paused"

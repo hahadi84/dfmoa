@@ -27,6 +27,22 @@ export function shillaDetail(productId) {
   if (listing) return { ...listing, url: "https://www.shilladfs.com/estore/kr/ko/p/" + listing.code };
 }
 
+// These products also have valid older search observations and images. Only
+// require detail evidence for offers collected from the new product pages.
+const shillaSearchUpgrades = {
+  p1: { code: "3390888", sku: "162513000012", ref: "1105042" },
+  p3: { code: "5899365", sku: "670610001167", ref: "111175065" },
+  p10: { code: "5495371", sku: "163113000265", ref: "65204847" },
+  p15: { code: "4428115", sku: "209313000004", ref: "L5072402" },
+  p102: { code: "5521557", sku: "284429000023", ref: "92485311" },
+};
+
+export function shillaCollectionDetail(productId) {
+  const listing = shillaSearchUpgrades[productId];
+  if (!listing) return shillaDetail(productId);
+  return { ...listing, url: "https://www.shilladfs.com/estore/kr/ko/p/" + listing.code };
+}
+
 // Keep the established EDT page and its history separate until an EDT 75ml reference is verified.
 const doSon75mlRefs = { p9: [], p116: [listings.p116.ref] };
 export function isDoSon75ml(productId) {

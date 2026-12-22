@@ -11,7 +11,13 @@ export function writeComparisonData() {
     const snapshot = JSON.parse(fs.readFileSync(path.join(directory, file), "utf8"));
     const sources = {};
     for (const [store, source] of Object.entries(snapshot.sources)) {
-      if (!source.items?.length) continue;
+      if (!source.items?.length) {
+        // Never let a manual price reappear over a newer inventory observation.
+        if (["sold_out", "stock_unverified"].includes(source.error)) {
+          sources[store] = { store, items: [], status: "error", error: source.error, fetchedAt: source.fetchedAt };
+        }
+        continue;
+      }
       const { items, status, fetchedAt, lastCheckedAt } = source;
       sources[store] = { items, status, fetchedAt, lastCheckedAt, store };
     }

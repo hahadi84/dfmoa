@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm ci
-      - run: node --test scripts/shilla-search-retention.test.mjs scripts/price-recovery.test.mjs
+      - run: node --test scripts/shilla-search-retention.test.mjs scripts/price-recovery.test.mjs scripts/price-collection.test.mjs
       - name: Recheck eligible stores without replacing unrelated observations
         run: node scripts/snapshot-prices.mjs --recover
         timeout-minutes: 30
@@ -62,12 +62,15 @@ jobs:
         continue-on-error: true
         run: node scripts/content-refresh.mjs
       - name: Run snapshot
-        # Uses public duty-free search pages only; no Netlify environment variables are required.
+        id: prices
+        # Uses public search, listing and approved catalog detail URLs.
         run: npm run snapshot
         # Retailer crawl delays apply to each page, including alternate searches.
         timeout-minutes: 35
       - name: Record verified whisky comparison after collection
         run: node scripts/report-coverage.mjs --record-pilot
+      - name: List popular products for manual verification
+        run: npm run prices:review
       - name: Commit updated prices
         if: always()
         id: commit
@@ -88,6 +91,11 @@ jobs:
           fi
       # Collection is daily; publishing is performed by the Monday review only.
       # Do not call build hooks: they bypass Netlify's ignore command.
+      - name: Report critical price shortfall after saving verified results
+        if: always() && steps.prices.outputs.collection_level == 'error'
+        run: |
+          echo "Fewer than two fresh product prices. Check the collection summary."
+          exit 1
       - name: Report airline data errors
         if: always() && steps.airlines.outcome == 'failure'
         run: |

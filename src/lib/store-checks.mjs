@@ -22,6 +22,8 @@ export function applyStoreChecks(snapshot, now = Date.now()) {
   for (const row of checks) {
     if (row.productId !== snapshot.productId || observationState(row.checkedAt, now) === "unknown") continue;
     const prior = sources[row.store];
+    if (["sold_out", "stock_unverified"].includes(prior?.error) &&
+        Date.parse(prior.fetchedAt) >= Date.parse(row.checkedAt)) continue;
     const newer = prior?.items?.some(item =>
       Date.parse(item.fetchedAt ?? prior.fetchedAt) > Date.parse(row.checkedAt));
     if (newer) continue;

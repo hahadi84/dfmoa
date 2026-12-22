@@ -1,7 +1,7 @@
 import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import { applyStoreChecks, matchesReviewedListing } from "./store-checks.mjs";
-import { isDoSon75ml, matchesDoSonReference, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
+import { isDoSon75ml, matchesDoSonReference, shillaCollectionDetail, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
 export const OFFER_VALIDATION_VERSION = 'exact-product-v5';
@@ -16,7 +16,8 @@ export function hasPublicPriceEvidence(productId, storeId, item) {
  if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
  if (productId === "p116" && storeId === "shilla") return item.id === DO_SON_EDP_SHILLA_ID;
- const shilla = shillaDetail(productId);
+ const viaDetail = [item.url, item.priceEvidenceUrl].some(url => typeof url === "string" && url.includes("/estore/kr/ko/p/"));
+ const shilla = viaDetail ? shillaCollectionDetail(productId) : shillaDetail(productId);
  if (shilla && storeId === "shilla") return item.id === "shilla-" + shilla.sku &&
    item.manufacturerRef === shilla.ref && item.priceEvidenceUrl === shilla.url;
  const detail = shinsegaeDetail(productId);
@@ -143,6 +144,8 @@ export function getOfferMatchReason(product, item) {
  if (product.id === 'p116' && item.id?.startsWith('shilla-') && item.id !== DO_SON_EDP_SHILLA_ID) return 'different_or_unverified_model';
  const detail = shinsegaeDetail(product.id);
  const shilla = shillaDetail(product.id);
+ if (product.id === 'p102' && item.id === 'shilla-' + shillaCollectionDetail(product.id).sku &&
+     !/WH[\s-]*CH720N\/W$/i.test(title.trim())) return 'different_or_unverified_model';
  if (shilla && item.id?.startsWith('shilla-')) {
    if (item.id !== 'shilla-' + shilla.sku || item.manufacturerRef !== shilla.ref) return 'manufacturer_reference_not_verified';
  } else if (detail && item.manufacturerRef && item.manufacturerRef !== detail.ref) return 'manufacturer_reference_not_verified';

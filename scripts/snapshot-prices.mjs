@@ -12,6 +12,8 @@ import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
 import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
+import { shillaCollectionDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { reportCollection, summarizeCollection } from "./price-diagnostics.mjs";
 const collectRetailers = createRetailerCollector();
 const collectShilla = scheduledShilla(fetchShillaPrices);
 
@@ -294,26 +296,29 @@ export function recordObservation(product, raw) {
   return snapshot;
 }
 
-export { buildSnapshot };
+export { buildSnapshot, loadSiteData };
 
 async function recover(products, cache) {
-  const totals = { eligible: 0, attempted: 0, fresh: 0 };
+  const observations = [];
   for (const product of products) {
     const file = path.join(PRICE_DIR, product.id + ".json");
     if (!fs.existsSync(file)) continue;
     const stores = recoveryStores(product, JSON.parse(fs.readFileSync(file, "utf8")));
     if (!stores.length) continue;
-    totals.eligible++;
     const raw = await collectProduct(product, cache, stores);
+    const skipped = {};
     for (const [store, source] of Object.entries(raw.sources)) {
-      if (!source.queryAttempted) delete raw.sources[store];
+      if (!source.queryAttempted) {
+        skipped[store] = source;
+        delete raw.sources[store];
+      }
     }
-    if (!Object.keys(raw.sources).length) continue;
-    totals.attempted++;
-    if (hasValidPrice(recordObservation(product, raw))) totals.fresh++;
+    const verified = Object.keys(raw.sources).length ? recordObservation(product, raw) : raw;
+    observations.push({ sources: { ...verified.sources, ...skipped } });
   }
-  if (totals.attempted) writeComparisonData();
-  console.log("[recovery]", totals);
+  const summary = summarizeCollection(observations);
+  if (summary.queried) writeComparisonData();
+  reportCollection(summary);
 }
 
 async function main() {
@@ -332,6 +337,7 @@ async function main() {
   const productBySlug = new Map(products.map((product) => [product.slug, product]));
   const selected = [];
   const attempted = [];
+  const observations = [];
   const failures = [];
   const rejectedOffers = [];
   let searchDemand = { generatedAt: null, windowDays: 7, metric: "daily_tab_product_searches", products: [] };
@@ -361,6 +367,7 @@ async function main() {
       }
     }
     const snapshot = recordObservation(product, raw);
+    observations.push(snapshot);
     const successful = hasValidPrice(snapshot);
     if (successful) {
       const [sourceId, source] = getPrimarySourceEntry(snapshot);
@@ -377,10 +384,18 @@ async function main() {
   // Keep priority comparisons and verified Do Son sizes independent of the daily demand order.
   await collect(productBySlug.get("ballantines-21-700ml"));
   await collect(productBySlug.get("johnnie-walker-blue-label-750ml"));
-  await collect(productBySlug.get("kiehls-ultra-facial-cream-125ml"));
+  // Give the most requested verified detail a turn before repeated denials
+  // on other details can pause the whole route. Keep all fixed comparisons.
+  const popularDetail = searchDemand.products.map(item => productBySlug.get(item.productSlug))
+    .find(product => shillaCollectionDetail(product.id));
+  if (popularDetail) await collect(popularDetail);
+  const collectOnce = async slug => {
+    if (!attempted.includes(slug)) await collect(productBySlug.get(slug));
+  };
+  await collectOnce("kiehls-ultra-facial-cream-125ml");
   await collect(productBySlug.get("diptyque-do-son-edp-75ml"));
-  await collect(productBySlug.get("diptyque-do-son-edt-50ml"));
-  await collect(productBySlug.get("diptyque-do-son-edt-100ml"));
+  await collectOnce("diptyque-do-son-edt-50ml");
+  await collectOnce("diptyque-do-son-edt-100ml");
   await collect(productBySlug.get("citizen-tsuyosa-nj015"));
   for (const { productSlug } of searchDemand.products.slice(0, 30)) {
     const product = productBySlug.get(productSlug);
@@ -435,6 +450,7 @@ async function main() {
       hour12: false,
     }).format(new Date()),
     requiredTotal: REQUIRED_TOTAL,
+    diagnostics: summarizeCollection(observations),
     searchDemandGeneratedAt: searchDemand.generatedAt,
     prioritizedSlugs: searchDemand.products.slice(0, 30).map((item) => item.productSlug),
     selectedCount: selected.length,
@@ -457,11 +473,10 @@ async function main() {
   const rate = attempted.length ? (100 * successfulSelectionCount / attempted.length).toFixed(1) + "%" : "n/a";
   console.log(`[snapshot] fresh ${successfulSelectionCount}/${attempted.length} (${rate}), unpriced ${failures.length}, selected without price ${selectedFailureCount}`);
 
-  // Keep the daily snapshot flowing unless we produced no usable prices at all.
-  // Partial freshness is better than blocking commits and serving multi-day stale data.
-  if (successfulSelectionCount === 0) {
-    process.exitCode = 1;
-  }
+  // CI reports a critical shortfall after recording comparisons and committing
+  // any verified data. Local callers also get a failing exit status.
+  const level = reportCollection(manifest.diagnostics, REQUIRED_TOTAL);
+  if (level === "error" && !process.env.GITHUB_OUTPUT) process.exitCode = 1;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((error) => {

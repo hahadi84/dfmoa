@@ -10,6 +10,7 @@
     "lint": "eslint",
     "collect:shinsegae": "node scripts/shinsegae-browser-collector.mjs",
     "snapshot": "node scripts/snapshot-prices.mjs",
+    "prices:review": "node scripts/price-review.mjs",
     "check:structured-data": "node scripts/check-structured-data.mjs"
   },
   "dependencies": {

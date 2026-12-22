@@ -5,8 +5,8 @@ import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { load } from "cheerio";
 import { fileURLToPath } from "node:url";
 import { SITE_SERVICE_URL } from "./site-operator-url.mjs";
-import { shillaDetail } from "../src/lib/shinsegae-product-details.mjs";
-import { readShillaDetail } from "./shilla-detail.mjs";
+import { shillaCollectionDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { inspectShillaDetail } from "./shilla-detail.mjs";
 import { tsuyosaCandidate, tsuyosaModels } from "../src/lib/tsuyosa.mjs";
 
 // One scheduler per host for the form, its results and any public brand listing.
@@ -568,7 +568,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
 }
 
 export async function fetchShillaPrices(query, options = {}) {
-  const detail = shillaDetail(options.product?.id);
+  const detail = shillaCollectionDetail(options.product?.id);
   if (detail) {
     const result = { store: "shilla", query, searchUrl: detail.url, status: "error", items: [],
       fetchedAt: nowKstIso(), matched_via: "product_detail", queryAttempted: false, attempted_queries: [] };
@@ -579,8 +579,8 @@ export async function fetchShillaPrices(query, options = {}) {
       });
       const html = await response.text();
       result.fetchedAt = nowKstIso();
-      const item = readShillaDetail(html, options.product, result.fetchedAt);
-      return item ? { ...result, status: "ok", items: [item], error: null } : { ...result, error: "product_match_failed" };
+      const { item, error } = inspectShillaDetail(html, options.product, result.fetchedAt);
+      return item ? { ...result, status: "ok", items: [item], error: null } : { ...result, error };
     } catch (error) {
       if (error.message === "robots_or_terms_restricted") result.status = "disabled_by_policy";
       return { ...result, error: error.message };
