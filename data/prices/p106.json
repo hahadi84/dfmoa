@@ -3,20 +3,40 @@
   "productSlug": "tomford-tf891k-5901a",
   "categorySlug": "eyewear",
   "query": "TF-891-K-5901A",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:34:31+09:00",
+  "updatedAtLabel": "2026-12-23 02:34 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
-      "fetchedAt": "2026-12-22T03:07:48.683Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:34:31+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "TF-891-K-5901A"
+      ],
+      "items": [
+        {
+          "id": "shilla-052525001584",
+          "manufacturerRef": "TF-891-K-5901A",
+          "title": "TF-891-K-5901A",
+          "brand": "톰포드 아이웨어",
+          "priceUsd": 345,
+          "priceKrw": 461334,
+          "regularUsdPrice": 345,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 179.4,
+          "conditionalPriceKrw": 239894,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2023/05/10/052525001584_20230510_10101829_12_052525001584_1.JPG",
+          "matchScore": 59,
+          "fetchedAt": "2026-12-23T02:34:31+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

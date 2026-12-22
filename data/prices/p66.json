@@ -3,20 +3,40 @@
   "productSlug": "swarovski-matrix-earrings",
   "categorySlug": "jewelry",
   "query": "스와로브스키 매트릭스 이어링",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:32:02+09:00",
+  "updatedAtLabel": "2026-12-23 02:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=MATRIX%3APE%20HOOP",
-      "fetchedAt": "2026-12-22T03:07:48.690Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:32:02+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "MATRIX:PE HOOP"
+      ],
+      "items": [
+        {
+          "id": "shilla-010723012906",
+          "manufacturerRef": "5647715",
+          "title": "MATRIX:PE HOOP M WHI/RHS",
+          "brand": "스와로브스키",
+          "priceUsd": 159,
+          "priceKrw": 212615,
+          "regularUsdPrice": 159,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 96.99,
+          "conditionalPriceKrw": 129695,
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=MATRIX%3APE%20HOOP%20M%20WHI%2FRHS",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2025/09/01/010723012906_20250901_11021060_12_010723012906_1.JPG",
+          "matchScore": 67,
+          "fetchedAt": "2026-12-23T02:32:02+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

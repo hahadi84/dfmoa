@@ -3,20 +3,38 @@
   "productSlug": "don-julio-1942-750ml",
   "categorySlug": "liquor",
   "query": "돈 훌리오 1942 750ml",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:30:51+09:00",
+  "updatedAtLabel": "2026-12-23 02:30 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A41942750ml",
-      "fetchedAt": "2026-12-22T03:07:48.668Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:30:51+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "돈훌리오1942750ml"
+      ],
+      "items": [
+        {
+          "id": "shilla-254931000001",
+          "manufacturerRef": "DON JULIO 1942 0.75L",
+          "title": "돈훌리오 1942 750ml",
+          "brand": "돈훌리오",
+          "priceUsd": 171,
+          "priceKrw": 228661,
+          "regularUsdPrice": 171,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
+          "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/16/254931000001_20261116_11181192_12_254931000001_7.JPG",
+          "matchScore": 115,
+          "fetchedAt": "2026-12-23T02:30:51+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

@@ -3,20 +3,38 @@
   "productSlug": "oakley-sutro-oo9406",
   "categorySlug": "eyewear",
   "query": "오클리 수트로 OO9406",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:31:01+09:00",
+  "updatedAtLabel": "2026-12-23 02:31 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=0OO9406A940634",
-      "fetchedAt": "2026-12-22T03:07:48.681Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:31:01+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "0OO9406A940634"
+      ],
+      "items": [
+        {
+          "id": "shilla-031525001907",
+          "manufacturerRef": "0OO9406A940634",
+          "title": "0OO9406A940634",
+          "brand": "오클리",
+          "priceUsd": 174.3,
+          "priceKrw": 233074,
+          "regularUsdPrice": 174.3,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=0OO9406A940634",
+          "imageUrl": "https://image1.shilladfs.com/files/product2/2023/04/18/031525001907_20230418_10091953_12_031525001907_1.JPG",
+          "matchScore": 71,
+          "fetchedAt": "2026-12-23T02:31:01+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

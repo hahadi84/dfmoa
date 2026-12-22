@@ -11,12 +11,16 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%9E%88%EB%B9%84%ED%82%A4%20%ED%95%98%EB%AA%A8%EB%8B%88%20700ml",
-      "fetchedAt": "2026-12-22T03:07:48.667Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-23T02:24:36+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_en",
+      "attempted_queries": [
+        "히비키 하모니 700ml",
+        "Hibiki Japanese Harmony",
+        "Hibiki Harmony 700ml"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",

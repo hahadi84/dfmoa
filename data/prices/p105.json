@@ -3,20 +3,38 @@
   "productSlug": "sandro-sd6083-001-54",
   "categorySlug": "eyewear",
   "query": "SD6083-1 001 54",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:34:21+09:00",
+  "updatedAtLabel": "2026-12-23 02:34 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001%2054",
-      "fetchedAt": "2026-12-22T03:07:48.682Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:34:21+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "SD6083-1 001 54"
+      ],
+      "items": [
+        {
+          "id": "shilla-256225000017",
+          "manufacturerRef": "SD6083-1 001 54",
+          "title": "SD6083-1 001",
+          "brand": "산드로 아이웨어",
+          "priceUsd": 156,
+          "priceKrw": 208603,
+          "regularUsdPrice": 156,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=SD6083-1%20001",
+          "imageUrl": "https://image2.shilladfs.com/files/product3/2026/10/19/256225000078_20261019_16321426_12_256225000078_16.JPG",
+          "matchScore": 59,
+          "fetchedAt": "2026-12-23T02:34:21+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

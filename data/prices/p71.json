@@ -3,20 +3,38 @@
   "productSlug": "kgc-everytime-royal",
   "categorySlug": "health",
   "query": "정관장 에브리타임로얄 30포",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-23T02:32:31+09:00",
+  "updatedAtLabel": "2026-12-23 02:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%95%EA%B4%80%EC%9E%A5%20%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84%2030%ED%8F%AC",
-      "fetchedAt": "2026-12-22T03:07:48.677Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "fetchedAt": "2026-12-23T02:32:31+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "정관장 에브리타임로얄 30포"
+      ],
+      "items": [
+        {
+          "id": "shilla-622728000981",
+          "manufacturerRef": "홍삼정에브리타임로얄(10ML*30포)",
+          "title": "에브리타임로얄(30포)",
+          "brand": "정관장",
+          "priceUsd": 72.25,
+          "priceKrw": 96613,
+          "regularUsdPrice": 72.25,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84(30%ED%8F%AC)",
+          "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/10/622728000981_20260810_18025174_12_622728000981_24.JPG",
+          "matchScore": 59,
+          "fetchedAt": "2026-12-23T02:32:31+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

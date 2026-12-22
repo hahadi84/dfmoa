@@ -11,12 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%94%94%EC%98%AC%20%EC%86%8C%EB%B0%94%EC%A5%AC%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20100ml",
-      "fetchedAt": "2026-12-22T03:07:48.437Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-23T02:25:06+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "디올 소바쥬 오 드 퍼퓸 100ml"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
