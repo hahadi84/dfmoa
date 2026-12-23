@@ -11,12 +11,29 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
-      "fetchedAt": "2026-12-23T02:03:36.576Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:00:00+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "1105042"
+      ],
       "items": [],
-      "error": "detail_paused"
+      "error": "HTTP 403"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
+      "fetchedAt": "2026-12-23T17:00:00.990Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "크리드 어벤투스 50ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
     },
     "lotte": {
       "store": "lotte",
@@ -29,21 +46,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-23T02:03:36.576Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "크리드 어벤투스 50ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",

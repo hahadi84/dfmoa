@@ -3,18 +3,20 @@
   "productSlug": "rayban-rb2016-601-31",
   "categorySlug": "eyewear",
   "query": "0RB2016601/31",
-  "fetchedAt": "2026-12-23T02:34:12+09:00",
-  "updatedAtLabel": "2026-12-23 02:34 기준",
+  "fetchedAt": "2026-12-24T02:10:51+09:00",
+  "updatedAtLabel": "2026-12-24 02:10 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=0RB2016601%2F31",
-      "fetchedAt": "2026-12-23T02:34:12+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:10:51+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "0RB2016601/31"
+      ],
       "items": [
         {
           "id": "shilla-010525002577",
@@ -22,19 +24,17 @@
           "title": "0RB2016601/31",
           "brand": "레이밴",
           "priceUsd": 97.3,
-          "priceKrw": 130110,
+          "priceKrw": 130148,
           "regularUsdPrice": 97.3,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=0RB2016601%2F31",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2024/10/28/010525002577_20241028_14460416_12_010525002577_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-23T02:34:12+09:00"
+          "fetchedAt": "2026-12-24T02:10:51+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.680Z",
-      "lastCheckedAt": "2026-12-23T02:34:12+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

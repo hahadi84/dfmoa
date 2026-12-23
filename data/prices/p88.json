@@ -3,18 +3,20 @@
   "productSlug": "jeju-orange-chocolate",
   "categorySlug": "food",
   "query": "제주 감귤 초콜릿",
-  "fetchedAt": "2026-12-23T02:33:31+09:00",
-  "updatedAtLabel": "2026-12-23 02:33 기준",
+  "fetchedAt": "2026-12-24T02:10:06+09:00",
+  "updatedAtLabel": "2026-12-24 02:10 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%9C%EC%A3%BC%EA%B0%90%EA%B7%A4%EC%B4%88%EC%BD%9C%EB%A6%BF",
-      "fetchedAt": "2026-12-23T02:33:31+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:10:06+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "제주감귤초콜릿"
+      ],
       "items": [
         {
           "id": "shilla-886027000074",
@@ -22,19 +24,17 @@
           "title": "에프앤씨 FOOD 제주감귤초콜릿",
           "brand": "에프앤씨글로벌",
           "priceUsd": 6,
-          "priceKrw": 8023,
+          "priceKrw": 8026,
           "regularUsdPrice": 6,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%97%90%ED%94%84%EC%95%A4%EC%94%A8%20FOOD%20%EC%A0%9C%EC%A3%BC%EA%B0%90%EA%B7%A4%EC%B4%88%EC%BD%9C%EB%A6%BF",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2026/02/25/886027000074_20260225_13350727_12_886027000074_1.JPG",
           "matchScore": 47,
-          "fetchedAt": "2026-12-23T02:33:31+09:00"
+          "fetchedAt": "2026-12-24T02:10:06+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.697Z",
-      "lastCheckedAt": "2026-12-23T02:33:31+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

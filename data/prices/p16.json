@@ -3,18 +3,20 @@
   "productSlug": "penhaligons-halfeti-100ml",
   "categorySlug": "perfume",
   "query": "펜할리곤스 할페티 100ml",
-  "fetchedAt": "2026-12-23T02:25:31+09:00",
-  "updatedAtLabel": "2026-12-23 02:25 기준",
+  "fetchedAt": "2026-12-24T02:03:06+09:00",
+  "updatedAtLabel": "2026-12-24 02:03 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8E%9C%ED%95%A0%EB%A6%AC%EA%B3%A4%EC%8A%A4%20%ED%95%A0%ED%8E%98%ED%8B%B0%20100ml",
-      "fetchedAt": "2026-12-23T02:25:31+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:03:06+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "펜할리곤스 할페티 100ml"
+      ],
       "items": [
         {
           "id": "shilla-149313000266",
@@ -22,21 +24,19 @@
           "title": "HALFETI EDP 100ML",
           "brand": "펜할리곤스",
           "priceUsd": 268,
-          "priceKrw": 358370,
+          "priceKrw": 358477,
           "regularUsdPrice": 268,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 241.2,
-          "conditionalPriceKrw": 322533,
+          "conditionalPriceKrw": 322629,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=HALFETI%20EDP%20100ML",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/02/149313000266_20261102_17383850_12_149313000266_4.JPG",
           "matchScore": 119,
-          "fetchedAt": "2026-12-23T02:25:31+09:00"
+          "fetchedAt": "2026-12-24T02:03:06+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.656Z",
-      "lastCheckedAt": "2026-12-23T02:25:31+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

@@ -3,18 +3,20 @@
   "productSlug": "tom-ford-oud-wood-50ml",
   "categorySlug": "perfume",
   "query": "톰포드 오드 우드 50ml",
-  "fetchedAt": "2026-12-23T02:25:21+09:00",
-  "updatedAtLabel": "2026-12-23 02:25 기준",
+  "fetchedAt": "2026-12-24T02:02:51+09:00",
+  "updatedAtLabel": "2026-12-24 02:02 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%EB%93%9C%20%EC%9A%B0%EB%93%9C",
-      "fetchedAt": "2026-12-23T02:25:21+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:02:51+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "오드 우드"
+      ],
       "items": [
         {
           "id": "shilla-091213000050",
@@ -22,21 +24,19 @@
           "title": "오드 우드 EDP 50ml",
           "brand": "톰 포드 뷰티",
           "priceUsd": 283,
-          "priceKrw": 378428,
+          "priceKrw": 378541,
           "regularUsdPrice": 283,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 161.31,
-          "conditionalPriceKrw": 215704,
+          "conditionalPriceKrw": 215768,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%EB%93%9C%20%EC%9A%B0%EB%93%9C%20EDP%2050ml",
           "imageUrl": "https://image2.shilladfs.com/files/product/2016/10/12/091213000050_20161012_17412083_12_091213000050_1.JPG",
           "matchScore": 107,
-          "fetchedAt": "2026-12-23T02:25:21+09:00"
+          "fetchedAt": "2026-12-24T02:02:51+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.655Z",
-      "lastCheckedAt": "2026-12-23T02:25:21+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

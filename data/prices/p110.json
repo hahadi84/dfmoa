@@ -3,18 +3,20 @@
   "productSlug": "tumi-search-232789d",
   "categorySlug": "fashion",
   "query": "232789D",
-  "fetchedAt": "2026-12-23T02:35:12+09:00",
-  "updatedAtLabel": "2026-12-23 02:35 기준",
+  "fetchedAt": "2026-12-24T02:11:51+09:00",
+  "updatedAtLabel": "2026-12-24 02:11 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=232789D",
-      "fetchedAt": "2026-12-23T02:35:12+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:11:51+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "232789D"
+      ],
       "items": [
         {
           "id": "shilla-031914003125",
@@ -22,21 +24,19 @@
           "title": "ALPHA BRAVO 알파 브라보 서치 백팩 블랙",
           "brand": "투미",
           "priceUsd": 655,
-          "priceKrw": 875866,
+          "priceKrw": 876128,
           "regularUsdPrice": 655,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 471.6,
-          "conditionalPriceKrw": 630624,
+          "conditionalPriceKrw": 630812,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=ALPHA%20BRAVO%20%EC%95%8C%ED%8C%8C%20%EB%B8%8C%EB%9D%BC%EB%B3%B4%20%EC%84%9C%EC%B9%98%20%EB%B0%B1%ED%8C%A9%20%EB%B8%94%EB%9E%99",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2023/07/05/031914003125_20230705_18282556_12_031914003125_1.JPG",
           "matchScore": 55,
-          "fetchedAt": "2026-12-23T02:35:12+09:00"
+          "fetchedAt": "2026-12-24T02:11:51+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.668Z",
-      "lastCheckedAt": "2026-12-23T02:35:12+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

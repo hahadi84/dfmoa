@@ -3,18 +3,20 @@
   "productSlug": "jo-malone-english-pear-100ml",
   "categorySlug": "perfume",
   "query": "조말론 잉글리쉬 페어 프리지아 100ml",
-  "fetchedAt": "2026-12-23T02:23:07+09:00",
-  "updatedAtLabel": "2026-12-23 02:23 기준",
+  "fetchedAt": "2026-12-24T02:00:11+09:00",
+  "updatedAtLabel": "2026-12-24 02:00 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%A7%90%EB%A1%A0%20%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20100ml",
-      "fetchedAt": "2026-12-23T02:23:07+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:00:11+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "조말론 잉글리쉬 페어 프리지아 100ml"
+      ],
       "items": [
         {
           "id": "shilla-084613000034",
@@ -22,21 +24,19 @@
           "title": "잉글리쉬 페어 앤 프리지아 코롱 100ml",
           "brand": "조 말론 런던",
           "priceUsd": 160,
-          "priceKrw": 213952,
+          "priceKrw": 214016,
           "regularUsdPrice": 160,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 91.2,
-          "conditionalPriceKrw": 121953,
+          "conditionalPriceKrw": 121989,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%8E%98%EC%96%B4%20%EC%95%A4%20%ED%94%84%EB%A6%AC%EC%A7%80%EC%95%84%20%EC%BD%94%EB%A1%B1",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/08/12/084613000034_20260812_11145135_12_084613000034_2.JPG",
           "matchScore": 119,
-          "fetchedAt": "2026-12-23T02:23:07+09:00"
+          "fetchedAt": "2026-12-24T02:00:11+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.653Z",
-      "lastCheckedAt": "2026-12-23T02:23:07+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

@@ -3,18 +3,20 @@
   "productSlug": "swarovski-stilla-5636712",
   "categorySlug": "jewelry",
   "query": "5636712",
-  "fetchedAt": "2026-12-23T02:35:31+09:00",
-  "updatedAtLabel": "2026-12-23 02:35 기준",
+  "fetchedAt": "2026-12-24T02:12:11+09:00",
+  "updatedAtLabel": "2026-12-24 02:12 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=5636712",
-      "fetchedAt": "2026-12-23T02:35:31+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:12:11+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "5636712"
+      ],
       "items": [
         {
           "id": "shilla-010723012770",
@@ -22,21 +24,19 @@
           "title": "STILLA:PE ROUND WHITE/RHS",
           "brand": "스와로브스키",
           "priceUsd": 89,
-          "priceKrw": 119011,
+          "priceKrw": 119046,
           "regularUsdPrice": 89,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 54.29,
-          "conditionalPriceKrw": 72597,
+          "conditionalPriceKrw": 72618,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=STILLA%3APE%20ROUND%20WHITE%2FRHS",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2023/09/27/010723012770_20230927_11062388_12_010723012770_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-23T02:35:31+09:00"
+          "fetchedAt": "2026-12-24T02:12:11+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.692Z",
-      "lastCheckedAt": "2026-12-23T02:35:31+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

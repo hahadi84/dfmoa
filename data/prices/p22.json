@@ -11,12 +11,16 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8",
-      "fetchedAt": "2026-12-23T02:03:36.658Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:04:51+09:00",
+      "queryAttempted": true,
+      "matched_via": "alias_nospace",
+      "attempted_queries": [
+        "시세이도 얼티뮨",
+        "시세이도 얼티뮨 75ml",
+        "시세이도얼티뮨"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",

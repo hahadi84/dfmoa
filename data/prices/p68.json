@@ -3,15 +3,15 @@
   "productSlug": "pandora-sparkling-charm",
   "categorySlug": "jewelry",
   "query": "판도라 스파클링 참",
-  "fetchedAt": "2026-12-23T02:32:21+09:00",
-  "updatedAtLabel": "2026-12-23 02:32 기준",
+  "fetchedAt": "2026-12-24T02:08:56+09:00",
+  "updatedAtLabel": "2026-12-24 02:08 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%20%ED%81%AC%EB%A0%88%EC%84%BC%ED%8A%B8%20%EB%AC%B8%20%EC%B0%B8",
-      "fetchedAt": "2026-12-23T02:32:21+09:00",
+      "fetchedAt": "2026-12-24T02:08:56+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,20 +24,19 @@
           "title": "스파클링 크레센트 문 참",
           "brand": "판도라",
           "priceUsd": 80,
-          "priceKrw": 106976,
+          "priceKrw": 107008,
           "regularUsdPrice": 80,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 48,
-          "conditionalPriceKrw": 64186,
+          "conditionalPriceKrw": 64205,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81%20%ED%81%AC%EB%A0%88%EC%84%BC%ED%8A%B8%20%EB%AC%B8%20%EC%B0%B8",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/12/03/072523007303_20251203_14441565_12_072523007303_1.JPG",
           "matchScore": 63,
-          "fetchedAt": "2026-12-23T02:32:21+09:00"
+          "fetchedAt": "2026-12-24T02:08:56+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-23T11:03:26+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

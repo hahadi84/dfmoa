@@ -3,18 +3,20 @@
   "productSlug": "stscott-fribourg-st7120-sss",
   "categorySlug": "watch",
   "query": "ST7120-SSS",
-  "fetchedAt": "2026-12-23T02:34:51+09:00",
-  "updatedAtLabel": "2026-12-23 02:34 기준",
+  "fetchedAt": "2026-12-24T02:11:31+09:00",
+  "updatedAtLabel": "2026-12-24 02:11 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST7120-SSS",
-      "fetchedAt": "2026-12-23T02:34:51+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-24T02:11:31+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "ST7120-SSS"
+      ],
       "items": [
         {
           "id": "shilla-930722000005",
@@ -22,19 +24,17 @@
           "title": "Fribourg Diamond WATCH",
           "brand": "세인트스코트",
           "priceUsd": 37.8,
-          "priceKrw": 50546,
+          "priceKrw": 50561,
           "regularUsdPrice": 37.8,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=Fribourg%20Diamond%20WATCH",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000005_20251028_16242833_12_930722000005_1.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-23T02:34:51+09:00"
+          "fetchedAt": "2026-12-24T02:11:31+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-23T02:03:36.687Z",
-      "lastCheckedAt": "2026-12-23T02:34:51+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

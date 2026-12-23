@@ -3,15 +3,15 @@
   "productSlug": "royal-salute-21-700ml",
   "categorySlug": "liquor",
   "query": "로얄살루트 21년 700ml",
-  "fetchedAt": "2026-12-23T02:29:41+09:00",
-  "updatedAtLabel": "2026-12-23 02:29 기준",
+  "fetchedAt": "2026-12-24T02:06:16+09:00",
+  "updatedAtLabel": "2026-12-24 02:06 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-23T02:29:41+09:00",
+      "fetchedAt": "2026-12-24T02:06:16+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -23,19 +23,18 @@
           "manufacturerRef": "RS21R_70CL",
           "title": "로얄살루트 21년 700ml",
           "brand": "로얄살루트",
-          "priceUsd": 107.36,
-          "priceKrw": 143562,
-          "regularUsdPrice": 107.36,
+          "priceUsd": 167.2,
+          "priceKrw": 223647,
+          "regularUsdPrice": 167.2,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/08/01/110231000020_20260801_11171311_12_110231000020_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-23T02:29:41+09:00"
+          "fetchedAt": "2026-12-24T02:06:16+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-23T11:03:31+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
