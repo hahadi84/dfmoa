@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST5088RRBR",
       "fetchedAt": "2026-12-23T02:34:41+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "ST5088RRBR"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-930722000002",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-23T02:34:41+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-23T02:03:36.686Z",
+      "lastCheckedAt": "2026-12-23T02:34:41+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST5088RRBR",
-      "fetchedAt": "2026-12-22T03:07:48.686Z",
+      "fetchedAt": "2026-12-23T02:03:36.686Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST5088RRBR",
-      "fetchedAt": "2026-12-22T03:07:48.686Z",
+      "fetchedAt": "2026-12-23T02:03:36.686Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST5088RRBR",
-      "fetchedAt": "2026-12-22T03:07:48.686Z",
+      "fetchedAt": "2026-12-23T02:03:36.686Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

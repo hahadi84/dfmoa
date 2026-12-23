@@ -11,21 +11,22 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-22T12:07:38+09:00",
+      "fetchedAt": "2026-12-23T11:01:36+09:00",
       "queryAttempted": true,
       "matched_via": "model_reference",
       "attempted_queries": [
-        "NJ0150-81L"
+        "NJ0150-81L",
+        "NJ0150-81Z"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "product_match_failed"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-22T03:07:43.428Z",
+      "fetchedAt": "2026-12-23T02:01:36.947Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -37,13 +38,10 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-22T03:07:43.428Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
+      "fetchedAt": "2026-12-23T02:01:36.947Z",
+      "queryAttempted": false,
       "matched_via": null,
-      "attempted_queries": [
-        "시티즌 츠요사 NJ015"
-      ],
+      "attempted_queries": [],
       "items": [],
       "error": "request_failed_406"
     },
@@ -52,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%B8%A0%EC%9A%94%EC%82%AC%20NJ015",
-      "fetchedAt": "2026-12-22T03:07:43.428Z",
+      "fetchedAt": "2026-12-23T02:01:36.947Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
