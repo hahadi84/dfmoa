@@ -6,6 +6,36 @@
   "fetchedAt": "2026-12-24T11:19:43+09:00",
   "updatedAtLabel": "2026-12-24 11:19 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+      "fetchedAt": "2026-12-11T11:29:56.344Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "키엘 울트라 훼이셜 크림 125ml"
+      ],
+      "items": [
+        {
+          "id": "shinsegae-104050100240",
+          "manufacturerRef": "S0666100",
+          "observationMethod": "official_page_review",
+          "title": "울트라 훼이셜 크림 125ML",
+          "brand": "키엘",
+          "priceKrw": 79200,
+          "priceUsd": 60,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+          "fetchedAt": "2026-12-11T11:29:56.344Z"
+        }
+      ],
+      "error": "request_failed_406",
+      "lastCheckedAt": "2026-12-24T17:00:07.206Z"
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -44,36 +74,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-      "fetchedAt": "2026-12-11T11:29:56.344Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "키엘 울트라 훼이셜 크림 125ml"
-      ],
-      "items": [
-        {
-          "id": "shinsegae-104050100240",
-          "manufacturerRef": "S0666100",
-          "observationMethod": "official_page_review",
-          "title": "울트라 훼이셜 크림 125ML",
-          "brand": "키엘",
-          "priceKrw": 79200,
-          "priceUsd": 60,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-          "fetchedAt": "2026-12-11T11:29:56.344Z"
-        }
-      ],
-      "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-24T02:19:43.272Z"
     },
     "hyundai": {
       "store": "hyundai",
