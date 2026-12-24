@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:00:25.841Z",
+  "generatedAt": "2026-12-24T02:19:06.710Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -8,23 +8,99 @@
       "count": 9
     },
     {
-      "productSlug": "dior-sauvage-edp-100ml",
-      "count": 8
+      "productSlug": "jo-malone-english-pear-100ml",
+      "count": 3
+    },
+    {
+      "productSlug": "ballantines-21-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "bleu-de-chanel-edp-100ml",
+      "count": 2
+    },
+    {
+      "productSlug": "hera-black-cushion-15g",
+      "count": 2
+    },
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 2
+    },
+    {
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "count": 2
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
+      "count": 2
     },
     {
       "productSlug": "sony-wh-ch720n",
       "count": 2
     },
     {
-      "productSlug": "ballantines-21-700ml",
+      "productSlug": "yamazaki-12-700ml",
+      "count": 2
+    },
+    {
+      "productSlug": "aesop-resurrection-hand-balm-75ml",
       "count": 1
     },
     {
-      "productSlug": "bleu-de-chanel-edp-100ml",
+      "productSlug": "biotherm-life-plankton-125ml",
       "count": 1
     },
     {
       "productSlug": "coach-tabby-shoulder-bag",
+      "count": 1
+    },
+    {
+      "productSlug": "creed-aventus-50ml",
+      "count": 1
+    },
+    {
+      "productSlug": "dior-sauvage-edp-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "diptyque-do-son-75ml",
+      "count": 1
+    },
+    {
+      "productSlug": "diptyque-do-son-edp-75ml",
+      "count": 1
+    },
+    {
+      "productSlug": "diptyque-do-son-edt-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "diptyque-do-son-edt-50ml",
+      "count": 1
+    },
+    {
+      "productSlug": "don-julio-1942-750ml",
+      "count": 1
+    },
+    {
+      "productSlug": "estee-lauder-anr-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "gentle-monster-dear-01",
+      "count": 1
+    },
+    {
+      "productSlug": "glenfiddich-15-700ml",
+      "count": 1
+    },
+    {
+      "productSlug": "glenmorangie-original-10-700ml",
+      "count": 1
+    },
+    {
+      "productSlug": "godiva-gold-collection",
       "count": 1
     },
     {
@@ -36,11 +112,31 @@
       "count": 1
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "hennessy-xo-700ml",
       "count": 1
     },
     {
-      "productSlug": "johnnie-walker-blue-label-750ml",
+      "productSlug": "hibiki-harmony-700ml",
+      "count": 1
+    },
+    {
+      "productSlug": "kiehls-ultra-facial-cream-125ml",
+      "count": 1
+    },
+    {
+      "productSlug": "la-mer-moisturizing-cream-60ml",
+      "count": 1
+    },
+    {
+      "productSlug": "lacto-fit-gold",
+      "count": 1
+    },
+    {
+      "productSlug": "lancome-genifique-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "le-labo-santal-33-50ml",
       "count": 1
     },
     {
@@ -48,11 +144,7 @@
       "count": 1
     },
     {
-      "productSlug": "longines-hydroconquest",
-      "count": 1
-    },
-    {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "productSlug": "macallan-12-double-cask-700ml",
       "count": 1
     },
     {
@@ -64,7 +156,11 @@
       "count": 1
     },
     {
-      "productSlug": "royal-salute-21-700ml",
+      "productSlug": "penhaligons-halfeti-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "rayban-wayfarer-rb2140",
       "count": 1
     },
     {
@@ -72,11 +168,19 @@
       "count": 1
     },
     {
-      "productSlug": "tiffany-return-to-tiffany-bracelet",
+      "productSlug": "shiseido-ultimune-75ml",
       "count": 1
     },
     {
-      "productSlug": "yamazaki-12-700ml",
+      "productSlug": "sk2-pitera-essence-230ml",
+      "count": 1
+    },
+    {
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
+      "count": 1
+    },
+    {
+      "productSlug": "tom-ford-oud-wood-50ml",
       "count": 1
     }
   ]
