@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=136228",
       "fetchedAt": "2026-12-24T11:33:52+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "136228"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-056427000447",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-24T11:33:52+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-25T02:15:56.603Z",
+      "lastCheckedAt": "2026-12-24T11:33:52+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=136228",
-      "fetchedAt": "2026-12-24T02:33:52.719Z",
+      "fetchedAt": "2026-12-25T02:15:56.604Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=136228",
-      "fetchedAt": "2026-12-24T02:33:52.719Z",
+      "fetchedAt": "2026-12-25T02:15:56.604Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=136228",
-      "fetchedAt": "2026-12-24T02:33:52.719Z",
+      "fetchedAt": "2026-12-25T02:15:56.604Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

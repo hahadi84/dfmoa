@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=Basic%20Tiara%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
       "fetchedAt": "2026-12-24T11:33:22+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "Basic Tiara 목걸이"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-861823000013",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-24T11:33:22+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-25T02:15:56.597Z",
+      "lastCheckedAt": "2026-12-24T11:33:22+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
-      "fetchedAt": "2026-12-24T02:33:22.789Z",
+      "fetchedAt": "2026-12-25T02:15:56.597Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
-      "fetchedAt": "2026-12-24T02:33:22.789Z",
+      "fetchedAt": "2026-12-25T02:15:56.597Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%8B%B0%EB%82%98%20%ED%8B%B0%EC%95%84%EB%9D%BC%20%EB%AA%A9%EA%B1%B8%EC%9D%B4",
-      "fetchedAt": "2026-12-24T02:33:22.789Z",
+      "fetchedAt": "2026-12-25T02:15:56.597Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

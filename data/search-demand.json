@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T02:19:06.710Z",
+  "generatedAt": "2026-12-25T02:14:29.332Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
@@ -20,7 +20,15 @@
       "count": 2
     },
     {
+      "productSlug": "hamilton-khaki-field-mechanical",
+      "count": 2
+    },
+    {
       "productSlug": "hera-black-cushion-15g",
+      "count": 2
+    },
+    {
+      "productSlug": "hibiki-harmony-700ml",
       "count": 2
     },
     {
@@ -33,10 +41,6 @@
     },
     {
       "productSlug": "royal-salute-21-700ml",
-      "count": 2
-    },
-    {
-      "productSlug": "sony-wh-ch720n",
       "count": 2
     },
     {
@@ -104,19 +108,7 @@
       "count": 1
     },
     {
-      "productSlug": "goldendew-diamond-necklace",
-      "count": 1
-    },
-    {
-      "productSlug": "hamilton-khaki-field-mechanical",
-      "count": 1
-    },
-    {
       "productSlug": "hennessy-xo-700ml",
-      "count": 1
-    },
-    {
-      "productSlug": "hibiki-harmony-700ml",
       "count": 1
     },
     {
@@ -144,15 +136,15 @@
       "count": 1
     },
     {
+      "productSlug": "longchamp-le-pliage-medium",
+      "count": 1
+    },
+    {
       "productSlug": "macallan-12-double-cask-700ml",
       "count": 1
     },
     {
       "productSlug": "nintendo-switch-oled",
-      "count": 1
-    },
-    {
-      "productSlug": "pandora-sparkling-charm",
       "count": 1
     },
     {
@@ -173,6 +165,10 @@
     },
     {
       "productSlug": "sk2-pitera-essence-230ml",
+      "count": 1
+    },
+    {
+      "productSlug": "sony-wh-ch720n",
       "count": 1
     },
     {

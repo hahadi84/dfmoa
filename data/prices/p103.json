@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%20180%EC%A0%95",
       "fetchedAt": "2026-12-24T02:10:41+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "GNC 메가맨 스포츠 180정"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-050628000508",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-24T02:10:41+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-25T02:15:56.574Z",
+      "lastCheckedAt": "2026-12-24T02:10:41+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%20180%EC%A0%95",
-      "fetchedAt": "2026-12-23T02:03:36.677Z",
+      "fetchedAt": "2026-12-25T02:15:56.574Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%20180%EC%A0%95",
-      "fetchedAt": "2026-12-23T02:03:36.677Z",
+      "fetchedAt": "2026-12-25T02:15:56.574Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%20180%EC%A0%95",
-      "fetchedAt": "2026-12-23T02:03:36.677Z",
+      "fetchedAt": "2026-12-25T02:15:56.574Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

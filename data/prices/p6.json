@@ -11,23 +11,21 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%9E%88%EB%B9%84%ED%82%A4%20%ED%95%98%EB%AA%A8%EB%8B%88%20700ml",
-      "fetchedAt": "2026-12-24T11:26:57+09:00",
+      "fetchedAt": "2026-12-25T11:15:50+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_en",
+      "matched_via": "original",
       "attempted_queries": [
-        "히비키 하모니 700ml",
-        "Hibiki Japanese Harmony",
-        "Hibiki Harmony 700ml"
+        "히비키 하모니 700ml"
       ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%9E%88%EB%B9%84%ED%82%A4%20%ED%95%98%EB%AA%A8%EB%8B%88%20700ml",
-      "fetchedAt": "2026-12-24T02:26:57.764Z",
+      "fetchedAt": "2026-12-25T02:15:55.498Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -39,7 +37,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%9E%88%EB%B9%84%ED%82%A4%20%ED%95%98%EB%AA%A8%EB%8B%88%20700ml",
-      "fetchedAt": "2026-12-24T02:26:57.764Z",
+      "fetchedAt": "2026-12-25T02:15:55.498Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +49,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%9E%88%EB%B9%84%ED%82%A4%20%ED%95%98%EB%AA%A8%EB%8B%88%20700ml",
-      "fetchedAt": "2026-12-24T02:26:57.764Z",
+      "fetchedAt": "2026-12-25T02:15:55.498Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
