@@ -6,6 +6,21 @@
   "fetchedAt": "2026-12-24T11:20:04+09:00",
   "updatedAtLabel": "2026-12-24 11:20 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000111",
+      "fetchedAt": "2026-12-25T17:02:28.419Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "딥티크 도손 오 드 뚜왈렛 100ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -44,21 +59,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000111",
-      "fetchedAt": "2026-12-25T02:15:05.811Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "딥티크 도손 오 드 뚜왈렛 100ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",
