@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:27:02.816Z",
+  "updatedAt": "2026-12-25T01:19:32.759Z",
   "events": [
     {
       "id": "korean-grand-sale-2027",
@@ -31,7 +31,7 @@
       ],
       "travel": null,
       "conditions": "예약 완료 화면, 예약 확인 메일 또는 ‘나의 예약’의 여정 하단 배너에서 받으세요. 구매 후 취소·변경하면 대상에서 제외됩니다. 면세점별 사용 기한과 구매 조건을 확인하세요.",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "url": "https://www.trinityairways.com/app/promotion/event/retrieve/UVxypUCSti4RZHR1-XUgNg%3D%3D/being/n?langCode=ko-KR&regionCode=KR"
     },
     {
@@ -49,7 +49,7 @@
         "2027-03-27"
       ],
       "conditions": "쿠폰 등을 적용한 최종 결제액 기준입니다. 40만 원 이상이면 6천 원, 60만 원 이상이면 1만 원으로 구간별 금액이 달라집니다. 머니 혜택은 기간 중 1인 1회, 선착순입니다. 결제창에서 할인을 선택해 적용하세요.",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "url": "https://www.jejuair.net/ko/event/eventDetail.do?eventNo=0000004520"
     },
     {
@@ -67,7 +67,7 @@
         "2027-10-30"
       ],
       "conditions": "다른 쿠폰이나 신분 할인과 함께 쓸 수 없습니다. 공동운항·단체 항공권은 제외되며 예약 취소 시 쿠폰이 복원되지 않습니다. 결제창에서 적용 여부를 확인하세요.",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "url": "https://www.trinityairways.com/app/promotion/event/retrieve/xviQ8REe6TiP-P844vi3Pg%3D%3D/being/n?langCode=ko-KR&regionCode=KR"
     },
     {
@@ -85,7 +85,7 @@
         "2027-03-20"
       ],
       "conditions": "홈페이지나 앱에서 로그인하고 결제 단계의 ‘쿠폰 발급’을 선택하세요. 공동운항, 다구간 여정과 마일리지 항공권은 제외됩니다.",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/okj2026"
     },
     {
@@ -103,7 +103,7 @@
         "2027-08-31"
       ],
       "conditions": "2027년 한국 출발 3월 26일~4월 4일과 4월 30일~5월 2일, 비엔나 귀국편 3월 17~26일은 제외됩니다. 회원 로그인 후 결제 시 쿠폰을 발급하세요. 공동운항·다구간·마일리지 항공권 및 다른 프로모션 쿠폰과의 중복 적용은 제외됩니다.",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/vie2026"
     },
     {
@@ -158,7 +158,7 @@
       ],
       "conditions": "공식 홈페이지나 앱에서 결제할 때 쿠폰을 발급받아 적용하세요. 왕복은 두 편 모두 대상 등급이어야 합니다. 공동운항편과 다구간·마일리지 항공권은 제외됩니다.",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/hij2026",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "korean-lisbon-dec26",
@@ -176,7 +176,7 @@
       ],
       "conditions": "대한항공 웹이나 앱에 로그인해 결제 단계에서 쿠폰을 선택하세요. 왕복은 출국편과 귀국편 모두 스탠다드여야 합니다. 공동운항·다구간·마일리지 항공권은 제외됩니다.",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/lisbon1y3",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "auto-jeju-1156720f7ae5ba",
@@ -194,7 +194,7 @@
       "target": "제주항공 공식 채널에서 토스페이로 결제하는 고객 · 선착순",
       "conditions": "결제 전 최소 금액과 대상 결제 수단을 확인하세요. 신규 가입 적립이나 카드 혜택은 중복 적용 여부를 별도로 확인하세요.",
       "url": "https://www.jejuair.net/ko/event/eventDetail.do?eventNo=0000004254",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "auto-jeju-1bc87444105b96",
@@ -212,7 +212,7 @@
       "target": "개인 신용·체크카드 첫 결제 1회 · 기한 내 탑승 완료 필요",
       "conditions": "제주항공 홈페이지나 앱에서 결제하세요. 카드 종류별 환급 한도와 지급일을 확인하세요. 법인·선불·기프트카드 및 우리WON페이 외 간편결제는 제외됩니다.",
       "url": "https://www.jejuair.net/ko/event/eventDetail.do?eventNo=0000004519",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "auto-trinity-d46adf27668010",
@@ -230,7 +230,7 @@
       "target": "공항에서 증빙 서류 원본 확인 · 국제선은 한국 출발에 한정",
       "conditions": "노선과 운임 등급별 할인율 및 제외일이 다릅니다. 예약 전 프로모션 할인 코드를 삭제하고 탑승 당일 필요한 원본 서류를 확인하세요.",
       "url": "https://www.trinityairways.com/app/promotion/event/retrieve/p2O0vlJ77PySOOxsebWTkw%3D%3D/being/n?langCode=ko-KR&regionCode=KR",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "auto-korean-7fc055d302a41b",
@@ -248,7 +248,7 @@
       "target": "대한항공 홈페이지 회원 · 대상 노선 편도·왕복",
       "conditions": "결제 단계에서 쿠폰을 발급받으세요. 목적지와 예약 등급별 할인율, 제외일을 확인하세요. 마일리지 항공권과 다구간 여정, 공동운항편은 제외됩니다.",
       "url": "https://www.koreanair.com/contents/promotion/list/2026/phl2026",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     }
   ]
 }
