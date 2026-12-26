@@ -23,7 +23,10 @@ import { OfficialSourceLinks, SourcePriceStatusPanel } from "@/components/source
 import { StoreStatusList } from "@/components/store-status-list";
 import { buildDomesticPriceApiPath, buildSearchApiPath } from "@/lib/search-api-url";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
-import { featureSearches, formatKrw, getStoreById, stores, type Product } from "@/lib/site-data";
+import { featureSearches, formatKrw, getProductsByCategory, getStoreById, stores, type Product } from "@/lib/site-data";
+import { alternativeCandidates, pricedAlternatives } from "@/lib/search-alternatives";
+import { useComparisonPrices } from "./use-comparison-prices";
+import related from "./related-products.module.css";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
 import { findKnownProduct, searchProducts } from "@/lib/catalog-query";
 import { collectionRequestQuery, findOtherSpecs, findStrengthChoices } from "@/lib/catalog-variants";
@@ -63,6 +66,32 @@ function openProduct(product: Pick<Product, "id" | "slug">, placement: string) {
   trackEvent("shopping_product_open", {
     language: "ko", source_page: "search", placement, product_id: product.id, product_slug: product.slug,
   });
+}
+
+function PricedAlternatives({ source, candidates, now }: { source: Product; candidates: Product[]; now: number }) {
+  const { rows, failed } = useComparisonPrices({ asOf: now, demandAt: null, rows: [] });
+  const items = pricedAlternatives(source, candidates, rows);
+  if (failed || !items.length) return null;
+  return (
+    <section className="surface-card" aria-labelledby="priced-alternatives">
+      <h2 className="card-title" id="priced-alternatives">가격을 확인한 다른 상품</h2>
+      <p className="section-copy">로그인 전 표시가입니다. 확인 시각은 한국 시간 기준입니다.</p>
+      {items.map(({ product, quote, image }) => (
+        <Link key={product.id} className={related.row} href={`/product/${product.slug}`}
+          onClick={() => openProduct(product, "priced_alternative")}>
+          <span className={related.thumb} aria-hidden>
+            <SafeProductImage src={image ?? undefined} categorySlug={product.categorySlug} alt="" />
+          </span>
+          <span className={related.name}><strong>{product.query}</strong></span>
+          <span className={related.price}>
+            <strong>{formatKrw(quote.krwPrice)}</strong>
+            <small>{getStoreById(quote.storeId)?.shortName} · <time dateTime={quote.observedAt}>{formatObservationTime(quote.observedAt)}</time> 확인</small>
+          </span>
+          <ArrowRight aria-hidden size={16} />
+        </Link>
+      ))}
+    </section>
+  );
 }
 
 function detailAction(product: Product, hasPrice: boolean) {
@@ -328,6 +357,10 @@ export function SearchPageClient({ observations, productImages, modelPhotos, ini
   }, [resolved, query, catalogMatch, priceState, strengthChoices.length]);
   const showSpecOptions = Boolean(query && !collectionPending && !isLoading && noRecentPrice);
   const otherSpecs = showSpecOptions && !strengthChoices.length ? findOtherSpecs(query) : [];
+  const alternatives = catalogMatch && showPriceNotice && !collection?.unavailable && !strengthChoices.length
+    ? alternativeCandidates(catalogMatch, getProductsByCategory(catalogMatch.categorySlug),
+      new Set([...otherSpecs.map(item => item.id), ...relatedProducts.map(({ product }) => product.id)]))
+    : [];
   const requestable = showSpecOptions && !catalogMatch && !strengthChoices.length && collectionRequestQuery(query);
   const matchingBrands = showPriceNotice && !catalogMatch && !suggestedProducts.length ? brandLandings.filter(brand =>
     [brand.nameKo, brand.nameEn].some(name => name && key.includes(searchKey(name)))) : [];
@@ -446,6 +479,10 @@ export function SearchPageClient({ observations, productImages, modelPhotos, ini
             <Link className="text-link" href="/category">카테고리별 상품 보기</Link>
           </div>}
         </section>}
+
+        {catalogMatch && alternatives.length > 0 && (
+          <PricedAlternatives source={catalogMatch} candidates={alternatives} now={now} />
+        )}
 
         <div className="subgrid search-sections">
           {!query ? (

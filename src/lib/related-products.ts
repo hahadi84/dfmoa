@@ -1,4 +1,5 @@
 import { findOtherSpecs } from "./catalog-variants";
+import { sharedProductGroup } from "./product-groups";
 import { observationState } from "./observation-policy.mjs";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import { getProductsByCategory, type Product } from "./site-data";
@@ -13,18 +14,8 @@ export type RelatedProduct = Pick<Product, "id" | "slug"> & {
   quote?: Quote;
 };
 
-const groups = [
-  { ids: ["p17", "p3", "p18", "p4", "p22", "p23"], reason: "세럼·에센스 비교" },
-  { ids: ["p20", "p21"], reason: "보습 크림 비교" },
-  { ids: ["p25", "p29"], reason: "21년산 700ml · 온라인과 기내" },
-  { ids: ["p25", "p26", "p29"], reason: "위스키 면세점별 가격" },
-  { ids: ["p5", "p6", "p25", "p26", "p27", "p28", "p29", "p30"], reason: "다른 위스키의 규격과 판매처" },
-  { ids: ["p51", "p52", "p53"], reason: "기계식 시계 모델 비교" },
-  { ids: ["p91", "p92", "p93", "p100", "p101", "p102"], reason: "이어폰·헤드폰 비교" },
-];
-
 function affinity(source: Product, other: Product): [number, string] {
-  const group = groups.find(g => g.ids.includes(source.id) && g.ids.includes(other.id));
+  const group = sharedProductGroup(source, other);
   if (group) return [group.ids.length === 2 ? 10 : 8, group.reason];
   if (other.brand === source.brand) return [5, `${source.brand} 다른 모델`];
   if (other.volume === source.volume && /^\d+(ml|g)$/i.test(other.volume)) return [4, `같은 ${other.volume} 규격`];
