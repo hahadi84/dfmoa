@@ -11,7 +11,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
-      "fetchedAt": "2026-12-26T02:02:03+09:00",
+      "fetchedAt": "2026-12-26T11:08:32+09:00",
       "queryAttempted": true,
       "matched_via": "product_detail",
       "attempted_queries": [
@@ -20,12 +20,24 @@
       "items": [],
       "error": "HTTP 403"
     },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
+      "fetchedAt": "2026-12-26T02:08:36.452Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
+    },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-25T17:02:03.325Z",
+      "fetchedAt": "2026-12-26T02:08:36.452Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -35,24 +47,12 @@
       "items": [],
       "error": "request_failed_406"
     },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-25T02:15:56.185Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
-    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-25T02:15:56.185Z",
+      "fetchedAt": "2026-12-26T02:08:36.452Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

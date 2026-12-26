@@ -1,12 +1,8 @@
 {
-  "generatedAt": "2026-12-25T02:14:29.332Z",
+  "generatedAt": "2026-12-26T02:06:10.734Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
-    {
-      "productSlug": "byredo-blanche-100ml",
-      "count": 9
-    },
     {
       "productSlug": "jo-malone-english-pear-100ml",
       "count": 3
@@ -16,15 +12,7 @@
       "count": 2
     },
     {
-      "productSlug": "bleu-de-chanel-edp-100ml",
-      "count": 2
-    },
-    {
       "productSlug": "hamilton-khaki-field-mechanical",
-      "count": 2
-    },
-    {
-      "productSlug": "hera-black-cushion-15g",
       "count": 2
     },
     {
@@ -53,6 +41,14 @@
     },
     {
       "productSlug": "biotherm-life-plankton-125ml",
+      "count": 1
+    },
+    {
+      "productSlug": "bleu-de-chanel-edp-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "byredo-blanche-100ml",
       "count": 1
     },
     {
@@ -112,6 +108,10 @@
       "count": 1
     },
     {
+      "productSlug": "hera-black-cushion-15g",
+      "count": 1
+    },
+    {
       "productSlug": "kiehls-ultra-facial-cream-125ml",
       "count": 1
     },
@@ -132,10 +132,6 @@
       "count": 1
     },
     {
-      "productSlug": "lindt-swiss-luxury-selection",
-      "count": 1
-    },
-    {
       "productSlug": "longchamp-le-pliage-medium",
       "count": 1
     },
@@ -152,11 +148,15 @@
       "count": 1
     },
     {
+      "productSlug": "polo-ralph-lauren-cap",
+      "count": 1
+    },
+    {
       "productSlug": "rayban-wayfarer-rb2140",
       "count": 1
     },
     {
-      "productSlug": "seiko-presage-cocktail-time",
+      "productSlug": "samsonite-evoa-spinner",
       "count": 1
     },
     {

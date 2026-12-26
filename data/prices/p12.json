@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
       "fetchedAt": "2026-12-25T11:15:30+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "블루 드 샤넬 오 드 빠르펭 100ml"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-036913000101",
@@ -34,14 +32,16 @@
           "fetchedAt": "2026-12-25T11:15:30+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2026-12-26T02:08:26.457Z",
+      "lastCheckedAt": "2026-12-25T11:15:30+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-25T02:15:30.869Z",
+      "fetchedAt": "2026-12-26T02:08:26.457Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-25T02:15:30.870Z",
+      "fetchedAt": "2026-12-26T02:08:26.457Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B8%94%EB%A3%A8%20%EB%93%9C%20%EC%83%A4%EB%84%AC%20%EC%98%A4%20%EB%93%9C%20%EB%B9%A0%EB%A5%B4%ED%8E%AD%20100ml",
-      "fetchedAt": "2026-12-25T02:15:30.870Z",
+      "fetchedAt": "2026-12-26T02:08:26.457Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

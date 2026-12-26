@@ -33,7 +33,7 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-25T02:15:56.586Z",
+      "pausedAt": "2026-12-26T02:08:46.483Z",
       "lastCheckedAt": "2026-12-24T02:11:41+09:00"
     },
     "lotte": {
@@ -41,7 +41,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST8005-SSB",
-      "fetchedAt": "2026-12-25T02:15:56.586Z",
+      "fetchedAt": "2026-12-26T02:08:46.483Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST8005-SSB",
-      "fetchedAt": "2026-12-25T02:15:56.586Z",
+      "fetchedAt": "2026-12-26T02:08:46.483Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +65,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST8005-SSB",
-      "fetchedAt": "2026-12-25T02:15:56.586Z",
+      "fetchedAt": "2026-12-26T02:08:46.483Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -6,21 +6,6 @@
   "fetchedAt": "2026-12-24T11:19:17+09:00",
   "updatedAtLabel": "2026-12-24 11:19 기준",
   "sources": {
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-25T17:02:30.000Z",
-      "queryAttempted": true,
-      "httpStatus": 200,
-      "matched_via": null,
-      "attempted_queries": [
-        "발렌타인 21년 700ml"
-      ],
-      "items": [],
-      "error": "listing_not_featured"
-    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -51,26 +36,41 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-25T11:14:29+09:00"
+      "lastCheckedAt": "2026-12-26T11:06:11+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-25T02:14:30.070Z",
+      "fetchedAt": "2026-12-26T02:06:11.438Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
     },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
+      "fetchedAt": "2026-12-26T02:06:13.405Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "발렌타인 21년 700ml"
+      ],
+      "items": [],
+      "error": "listing_not_featured"
+    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-25T02:14:30.072Z",
+      "fetchedAt": "2026-12-26T02:06:11.440Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
