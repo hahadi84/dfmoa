@@ -11,12 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5521557",
-      "fetchedAt": "2026-12-27T01:17:49.703Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-28T01:48:15+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "92485311"
+      ],
       "items": [],
-      "error": "detail_paused"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",

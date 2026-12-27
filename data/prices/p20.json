@@ -6,33 +6,6 @@
   "fetchedAt": "2026-12-27T19:03:48+09:00",
   "updatedAtLabel": "2026-12-27 19:03 기준",
   "sources": {
-    "shilla": {
-      "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-      "fetchedAt": "2026-12-27T19:03:48+09:00",
-      "queryAttempted": true,
-      "matched_via": "product_detail",
-      "attempted_queries": [
-        "S0666105"
-      ],
-      "items": [
-        {
-          "id": "shilla-053810000378",
-          "manufacturerRef": "S0666105",
-          "brand": "키엘",
-          "title": "울트라 훼이셜 크림 125ml",
-          "priceUsd": 60,
-          "priceKrw": 80292,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-          "fetchedAt": "2026-12-27T19:03:48+09:00"
-        }
-      ],
-      "error": null
-    },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
@@ -61,7 +34,34 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-27T10:03:48.323Z"
+      "lastCheckedAt": "2026-12-27T16:48:36.915Z"
+    },
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+      "fetchedAt": "2026-12-27T19:03:48+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "S0666105"
+      ],
+      "items": [
+        {
+          "id": "shilla-053810000378",
+          "manufacturerRef": "S0666105",
+          "brand": "키엘",
+          "title": "울트라 훼이셜 크림 125ml",
+          "priceUsd": 60,
+          "priceKrw": 80292,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+          "fetchedAt": "2026-12-27T19:03:48+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",

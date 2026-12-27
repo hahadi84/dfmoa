@@ -12,9 +12,11 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
       "fetchedAt": "2026-12-26T11:08:32+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "65204847"
+      ],
       "items": [
         {
           "id": "shilla-163113000265",
@@ -29,9 +31,8 @@
           "fetchedAt": "2026-12-26T11:08:32+09:00"
         }
       ],
-      "error": "detail_paused",
-      "pausedAt": "2026-12-27T01:17:49.649Z",
-      "lastCheckedAt": "2026-12-26T11:08:32+09:00"
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-28T01:48:30+09:00"
     },
     "lotte": {
       "store": "lotte",

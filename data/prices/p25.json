@@ -6,6 +6,21 @@
   "fetchedAt": "2026-12-27T19:03:12+09:00",
   "updatedAtLabel": "2026-12-27 19:03 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
+      "fetchedAt": "2026-12-27T16:48:36.841Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "발렌타인 21년 700ml"
+      ],
+      "items": [],
+      "error": "listing_not_featured"
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -36,21 +51,6 @@
         }
       ],
       "error": null
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-27T10:03:13.352Z",
-      "queryAttempted": true,
-      "httpStatus": 200,
-      "matched_via": null,
-      "attempted_queries": [
-        "발렌타인 21년 700ml"
-      ],
-      "items": [],
-      "error": "listing_not_featured"
     },
     "lotte": {
       "store": "lotte",
