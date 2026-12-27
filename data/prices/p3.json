@@ -3,18 +3,20 @@
   "productSlug": "sulwhasoo-first-care-serum-90ml",
   "categorySlug": "beauty",
   "query": "설화수 윤조에센스 90ml",
-  "fetchedAt": "2026-12-24T11:29:04+09:00",
-  "updatedAtLabel": "2026-12-24 11:29 기준",
+  "fetchedAt": "2026-12-27T19:04:24+09:00",
+  "updatedAtLabel": "2026-12-27 19:04 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
-      "fetchedAt": "2026-12-24T11:29:04+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-27T19:04:24+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "111175065"
+      ],
       "items": [
         {
           "id": "shilla-670610001167",
@@ -22,16 +24,14 @@
           "brand": "설화수",
           "title": "윤조에센스 6세대 90ml",
           "priceUsd": 88,
-          "priceKrw": 117708,
+          "priceKrw": 117761,
           "priceBasis": "guest",
           "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
-          "fetchedAt": "2026-12-24T11:29:04+09:00"
+          "fetchedAt": "2026-12-27T19:04:24+09:00"
         }
       ],
-      "error": "detail_paused",
-      "pausedAt": "2026-12-27T01:17:49.700Z",
-      "lastCheckedAt": "2026-12-27T01:00:14+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
