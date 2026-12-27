@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadSiteData } from "./snapshot-prices.mjs";
-import { validateSearchDemand } from "./search-demand.mjs";
-import { formatObservationTime, observationState, RECENT_OBSERVATION_MS } from "../src/lib/observation-policy.mjs";
-import { preparePriceSnapshot, isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
+import { loadSiteData, readHistory } from "./snapshot-prices.mjs";
+import { demandQueue, prioritizedDemand } from "./price-priority.mjs";
+import { formatObservationTime, observationState } from "../src/lib/observation-policy.mjs";
+import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { shillaCollectionDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 
 const stores = { shilla: "신라", shinsegae: "신세계", lotte: "롯데", hyundai: "현대" };
@@ -20,44 +20,32 @@ function officialLinks(product) {
   return Object.entries(urls).map(([key, url]) => "[" + stores[key] + "](" + url + ")").join(" · ");
 }
 
-export function reviewQueue(products, demand, snapshotFor, now = Date.now()) {
-  const catalog = new Map(products.map(product => [product.slug, product]));
-  const validated = validateSearchDemand(demand, catalog, now);
-  return validated.products.map(({ productSlug, count }) => {
-    const product = catalog.get(productSlug);
-    const raw = snapshotFor(product.id);
-    const snapshot = raw?.productId === product.id && raw.productSlug === product.slug
-      ? raw : { productId: product.id, productSlug, sources: {} };
-    const { sources } = preparePriceSnapshot(product, snapshot, now);
-    const observations = Object.entries(sources).flatMap(([store, source]) =>
-      (source.items ?? []).filter(item => item.priceKrw > 0).map(item => ({
-        store, time: item.fetchedAt ?? source.fetchedAt,
-      }))).filter(row => observationState(row.time, now) === "recent")
-      .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
-    const latest = observations[0];
-    const soldOut = Object.keys(sources).filter(store => sources[store].error === "sold_out" &&
-      observationState(sources[store].fetchedAt, now) === "recent");
-    return { product, count, latest, soldOut, expires: latest ? Date.parse(latest.time) + RECENT_OBSERVATION_MS : 0 };
-  }).sort((a, b) => Number(!!a.latest) - Number(!!b.latest) || b.count - a.count ||
-    a.expires - b.expires || a.product.slug.localeCompare(b.product.slug));
+export function reviewQueue(products, demand, snapshotFor, now = Date.now(), historyFor) {
+  return prioritizedDemand(demandQueue(products, demand, snapshotFor, now, historyFor), { includeManual: true });
 }
 
 export function formatReview(queue, demand) {
+  const labels = { expiring: "24시간 내 만료", expired: "최근 만료", missing: "미확인", current: "가격 있음" };
+  const expiring = queue.filter(row => row.reason === "expiring").length;
+  const expired = queue.filter(row => row.reason === "expired").length;
   const lines = [
     "## 인기 상품 공식몰 확인 순서", "",
     "최근 7일 검색 집계 " + formatObservationTime(demand.generatedAt) + " KST · " +
       queue.length + "종 중 최근 72시간 가격 없음 " + queue.filter(row => !row.latest).length + "종",
     "",
-    "가격이 없는 상품부터 검색 횟수순으로 정렬했습니다. 한 곳이 품절이어도 다른 판매처는 따로 확인합니다.",
+    expiring || expired
+      ? "24시간 이내 만료 예정 " + expiring + "종과 지난 72시간 내 만료 " + expired + "종을 먼저 확인합니다."
+      : "24시간 내 만료 예정이거나 지난 72시간 안에 가격이 만료된 상품이 없습니다.",
+    "한 곳이 품절이어도 다른 판매처는 따로 확인합니다. 만료된 기록은 순서에만 반영합니다.",
     "로그인 전 단품 가격과 재고, 품번, 용량, 확인 시각을 대조하세요. 검색 결과가 비어 있으면 미확인으로 둡니다.",
     "",
-    "| 상품 | 검색 | 최근 가격 확인 · KST | 해당 가격 만료 · KST | 공식몰 |",
-    "|---|---:|---|---|---|",
+    "| 상품 | 검색 | 확인 사유 | 최근 가격 확인 (한국 시간) | 가격 만료 (한국 시간) | 공식몰 |",
+    "|---|---:|---|---|---|---|",
   ];
-  for (const { product, count, latest, soldOut, expires } of queue) {
+  for (const { product, count, latest, soldOut, expires, reason } of queue) {
     const state = latest ? stores[latest.store] + " " + formatObservationTime(latest.time) : "미확인";
     const notice = soldOut.map(store => " · " + stores[store] + " 품절").join("");
-    lines.push("| " + product.query.replaceAll("|", "\\|") + " | " + count + " | " + state + notice +
+    lines.push("| " + product.query.replaceAll("|", "\\|") + " | " + count + " | " + labels[reason] + " | " + state + notice +
       " | " + (expires ? formatObservationTime(new Date(expires).toISOString()) : "—") + " | " + officialLinks(product) + " |");
   }
   return lines.join("\n") + "\n";
@@ -98,7 +86,7 @@ function main() {
   const queue = reviewQueue(products, demand, id => {
     const file = "data/prices/" + id + ".json";
     return fs.existsSync(file) ? read(file) : null;
-  });
+  }, Date.now(), readHistory);
   const report = formatReview(queue, demand);
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);

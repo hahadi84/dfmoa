@@ -28,11 +28,15 @@ export function scheduledShilla(fetchPrices) {
 
 const transient = /^(?:HTTP (?:403|406|5\d\d)|request_failed_(?:406|5\d\d)|search_paused|detail_paused|fetch failed|타임아웃|network_error|The operation was aborted due to timeout)$/;
 
+export function canRecheck(product) {
+  return supportsOfferValidation(product) && product.id !== "p9"; // EDT 75 ml has no verified reference.
+}
+
 // Only revisit an observed failure from the previous collection, not a stock,
 // login, robots or variant decision. No retry in the original run.
 export function recoveryStores(product, snapshot, now = Date.now()) {
   if (snapshot?.productId !== product.id || snapshot.productSlug !== product.slug ||
-      !supportsOfferValidation(product) || product.id === "p9") return []; // EDT 75 ml has no verified reference.
+      !canRecheck(product)) return [];
   return ["shilla", "shinsegae"].filter(store => {
     const source = snapshot.sources?.[store];
     if (!source || source.status !== "error" || source.store !== store) return false;

@@ -12,7 +12,7 @@ import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
 import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
-import { shillaCollectionDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { demandQueue, prioritizedDemand, eveningTargets, morningTargets } from "./price-priority.mjs";
 import { reportCollection, summarizeCollection } from "./price-diagnostics.mjs";
 const collectRetailers = createRetailerCollector();
 const collectShilla = scheduledShilla(fetchShillaPrices);
@@ -279,9 +279,22 @@ function topUpSelectedWithFailures(selected, failures, productBySlug) {
   }
 }
 
+function readSnapshot(id) {
+  const file = path.join(PRICE_DIR, id + ".json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+}
+
+export function readHistory(id) {
+  const file = path.join(HISTORY_DIR, id + ".jsonl");
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, "utf8").trim().split(/\r?\n/).flatMap(line => {
+    try { return [JSON.parse(line)]; } catch { return []; }
+  });
+}
+
 function saveSnapshot(product, snapshot) {
   const file = path.join(PRICE_DIR, product.id + ".json");
-  const storedSnapshot = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  const storedSnapshot = readSnapshot(product.id);
   const previous = storedSnapshot?.productId === product.id && storedSnapshot.productSlug === product.slug ? storedSnapshot : null;
   const merged = mergeSnapshotAfterFailure(previous, snapshot, product);
   const stored = retainProductImage(product, merged, previous);
@@ -298,12 +311,21 @@ export function recordObservation(product, raw) {
 
 export { buildSnapshot, loadSiteData };
 
-async function recover(products, cache) {
+function savedPriority(products) {
+  if (!fs.existsSync(SEARCH_DEMAND_PATH)) return [];
+  try {
+    const demand = JSON.parse(fs.readFileSync(SEARCH_DEMAND_PATH, "utf8"));
+    return prioritizedDemand(demandQueue(products, demand, readSnapshot, Date.now(), readHistory));
+  } catch (error) {
+    console.warn("[snapshot] Cannot prioritize saved search demand. Using catalog order.", error.message);
+    return [];
+  }
+}
+
+async function recover(targets, cache) {
   const observations = [];
-  for (const product of products) {
-    const file = path.join(PRICE_DIR, product.id + ".json");
-    if (!fs.existsSync(file)) continue;
-    const stores = recoveryStores(product, JSON.parse(fs.readFileSync(file, "utf8")));
+  for (const product of targets) {
+    const stores = recoveryStores(product, readSnapshot(product.id));
     if (!stores.length) continue;
     const raw = await collectProduct(product, cache, stores);
     const skipped = {};
@@ -323,8 +345,23 @@ async function recover(products, cache) {
 
 async function main() {
   const { products } = loadSiteData();
+  const evening = process.argv.includes("--recover");
+  const urgentOnly = process.argv.includes("--urgent-only");
+  const preview = process.argv.includes("--plan");
+  if (urgentOnly && !evening) throw new Error("--urgent-only requires --recover");
+  if (evening || preview) {
+    const priority = savedPriority(products);
+    const targets = evening ? eveningTargets(products, priority, urgentOnly) : morningTargets(products, priority.slice(0, 30));
+    if (!preview) return recover(targets, loadShillaSearchCache());
+    const rows = targets.map(product => ({
+      product: product.query, id: product.id,
+      priority: priority.find(row => row.product.id === product.id)?.reason ?? "catalog",
+      stores: evening ? recoveryStores(product, readSnapshot(product.id)) : undefined,
+    })).filter(row => !evening || row.stores.length);
+    console.log(JSON.stringify(rows, null, 2));
+    return;
+  }
   const shillaSearchCache = loadShillaSearchCache();
-  if (process.argv.includes("--recover")) return recover(products, shillaSearchCache);
   const target = process.argv.find(arg => arg.startsWith("--product="))?.slice(10);
   if (target) {
     const product = products.find(item => item.slug === target);
@@ -381,33 +418,16 @@ async function main() {
     return successful;
   };
 
-  // Keep priority comparisons and verified Do Son sizes independent of the daily demand order.
-  await collect(productBySlug.get("ballantines-21-700ml"));
-  await collect(productBySlug.get("johnnie-walker-blue-label-750ml"));
-  // Give the most requested verified detail a turn before repeated denials
-  // on other details can pause the whole route. Keep all fixed comparisons.
-  const popularDetail = searchDemand.products.map(item => productBySlug.get(item.productSlug))
-    .find(product => shillaCollectionDetail(product.id));
-  if (popularDetail) await collect(popularDetail);
-  const collectOnce = async slug => {
-    if (!attempted.includes(slug)) await collect(productBySlug.get(slug));
-  };
-  await collectOnce("kiehls-ultra-facial-cream-125ml");
-  await collect(productBySlug.get("diptyque-do-son-edp-75ml"));
-  await collectOnce("diptyque-do-son-edt-50ml");
-  await collectOnce("diptyque-do-son-edt-100ml");
-  await collect(productBySlug.get("citizen-tsuyosa-nj015"));
-  for (const { productSlug } of searchDemand.products.slice(0, 30)) {
-    const product = productBySlug.get(productSlug);
-    if (product && !attempted.includes(product.slug) && selected.length < REQUIRED_TOTAL) await collect(product);
-  }
+  const priorityDemand = searchDemand.generatedAt
+    ? prioritizedDemand(demandQueue(products, searchDemand, readSnapshot, Date.now(), readHistory)).slice(0, 30)
+    : [];
+  for (const product of morningTargets(products, priorityDemand)) await collect(product);
 
   // Within each quota prefer validated models due for a refresh. Rotate by
   // observation time so the same first forty don't starve the rest.
   const priority = new Map(products.map(product => {
     if (!supportsOfferValidation(product)) return [product.slug, Infinity];
-    const file = path.join(PRICE_DIR, product.id + ".json");
-    const prior = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+    const prior = readSnapshot(product.id);
     return [product.slug, Date.parse(prior?.fetchedAt) || 0];
   }));
   const oldestFirst = (a, b) => priority.get(a) - priority.get(b);
@@ -452,7 +472,7 @@ async function main() {
     requiredTotal: REQUIRED_TOTAL,
     diagnostics: summarizeCollection(observations),
     searchDemandGeneratedAt: searchDemand.generatedAt,
-    prioritizedSlugs: searchDemand.products.slice(0, 30).map((item) => item.productSlug),
+    prioritizedSlugs: priorityDemand.map(row => row.product.slug),
     selectedCount: selected.length,
     attemptedCount: attempted.length,
     successfulCount: successfulSelectionCount,
