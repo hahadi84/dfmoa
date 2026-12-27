@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-26T02:08:46.504Z",
-  "generatedAtKst": "2026-12-26 11:08:46",
+  "generatedAt": "2026-12-27T01:17:49.748Z",
+  "generatedAtKst": "2026-12-27 10:17:49",
   "requiredTotal": 40,
   "diagnostics": {
     "targets": 106,
-    "queried": 19,
-    "fresh": 7,
+    "queried": 9,
+    "fresh": 1,
     "stores": {
       "shilla": {
         "targets": 106,
-        "queried": 19,
-        "fresh": 7,
-        "http403": 10,
-        "mismatch": 2,
-        "searchPaused": 87
+        "queried": 6,
+        "fresh": 0,
+        "http403": 6,
+        "detailPaused": 5,
+        "searchPaused": 95
       },
       "lotte": {
         "targets": 106,
@@ -24,8 +24,8 @@
       "shinsegae": {
         "targets": 106,
         "queried": 9,
-        "fresh": 0,
-        "notListed": 2,
+        "fresh": 1,
+        "notListed": 1,
         "http406": 7,
         "searchPaused": 97
       },
@@ -37,21 +37,19 @@
       }
     }
   },
-  "searchDemandGeneratedAt": "2026-12-26T02:06:10.734Z",
+  "searchDemandGeneratedAt": "2026-12-27T01:17:23.533Z",
   "prioritizedSlugs": [
-    "jo-malone-english-pear-100ml",
-    "ballantines-21-700ml",
     "hamilton-khaki-field-mechanical",
+    "jo-malone-english-pear-100ml",
     "hibiki-harmony-700ml",
     "johnnie-walker-blue-label-750ml",
     "maison-margiela-lazy-sunday-morning-100ml",
-    "royal-salute-21-700ml",
     "yamazaki-12-700ml",
     "aesop-resurrection-hand-balm-75ml",
+    "ballantines-21-700ml",
     "biotherm-life-plankton-125ml",
     "bleu-de-chanel-edp-100ml",
     "byredo-blanche-100ml",
-    "coach-tabby-shoulder-bag",
     "creed-aventus-50ml",
     "dior-sauvage-edp-100ml",
     "diptyque-do-son-75ml",
@@ -68,13 +66,15 @@
     "hera-black-cushion-15g",
     "kiehls-ultra-facial-cream-125ml",
     "la-mer-moisturizing-cream-60ml",
-    "lacto-fit-gold"
+    "lacto-fit-gold",
+    "lancome-genifique-100ml",
+    "le-labo-santal-33-50ml"
   ],
   "selectedCount": 40,
   "attemptedCount": 106,
-  "successfulCount": 7,
-  "unpricedCount": 99,
-  "selectedWithoutPriceCount": 33,
+  "successfulCount": 1,
+  "unpricedCount": 105,
+  "selectedWithoutPriceCount": 39,
   "quotas": {
     "perfume": 7,
     "beauty": 7,
@@ -96,16 +96,14 @@
     "diptyque-do-son-edt-50ml",
     "diptyque-do-son-edt-100ml",
     "citizen-tsuyosa-nj015",
-    "jo-malone-english-pear-100ml",
     "hamilton-khaki-field-mechanical",
+    "jo-malone-english-pear-100ml",
     "hibiki-harmony-700ml",
-    "royal-salute-21-700ml",
     "yamazaki-12-700ml",
     "aesop-resurrection-hand-balm-75ml",
     "biotherm-life-plankton-125ml",
     "bleu-de-chanel-edp-100ml",
     "byredo-blanche-100ml",
-    "coach-tabby-shoulder-bag",
     "creed-aventus-50ml",
     "dior-sauvage-edp-100ml",
     "diptyque-do-son-75ml",
@@ -119,14 +117,15 @@
     "hera-black-cushion-15g",
     "la-mer-moisturizing-cream-60ml",
     "lacto-fit-gold",
+    "lancome-genifique-100ml",
     "le-labo-santal-33-50ml",
     "tom-ford-oud-wood-50ml",
     "penhaligons-halfeti-100ml",
     "sk2-pitera-essence-230ml",
-    "lancome-genifique-100ml",
     "shiseido-ultimune-75ml",
     "sulwhasoo-first-care-serum-90ml",
     "macallan-12-double-cask-700ml",
+    "royal-salute-21-700ml",
     "sony-wh-ch720n",
     "sony-wh-1000xm5",
     "sony-wf-1000xm5",
@@ -141,6 +140,7 @@
     "longchamp-le-pliage-medium",
     "tumi-alpha-bravo-backpack",
     "tumi-search-232789d",
+    "coach-tabby-shoulder-bag",
     "samsonite-evoa-spinner",
     "montblanc-meisterstuck-wallet",
     "polo-ralph-lauren-cap",
@@ -200,64 +200,10 @@
       "productId": "p26",
       "productSlug": "johnnie-walker-blue-label-750ml",
       "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:06:29+09:00",
-      "priceKrw": 212685,
-      "priceUsd": 158.93
-    },
-    {
-      "productId": "p116",
-      "productSlug": "diptyque-do-son-edp-75ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:06:47+09:00",
-      "priceKrw": 275669,
-      "priceUsd": 206
-    },
-    {
-      "productId": "p117",
-      "productSlug": "diptyque-do-son-edt-50ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:06:53+09:00",
-      "priceKrw": 168613,
-      "priceUsd": 126
-    },
-    {
-      "productId": "p118",
-      "productSlug": "diptyque-do-son-edt-100ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:06:57+09:00",
-      "priceKrw": 235523,
-      "priceUsd": 176
-    },
-    {
-      "productId": "p2",
-      "productSlug": "jo-malone-english-pear-100ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:07:27+09:00",
-      "priceKrw": 214112,
-      "priceUsd": 160
-    },
-    {
-      "productId": "p29",
-      "productSlug": "royal-salute-21-700ml",
-      "categorySlug": "liquor",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:07:51+09:00",
-      "priceKrw": 223747,
-      "priceUsd": 167.2
-    },
-    {
-      "productId": "p10",
-      "productSlug": "byredo-blanche-100ml",
-      "categorySlug": "perfume",
-      "sourceId": "shilla",
-      "fetchedAt": "2026-12-26T11:08:32+09:00",
-      "priceKrw": 338564,
-      "priceUsd": 253
+      "sourceId": "shinsegae",
+      "fetchedAt": "2026-12-27T01:17:25.922Z",
+      "priceKrw": 212639,
+      "priceUsd": 158.9
     },
     {
       "productId": "p25",
@@ -290,6 +236,36 @@
       "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
+      "productId": "p116",
+      "productSlug": "diptyque-do-son-edp-75ml",
+      "categorySlug": "perfume",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p117",
+      "productSlug": "diptyque-do-son-edt-50ml",
+      "categorySlug": "perfume",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p118",
+      "productSlug": "diptyque-do-son-edt-100ml",
+      "categorySlug": "perfume",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
       "productId": "p52",
       "productSlug": "citizen-tsuyosa-nj015",
       "categorySlug": "watch",
@@ -297,7 +273,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p57",
@@ -307,7 +283,17 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p2",
+      "productSlug": "jo-malone-english-pear-100ml",
+      "categorySlug": "perfume",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p6",
@@ -317,7 +303,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p28",
@@ -327,7 +313,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p24",
@@ -337,7 +323,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p23",
@@ -347,7 +333,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p12",
@@ -360,9 +346,19 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p44",
-      "productSlug": "coach-tabby-shoulder-bag",
-      "categorySlug": "fashion",
+      "productId": "p10",
+      "productSlug": "byredo-blanche-100ml",
+      "categorySlug": "perfume",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p32",
+      "productSlug": "don-julio-1942-750ml",
+      "categorySlug": "liquor",
       "sourceId": null,
       "fetchedAt": null,
       "priceKrw": null,
@@ -430,8 +426,8 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p4",
-      "productSlug": "sk2-pitera-essence-230ml",
+      "productId": "p18",
+      "productSlug": "lancome-genifique-100ml",
       "categorySlug": "beauty",
       "sourceId": null,
       "fetchedAt": null,
@@ -447,7 +443,7 @@
       "fetchedAt": null,
       "priceKrw": null,
       "priceUsd": null,
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p92",
@@ -482,6 +478,16 @@
     {
       "productId": "p41",
       "productSlug": "longchamp-le-pliage-medium",
+      "categorySlug": "fashion",
+      "sourceId": null,
+      "fetchedAt": null,
+      "priceKrw": null,
+      "priceUsd": null,
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p42",
+      "productSlug": "tumi-alpha-bravo-backpack",
       "categorySlug": "fashion",
       "sourceId": null,
       "fetchedAt": null,
@@ -610,40 +616,64 @@
       "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
+      "productId": "p116",
+      "productSlug": "diptyque-do-son-edp-75ml",
+      "categorySlug": "perfume",
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p117",
+      "productSlug": "diptyque-do-son-edt-50ml",
+      "categorySlug": "perfume",
+      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p118",
+      "productSlug": "diptyque-do-son-edt-100ml",
+      "categorySlug": "perfume",
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
       "productId": "p52",
       "productSlug": "citizen-tsuyosa-nj015",
       "categorySlug": "watch",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p57",
       "productSlug": "hamilton-khaki-field-mechanical",
       "categorySlug": "watch",
-      "error": "shilla:product_match_failed, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p2",
+      "productSlug": "jo-malone-english-pear-100ml",
+      "categorySlug": "perfume",
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p6",
       "productSlug": "hibiki-harmony-700ml",
       "categorySlug": "liquor",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p28",
       "productSlug": "yamazaki-12-700ml",
       "categorySlug": "liquor",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p24",
       "productSlug": "aesop-resurrection-hand-balm-75ml",
       "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p23",
       "productSlug": "biotherm-life-plankton-125ml",
       "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p12",
@@ -652,16 +682,16 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p44",
-      "productSlug": "coach-tabby-shoulder-bag",
-      "categorySlug": "fashion",
-      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "productId": "p10",
+      "productSlug": "byredo-blanche-100ml",
+      "categorySlug": "perfume",
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p1",
       "productSlug": "creed-aventus-50ml",
       "categorySlug": "perfume",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p13",
@@ -736,6 +766,12 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
+      "productId": "p18",
+      "productSlug": "lancome-genifique-100ml",
+      "categorySlug": "beauty",
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
       "productId": "p11",
       "productSlug": "le-labo-santal-33-50ml",
       "categorySlug": "perfume",
@@ -760,12 +796,6 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
-      "productId": "p18",
-      "productSlug": "lancome-genifique-100ml",
-      "categorySlug": "beauty",
-      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
-    },
-    {
       "productId": "p22",
       "productSlug": "shiseido-ultimune-75ml",
       "categorySlug": "beauty",
@@ -775,7 +805,7 @@
       "productId": "p3",
       "productSlug": "sulwhasoo-first-care-serum-90ml",
       "categorySlug": "beauty",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p27",
@@ -784,10 +814,16 @@
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
+      "productId": "p29",
+      "productSlug": "royal-salute-21-700ml",
+      "categorySlug": "liquor",
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
       "productId": "p102",
       "productSlug": "sony-wh-ch720n",
       "categorySlug": "electronics",
-      "error": "shilla:HTTP 403, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+      "error": "shilla:detail_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },
     {
       "productId": "p92",
@@ -864,6 +900,12 @@
     {
       "productId": "p110",
       "productSlug": "tumi-search-232789d",
+      "categorySlug": "fashion",
+      "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
+    },
+    {
+      "productId": "p44",
+      "productSlug": "coach-tabby-shoulder-bag",
       "categorySlug": "fashion",
       "error": "shilla:search_paused, lotte:robots_or_terms_restricted, shinsegae:request_failed_406, hyundai:robots_or_terms_restricted"
     },

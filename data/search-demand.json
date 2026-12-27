@@ -1,19 +1,15 @@
 {
-  "generatedAt": "2026-12-26T02:06:10.734Z",
+  "generatedAt": "2026-12-27T01:17:23.533Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
-      "productSlug": "jo-malone-english-pear-100ml",
+      "productSlug": "hamilton-khaki-field-mechanical",
       "count": 3
     },
     {
-      "productSlug": "ballantines-21-700ml",
-      "count": 2
-    },
-    {
-      "productSlug": "hamilton-khaki-field-mechanical",
-      "count": 2
+      "productSlug": "jo-malone-english-pear-100ml",
+      "count": 3
     },
     {
       "productSlug": "hibiki-harmony-700ml",
@@ -28,15 +24,15 @@
       "count": 2
     },
     {
-      "productSlug": "royal-salute-21-700ml",
-      "count": 2
-    },
-    {
       "productSlug": "yamazaki-12-700ml",
       "count": 2
     },
     {
       "productSlug": "aesop-resurrection-hand-balm-75ml",
+      "count": 1
+    },
+    {
+      "productSlug": "ballantines-21-700ml",
       "count": 1
     },
     {
@@ -49,10 +45,6 @@
     },
     {
       "productSlug": "byredo-blanche-100ml",
-      "count": 1
-    },
-    {
-      "productSlug": "coach-tabby-shoulder-bag",
       "count": 1
     },
     {
@@ -153,6 +145,10 @@
     },
     {
       "productSlug": "rayban-wayfarer-rb2140",
+      "count": 1
+    },
+    {
+      "productSlug": "royal-salute-21-700ml",
       "count": 1
     },
     {

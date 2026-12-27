@@ -12,11 +12,9 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4",
       "fetchedAt": "2026-12-24T11:22:12+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "이솝 레저렉션 핸드밤"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-098112000180",
@@ -53,7 +51,8 @@
           "fetchedAt": "2026-12-24T11:22:12+09:00"
         }
       ],
-      "error": "HTTP 403",
+      "error": "search_paused",
+      "pausedAt": "2026-12-27T01:17:49.646Z",
       "lastCheckedAt": "2026-12-26T11:07:56+09:00"
     },
     "lotte": {
@@ -61,7 +60,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-26T02:08:01.462Z",
+      "fetchedAt": "2026-12-27T01:17:49.646Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -73,7 +72,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-26T02:08:01.462Z",
+      "fetchedAt": "2026-12-27T01:17:49.646Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -85,7 +84,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-26T02:08:01.462Z",
+      "fetchedAt": "2026-12-27T01:17:49.646Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
