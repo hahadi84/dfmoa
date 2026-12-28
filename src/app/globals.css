@@ -5620,6 +5620,7 @@ textarea:focus,
 }
 .benefit-current-page .page-title { font-weight: 700; }
 .benefit-current-page nav { gap: 8px 16px; margin: 16px 0; }
+.benefit-store-target { scroll-margin-top: 6rem; }
 .benefit-events .benefit-link-copy { gap: 6px; }
 .benefit-events .benefit-link-copy small { line-height: 1.6; }
 .benefit-expiry-filter {

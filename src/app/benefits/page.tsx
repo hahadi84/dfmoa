@@ -30,13 +30,16 @@ export default function BenefitsPage() {
     </nav>
     {sources.map(source=>{
       const benefits=latest.benefits.filter(b=>b.storeId===source.storeId);
-      return <details key={source.storeId} id={'benefits-'+source.storeId} className="surface-card" style={{marginTop:16,padding:20}}>
+      return <details key={source.storeId} className="surface-card" style={{marginTop:16,padding:20}}>
         <summary style={{cursor:'pointer',fontWeight:600}}>{source.name} · {benefits.length}개 기간 확인 행사</summary>
-        {benefits.length ? <BenefitEventList benefits={benefits.map(b => ({
-          title: b.title, type: b.category, url: b.url, startDate: b.startDate, endDate: b.endDate,
-          description: `${b.startDate} ~ ${b.endDate} · ${b.checkedAt} 목록 확인 · ${b.description}`,
-        }))} /> : <p className="section-copy">현재 확인된 행사가 없습니다. 위 확인 상태와 공식 목록을 확인하세요.</p>}
-        <a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.name} 공식 혜택 목록</a>
+        {/* A fragment target inside the closed details triggers native reveal on navigation. */}
+        <div id={'benefits-'+source.storeId} className="benefit-store-target" tabIndex={-1}>
+          {benefits.length ? <BenefitEventList benefits={benefits.map(b => ({
+            title: b.title, type: b.category, url: b.url, startDate: b.startDate, endDate: b.endDate,
+            description: `${b.startDate} ~ ${b.endDate} · ${b.checkedAt} 목록 확인 · ${b.description}`,
+          }))} /> : <p className="section-copy">현재 확인된 행사가 없습니다. 위 확인 상태와 공식 목록을 확인하세요.</p>}
+          <a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.name} 공식 혜택 목록</a>
+        </div>
       </details>;
     })}
     <p className="section-copy" style={{marginTop:24}}>회원·신규 가입·웨딩·항공권·통신사 등 대상 조건이 다릅니다. 할인율이나 최대 금액을 모든 구매에 적용하지 않으며, 적립금과 카드 할인은 중복 사용 및 제외 브랜드를 확인하세요.</p>
