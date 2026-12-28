@@ -351,7 +351,7 @@ async function main() {
   if (urgentOnly && !evening) throw new Error("--urgent-only requires --recover");
   if (evening || preview) {
     const priority = savedPriority(products);
-    const targets = evening ? eveningTargets(products, priority, urgentOnly) : morningTargets(products, priority.slice(0, 30));
+    const targets = evening ? eveningTargets(products, priority, urgentOnly) : morningTargets(products, priority.slice(0, 30), readSnapshot);
     if (!preview) return recover(targets, loadShillaSearchCache());
     const rows = targets.map(product => ({
       product: product.query, id: product.id,
@@ -421,7 +421,7 @@ async function main() {
   const priorityDemand = searchDemand.generatedAt
     ? prioritizedDemand(demandQueue(products, searchDemand, readSnapshot, Date.now(), readHistory)).slice(0, 30)
     : [];
-  for (const product of morningTargets(products, priorityDemand)) await collect(product);
+  for (const product of morningTargets(products, priorityDemand, readSnapshot)) await collect(product);
 
   // Within each quota prefer validated models due for a refresh. Rotate by
   // observation time so the same first forty don't starve the rest.

@@ -1,7 +1,7 @@
 import { reportPilotComparison } from "./pilot-comparison.mjs";
 import fs from "node:fs";
-import { filterVerifiedSnapshot, preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
-import { observationState } from "../src/lib/observation-policy.mjs";
+import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
+import { comparisonStores } from "./price-priority.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
@@ -184,13 +184,11 @@ const missingSnapshotCount = allProductRecords.filter((record) => !record.snapsh
 
 console.log("== DFMOA Price Coverage Report ==");
 const now = Date.now();
-const recentCount = products.filter(product => {
-  const snapshot = preparePriceSnapshot(product, snapshotBySlug.get(product.slug), now);
-  return getSourceEntries(snapshot).some(([, source]) =>
-    getValidItems(source).some(item => observationState(item.fetchedAt ?? source.fetchedAt, now) === "recent"));
-}).length;
+const storeCounts = products.map(product => comparisonStores(product, snapshotBySlug.get(product.slug), now).size);
+const recentCount = storeCounts.filter(count => count > 0).length;
 console.log(`일일 수집 신규 확인 ${manifest.successfulCount}/${manifest.attemptedCount}개 · ${manifest.generatedAtKst} KST`);
 console.log(`최근 72시간 검증 가격 보유 ${recentCount}/${products.length}개 · 수동 확인 포함`);
+console.log(`확인 시각 차이 24시간 이내 복수 면세점 비교 ${storeCounts.filter(n => n >= 2).length}개 · 3곳 이상 ${storeCounts.filter(n => n >= 3).length}개`);
 printSummary("자동 수집 보관 자료 · 유효기간 적용 전", selectedSummary);
 console.log("소스별 보관 건수(중복 포함)");
 for (const sourceId of SOURCE_ORDER) {
@@ -233,7 +231,7 @@ if (!attemptedSummary.failures.length) {
 
 const pilot = reportPilotComparison(catalogById, snapshotBySlug, path.join(ROOT_DIR, "data/history/comparison-pilot"),
   process.argv.includes("--record-pilot"));
-console.log("\n위스키 두 상품의 공개가 비교");
+console.log("\n위스키 두 상품의 자동 수집가 비교 · 수동 확인 제외");
 for (const row of pilot.current.products) {
   const prices = row.offers.map(offer => offer.storeId + " " + offer.krwPrice.toLocaleString("ko-KR") + "원");
   console.log(catalogById.get(row.id).query + " · " + row.offers.length + "곳 · " + (prices.join(" / ") || "공개가 미확인"));

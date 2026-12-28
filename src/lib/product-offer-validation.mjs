@@ -3,10 +3,10 @@ import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import { applyStoreChecks, matchesReviewedListing } from "./store-checks.mjs";
 import { isDoSon75ml, matchesDoSonReference, shillaCollectionDetail, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
-import { pilotBottle, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
+import { pilotBottle, royalSaluteShilla, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
 export const OFFER_VALIDATION_VERSION = 'exact-product-v5';
 export const SHILLA_BLUE_LABEL_LISTING = whiskyPilot.p26.shillaUrl;
-export const ROYAL_SALUTE_SIGNATURE_SHILLA_ID = "shilla-110231000020";
+export const ROYAL_SALUTE_SIGNATURE_SHILLA_ID = "shilla-" + royalSaluteShilla.shillaSku;
 const DO_SON_EDP_SHILLA_ID = "shilla-064113000627";
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
@@ -22,7 +22,7 @@ export function hasPublicPriceEvidence(productId, storeId, item) {
    item.manufacturerRef === shilla.ref && item.priceEvidenceUrl === shilla.url;
  const detail = shinsegaeDetail(productId);
  if (detail && storeId === "shinsegae") return item.id === "shinsegae-" + detail.code &&
-   item.manufacturerRef === detail.ref && item.priceEvidenceUrl === detail.url;
+   item.manufacturerRef === detail.ref && (item.priceEvidenceUrl === detail.url || item.priceEvidenceUrl === SHINSEGAE_HOME);
  const bottle = pilotBottle(productId);
  if (!bottle) return true;
  if (storeId === 'shinsegae') return item.id === 'shinsegae-' + bottle.ssgCode && item.priceEvidenceUrl === SHINSEGAE_HOME;

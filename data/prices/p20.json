@@ -3,9 +3,36 @@
   "productSlug": "kiehls-ultra-facial-cream-125ml",
   "categorySlug": "beauty",
   "query": "키엘 울트라 훼이셜 크림 125ml",
-  "fetchedAt": "2026-12-27T19:03:48+09:00",
-  "updatedAtLabel": "2026-12-27 19:03 기준",
+  "fetchedAt": "2026-12-29T05:51:38+09:00",
+  "updatedAtLabel": "2026-12-29 05:51 기준",
   "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+      "fetchedAt": "2026-12-29T05:51:38+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "S0666105"
+      ],
+      "items": [
+        {
+          "id": "shilla-053810000378",
+          "manufacturerRef": "S0666105",
+          "brand": "키엘",
+          "title": "울트라 훼이셜 크림 125ml",
+          "priceUsd": 60,
+          "priceKrw": 80124,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
+          "fetchedAt": "2026-12-29T05:51:38+09:00"
+        }
+      ],
+      "error": null
+    },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
@@ -35,34 +62,6 @@
       ],
       "error": "request_failed_406",
       "lastCheckedAt": "2026-12-28T20:37:39.162Z"
-    },
-    "shilla": {
-      "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-      "fetchedAt": "2026-12-27T19:03:48+09:00",
-      "queryAttempted": true,
-      "matched_via": "product_detail",
-      "attempted_queries": [
-        "S0666105"
-      ],
-      "items": [
-        {
-          "id": "shilla-053810000378",
-          "manufacturerRef": "S0666105",
-          "brand": "키엘",
-          "title": "울트라 훼이셜 크림 125ml",
-          "priceUsd": 60,
-          "priceKrw": 80292,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/4141165",
-          "fetchedAt": "2026-12-27T19:03:48+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-28T10:59:33+09:00"
     },
     "lotte": {
       "store": "lotte",

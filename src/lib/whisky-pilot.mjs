@@ -25,3 +25,12 @@ export const whiskyPilot = {
 export function pilotBottle(productId) {
   return Object.hasOwn(whiskyPilot, productId) ? whiskyPilot[productId] : undefined;
 }
+
+// This listing is verified for Shilla only, outside the two-store pilot.
+export const royalSaluteShilla = {
+  brand: "로얄살루트",
+  shillaTitle: "로얄살루트 21년 700ml",
+  shillaSku: "110231000020",
+  shillaCode: "5081230",
+  shillaUrl: "https://www.shilladfs.com/estore/kr/ko/b/royalsalute",
+};

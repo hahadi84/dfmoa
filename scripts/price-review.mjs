@@ -2,12 +2,60 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSiteData, readHistory } from "./snapshot-prices.mjs";
-import { demandQueue, prioritizedDemand } from "./price-priority.mjs";
+import { comparisonStores, demandQueue, prioritizedDemand } from "./price-priority.mjs";
 import { formatObservationTime, observationState } from "../src/lib/observation-policy.mjs";
 import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { shillaCollectionDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 
 const stores = { shilla: "신라", shinsegae: "신세계", lotte: "롯데", hyundai: "현대" };
+
+// Review targets only. Never make automated requests to these search pages.
+const bottleSearches = {
+  p25: { lotte: "발렌타인 21년 700ml", shinsegae: "발렌타인 21년" },
+  p26: { lotte: "조니워커 블루 라벨 750ml", shinsegae: "조니워커 블루라벨" },
+  p29: { lotte: "로얄살루트 21년 더 시그니처 블렌드 700ml", shinsegae: "로얄살루트 21년" },
+};
+
+function reviewTarget(product, store) {
+  if (store === "shilla") return shillaCollectionDetail(product.id);
+  if (!["lotte", "shinsegae"].includes(store)) return;
+  const lotte = store === "lotte";
+  const bottle = bottleSearches[product.id];
+  if (bottle) {
+    const url = lotte ? "https://kor.lottedfs.com/kr/search?comSearchWord=" + encodeURIComponent(product.query)
+      : "https://www.ssgdfs.com/kr/search/total?query=" + encodeURIComponent(bottle.shinsegae);
+    return { url, id: "review-" + product.id + "-" + store, title: lotte ? bottle.lotte : product.query };
+  }
+  if (lotte && (product.id === "p12" || product.id === "p17")) {
+    const code = product.id === "p12" ? "10002012173" : "20000729161";
+    return { code, ref: product.id === "p12" ? "107360" : "PG5401",
+      url: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=" + code };
+  }
+  if (store === "shinsegae") return product.id === "p17"
+    ? { code: "101030100636", ref: "PG5401", url: "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636" }
+    : shinsegaeDetail(product.id);
+}
+
+export function comparisonReview(products, snapshotFor, now = Date.now()) {
+  const lines = [];
+  for (const product of products) {
+    const targets = ["shinsegae", "lotte"].filter(store => reviewTarget(product, store));
+    if (!targets.length) continue;
+    const active = comparisonStores(product, snapshotFor(product.id), now);
+    if (active.size !== 1) continue;
+    const [only] = active;
+    const missing = ["shilla", ...targets].filter(store => store !== only);
+    const links = missing.map(store => {
+      const url = reviewTarget(product, store)?.url ??
+        "https://www.shilladfs.com/estore/kr/ko/search?text=" + encodeURIComponent(product.query);
+      return "[" + stores[store] + "](" + url + ")";
+    });
+    lines.push("- " + product.query + " · " + stores[only] + "만 확인 · " + links.join(" · "));
+  }
+  return ["## 복수 면세점 비교 복구 후보 " + lines.length + "종", "",
+    "가격이 한 곳만 남은 등록 상품입니다. 같은 단품의 구매 가능 여부와 24시간 이내 표시가를 대조하세요.",
+    ...lines, ""].join("\n");
+}
 
 function officialLinks(product) {
   const word = encodeURIComponent(product.query).replaceAll("(", "%28").replaceAll(")", "%29");
@@ -17,7 +65,8 @@ function officialLinks(product) {
     lotte: "https://kor.lottedfs.com/kr/search?comSearchWord=" + word,
     hyundai: "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=" + word,
   };
-  return Object.entries(urls).map(([key, url]) => "[" + stores[key] + "](" + url + ")").join(" · ");
+  return Object.entries(urls).map(([key, url]) =>
+    "[" + stores[key] + "](" + (reviewTarget(product, key)?.url ?? url) + ")").join(" · ");
 }
 
 export function reviewQueue(products, demand, snapshotFor, now = Date.now(), historyFor) {
@@ -53,11 +102,11 @@ export function formatReview(queue, demand) {
 
 // Preflight only. No collection, file writes, automatic approvals or history updates.
 export function validateReview(row, product, now = Date.now()) {
-  const detail = row.store === "shilla" ? shillaCollectionDetail(product?.id)
-    : row.store === "shinsegae" && shinsegaeDetail(product?.id);
+  const detail = product && reviewTarget(product, row.store);
   if (!detail || row.productId !== product.id || row.url !== detail.url ||
-      row.id !== row.store + "-" + (detail.sku ?? detail.code) || row.manufacturerRef !== detail.ref ||
-      !isVerifiedProductOffer(product, row)) throw new Error("등록된 공식 상세 상품과 일치하지 않습니다.");
+      row.id !== (detail.id ?? row.store + "-" + (detail.sku ?? detail.code)) || row.manufacturerRef !== detail.ref ||
+      (detail.title && row.title !== detail.title) ||
+      !isVerifiedProductOffer(product, row)) throw new Error("등록된 공식 상품과 일치하지 않습니다.");
   if (!/(?:Z|[+-]\d\d:\d\d)$/.test(row.checkedAt) || Date.parse(row.checkedAt) > now ||
       observationState(row.checkedAt, now) !== "recent") throw new Error("실제 확인 시각과 시간대를 확인하세요.");
   if (row.soldOut === true) {
@@ -73,20 +122,32 @@ function main() {
   const { products } = loadSiteData();
   const input = process.argv.find(arg => arg.startsWith("--check="));
   if (input) {
-    const row = read(input.slice("--check=".length));
-    validateReview(row, products.find(p => p.id === row.productId));
-    console.log("상품과 기록 형식 검증 통과 · 가격 원문 대조와 승인 필요 · 저장 없음");
+    const data = read(input.slice("--check=".length));
+    const rows = Array.isArray(data) ? data : [data];
+    if (!rows.length) throw new Error("검토할 기록이 없습니다.");
+    const seen = new Set();
+    for (const row of rows) {
+      validateReview(row, products.find(p => p.id === row.productId));
+      const key = row.productId + "/" + row.store;
+      if (seen.has(key)) throw new Error("판매처별 중복 기록 " + key);
+      seen.add(key);
+    }
+    console.log(rows.length + "건 상품과 기록 형식 검증 통과 · 가격 원문 대조와 승인 필요 · 저장 없음");
     return;
   }
+  const snapshotFor = id => {
+    const file = "data/prices/" + id + ".json";
+    return fs.existsSync(file) ? read(file) : null;
+  };
+  const comparison = comparisonReview(products, snapshotFor);
+  console.log(comparison);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, comparison);
   const demand = read("data/search-demand.json");
   if (!demand.generatedAt) {
     console.warn("::warning::검색 집계가 없어 이번 확인 목록을 생략했습니다.");
     return;
   }
-  const queue = reviewQueue(products, demand, id => {
-    const file = "data/prices/" + id + ".json";
-    return fs.existsSync(file) ? read(file) : null;
-  }, Date.now(), readHistory);
+  const queue = reviewQueue(products, demand, snapshotFor, Date.now(), readHistory);
   const report = formatReview(queue, demand);
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);

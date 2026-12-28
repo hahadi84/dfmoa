@@ -15,6 +15,12 @@ export function shinsegaeDetail(productId) {
     : "https://www.ssgdfs.com/kr/goos/view/0/0/0/" + listing.code };
 }
 
+// A featured card must independently expose the exact product and variant.
+export function featuredShinsegaeDetail(code) {
+  const id = Object.keys(listings).find(key => listings[key].code === code);
+  return id && shinsegaeDetail(id);
+}
+
 // Codes and manufacturer references are verified per retailer, including two distinct Kiehl's references.
 const shillaListings = {
   p20: { code: "4141165", sku: "053810000378", ref: "S0666105" },

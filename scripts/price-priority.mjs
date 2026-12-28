@@ -1,4 +1,4 @@
-import { RECENT_OBSERVATION_MS, observationState } from "../src/lib/observation-policy.mjs";
+import { COMPARISON_WINDOW_MS, RECENT_OBSERVATION_MS, observationState } from "../src/lib/observation-policy.mjs";
 import { preparePriceSnapshot, OFFER_VALIDATION_VERSION,
   hasPublicPriceEvidence, isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { validateSearchDemand } from "./search-demand.mjs";
@@ -23,6 +23,26 @@ function recentlyLost(product, sources, records, now) {
     }));
 }
 
+function storeObservations(sources, now) {
+  return Object.entries(sources).flatMap(([store, source]) => {
+    if (source.status !== "ok" && !(source.status === "error" && source.lastCheckedAt)) return [];
+    if (["sold_out", "stock_unverified"].includes(source.error)) return [];
+    return (source.items ?? []).filter(item => Number.isFinite(item.priceKrw) && item.priceKrw > 0).map(item => ({
+      store, time: item.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : undefined),
+    }));
+  }).filter(row => observationState(row.time, now) !== "unknown")
+    .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+}
+
+// Use the board's time window. Several options from one shop count just once.
+export function comparisonStores(product, raw, now = Date.now()) {
+  if (raw?.productId !== product.id || raw.productSlug !== product.slug || !raw.sources) return new Set();
+  const { sources } = preparePriceSnapshot(product, raw, now);
+  const rows = storeObservations(sources, now);
+  return new Set(rows.filter(row => observationState(row.time, now) === "recent" &&
+    Date.parse(rows[0].time) - Date.parse(row.time) <= COMPARISON_WINDOW_MS).map(row => row.store));
+}
+
 // Rank products by the loss of their LAST price, not by the oldest retailer
 // quote. Use the guest observation time, never a failed attempt's timestamp.
 export function demandQueue(products, demand, snapshotFor, now = Date.now(), historyFor = () => []) {
@@ -34,14 +54,7 @@ export function demandQueue(products, demand, snapshotFor, now = Date.now(), his
     const matches = raw?.productId === product.id && raw.productSlug === product.slug;
     const snapshot = matches ? raw : { productId: product.id, productSlug, sources: {} };
     const { sources } = preparePriceSnapshot(product, snapshot, now);
-    const observations = Object.entries(sources).flatMap(([store, source]) => {
-      if (source.status !== "ok" && !(source.status === "error" && source.lastCheckedAt)) return [];
-      if (["sold_out", "stock_unverified"].includes(source.error)) return [];
-      return (source.items ?? []).filter(item => Number.isFinite(item.priceKrw) && item.priceKrw > 0).map(item => ({
-        store, time: item.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : undefined),
-      }));
-    }).filter(row => observationState(row.time, now) !== "unknown")
-      .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+    const observations = storeObservations(sources, now);
     const last = observations[0];
     const latest = last && observationState(last.time, now) === "recent" ? last : undefined;
     const expires = latest ? Date.parse(latest.time) + RECENT_OBSERVATION_MS : 0;
@@ -66,8 +79,20 @@ export function prioritizedDemand(queue, { includeManual = false } = {}) {
 
 const isUrgent = row => row.reason === "expiring" || row.reason === "expired";
 
+function canPairToday(product, raw, now) {
+  if (!canRecheck(product) || raw?.productId !== product.id || raw.productSlug !== product.slug || !raw.sources) return false;
+  const { sources } = preparePriceSnapshot(product, raw, now);
+  const shilla = sources.shilla;
+  if (shilla?.status === "disabled_by_policy" || ["sold_out", "stock_unverified", "cookie_or_login_required",
+    "robots_or_terms_restricted", "retailer_rate_limit"].includes(shilla?.error)) return false;
+  return storeObservations(sources, now).some(row => {
+    const age = now - Date.parse(row.time);
+    return row.store !== "shilla" && age >= 0 && age <= COMPARISON_WINDOW_MS;
+  });
+}
+
 // Fixed comparisons still run once even if they also appear in demand.
-export function morningTargets(products, priority) {
+export function morningTargets(products, priority, snapshotFor = () => null, now = Date.now()) {
   const catalog = new Map(products.map(product => [product.slug, product]));
   const detail = priority.find(row => shillaCollectionDetail(row.product.id));
   const slugs = new Set([
@@ -76,6 +101,7 @@ export function morningTargets(products, priority) {
     ...(detail ? [detail.product.slug] : []),
     "kiehls-ultra-facial-cream-125ml", "diptyque-do-son-edp-75ml",
     "diptyque-do-son-edt-50ml", "diptyque-do-son-edt-100ml", "citizen-tsuyosa-nj015",
+    ...products.filter(product => canPairToday(product, snapshotFor(product.id), now)).map(product => product.slug),
     ...priority.map(row => row.product.slug),
   ]);
   return [...slugs].map(slug => catalog.get(slug)).filter(Boolean);

@@ -3,9 +3,36 @@
   "productSlug": "diptyque-do-son-edt-50ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 뚜왈렛 50ml",
-  "fetchedAt": "2026-12-28T01:48:28+09:00",
-  "updatedAtLabel": "2026-12-28 01:48 기준",
+  "fetchedAt": "2026-12-29T05:51:34+09:00",
+  "updatedAtLabel": "2026-12-29 05:51 기준",
   "sources": {
+    "shilla": {
+      "store": "shilla",
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
+      "fetchedAt": "2026-12-29T05:51:34+09:00",
+      "queryAttempted": true,
+      "matched_via": "product_detail",
+      "attempted_queries": [
+        "DOSON50V2"
+      ],
+      "items": [
+        {
+          "id": "shilla-064113000598",
+          "manufacturerRef": "DOSON50V2",
+          "brand": "딥티크",
+          "title": "오 드 뚜왈렛 도손 50ml",
+          "priceUsd": 126,
+          "priceKrw": 168260,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
+          "fetchedAt": "2026-12-29T05:51:34+09:00"
+        }
+      ],
+      "error": null
+    },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
@@ -20,34 +47,6 @@
       ],
       "items": [],
       "error": "request_failed_406"
-    },
-    "shilla": {
-      "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
-      "fetchedAt": "2026-12-28T01:48:28+09:00",
-      "queryAttempted": true,
-      "matched_via": "product_detail",
-      "attempted_queries": [
-        "DOSON50V2"
-      ],
-      "items": [
-        {
-          "id": "shilla-064113000598",
-          "manufacturerRef": "DOSON50V2",
-          "brand": "딥티크",
-          "title": "오 드 뚜왈렛 도손 50ml",
-          "priceUsd": 126,
-          "priceKrw": 168613,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
-          "fetchedAt": "2026-12-28T01:48:28+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-28T10:59:49+09:00"
     },
     "lotte": {
       "store": "lotte",

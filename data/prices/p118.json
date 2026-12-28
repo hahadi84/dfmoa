@@ -3,15 +3,15 @@
   "productSlug": "diptyque-do-son-edt-100ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 뚜왈렛 100ml",
-  "fetchedAt": "2026-12-26T11:06:57+09:00",
-  "updatedAtLabel": "2026-12-26 11:06 기준",
+  "fetchedAt": "2026-12-29T05:51:29+09:00",
+  "updatedAtLabel": "2026-12-29 05:51 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
-      "fetchedAt": "2026-12-26T11:06:57+09:00",
+      "fetchedAt": "2026-12-29T05:51:29+09:00",
       "queryAttempted": true,
       "matched_via": "product_detail",
       "attempted_queries": [
@@ -24,15 +24,14 @@
           "brand": "딥티크",
           "title": "오 드 뚜왈렛 도손 100ml",
           "priceUsd": 176,
-          "priceKrw": 235523,
+          "priceKrw": 235030,
           "priceBasis": "guest",
           "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
-          "fetchedAt": "2026-12-26T11:06:57+09:00"
+          "fetchedAt": "2026-12-29T05:51:29+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-29T05:37:16+09:00"
+      "error": null
     },
     "shinsegae": {
       "store": "shinsegae",

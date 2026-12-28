@@ -98,6 +98,17 @@ export function createRetailerCollector(request = fetch) {
       if (search && deniedSearch.has(base)) {
         return { ...record, status: "error", error: deniedSearch.get(base) };
       }
+      // Reuse the permitted public page already fetched for whisky. No request
+      // for a second page on denial, and no new timestamp on a cached card.
+      if (detail && listing && Date.now() < listing.expires) {
+        const page = await listing.result.catch(() => null);
+        if (page?.httpStatus === 429) return { ...record, status: "error", error: "retailer_rate_limit" };
+        const item = page?.cards?.get(detail.code);
+        if (item && isVerifiedProductOffer(product, item)) {
+          return { ...record, searchUrl: SHINSEGAE_HOME, fetchedAt: item.fetchedAt, httpStatus: page.httpStatus,
+            queryAttempted: true, attempted_queries: [query], items: [item], status: "ok", error: null };
+        }
+      }
       await checkAccess(searchUrl);
       record.queryAttempted = true;
       record.attempted_queries.push(query);
