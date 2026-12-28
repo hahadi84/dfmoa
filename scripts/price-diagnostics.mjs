@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { SHINSEGAE_BEAUTY, SHINSEGAE_LIQUOR } from "../src/lib/shinsegae-product-details.mjs";
 
 const stores = { shilla: "신라", shinsegae: "신세계", lotte: "롯데", hyundai: "현대" };
 
@@ -37,6 +38,13 @@ export function summarizeCollection(snapshots) {
         queried = true;
       }
       const key = outcome(source);
+      const page = source.categoryCheck;
+      if (id === "shinsegae" && [SHINSEGAE_BEAUTY, SHINSEGAE_LIQUOR].includes(page?.url)) {
+        const label = page.url === SHINSEGAE_BEAUTY ? "뷰티" : "주류";
+        const categories = row.categories ??= {};
+        const entry = categories[label] ??= { httpStatus: page.httpStatus, error: page.error, fresh: 0 };
+        if (key === "fresh" && source.items.some(item => item.priceEvidenceUrl === page.url)) entry.fresh++;
+      }
       row[key] = (row[key] ?? 0) + 1;
       if (key === "fresh") fresh = true;
     }
@@ -72,6 +80,13 @@ export function collectionReport(summary, required) {
       row.searchPaused, row.detailPaused, row.policy, row.soldOut, row.stockUnverified, row.notListed,
       row.mismatch, row.otherSkip, (row.otherFailure ?? 0) + (row.unknown ?? 0)];
     lines.push("| " + name + " | " + counts.map(n => n ?? 0).join(" | ") + " |");
+  }
+  const categories = summary.stores.shinsegae?.categories ?? {};
+  for (const [label, page] of Object.entries(categories)) {
+    const status = page.httpStatus ? "HTTP " + page.httpStatus : "조회 불가";
+    const reason = page.error === "price_page_format" ? " · 가격 목록 미확인" :
+      page.error === "robots_or_terms_restricted" ? " · 정책 제외" : "";
+    lines.push("", "신세계 " + label + " 목록 · " + status + reason + " · 해당 목록에서 가격 확인 " + page.fresh + "종");
   }
   return lines.join("\n") + "\n";
 }

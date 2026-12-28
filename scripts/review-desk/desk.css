@@ -1,0 +1,46 @@
+:root { --ink:#14293d; --muted:#536478; --line:#d8dfe7; --blue:#1354a2; --ok:#13694f; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); font:15px/1.55 "Segoe UI", "Malgun Gothic", sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+.bar, main { width:min(100% - 40px, 940px); margin:auto }
+header { position:sticky; top:0; background:#ffffffef; backdrop-filter:blur(8px); border-bottom:1px solid var(--line) }
+.bar, .actions, .filters, a, button, .actions label { display:flex; align-items:center; gap:10px }
+.bar { min-height:70px }
+strong { font-size:18px }
+#progress { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums }
+h1 { font-size:28px; margin:32px 0 8px }
+p { margin:4px 0; color:var(--muted) }
+.filters { margin:24px 0 14px; flex-wrap:wrap }
+#query { flex:1; min-width:180px }
+button, select, input:not([type=checkbox]) { font:inherit; border-radius:6px; min-height:44px; padding:8px 12px }
+select, input:not([type=checkbox]) { color:var(--ink); background:white; border:1px solid #a0afbf }
+button { font-weight:600; background:var(--blue); color:white; border:none; cursor:pointer; justify-content:center }
+button:disabled { background:#edf1f5; color:#5c6c7d; cursor:default }
+button:not(:disabled):hover { background:#0c3871 }
+a { color:var(--blue); font-weight:600; width:fit-content; gap:6px; text-underline-offset:3px }
+:focus-visible { outline:3px solid #508bed; outline-offset:2px }
+#tasks { border-top:2px solid var(--ink) }
+article:not([hidden]) { display:grid; grid-template-columns:1fr 320px; gap:24px; padding:22px 0; border-bottom:1px solid var(--line) }
+h2 { font-size:18px; margin:6px 0 2px; font-weight:600 }
+.title, .previous, .codes, .feedback, #notice { font-size:14px; color:var(--muted) }
+.codes { margin-top:4px; font-variant-numeric:tabular-nums }
+.previous { margin-top:9px }
+.amount { width:100%; margin:4px 0 10px }
+.actions { justify-content:space-between }
+.actions label { cursor:pointer; min-height:44px; gap:6px }
+input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--blue) }
+.feedback { display:block; margin-top:4px; min-height:22px }
+.error { color:#a22a24 }
+.done .feedback { color:var(--ok); font-weight:600 }
+.done button { color:var(--blue); background:#edf3fb }
+.done button:hover { color:white }
+#empty, #notice { padding:24px 0 }
+@media (max-width:710px) {
+  article:not([hidden]) { grid-template-columns:1fr; gap:12px }
+  .bar, main { width:calc(100% - 32px) }
+  .bar { gap:6px; font-size:13px; flex-wrap:wrap; padding:8px 0 }
+  strong { font-size:15px }
+  #query { flex-basis:100% }
+  select { flex:1; min-width:0 }
+  .amount, #query { font-size:16px }
+  h1 { font-size:23px; margin-top:22px }
+}

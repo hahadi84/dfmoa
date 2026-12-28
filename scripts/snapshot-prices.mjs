@@ -72,6 +72,7 @@ function buildSourceRecord(result, sourceId) {
     fetchedAt: result.fetchedAt,
     queryAttempted: result.queryAttempted,
     httpStatus: result.httpStatus,
+      ...(result.categoryCheck && { categoryCheck: result.categoryCheck }),
     matched_via: result.matched_via ?? null,
     attempted_queries: result.attempted_queries ?? [result.query].filter(Boolean),
     items: result.items ?? [],
@@ -309,7 +310,7 @@ export function recordObservation(product, raw) {
   return snapshot;
 }
 
-export { buildSnapshot, loadSiteData };
+export { buildSnapshot, loadSiteData, readSnapshot };
 
 function savedPriority(products) {
   if (!fs.existsSync(SEARCH_DEMAND_PATH)) return [];

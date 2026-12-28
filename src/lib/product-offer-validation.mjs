@@ -1,7 +1,8 @@
 import { catalogVariants, compactCatalogText, normalizeCatalogText, normalizeLiquidSizes } from "./catalog-text.mjs";
 import { normalizeShillaSnapshotItem } from "./guest-price.mjs";
 import { applyStoreChecks, matchesReviewedListing } from "./store-checks.mjs";
-import { isDoSon75ml, matchesDoSonReference, shillaCollectionDetail, shillaDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
+import { isDoSon75ml, matchesDoSonReference, shillaCollectionDetail, shillaDetail, shinsegaeDetail,
+ SHINSEGAE_BEAUTY, SHINSEGAE_LIQUOR } from "./shinsegae-product-details.mjs";
 import verifiedIdentities from './verified-offer-identities.json' with { type: 'json' };
 import { pilotBottle, royalSaluteShilla, SHINSEGAE_HOME, whiskyPilot } from "./whisky-pilot.mjs";
 export const OFFER_VALIDATION_VERSION = 'exact-product-v5';
@@ -22,10 +23,11 @@ export function hasPublicPriceEvidence(productId, storeId, item) {
    item.manufacturerRef === shilla.ref && item.priceEvidenceUrl === shilla.url;
  const detail = shinsegaeDetail(productId);
  if (detail && storeId === "shinsegae") return item.id === "shinsegae-" + detail.code &&
-   item.manufacturerRef === detail.ref && (item.priceEvidenceUrl === detail.url || item.priceEvidenceUrl === SHINSEGAE_HOME);
+   item.manufacturerRef === detail.ref && [detail.url, SHINSEGAE_HOME, SHINSEGAE_BEAUTY].includes(item.priceEvidenceUrl);
  const bottle = pilotBottle(productId);
  if (!bottle) return true;
- if (storeId === 'shinsegae') return item.id === 'shinsegae-' + bottle.ssgCode && item.priceEvidenceUrl === SHINSEGAE_HOME;
+ if (storeId === 'shinsegae') return item.id === 'shinsegae-' + bottle.ssgCode &&
+   [SHINSEGAE_HOME, SHINSEGAE_LIQUOR].includes(item.priceEvidenceUrl);
  if (storeId !== 'shilla') return true;
  return item.id === 'shilla-' + bottle.shillaSku && item.priceEvidenceUrl === bottle.shillaUrl;
 }

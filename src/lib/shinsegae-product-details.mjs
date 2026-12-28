@@ -2,6 +2,7 @@
 const listings = {
   p1: { code: "110370400011", ref: "1105042" },
   p15: { code: "113340400004", ref: "L5072402" },
+  p17: { code: "101030100636", ref: "PG5401" },
   p20: { code: "104050100240", ref: "S0666100" },
   p116: { code: "103988000079", ref: "DOSONP75CV1" },
   p117: { code: "103988000095", ref: "DOSON50V2" },
@@ -10,10 +11,13 @@ const listings = {
 
 export function shinsegaeDetail(productId) {
   const listing = listings[productId];
-  if (listing) return { ...listing, url: productId === "p1" || productId === "p15"
+  if (listing) return { ...listing, url: ["p1", "p15", "p17"].includes(productId)
     ? "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=" + listing.code
     : "https://www.ssgdfs.com/kr/goos/view/0/0/0/" + listing.code };
 }
+
+export const SHINSEGAE_BEAUTY = "https://www.ssgdfs.com/kr/dispctg/ctg/beauty";
+export const SHINSEGAE_LIQUOR = "https://www.ssgdfs.com/kr/shop/liquor_home";
 
 // A featured card must independently expose the exact product and variant.
 export function featuredShinsegaeDetail(code) {

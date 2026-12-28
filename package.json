@@ -11,6 +11,7 @@
     "collect:shinsegae": "node scripts/shinsegae-browser-collector.mjs",
     "snapshot": "node scripts/snapshot-prices.mjs",
     "prices:review": "node scripts/price-review.mjs",
+    "prices:desk": "node scripts/review-desk.mjs",
     "check:structured-data": "node scripts/check-structured-data.mjs"
   },
   "dependencies": {

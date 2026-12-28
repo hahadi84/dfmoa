@@ -16,7 +16,13 @@ const bottleSearches = {
   p29: { lotte: "로얄살루트 21년 더 시그니처 블렌드 700ml", shinsegae: "로얄살루트 21년" },
 };
 
-function reviewTarget(product, store) {
+const lotteListings = {
+  p1: { code: "20000521463", ref: "1105042" },
+  p12: { code: "10002012173", ref: "107360" },
+  p17: { code: "20000729161", ref: "PG5401" },
+};
+
+export function reviewTarget(product, store) {
   if (store === "shilla") return shillaCollectionDetail(product.id);
   if (!["lotte", "shinsegae"].includes(store)) return;
   const lotte = store === "lotte";
@@ -26,14 +32,11 @@ function reviewTarget(product, store) {
       : "https://www.ssgdfs.com/kr/search/total?query=" + encodeURIComponent(bottle.shinsegae);
     return { url, id: "review-" + product.id + "-" + store, title: lotte ? bottle.lotte : product.query };
   }
-  if (lotte && (product.id === "p12" || product.id === "p17")) {
-    const code = product.id === "p12" ? "10002012173" : "20000729161";
-    return { code, ref: product.id === "p12" ? "107360" : "PG5401",
-      url: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=" + code };
+  if (lotte && Object.hasOwn(lotteListings, product.id)) {
+    const listing = lotteListings[product.id];
+    return { ...listing, url: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=" + listing.code };
   }
-  if (store === "shinsegae") return product.id === "p17"
-    ? { code: "101030100636", ref: "PG5401", url: "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636" }
-    : shinsegaeDetail(product.id);
+  if (store === "shinsegae") return shinsegaeDetail(product.id);
 }
 
 export function comparisonReview(products, snapshotFor, now = Date.now()) {

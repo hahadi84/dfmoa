@@ -2,7 +2,7 @@ import { conditionalPricePattern, parseGuestAmount, removeHiddenPriceNodes } fro
 import { load } from "cheerio";
 import { pilotBottle, SHINSEGAE_HOME } from "../src/lib/whisky-pilot.mjs";
 import { readShinsegaePilotListing } from "../src/lib/shinsegae-pilot-listing.mjs";
-import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { shinsegaeDetail, SHINSEGAE_BEAUTY, SHINSEGAE_LIQUOR } from "../src/lib/shinsegae-product-details.mjs";
 import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
 import { parseLotteSearchHtml } from "./lotte-fetcher.mjs";
@@ -74,14 +74,49 @@ export function createRetailerCollector(request = fetch) {
   const rateLimited = new Set();
   const get = (url) => request(url, { headers: { "user-agent": "DFMOA/1.0 (+" + SITE_SERVICE_URL + ")" },
     redirect: "error", signal: AbortSignal.timeout(8000) });
-  // Both pilot products use the same rotating public list during a collection run.
-  let listing;
-  async function readListing() {
-    const response = await get(SHINSEGAE_HOME);
-    if (!response.ok) return { httpStatus: response.status };
-    const html = await response.text();
-    const fetchedAt = new Date().toISOString();
-    return { httpStatus: response.status, cards: readShinsegaePilotListing(html, fetchedAt), fetchedAt };
+  // A collector lives for one job. Share failures as well as successes, including in-flight reads.
+  const pages = new Map();
+  async function readListing(url) {
+    const page = { url, attempted: false };
+    try {
+      await checkAccess(url);
+      if (rateLimited.has("shinsegae")) throw new Error("retailer_rate_limit");
+      page.attempted = true;
+      const response = await get(url);
+      page.httpStatus = response.status;
+      if (response.status === 429) rateLimited.add("shinsegae");
+      if (!response.ok) throw new Error("request_failed_" + response.status);
+      const html = await response.text();
+      page.fetchedAt = new Date().toISOString();
+      page.cards = readShinsegaePilotListing(html, page.fetchedAt, url);
+    } catch (error) {
+      page.error = error.message;
+    }
+    return page;
+  }
+  function listing(url) {
+    if (!pages.has(url)) pages.set(url, readListing(url));
+    return pages.get(url);
+  }
+  async function findCard(record, product, bottle, detail) {
+    const code = bottle ? bottle.ssgCode : detail.code;
+    let page = await listing(SHINSEGAE_HOME);
+    // Only a successful page with an absent SKU qualifies. Never retry a blocked
+    // page, or replace a conflicting / unavailable card with a different list.
+    if (page.cards && !page.cards.has(code)) {
+      const category = await listing(bottle ? SHINSEGAE_LIQUOR : SHINSEGAE_BEAUTY);
+      record.categoryCheck = { url: category.url, httpStatus: category.httpStatus, error: category.error };
+      if (category.cards || category.httpStatus === 429) page = category;
+    }
+    const card = page.cards?.get(code);
+    const item = card && (bottle || isVerifiedProductOffer(product, card)) ? card : null;
+    // The separately registered product detail still has its own access policy.
+    if (detail && !item && !rateLimited.has("shinsegae")) return;
+    const error = page.error ?? (item ? null : page.cards.has(code) ? "product_match_failed" : "listing_not_featured");
+    return { ...record, searchUrl: page.url, fetchedAt: page.fetchedAt ?? record.fetchedAt, httpStatus: page.httpStatus,
+      queryAttempted: page.attempted, attempted_queries: page.attempted ? [record.query] : [],
+      items: item ? [item] : [], error,
+      status: item ? "ok" : error === "robots_or_terms_restricted" ? "disabled_by_policy" : "error" };
   }
   return (product, only) => Promise.all(retailers.filter(([store]) => !only || only.includes(store)).map(async ([store, base, parse]) => {
     const query = product.query;
@@ -98,30 +133,13 @@ export function createRetailerCollector(request = fetch) {
       if (search && deniedSearch.has(base)) {
         return { ...record, status: "error", error: deniedSearch.get(base) };
       }
-      // Reuse the permitted public page already fetched for whisky. No request
-      // for a second page on denial, and no new timestamp on a cached card.
-      if (detail && listing && Date.now() < listing.expires) {
-        const page = await listing.result.catch(() => null);
-        if (page?.httpStatus === 429) return { ...record, status: "error", error: "retailer_rate_limit" };
-        const item = page?.cards?.get(detail.code);
-        if (item && isVerifiedProductOffer(product, item)) {
-          return { ...record, searchUrl: SHINSEGAE_HOME, fetchedAt: item.fetchedAt, httpStatus: page.httpStatus,
-            queryAttempted: true, attempted_queries: [query], items: [item], status: "ok", error: null };
-        }
+      if (bottle || detail) {
+        const result = await findCard(record, product, bottle, detail);
+        if (result) return result;
       }
       await checkAccess(searchUrl);
       record.queryAttempted = true;
       record.attempted_queries.push(query);
-      if (bottle) {
-        if (!listing || Date.now() >= listing.expires) listing = { result: readListing(), expires: Date.now() + 300_000 };
-        const { cards, fetchedAt: observedAt, httpStatus } = await listing.result;
-        record.httpStatus = httpStatus;
-        if (httpStatus === 429) rateLimited.add(store);
-        if (!cards) throw new Error("request_failed_" + httpStatus);
-        const item = cards.get(bottle.ssgCode);
-        return { ...record, fetchedAt: observedAt, items: item ? [item] : [], status: item ? "ok" : "error",
-          error: item ? null : cards.has(bottle.ssgCode) ? "product_match_failed" : "listing_not_featured" };
-      }
       const response = await get(searchUrl);
       record.httpStatus = response.status;
       if (response.status === 429) rateLimited.add(store);

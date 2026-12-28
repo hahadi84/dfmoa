@@ -5,7 +5,7 @@ import { comparisonStores, morningTargets } from "./price-priority.mjs";
 import { comparisonReview, validateReview } from "./price-review.mjs";
 import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
-import { SHINSEGAE_HOME } from "../src/lib/whisky-pilot.mjs";
+import { SHINSEGAE_HOME, whiskyPilot } from "../src/lib/whisky-pilot.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 
 const royal = { skuNo: "110231000020", code: "5081230", userPrice: { guestPrice: 167.2 } };
@@ -40,12 +40,16 @@ const creamCard = `<div class="prodCont"><a onclick="goDetail({goos_cd:'${detail
   <span class="saleDollar">$60</span><i class="saleWon">80,124원</i></div>`;
 
 test("one existing public listing can supply another verified SKU without a second request", async () => {
+  const bottle = whiskyPilot.p25;
+  const featured = `<div class="prodCont"><a onclick="goDetail({goos_cd:'${bottle.ssgCode}'})"></a>
+    <span class="brandName">${bottle.brand}</span><span class="prodName">${bottle.title}</span>
+    <span class="saleDollar">$100</span><i class="saleWon">133,540원</i></div>`;
   async function check(html) {
     const requests = [];
     const collect = createRetailerCollector(async url => {
       if (url.endsWith("robots.txt")) return new Response("User-agent: *\nAllow: /");
       requests.push(url);
-      return url === SHINSEGAE_HOME ? new Response(html) : new Response("", { status: 406 });
+      return url === SHINSEGAE_HOME ? new Response(featured + html) : new Response("", { status: 406 });
     });
     const [first] = await collect({ id: "p25", query: "발렌타인" }, ["shinsegae"]);
     const [second] = await collect(cream, ["shinsegae"]);

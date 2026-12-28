@@ -9,8 +9,14 @@ export function matchesReviewedListing(productId, store, offer) {
     row.priceKrw === (offer.priceKrw ?? offer.krwPrice) && row.priceUsd === (offer.priceUsd ?? offer.usdPrice));
 }
 
-export function soldOutChecks(productId, now) {
-  return checks.filter(row => row.productId === productId && row.soldOut && observationState(row.checkedAt, now) === "recent");
+export function soldOutChecks(productId, now, reviews = checks) {
+  const latest = new Map();
+  for (const row of reviews) {
+    if (row.productId !== productId || observationState(row.checkedAt, now) !== "recent") continue;
+    const prior = latest.get(row.store);
+    if (!prior || Date.parse(row.checkedAt) > Date.parse(prior.checkedAt)) latest.set(row.store, row);
+  }
+  return [...latest.values()].filter(row => row.soldOut);
 }
 
 // Keep reviews separate from scheduled feeds. A failed request never changes the observation time.
