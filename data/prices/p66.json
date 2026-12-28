@@ -3,18 +3,20 @@
   "productSlug": "swarovski-matrix-earrings",
   "categorySlug": "jewelry",
   "query": "스와로브스키 매트릭스 이어링",
-  "fetchedAt": "2026-12-24T11:33:32+09:00",
-  "updatedAtLabel": "2026-12-24 11:33 기준",
+  "fetchedAt": "2026-12-28T11:14:28+09:00",
+  "updatedAtLabel": "2026-12-28 11:14 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=MATRIX%3APE%20HOOP",
-      "fetchedAt": "2026-12-24T11:33:32+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-28T11:14:28+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "MATRIX:PE HOOP"
+      ],
       "items": [
         {
           "id": "shilla-010723012906",
@@ -22,28 +24,26 @@
           "title": "MATRIX:PE HOOP M WHI/RHS",
           "brand": "스와로브스키",
           "priceUsd": 159,
-          "priceKrw": 212678,
+          "priceKrw": 212774,
           "regularUsdPrice": 159,
           "discountRate": null,
           "priceBasis": "guest",
-          "conditionalPriceUsd": 96.99,
-          "conditionalPriceKrw": 129734,
+          "conditionalPriceUsd": 112.89,
+          "conditionalPriceKrw": 151069,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=MATRIX%3APE%20HOOP%20M%20WHI%2FRHS",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/09/01/010723012906_20250901_11021060_12_010723012906_1.JPG",
           "matchScore": 67,
-          "fetchedAt": "2026-12-24T11:33:32+09:00"
+          "fetchedAt": "2026-12-28T11:14:28+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-27T01:17:49.738Z",
-      "lastCheckedAt": "2026-12-24T11:33:32+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81",
-      "fetchedAt": "2026-12-27T01:17:49.738Z",
+      "fetchedAt": "2026-12-28T02:14:28.970Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81",
-      "fetchedAt": "2026-12-27T01:17:49.738Z",
+      "fetchedAt": "2026-12-28T02:14:28.970Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%EB%A6%AD%EC%8A%A4%20%EC%9D%B4%EC%96%B4%EB%A7%81",
-      "fetchedAt": "2026-12-27T01:17:49.738Z",
+      "fetchedAt": "2026-12-28T02:14:28.970Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

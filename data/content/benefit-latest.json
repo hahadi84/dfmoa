@@ -710,18 +710,6 @@
       "description": "제휴쿠폰+등업+LDF PAY 혜택"
     },
     {
-      "id": "lotte:1049343",
-      "storeId": "lotte",
-      "title": "토스페이",
-      "category": "결제",
-      "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1049343",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-31",
-      "checkedAt": "2026-12-28",
-      "linkType": "detail",
-      "description": "즉시할인 혜택"
-    },
-    {
       "id": "lotte:1049570",
       "storeId": "lotte",
       "title": "출국정보입력 이벤트",
@@ -1524,6 +1512,18 @@
       "checkedAt": "2026-12-28",
       "linkType": "detail",
       "description": "니트 풀오버 키링 증정"
+    },
+    {
+      "id": "lotte:1056922",
+      "storeId": "lotte",
+      "title": "아크앤북",
+      "category": "행사·기타",
+      "url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056922",
+      "startDate": "2026-12-01",
+      "endDate": "2027-01-31",
+      "checkedAt": "2026-12-28",
+      "linkType": "detail",
+      "description": "북카페 프로모션"
     },
     {
       "id": "lotte:1057000",
@@ -2397,7 +2397,7 @@
       "checkedAt": "2026-12-28",
       "status": "ok",
       "count": 123,
-      "scannedCount": 285,
+      "scannedCount": 286,
       "lastVerifiedAt": "2026-12-28",
       "note": "공개 행사 목록 확인. 기간과 대상 조건이 없는 항목은 수록하지 않습니다."
     },

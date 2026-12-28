@@ -1,15 +1,19 @@
 {
-  "generatedAt": "2026-12-27T01:17:23.533Z",
+  "generatedAt": "2026-12-28T01:59:02.691Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
     {
-      "productSlug": "hamilton-khaki-field-mechanical",
+      "productSlug": "jo-malone-english-pear-100ml",
       "count": 3
     },
     {
-      "productSlug": "jo-malone-english-pear-100ml",
-      "count": 3
+      "productSlug": "bleu-de-chanel-edp-100ml",
+      "count": 2
+    },
+    {
+      "productSlug": "hamilton-khaki-field-mechanical",
+      "count": 2
     },
     {
       "productSlug": "hibiki-harmony-700ml",
@@ -17,14 +21,6 @@
     },
     {
       "productSlug": "johnnie-walker-blue-label-750ml",
-      "count": 2
-    },
-    {
-      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
-      "count": 2
-    },
-    {
-      "productSlug": "yamazaki-12-700ml",
       "count": 2
     },
     {
@@ -37,10 +33,6 @@
     },
     {
       "productSlug": "biotherm-life-plankton-125ml",
-      "count": 1
-    },
-    {
-      "productSlug": "bleu-de-chanel-edp-100ml",
       "count": 1
     },
     {
@@ -132,6 +124,10 @@
       "count": 1
     },
     {
+      "productSlug": "maison-margiela-lazy-sunday-morning-100ml",
+      "count": 1
+    },
+    {
       "productSlug": "nintendo-switch-oled",
       "count": 1
     },
@@ -164,15 +160,19 @@
       "count": 1
     },
     {
-      "productSlug": "sony-wh-ch720n",
-      "count": 1
-    },
-    {
       "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 1
     },
     {
+      "productSlug": "toblerone-milk-chocolate",
+      "count": 1
+    },
+    {
       "productSlug": "tom-ford-oud-wood-50ml",
+      "count": 1
+    },
+    {
+      "productSlug": "yamazaki-12-700ml",
       "count": 1
     }
   ]
