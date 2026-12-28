@@ -3,20 +3,40 @@
   "productSlug": "hamilton-khaki-field-mechanical",
   "categorySlug": "watch",
   "query": "해밀턴 카키 필드 메카니컬",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-28T22:56:33+09:00",
+  "updatedAtLabel": "2026-12-28 22:56 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-27T01:17:49.641Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=KHAKI%20FIELD%20Mechanical",
+      "fetchedAt": "2026-12-28T22:56:33+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "KHAKI FIELD Mechanical"
+      ],
+      "items": [
+        {
+          "id": "shilla-064922000626",
+          "manufacturerRef": "H69439931",
+          "title": "KHAKI FIELD Mechanical 38mm",
+          "brand": "해밀턴",
+          "priceUsd": 590,
+          "priceKrw": 789538,
+          "regularUsdPrice": 590,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 531,
+          "conditionalPriceKrw": 710584,
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/4297470",
+          "imageUrl": "https://image2.shilladfs.com/files/product/2019/03/21/064922000626_20190321_14564986_12_064922000626_1.JPG",
+          "matchScore": 79,
+          "fetchedAt": "2026-12-28T22:56:33+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
@@ -54,5 +74,13 @@
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-064922000626",
+    "title": "KHAKI FIELD Mechanical 38mm",
+    "brand": "해밀턴",
+    "manufacturerRef": "H69439931",
+    "imageUrl": "https://image2.shilladfs.com/files/product/2019/03/21/064922000626_20190321_14564986_12_064922000626_1.JPG"
   }
 }

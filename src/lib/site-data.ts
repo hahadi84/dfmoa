@@ -1005,7 +1005,7 @@ export const products: Product[] = [
       displayName: "Tissot PRX Powermatic 80",
       query: "티쏘 PRX 파워매틱 80",
       volume: "40mm",
-      summary: "케이스 사이즈와 무브먼트 차이를 구분해야 하는 인기 모델입니다.",
+      summary: "40mm 모델 T137.407.11.091.01의 가격입니다. 35mm 모델과 구분해 주세요.",
       badge: "스위스",
     },
     {
@@ -1045,7 +1045,7 @@ export const products: Product[] = [
       displayName: "Hamilton Khaki Field Mechanical",
       query: "해밀턴 카키 필드 메카니컬",
       volume: "38mm",
-      summary: "필드워치 대표 모델로 사이즈와 스트랩 구분이 중요합니다.",
+      summary: "38mm 모델 H69439931을 비교합니다. 같은 크기라도 스트랩에 따라 품번이 다릅니다.",
       badge: "필드워치",
     },
     {
@@ -1117,7 +1117,7 @@ export const products: Product[] = [
       displayName: "Stonehenge Silver Necklace",
       query: "스톤헨지 실버 목걸이",
       volume: "Silver",
-      summary: "소재와 펜던트 디자인별로 가격 차이가 나는 상품군입니다.",
+      summary: "위드 유 SA25C29T 실버 목걸이를 비교합니다. 구매 전 펜던트 모양과 품번을 확인하세요.",
       badge: "실버",
     },
     {
@@ -1239,7 +1239,7 @@ export const products: Product[] = [
       displayName: "Lacto-Fit Gold",
       query: "락토핏 골드 유산균",
       volume: "Stick",
-      summary: "스틱 수량과 패키지 묶음 구성이 가격 판단의 기준입니다.",
+      summary: "락토핏 골드 50포 한 상자를 기준으로 비교합니다. 여러 상자를 묶은 기획 세트는 제외합니다.",
       badge: "유산균",
     },
     {

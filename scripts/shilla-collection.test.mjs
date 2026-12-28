@@ -66,12 +66,56 @@ test("only use an unambiguous volume from the same verified Jo Malone cologne SK
   assert.equal(shillaProductIdentity({ ...cologne, productNameForDisp: "코롱 30ml" }), null);
 });
 
+test("Shilla Biotherm without a printed volume requires the documented SKU and reference", () => {
+  const product = { id: "p23", brand: "Biotherm", volume: "125ml", query: "라이프 플랑크톤" };
+  const row = {
+    skuNo: "040210000307", code: "345905", refNo: "L5570200", brandDisplayName: "비오템",
+    productNameForDisp: "라이프 플랑크톤™ 온천수 에센스-속건조 수분", userPrice: { guestPrice: 61 },
+    stockAvailable: 6, productCapacity: 0,
+  };
+  assert.equal(pick(product, row)[0].title, row.productNameForDisp + " 125ml");
+  for (const change of [
+    { skuNo: "other" }, { refNo: "other" }, { brandDisplayName: "other" },
+    { productCapacity: 200 }, { prodAttrType: { name: "용량" }, prodAttrValue: "200ml" },
+    { productNameForDisp: row.productNameForDisp + " 세트" },
+    { productNameForDisp: "라이프 플랑크톤™ 온천수 에센스" },
+  ]) assert.deepEqual(pick(product, { ...row, ...change }), []);
+});
+
+test("only the reviewed Shilla models reach the public price and history", () => {
+  for (const [id, skuNo, code, refNo, brandDisplayName, productNameForDisp, other] of [
+    ["p53", "006722002978", "5508563", "T137.407.11.091.01", "티쏘", "PRX 파워매틱 80 40mm", "PRX 파워매틱 80 35mm"],
+    ["p57", "064922000626", "4297470", "H69439931", "해밀턴", "KHAKI FIELD Mechanical 38mm", "KHAKI FIELD Mechanical 42mm"],
+    ["p64", "672423003590", "5806920", "SAE-25C29T-NSWCG42", "스톤헨지", "위드 유 SA25C29T 실버 목걸이", "위드 유 실버 목걸이"],
+    ["p76", "973828000017", "5950805", "(건강)락토핏골드50", "종근당건강", "락토핏 골드(50포)", "락토핏 골드(50포) 기획 세트"],
+  ]) {
+    const product = { id, brand: brandDisplayName, query: productNameForDisp };
+    const row = { skuNo, code, refNo, brandDisplayName, productNameForDisp, stockAvailable: 2, userPrice: { guestPrice: 10 } };
+    const items = pick(product, row);
+    assert.equal(items[0].url, "https://www.shilladfs.com/estore/kr/ko/p/" + code);
+    const snapshot = { sources: { shilla: { items, status: "ok", fetchedAt: stamp } } };
+    assert.equal(buildVerifiedHistoryRecord(product, snapshot).observations.shilla.manufacturerRef, refNo);
+    for (const change of [
+      { skuNo: "other" }, { refNo: "other" }, { refNo: undefined }, { brandDisplayName: "other" },
+      { productNameForDisp: other }, { hideWonPrice: true }, { stockAvailable: 0, stockReserved: 0 },
+    ]) assert.deepEqual(pick(product, { ...row, ...change }), []);
+  }
+});
+
+test("stock is checked per verified variant before limiting the result list", () => {
+  const empty = { ...cologne, stockAvailable: 0, stockReserved: 0 };
+  assert.deepEqual(pick(pear, empty, empty, empty, { ...cologne, stockAvailable: 1 }), pick(pear, cologne));
+});
+
 test("only a genuine miss can trigger another query, never a denial or malformed page", async t => {
   const queries = [];
   t.mock.method(globalThis, "fetch", async url => {
     if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");
-    if (url.endsWith("/ajaxProducts")) return Response.json(queries.at(-1) === "도손"
-      ? { results: [bottle] } : { pagination: { totalNumberOfResults: 0 } });
+    if (url.endsWith("/ajaxProducts")) {
+      if (queries.at(-1) === "empty") return Response.json({ results: [{ ...bottle, stockAvailable: 0 }] });
+      if (queries.at(-1) === "no matches") return Response.json({ results: [{ ...cologne, stockAvailable: 0 }] });
+      return Response.json(queries.at(-1) === "도손" ? { results: [bottle] } : { pagination: { totalNumberOfResults: 0 } });
+    }
     const query = new URL(url).searchParams.get("text");
     queries.push(query);
     if (/^\d+$/.test(query)) return new Response("", { status: Number(query) });
@@ -86,8 +130,11 @@ test("only a genuine miss can trigger another query, never a denial or malformed
     assert.deepEqual(result.attempted_queries, [word]);
     assert.equal(result.status, "error");
   }
+  const unavailable = await fetchShillaPrices("empty", { product });
+  assert.equal(unavailable.error, "stock_unverified");
+  assert.deepEqual(unavailable.attempted_queries, ["empty"]);
   const recovered = await fetchShillaPrices("no matches", { product });
   assert.deepEqual(recovered.attempted_queries, ["no matches", "도손"]);
   assert.equal(recovered.items[0].manufacturerRef, "DOSONP75CV1");
-  assert.deepEqual(queries, ["403", "406", "429", "login", "no matches", "도손"]);
+  assert.deepEqual(queries, ["403", "406", "429", "login", "empty", "no matches", "도손"]);
 });

@@ -92,3 +92,4 @@
 {"ts":"2026-10-25T23:56:04.463Z","shilla":null,"shinsegae":null,"lotte":null}
 {"ts":"2026-10-27T01:16:18.251Z","shilla":null,"shinsegae":null,"lotte":null}
 {"ts":"2026-10-28T01:02:22.042Z","shilla":null,"shinsegae":null,"lotte":null}
+{"ts":"2026-12-28T22:57:03+09:00","productId":"p64","validationVersion":"exact-product-v5","shilla":180657,"shinsegae":null,"lotte":null,"observations":{"shilla":{"fetchedAt":"2026-12-28T22:57:03+09:00","priceKrw":180657,"priceUsd":135,"priceBasis":"guest","manufacturerRef":"SAE-25C29T-NSWCG42","itemId":"shilla-672423003590","brand":"스톤헨지","title":"위드 유 SA25C29T 실버 목걸이","sourceUrl":"https://www.shilladfs.com/estore/kr/ko/p/5806920"}}}

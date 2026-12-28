@@ -20,6 +20,15 @@ export function shillaProductIdentity(item) {
   if (!rawTitle || item.hideWonPrice === true) return null;
   const manufacturerRef = typeof item.refNo === "string" ? item.refNo.trim() || undefined : undefined;
   let title = rawTitle;
+  // Shilla detail 3336969 lists this exact SKU and reference as 125 ml.
+  // The search card omits the size. Never infer it from a search term.
+  if (rawTitle === "라이프 플랑크톤™ 온천수 에센스-속건조 수분" &&
+      item.skuNo === "040210000307" && manufacturerRef === "L5570200") {
+    // The feed uses zero when capacity is unspecified, even for labelled products.
+    if (item.productCapacity != null && ![0, 125].includes(Number(item.productCapacity))) return null;
+    if (item.prodAttrValue != null && !/^125\s*ml$/i.test(String(item.prodAttrValue).trim())) return null;
+    title += " 125ml";
+  }
   if (item.prodAttrType?.name === "용량") {
     const size = String(item.prodAttrValue ?? "").trim().toLowerCase().replace(/\s+/g, "");
     if (!/^\d+(?:\.\d+)?(?:ml|g)$/.test(size) || !(parseFloat(size) > 0)) return null;

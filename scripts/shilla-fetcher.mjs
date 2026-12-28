@@ -1,4 +1,5 @@
 import { isVerifiedProductOffer, supportsOfferValidation } from "../src/lib/product-offer-validation.mjs";
+import verifiedIdentities from "../src/lib/verified-offer-identities.json" with { type: "json" };
 import { readShillaSearchPage, shillaProductIdentity, shillaSearchRows } from "../src/lib/shilla-search-page.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
 import { createRetailerAccessCheck } from "../src/lib/retailer-access.mjs";
@@ -396,18 +397,37 @@ function scoreItem(item, query, product) {
 }
 
 export function selectShillaItems(items, query, product, exchangeRate, imageMap, fetchedAt, listingPrice = null) {
+  return selectShillaOffers(items, query, product, exchangeRate, imageMap, fetchedAt, listingPrice).items;
+}
+
+function selectShillaOffers(rows, query, product, exchangeRate, imageMap, fetchedAt, listingPrice) {
   const validate = product && supportsOfferValidation(product);
   const reviewWatch = product?.id === "p52";
-  return items
+  const ranked = rows
     .map((item) => ({
       item,
       score: scoreItem(item, query, product),
     }))
     .filter(({ score }) => reviewWatch || validate || score >= 40)
-    .sort((left, right) => right.score - left.score)
-    .map((rankedItem) => toPublicItem(rankedItem, exchangeRate, imageMap, query, fetchedAt, listingPrice))
-    .filter(item => item && (reviewWatch ? tsuyosaCandidate(item) : !validate || isVerifiedProductOffer(product, item)))
-    .slice(0, 3);
+    .sort((left, right) => right.score - left.score);
+  const items = [];
+  let unavailable = false;
+  for (const row of ranked) {
+    const offer = toPublicItem(row, exchangeRate, imageMap, query, fetchedAt, listingPrice);
+    if (!offer || (reviewWatch ? !tsuyosaCandidate(offer) : validate && !isVerifiedProductOffer(product, offer))) continue;
+    // Search results retain prices on unavailable variants. An unrelated
+    // sold-out SKU must not suppress a retry for the requested product.
+    const { stockAvailable, stockReserved, code } = row.item;
+    if (stockAvailable != null && stockAvailable <= 0 && !(stockReserved > 0)) {
+      unavailable = true;
+      continue;
+    }
+    const detail = verifiedIdentities[product?.id]?.sourceUrl;
+    if (detail === SHILLA_BASE_URL + "/estore/kr/ko/p/" + code) offer.url = detail;
+    items.push(offer);
+    if (items.length === 3) break;
+  }
+  return { items, unavailable };
 }
 
 function toPublicItem({ item, score }, exchangeRate, imageMap, query, fetchedAt, listingPrice) {
@@ -529,7 +549,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
       return (await fetchWithTimeout(url)).text();
     }).catch(() => null);
     fetchedAt = nowKstIso();
-    const items = selectShillaItems(results, trimmedQuery, options.product, exchangeRate, imageMap, fetchedAt, listingPrice);
+    const { items, unavailable } = selectShillaOffers(results, trimmedQuery, options.product, exchangeRate, imageMap, fetchedAt, listingPrice);
     const result = {
       store: "shilla",
       query: trimmedQuery,
@@ -538,7 +558,7 @@ async function fetchShillaPricesOnce(query, options = {}, matchedVia = "original
       items,
       fetchedAt,
       status: items.length ? "ok" : "error",
-      error: items.length ? undefined : "product_match_failed",
+      error: items.length ? undefined : unavailable ? "stock_unverified" : "product_match_failed",
       matched_via: matchedVia,
     };
 

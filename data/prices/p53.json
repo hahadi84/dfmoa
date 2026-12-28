@@ -3,20 +3,40 @@
   "productSlug": "tissot-prx-powermatic-80",
   "categorySlug": "watch",
   "query": "티쏘 PRX 파워매틱 80",
-  "fetchedAt": null,
-  "updatedAtLabel": null,
+  "fetchedAt": "2026-12-28T22:56:43+09:00",
+  "updatedAtLabel": "2026-12-28 22:56 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080",
-      "fetchedAt": "2026-12-27T01:17:49.735Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "search_paused"
+      "status": "ok",
+      "source_status": "ok",
+      "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1",
+      "fetchedAt": "2026-12-28T22:56:43+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "PRX 파워매틱"
+      ],
+      "items": [
+        {
+          "id": "shilla-006722002978",
+          "manufacturerRef": "T137.407.11.091.01",
+          "title": "PRX 파워매틱 80 40mm",
+          "brand": "티쏘",
+          "priceUsd": 715,
+          "priceKrw": 956813,
+          "regularUsdPrice": 715,
+          "discountRate": null,
+          "priceBasis": "guest",
+          "conditionalPriceUsd": 643.5,
+          "conditionalPriceKrw": 861132,
+          "url": "https://www.shilladfs.com/estore/kr/ko/p/5508563",
+          "imageUrl": "https://image2.shilladfs.com/files/product2/2026/03/23/006722002978_20260323_16135122_12_006722002978_9.JPG",
+          "matchScore": 63,
+          "fetchedAt": "2026-12-28T22:56:43+09:00"
+        }
+      ],
+      "error": null
     },
     "lotte": {
       "store": "lotte",
@@ -54,5 +74,13 @@
       "items": [],
       "error": "robots_or_terms_restricted"
     }
+  },
+  "productImage": {
+    "storeId": "shilla",
+    "id": "shilla-006722002978",
+    "title": "PRX 파워매틱 80 40mm",
+    "brand": "티쏘",
+    "manufacturerRef": "T137.407.11.091.01",
+    "imageUrl": "https://image2.shilladfs.com/files/product2/2026/03/23/006722002978_20260323_16135122_12_006722002978_9.JPG"
   }
 }
