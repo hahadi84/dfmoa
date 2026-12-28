@@ -16,7 +16,7 @@ import { DomesticPricePanel } from "@/components/domestic-price-panel";
 import { EffectivePriceCalculator } from "@/components/effective-price-calculator";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
-import { PriceHistoryPanel } from "@/components/price-history-panel";
+import { PriceHistoryPanel, productHistoryRows } from "@/components/price-history-panel";
 import { pilotBottle } from "@/lib/whisky-pilot.mjs";
 import { useCollectedPrices } from "./use-collected-prices";
 import { LivePriceUpdates } from "./live-price-updates";
@@ -197,6 +197,7 @@ export function ProductPageClient({
 
   const bottleComparison = singleBottleProducts[product.slug];
   const { now, ready } = useObservationTime(initialTime);
+  const historyRows = productHistoryRows(initialResult?.history, product.slug, now);
   const listing = shinsegaeDetail(product.id);
   const collection = useCollectedPrices(product.id);
   const daily = collection?.result ?? initialResult;
@@ -270,6 +271,9 @@ export function ProductPageClient({
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {(!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
+        {!selected.length && historyRows.length > 0 && (
+          <div><a className="text-link product-reference" href="#price-history">지난 가격 기록 보기</a></div>
+        )}
         {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
           {tsuyosaModels.map(model => (
             <div key={model.ref}>
@@ -398,7 +402,7 @@ export function ProductPageClient({
 
         {productContext && <ContentContextCard context={productContext} title="상품 배경과 면세 구매 체크" />}
 
-        {!isLoading && !blockingError ? <PriceHistoryPanel history={result?.history} /> : null}
+        <PriceHistoryPanel rows={historyRows} />
 
         <details className="surface-card product-source-details">
           <summary>면세점별 조회 상태와 확인 시각</summary>

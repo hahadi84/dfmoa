@@ -15,7 +15,7 @@ const exports = {};
 runInNewContext(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports, require: id => { assert.equal(id, "./observation-policy.mjs"); return policy; } });
-const { quoteRows, filteredRows, gapBetween, homePriceItems } = exports;
+const { quoteRows, filterPriceList, gapBetween, homePriceItems } = exports;
 const now = Date.parse("2026-12-15T10:00:00+09:00");
 const hour = 3600000;
 const item = (id, prices, count = 0, volume = "50ml") => ({
@@ -74,12 +74,34 @@ test("equal prices, inclusive budgets, ties and multiple stores remain distinct"
     item("low", [["lotte", 45000, 2]], 1),
     item("high", [["lotte", 200000, 2], ["shilla", 211000, 5]], 3),
   ], now);
-  const list = (budget, multi, sort) => Array.from(filteredRows(rows, "", budget, multi, sort), row => row.id);
+  const list = (budget, multi, sort) => Array.from(filterPriceList(rows, "", budget, multi, sort).matches, row => row.id);
   assert.deepEqual(list(50000, true, "price"), ["equal"]);
   assert.deepEqual(list(200000, false, "popular"), ["high", "low", "equal"]);
   assert.deepEqual(list(0, false, "gap"), ["high", "equal", "low"]);
   assert.equal(rows[0].difference, 0);
-  assert.equal(filteredRows(rows, "beauty", 0, false, "price").length, 0);
+  assert.equal(filterPriceList(rows, "beauty", 0, false, "price").matches.length, 0);
+});
+
+test("an empty multi-store list offers only recent products in the same category and budget", () => {
+  const rows = quoteRows([
+    item("repeat", [["shilla", 50000, 1], ["shilla", 45000, 2]], 5),
+    item("distant", [["shilla", 42000, 1], ["lotte", 39000, 26]]),
+    item("expired", [["shilla", 40000, 73]]),
+    item("above", [["shilla", 50001, 2]]),
+    { ...item("other", [["lotte", 40000, 1]]), category: "beauty" },
+    item("tie", [["lotte", 60000, 1], ["shilla", 60000, 2]]),
+  ], now);
+  const list = (budget, multi) => filterPriceList(rows, "perfume", budget, multi, "price");
+  const empty = list(50000, true);
+  assert.equal(empty.matches.length, 0);
+  assert.equal(empty.singleStoreCount, 2);
+  const relaxed = list(50000, false);
+  assert.deepEqual(Array.from(relaxed.matches, row => row.id), ["distant", "repeat"]);
+  assert.equal(relaxed.singleStoreCount, 0);
+  assert.equal(list(40000, true).singleStoreCount, 0);
+  assert.equal(list(60000, true).singleStoreCount, 0);
+  assert.equal(list(60000, true).matches[0].id, "tie");
+  assert.equal(filterPriceList([], "", 0, true, "gap").singleStoreCount, 0);
 });
 
 test("unit prices round to the won and unmatched times or missing sizes produce no comparison", () => {

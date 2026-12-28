@@ -41,11 +41,12 @@ export function homePriceItems(rows: BoardRow[], demandAt: string | null, now: n
   return { items, ranked, mixed: ranked && items.some(item => !item.count) };
 }
 
-export function filteredRows(items: BoardRow[], category: string, budget: number, multiple: boolean, order: string) {
-  return items.filter(item => (!category || item.category === category) &&
-    (!budget || item.price <= budget) && (!multiple || item.difference !== null))
-    .sort((a, b) => (order === "popular" ? b.count - a.count : order === "gap"
-      ? (b.difference ?? -1) - (a.difference ?? -1) : 0) || a.price - b.price || a.slug.localeCompare(b.slug));
+export function filterPriceList(items: BoardRow[], category: string, budget: number, multiple: boolean, order: string) {
+  const eligible = items.filter(item => (!category || item.category === category) && (!budget || item.price <= budget));
+  const matches = multiple ? eligible.filter(item => item.difference !== null) : eligible;
+  matches.sort((a, b) => (order === "popular" ? b.count - a.count : order === "gap"
+    ? (b.difference ?? -1) - (a.difference ?? -1) : 0) || a.price - b.price || a.slug.localeCompare(b.slug));
+  return { matches, singleStoreCount: multiple && !matches.length ? eligible.length : 0 };
 }
 
 export function gapBetween(a?: BoardRow, b?: BoardRow) {

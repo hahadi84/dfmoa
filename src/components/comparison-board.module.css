@@ -59,6 +59,20 @@
 .more, .empty button { padding: 11px; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; background: #f6f9fa; }
 .more { display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; }
 .empty { padding: 16px 0; text-align: center; }
+.catalogActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.catalogActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+.catalogActions a:hover, .catalogActions a:focus-visible { text-decoration: underline; }
 .guideGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start; }
 .guideRow { padding: 12px 0; font-size: 15px; }
 .guideRow strong { flex: none; }

@@ -1,85 +1,65 @@
-import { formatKrw } from "@/lib/site-data";
+import { formatKrw, getStoreById } from "@/lib/site-data";
 import type { SearchHistorySummary } from "@/lib/search-types";
 
-type PriceHistoryPanelProps = {
-  history?: SearchHistorySummary;
-};
-
-function parseKstDate(value: string) {
-  const date = new Date(`${value.replace(" ", "T")}:00+09:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
+// Only the product-specific, verified history from the static export belongs here.
+// A record remains historical even when the current offer has disappeared.
+export function productHistoryRows(history: SearchHistorySummary | undefined, slug: string, now: number) {
+  if (history?.subject?.type !== "product" || history.subject.key !== slug) return [];
+  const cutoff = now - 90 * 86400000;
+  return history.points.flatMap(({ searchedAt, bestKrwPrice: price, bestStoreId, offers }) => {
+    if (!bestStoreId || price === null || !Number.isSafeInteger(price) || price <= 0) return [];
+    const store = getStoreById(bestStoreId);
+    if (!store || !offers.some(offer => offer.storeId === bestStoreId && offer.krwPrice === price)) return [];
+    const dateTime = searchedAt.replace(" ", "T") + ":00+09:00";
+    const time = Date.parse(dateTime);
+    return time >= cutoff && time <= now ? [{ searchedAt, dateTime, price, store: store.shortName }] : [];
+  });
 }
 
-function getRecentValidPoints(history?: SearchHistorySummary) {
-  const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
-
-  return (history?.points ?? [])
-    .filter((point) => typeof point.bestKrwPrice === "number")
-    .filter((point) => {
-      const date = parseKstDate(point.searchedAt);
-      return date ? date.getTime() >= cutoff && date.getTime() <= Date.now() + 60_000 : false;
-    })
-    .map((point) => ({
-      searchedAt: point.searchedAt,
-      price: point.bestKrwPrice ?? 0,
-    }));
-}
-
-export function PriceHistoryPanel({ history }: PriceHistoryPanelProps) {
-  const points = getRecentValidPoints(history);
-  const prices = points.map((point) => point.price);
-  const minPrice = prices.length ? Math.min(...prices) : null;
-  const maxPrice = prices.length ? Math.max(...prices) : null;
-  const currentPrice = points.at(-1)?.price ?? null;
-  const canDrawChart = points.length >= 7 && minPrice !== null && maxPrice !== null;
-  const isNinetyDayLow = points.length >= 2 && currentPrice !== null && minPrice !== null && currentPrice <= minPrice;
-  const range = maxPrice !== null && minPrice !== null ? Math.max(maxPrice - minPrice, 1) : 1;
-  const polyline = canDrawChart
-    ? points
-        .map((point, index) => {
-          const x = points.length === 1 ? 0 : (index / (points.length - 1)) * 100;
-          const y = 88 - ((point.price - (minPrice ?? 0)) / range) * 72;
-          return `${x.toFixed(2)},${y.toFixed(2)}`;
-        })
-        .join(" ")
-    : "";
+export function PriceHistoryPanel({ rows }: { rows: ReturnType<typeof productHistoryRows> }) {
+  if (!rows.length) return null;
+  const prices = rows.map(row => row.price);
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+  const range = maxPrice - minPrice;
+  const latest = rows.slice(-3).reverse();
 
   return (
-    <article className="surface-card history-lite-panel">
-      <div className="section-head">
-        <div>
-          <span className="eyebrow">Price Trend</span>
-          <h2 className="card-title">가격 추이</h2>
-          <p className="section-copy">
-            수집된 최근 90일 관측 기록이 7개 이상이면 차트를 표시합니다.
-          </p>
-        </div>
-        {isNinetyDayLow ? <span className="status-chip is-available">관측 기록 내 최저가</span> : null}
-      </div>
+    <section id="price-history" aria-labelledby="price-history-heading" className="surface-card history-lite-panel" data-nosnippet="">
+      <h2 className="card-title" id="price-history-heading">지난 가격 기록</h2>
+      <p className="section-copy">확인 당시의 가격입니다. 현재 판매가와 재고는 면세점에서 확인하세요.</p>
+      <table>
+        <caption>최근 90일 기록 {rows.length}건{rows.length > latest.length && " 중 최근 3건"}</caption>
+        <thead>
+          <tr><th scope="col">확인 시각 (한국)</th><th scope="col">면세점</th><th scope="col">당시 표시가</th></tr>
+        </thead>
+        <tbody>
+          {latest.map(row => (
+            <tr key={row.dateTime}>
+              <td><time dateTime={row.dateTime}>{row.searchedAt}</time></td>
+              <td>{row.store}</td>
+              <td>{formatKrw(row.price)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      {canDrawChart ? (
+      {rows.length >= 7 && (
         <div className="history-lite-chart">
-          <svg viewBox="0 0 100 100" role="img" aria-label="최근 90일 가격 추이">
-            <polyline points={polyline} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="최근 90일 확인 순서에 따른 가격 추이">
+            <polyline points={prices.map((price, i) => {
+              const x = 2 + 96 * i / (prices.length - 1);
+              const y = range ? 90 - (price - minPrice) / range * 80 : 50;
+              return `${x.toFixed(2)},${y.toFixed(2)}`;
+            }).join(" ")} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"
+              strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="history-lite-axis">
-            <span>{minPrice ? formatKrw(minPrice) : "확인 필요"}</span>
-            <span>{maxPrice ? formatKrw(maxPrice) : "확인 필요"}</span>
+            <span>기록 최저 {formatKrw(minPrice)}</span>
+            <span>기록 최고 {formatKrw(maxPrice)}</span>
           </div>
         </div>
-      ) : (
-        <div className="empty-state history-lite-empty">
-          <strong>가격 추이 준비 중</strong>
-          <span>
-            현재 {points.length}개 기록이 있습니다. 최소 7개 이상 쌓이면 최근 30일/90일 흐름을 표시합니다.
-          </span>
-        </div>
       )}
-
-      <p className="featured-product-source">
-        마지막 기록: {history?.lastRecordedAt ?? "최근 확인 시각 없음"}
-      </p>
-    </article>
+    </section>
   );
 }
-
