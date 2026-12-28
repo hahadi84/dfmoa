@@ -14,7 +14,8 @@ function load(name, dependencies = {}) {
   return exports;
 }
 const { quoteRows } = load("compare-board", { "./observation-policy.mjs": policy });
-const { alternativeCandidates, pricedAlternatives } = load("search-alternatives", {
+const { alternativeCandidates, pricedAlternatives, strengthChoiceQuote, searchChoiceRow, searchHeadlinePrice } = load("search-alternatives", {
+  "./observation-policy.mjs": policy,
   "./product-groups": load("product-groups"),
 });
 const product = (id, volume = "700ml", categorySlug = "liquor") => ({ id, slug: "item-" + id, volume, categorySlug });
@@ -26,6 +27,47 @@ const row = (item, hours, price = 100000) => ({
   quotes: [{ storeId: "shilla", krwPrice: price, observedAt: new Date(now - hours * 3600000).toISOString() }],
 });
 const pick = (items) => pricedAlternatives(source, [a, b, c], quoteRows(items, now));
+
+test("a model suggestion can only use that exact catalog row and fresh price", () => {
+  const model = product("p101", "WF-1000XM5", "electronics");
+  const rows = quoteRows([row(model, 1, 264161)], now);
+  assert.equal(searchChoiceRow(model, rows).quotes[0].krwPrice, 264161);
+  for (const change of [{ id: "p102" }, { slug: "wrong" }, { volume: "WH-1000XM5" }, { categorySlug: "watch" }]) {
+    assert.equal(searchChoiceRow({ ...model, ...change }, rows), undefined);
+  }
+  assert.equal(searchChoiceRow(model, quoteRows([row(model, 73)], now)), undefined);
+  assert.equal(searchChoiceRow(model, []), undefined);
+});
+
+test("search heading uses guest prices with their original dates and rejects unavailable offers", () => {
+  const stamp = hours => new Date(now - hours * 3600000).toISOString();
+  const saved = { storeId: "shilla", priceKrw: 91000, conditionalPriceKrw: 50000, observedAt: stamp(3) };
+  const live = { storeId: "lotte", krwPrice: 95000, status: "available", matchScore: 40, observedAt: stamp(0) };
+  const older = { ...saved, priceKrw: 70000, observedAt: stamp(24) };
+  const displayed = searchHeadlinePrice([], [older, saved], now);
+  assert.equal(displayed.priceKrw, 91000);
+  assert.equal(displayed.observedAt, stamp(3));
+  assert.equal(searchHeadlinePrice([live], [saved], now).priceKrw, 95000);
+  for (const change of [{ matchScore: 2 }, { status: "soldout" }, { observedAt: stamp(73) },
+    { observedAt: stamp(-2) }, { observedAt: undefined }, { krwPrice: -10 }]) {
+    assert.equal(searchHeadlinePrice([{ ...live, ...change }], [], now), undefined);
+  }
+  assert.equal(searchHeadlinePrice([{ ...live, storeId: "shilla", status: "soldout" }], [saved], now), undefined);
+  assert.equal(searchHeadlinePrice([], [saved], now + 70 * 3600000), undefined);
+});
+
+test("perfume choices show only their own verified size, never the 75ml EDT guide", () => {
+  const edp = product("p116", "75ml", "perfume"), guide = product("p9", "75ml", "perfume");
+  const edt = product("p117", "50ml", "perfume");
+  const rows = quoteRows([row(guide, 1), row(edp, 72, 275669), row(edt, 73)], now);
+  assert.equal(strengthChoiceQuote(edp, rows).krwPrice, 275669);
+  assert.equal(strengthChoiceQuote(guide, rows), undefined);
+  assert.equal(strengthChoiceQuote(edt, rows), undefined);
+  for (const change of [{ id: "p118" }, { slug: "other" }, { categorySlug: "beauty" }, { volume: "50ml" }]) {
+    assert.equal(strengthChoiceQuote({ ...edp, ...change }, rows), undefined);
+  }
+  assert.equal(strengthChoiceQuote(edp, []), undefined);
+});
 
 test("use curated groups and skip the original, previously linked products and unrelated spirits", () => {
   const items = [source, a, b, c, product("p31"), product("p32", "750ml")];

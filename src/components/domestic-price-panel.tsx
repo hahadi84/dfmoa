@@ -1,8 +1,6 @@
 "use client";
 
-import { AFFILIATE_DISCLOSURE_TEXT, getAffiliateLinkForProduct } from "@/lib/affiliate";
-import { trackEvent } from "@/lib/analytics";
-import { formatKrw, getStoreById, type Product } from "@/lib/site-data";
+import { formatKrw, getStoreById } from "@/lib/site-data";
 import { PriceLoadingCard } from "@/components/price-loading-card";
 import { SafeProductImage } from "@/components/product-image";
 import type { DomesticPriceResult } from "@/lib/domestic-price-types";
@@ -13,7 +11,6 @@ type DomesticPricePanelProps = {
   dutyFreeLowestOffer?: LiveOffer;
   error?: string | null;
   isLoading?: boolean;
-  product?: Product;
   query: string;
 };
 
@@ -61,14 +58,12 @@ export function DomesticPricePanel({
   dutyFreeLowestOffer,
   error,
   isLoading = false,
-  product,
   query,
 }: DomesticPricePanelProps) {
   const domesticLowest = domestic?.summary.lowestOffer ?? null;
   const domesticHighest = domestic?.summary.highestOffer ?? null;
   const saving = getSavingCopy(dutyFreeLowestOffer?.krwPrice, domesticLowest?.krwPrice ?? null);
   const dutyFreeStore = dutyFreeLowestOffer ? getStoreById(dutyFreeLowestOffer.storeId) : undefined;
-  const affiliateLink = product ? getAffiliateLinkForProduct(product) : null;
 
   return (
     <article className="surface-card domestic-panel">
@@ -83,36 +78,6 @@ export function DomesticPricePanel({
           </p>
         </div>
         <span className={`status-chip domestic-verdict ${saving.tone}`}>{saving.label}</span>
-      </div>
-
-      <div className="affiliate-disclosure-card">
-        <div>
-          <strong>쿠팡 파트너스 링크</strong>
-          <p>
-            국내가는 배송비, 병행수입, 구성품, 카드할인, 판매자 조건 차이가 있을 수 있습니다. 제휴 여부는 면세점
-            가격 순위에 영향을 주지 않습니다.
-          </p>
-          <small>{affiliateLink ? affiliateLink.disclosureText : "국내가 제휴 링크 준비 중입니다."}</small>
-        </div>
-        {affiliateLink ? (
-          <a
-            className="ghost-button"
-            href={affiliateLink.url}
-            target="_blank"
-            rel={affiliateLink.rel}
-            onClick={() =>
-              trackEvent("affiliate_domestic_click", {
-                product_id: product?.id,
-                product_slug: product?.slug,
-                affiliate_network: affiliateLink.network,
-                page_type: "product",
-                cta_type: "domestic_price",
-              })
-            }
-          >
-            {affiliateLink.label}
-          </a>
-        ) : null}
       </div>
 
       {isLoading ? (
@@ -227,7 +192,7 @@ export function DomesticPricePanel({
           </div>
 
           <p className="featured-product-source">
-            {AFFILIATE_DISCLOSURE_TEXT} 국내가는 공개 검색 결과 기준이며 배송비, 쿠폰, 병행수입, 옵션 구성에 따라 실제
+            국내가는 공개 검색 결과 기준이며 배송비, 쿠폰, 병행수입, 옵션 구성에 따라 실제
             결제 금액이 달라질 수 있습니다.
           </p>
         </>

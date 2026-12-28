@@ -23,7 +23,6 @@
 
 ## 수익화
 
-- [x] 쿠팡 제휴 `rel="sponsored nofollow"`
 - [x] 제휴 고지 명확
 - [x] GA4 분석 (G-VXFLYV6T34)
 

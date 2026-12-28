@@ -31,6 +31,7 @@ import { SourceHealthPanel } from "@/components/source-health-panel";
 import { SourcePriceStatusPanel } from "@/components/source-price-panel";
 import { StoreStatusList } from "@/components/store-status-list";
 import { trackEvent } from "@/lib/analytics";
+import { recordSearchArrival } from "./use-search-detail-links";
 import { SingleBottlePriceComparison } from "./single-bottle-price-comparison";
 import { singleBottleProducts } from "@/lib/single-bottle-products";
 import { WhiskyPriceComparison } from "./whisky-price-comparison";
@@ -82,6 +83,7 @@ export function ProductPageClient({
   productContext,
   relatedProducts,
 }: ProductPageClientProps) {
+  useEffect(() => { recordSearchArrival(product); }, [product]);
   const pilot = Boolean(pilotBottle(product.id));
   const collectedComparison = usesCollectedComparison(product.id);
   const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query) : [];
@@ -388,7 +390,6 @@ export function ProductPageClient({
             dutyFreeLowestOffer={lowestOffer}
             error={domesticError}
             isLoading={isDomesticLoading}
-            product={product}
             query={product.query}
           />
         ) : null}

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
-import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliate";
 import { SITE_OPERATOR } from "@/lib/site-operator";
 
 export const metadata: Metadata = {
   title: "이용약관",
-  description: "DFMOA 서비스 이용 조건, 운영자 정보, 책임 한계, 제휴 링크, 분쟁 해결 기준",
+  description: "DFMOA 서비스 이용 조건, 운영자 정보, 책임 한계, 광고 운영, 분쟁 해결 기준",
   alternates: {
     canonical: "/terms",
   },
@@ -29,8 +28,8 @@ const terms = [
     body: "가격 정보는 수집 시점 기준이며 환율, 쿠폰, 회원 등급, 적립금, 카드 혜택, 재고, 옵션, 출국 정보 입력 여부에 따라 실제 결제가와 다를 수 있습니다. 최종 결제 금액과 수령 가능 여부는 반드시 원본 면세점에서 확인해야 합니다.",
   },
   {
-    title: "5. 제휴 링크 고지",
-    body: `${AFFILIATE_DISCLOSURE_TEXT} 제휴 링크 포함 여부는 상품 가격 비교 순위나 추천 순서에 영향을 주지 않습니다. 현재 운영 상태는 ${SITE_OPERATOR.incomeStatus}입니다.`,
+    title: "5. 광고와 가격 비교 순위",
+    body: "면세모아에는 Google AdSense 광고가 표시될 수 있습니다. 광고 노출과 클릭은 상품 가격 비교 순위나 추천 순서에 영향을 주지 않습니다.",
   },
   {
     title: "6. 서비스 변경·중단",

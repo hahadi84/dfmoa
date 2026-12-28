@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const effectiveDate = "2026-04-20";
-const updatedDate = "2026-12-15 (광고 실적 분석 안내)";
+const updatedDate = "2026-12-28 (이용 경로 분석 및 외부 서비스 목록 수정)";
 
 const collectionRows = [
   ["기존 신청", "이메일 주소", "기존 리포트·가격 알림 신청자의 수신거부 처리 (신규 접수 종료)"],
@@ -28,7 +28,6 @@ const processorRows = [
     "미국",
   ],
   [SITE_OPERATOR.analyticsProvider.replace(" (미국)", ""), "Google AdSense 광고 제공", "미국"],
-  [SITE_OPERATOR.affiliatePartner, "쿠팡 파트너스 제휴 링크 트래킹", "대한민국"],
 ];
 
 const cookieRows = [
@@ -39,6 +38,7 @@ const cookieRows = [
     "브라우저 설정 또는 Google Analytics 차단 부가기능",
   ],
   ["dfmoa:home-ad-height:v1 (브라우저 저장소)", "PC 홈 광고 높이 실험 그룹 유지 · 90 또는 250만 저장", "사이트 데이터 삭제 시까지", "브라우저에서 사이트 데이터 삭제 또는 저장 차단"],
+  ["dfmoa:search-detail (탭 저장소)", "검색 결과에서 상품 상세로 이동했는지 확인합니다. 상품 ID, 선택 위치, 검색 일치 유형, 가격 표시 여부와 이동 시각을 사용하며 검색어는 저장하지 않습니다.", "상세 페이지에서 읽은 즉시 삭제합니다. 이동이 완료되지 않으면 탭 종료까지 남을 수 있으며 90초가 지나면 집계하지 않습니다.", "브라우저 저장 차단 또는 추적 금지 설정"],
   ["AdSense 관련", "광고 제공 및 맞춤형 광고", "Google 정책에 따름", "Google 광고 설정"],
 ];
 
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
           </p>
 
           <div className="policy-highlight">
-            <strong>DFMOA는 개인이 운영하는 정보 제공 서비스이며, Google AdSense 광고와 쿠팡 파트너스 제휴 링크를 통해 수익이 발생할 수 있습니다.</strong>{" "}
+            <strong>DFMOA는 개인이 운영하는 정보 제공 서비스이며, Google AdSense 광고를 통해 수익이 발생할 수 있습니다.</strong>{" "}
             수익 구조 또는 운영 주체가 변경되는 경우 본 방침을 갱신해 공지합니다.
           </div>
 

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
-import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliate";
 
 export const metadata: Metadata = {
   title: "광고 운영 원칙",
-  description: "DFMOA의 광고, 제휴 링크 운영 원칙입니다.",
+  description: "면세모아의 광고 게재 기준과 가격 비교 순위 산정 원칙을 안내합니다.",
   alternates: {
     canonical: "/advertising-policy",
   },
@@ -24,22 +23,8 @@ export default function AdvertisingPolicyPage() {
           <span className="eyebrow">Advertising</span>
           <h1 className="page-title">광고 운영 원칙</h1>
           <p className="page-description">
-            DFMOA는 공개가 비교, 예상 실결제가 계산, 원본 확인 링크가 먼저 보이도록 광고와 제휴 링크를 배치합니다.
+            면세모아는 공개가 비교, 예상 결제액 계산, 공식몰 확인에 방해가 되지 않도록 광고를 배치합니다.
           </p>
-
-          <section>
-            <h2>제휴 링크</h2>
-            <p>
-              일부 국내가 참고 비교 링크, 리포트 링크에는 제휴 링크가 포함될 수 있습니다. 제휴 여부는 가격
-              순위나 추천 순서에 영향을 주지 않는 것을 운영 원칙으로 합니다.
-            </p>
-            <p>{AFFILIATE_DISCLOSURE_TEXT}</p>
-            <p>
-              쿠팡 파트너스 링크가 있는 경우 링크 근처에 고지 문구를 실제 DOM 텍스트로 표시하고,
-              <code>rel=&quot;sponsored nofollow&quot;</code> 계열 속성을 사용합니다. 새 탭 외부 링크에는
-              <code>noopener noreferrer</code>도 함께 적용합니다.
-            </p>
-          </section>
 
           <section>
             <h2>Google AdSense 광고 운영</h2>

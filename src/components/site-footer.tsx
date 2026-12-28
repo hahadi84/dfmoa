@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { TravelerFooter, LanguageLinks } from "@/components/traveler-chrome";
 import Link from "@/components/app-link";
-import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliate";
 import { SITE_OPERATOR } from "@/lib/site-operator";
 
 export function SiteFooter() {
@@ -24,7 +23,6 @@ export function SiteFooter() {
             DFMOA는 각 면세점의 공식 운영 사이트가 아니며, 별도 표시가 없는 한 각 면세점과 제휴 관계가 없습니다.
             최종 가격과 구매 조건은 각 면세점 원본 페이지에서 확인해 주세요.
           </p>
-          <p className="footer-copy">{AFFILIATE_DISCLOSURE_TEXT}</p>
           <div className="footer-operator-block" aria-label="운영자 정보">
             <p>운영자: {SITE_OPERATOR.name}</p>
             <p>

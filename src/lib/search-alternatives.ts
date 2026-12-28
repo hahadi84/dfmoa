@@ -1,6 +1,33 @@
 import type { BoardRow } from "./compare-board";
 import { sharedProductGroup } from "./product-groups";
 import type { Product } from "./site-data";
+import type { LiveOffer } from "./search-types";
+import type { SearchObservation } from "./search-observations";
+import { observationState } from "./observation-policy.mjs";
+
+// A live offer takes priority over the last verified guest price. Never promote
+// an unavailable variant, a conditional amount or a historical price to the heading.
+export function searchHeadlinePrice(offers: LiveOffer[], records: SearchObservation[], now: number) {
+  const valid = (amount: number, at?: string) => Number.isSafeInteger(amount) && amount > 0 &&
+    observationState(at, now) === "recent";
+  const live = offers.find(item => item.status !== "soldout" && valid(item.krwPrice, item.observedAt)
+    && !(item.matchScore > 0 && item.matchScore < 13));
+  if (live) return { storeId: live.storeId, priceKrw: live.krwPrice, observedAt: live.observedAt! };
+  return records.filter(row => valid(row.priceKrw, row.observedAt) && row.offer?.status !== "soldout" &&
+    !offers.some(item => item.storeId === row.storeId && item.status === "soldout"))
+    .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt))[0];
+}
+
+// A guide to an unconfirmed size is never a priced choice, even if another concentration has that size.
+export function searchChoiceRow(product: Product, rows: BoardRow[]) {
+  if (product.id === "p9") return;
+  return rows.find(row => row.id === product.id && row.slug === product.slug &&
+    row.category === product.categorySlug && row.volume === product.volume);
+}
+
+export function strengthChoiceQuote(product: Product, rows: BoardRow[]) {
+  return product.categorySlug === "perfume" ? searchChoiceRow(product, rows)?.quotes[0] : undefined;
+}
 
 // Keep different uses (e.g. cognac and whisky) separate even when the bottle size matches.
 export function alternativeCandidates(source: Product, catalog: Product[], linked: Set<string>) {

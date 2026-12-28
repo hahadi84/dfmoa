@@ -186,7 +186,6 @@
   background: var(--accent-soft);
 }
 
-.affiliate-disclosure-card,
 .category-filter-panel {
   display: flex;
   justify-content: space-between;
@@ -197,15 +196,6 @@
   background: rgba(248, 250, 252, 0.92);
   padding: 12px;
   margin-top: 12px;
-}
-
-.affiliate-disclosure-card p,
-.affiliate-disclosure-card small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
 }
 
 .category-filter-block {
@@ -570,11 +560,6 @@
   .policy-source-grid,
   .category-filter-grid {
     grid-template-columns: 1fr;
-  }
-
-  .affiliate-disclosure-card {
-    align-items: stretch;
-    flex-direction: column;
   }
 
   .favorite-card-head,
@@ -4401,7 +4386,6 @@ main:focus {
   border-color: var(--color-border-strong);
 }
 
-.affiliate-disclosure-card,
 .category-filter-panel,
 .weekly-benefit-banner,
 .benefit-application-panel,
