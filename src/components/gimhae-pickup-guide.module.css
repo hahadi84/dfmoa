@@ -1,0 +1,121 @@
+.page {
+  padding-block: 24px 48px;
+  line-height: 1.75;
+  line-break: strict;
+  font-variant-numeric: tabular-nums;
+}
+
+.page h1 {
+  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.page h1 span {
+  display: inline-block;
+  padding-inline-start: .6em;
+  margin-inline-start: .6em;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8em;
+}
+
+.page h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.page header p, .orders p {
+  margin-top: 10px;
+}
+
+.counters {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.counters section {
+  padding: 16px 20px 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.counters h2 {
+  color: var(--accent-strong);
+  font-size: .94rem;
+}
+
+.counters .location {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.page a svg { flex-shrink: 0; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0 6px;
+  margin-top: auto;
+  font-size: .9rem;
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.directions {
+  background: var(--color-bg-muted);
+  border-left: 3px solid var(--accent-strong);
+  padding: 14px 18px;
+  margin: 24px 0;
+}
+
+.directions h2 { font-size: 1rem; }
+.directions p[lang="ko"] {
+  font-size: 1.1rem;
+  margin-block: 6px;
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+.orders section {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 12px;
+  border-block-start: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.orders section p:first-child { margin-top: 0; }
+.example { color: var(--color-text-secondary); }
+
+@media (max-width: 680px) {
+  .page { padding-top: 14px; line-height: 1.6; }
+  .page h1 span { display: block; margin: 2px 0 0; padding: 0; border: 0; }
+  .counters, .orders section { grid-template-columns: 1fr; gap: 10px; }
+  .counters { margin-top: 14px; }
+  .counters section { padding: 10px 12px 4px; }
+  .counters .location { font-size: 1.05rem; }
+  .directions { padding: 12px; }
+}

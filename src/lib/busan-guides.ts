@@ -1,9 +1,11 @@
 export const stationStatusCheckedAt = "2026-11-26";
 export const jaGimhaePickup = {
-  checkedAt: "2026-11-26",
+  checkedAt: "2026-12-29",
   shillaPickup: "https://www.shilladfs.com/comm/kr/ja/shoppingGuideStep3",
   shillaOrder: "https://www.shilladfs.com/comm/kr/ja/shoppingGuideStep2",
   lotteHelp: "https://jpn.lps.lottedfs.com/kr/customer/csSubMain",
+  lottePickup: { desktop: "https://jpn.lps.lottedfs.com/kr/customer/csContents?prmr=01&scnd=04", mobile: "https://m.jpn.lps.lottedfs.com/kr/customer/csContents?prmr=01&scnd=05&tabId=05" },
+  lotteOrder: { desktop: "https://jpn.lps.lottedfs.com/kr/customer/csContents?prmr=01&scnd=03", mobile: "https://m.jpn.lps.lottedfs.com/kr/customer/csContents?prmr=01&scnd=04" },
 };
 export const busanSources = {
   stationOperator: "https://busansouvenir2.cafe24.com/sub/about.html",
@@ -36,19 +38,22 @@ export const busanCopy = {
   compare: "Compare duty-free products for my flight", sources:"Sources checked", route:"Korean address and map for a confirmed visit",
  },
  ja: {
-  station:"釜山駅で買うお土産｜KTX乗車前の東柏商会ガイド",airport:"金海国際空港で免税品を受け取るには？ 釜山出発前の注文ガイド",
-  stationQ:"KTXに乗る前、釜山駅の土産店は営業している？",airportQ:"注文の締切と、受取当日の持ち物",
+  station:"釜山駅で買うお土産｜KTX乗車前の東柏商会ガイド",airport:"金海空港の免税品受け取り｜新羅・ロッテの場所と時間",
+  stationQ:"KTXに乗る前、釜山駅の土産店は営業している？",airportQ:"注文の締め切りと当日の持ち物",
   stationDesc:"釜山駅でKTXに乗る前に、駅前広場の土産店に立ち寄れるか確認。運営元の開店案内と問い合わせ先を掲載しています。",
-  airportDesc:"金海空港の新羅・ロッテ免税品引渡場、便ごとの注文可否の調べ方、受取時の必要書類を確認できます。",
+  airportDesc:"釜山・金海国際空港（PUS）で予約した免税品を受け取る方へ。新羅とロッテの引渡場の場所、受取時間の目安、電話番号、引換券の準備と注文締め切りの確認方法を紹介します。",
   intro:"釜山観光の公式サイトでは、東柏商会はKTX駅舎の外、駅前広場の106号室に掲載されています。2026年11月26日に確認した運営元の案内では、同じ住所の「釜山スーパー」は12月開店予定です。それまでの営業状況は案内されていないため、駅を出る前にお問い合わせください。",
   operator:"運営元の開店案内・電話番号を確認（韓国語）",
   labels:["お土産と贈る相手","持ち運びの目安","単価・入数"],
   goods:[["釜山の名所と螺鈿模様の雑貨｜デザイン好きの方へ","素材と形を確認し、割れやすい品は包装を頼みましょう。"],["カモメパン（갈매기빵）｜旅行中に会う方へ","箱を水平にして運び、長時間の移動前には期限表示を確認しましょう。"]],
   unknown:"いずれも未確認。店頭表示でご確認ください。",stock:"Visit Busanがこの店舗で紹介した商品です。当日の品ぞろえは店頭でご確認ください。釜山を描いた商品でも、製造地は個別の表示で確認できます。",
-  flight:"金海空港（PUS）では、国際線の出国審査後、2階の引渡場で免税品を受け取ります。予約済みの方は交換券の窓口へ。これから注文する方は、出発便と商品ごとの締切を確認してください。",
-  cols:["免税店","注文前の確認","出国審査後の受取"],
-  rows:[["新羅","出国場所と出発時刻によって注文できる時間が変わります。商品画面で金海発の締切が分からない場合は、決済前に新羅へ。","国際線2階、出国審査を通って右側です。引渡場の案内で「金海空港」を選び、旅券・搭乗券・印刷した交換券を用意してください。"],["ロッテ","カスタマーセンターの「ご注文締め切り時間」で「金海国際空港」を選択。出発時刻と商品の在庫場所の両方を確認してください。","国際線2階、12・13番ゲート前です。公式の「受取りカウンター」案内で位置を確認し、旅券原本・搭乗券・交換券またはアプリのバーコードを用意してください。"]],
-  distinction:"空港の売場でその場で買う場合と、予約品の受取では窓口が異なります。出国注文は搭乗前に受け取り、入国時の店舗や釜山港の引渡場とは区別してください。",
+  flight:"釜山・金海国際空港（PUS）では、国際線ターミナル2階の出国審査後に、引換券に記載の免税店の窓口へお進みください。",
+  cols:["免税店","注文の締め切り","引換券の準備"],
+  rows:[
+    ["新羅免税店","出国する空港と便によって注文できる時間が変わります。金海発の便を登録し、商品ごとに注文できるか決済前に確認してください。","「MY新羅」の注文履歴から引換券を印刷できます。印刷できない場合は、引換券番号を控えておきましょう。","shilla"],
+    ["ロッテ免税店","「ご注文締め切り時間」で「金海国際空港」を選び、商品の在庫がある店舗・物流センターの欄と出発時刻を照らし合わせます。","引換券を用意するか、ロッテ免税店アプリのマイページで電子引換券のバーコードを開いてください。","lotte"],
+  ] as const,
+  distinction:"空港の売店や釜山港の引渡場と間違えないようにしましょう。出国時の注文品は搭乗前に受け取り、その場で品名と数量を確認してください。",
   compare:"受取条件を確認したら免税品の価格を比較",sources:"出典確認日",route:"営業を確認してから使う住所・地図",
  },
  zh: {

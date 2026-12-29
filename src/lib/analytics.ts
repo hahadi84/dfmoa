@@ -26,6 +26,7 @@ export type AnalyticsEventName =
   | "related_products_view"
   | "shopping_compare_open"
   | "shopping_pickup_open"
+  | "shopping_pickup_view"
   | "shopping_catalog_open"
   | "shopping_map_open"
   | "shopping_store_guide_open"
