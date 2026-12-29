@@ -6,6 +6,7 @@ import Link from "./app-link";
 import { SafeProductImage } from "./product-image";
 import { usePriceCollections } from "./use-collected-prices";
 import { trackEvent } from "@/lib/analytics";
+import { relatedProductOffer } from "@/lib/recent-offers";
 import { observationState, formatObservationTime } from "@/lib/observation-policy.mjs";
 import { formatKrw, getStoreById, type Product } from "@/lib/site-data";
 import type { RelatedProduct } from "@/lib/related-products";
@@ -44,8 +45,7 @@ export function RelatedProducts({ source, items, categoryName, now }: {
       </div>
       {items.map((item, index) => {
         const result = collections[item.id]?.result;
-        const quote = result ? result.offers.filter(row => observationState(row.observedAt, now) === "recent")
-          .sort((a, b) => Date.parse(b.observedAt!) - Date.parse(a.observedAt!))[0] : item.quote;
+        const quote = result ? relatedProductOffer(item.id, result.offers, now) : item.quote;
         const priced = quote && observationState(quote.observedAt, now) === "recent" && quote.krwPrice > 0;
         return (
           <Link key={item.id} href={`/product/${item.slug}`} className={styles.row}

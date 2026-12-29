@@ -1,6 +1,6 @@
 import { findOtherSpecs } from "./catalog-variants";
 import { sharedProductGroup } from "./product-groups";
-import { observationState } from "./observation-policy.mjs";
+import { relatedProductOffer } from "./recent-offers";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import { getProductsByCategory, type Product } from "./site-data";
 import { readProductPriceSnapshot } from "./static-price-snapshots";
@@ -31,8 +31,7 @@ export function getRelatedProducts(product: Product, now: number): RelatedProduc
       const snapshot = readProductPriceSnapshot(other.id);
       const result = snapshot?.productSlug === other.slug && snapshot.productId === other.id
         ? buildSearchResultFromSnapshot(other, snapshot) : null;
-      const offer = result?.offers.filter(row => observationState(row.observedAt, now) === "recent")
-        .sort((a, b) => Date.parse(b.observedAt!) - Date.parse(a.observedAt!))[0];
+      const offer = result ? relatedProductOffer(other.id, result.offers, now) : undefined;
       const [score, reason] = affinity(product, other);
       return { other, offer, productImageUrl: result?.productImageUrl, reason, score: score + (offer ? 7 : 0) };
     }).sort((a, b) => b.score - a.score);

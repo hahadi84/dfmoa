@@ -4,6 +4,9 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import * as policy from "../src/lib/observation-policy.mjs";
+import * as bottles from "../src/lib/whisky-pilot.mjs";
+import * as details from "../src/lib/shinsegae-product-details.mjs";
+import * as pilotPrices from "../src/lib/pilot-prices.mjs";
 
 function load(name, dependencies = {}) {
   const source = readFileSync(`src/lib/${name}.ts`, "utf8");
@@ -14,6 +17,13 @@ function load(name, dependencies = {}) {
   return exports;
 }
 const { quoteRows } = load("compare-board", { "./observation-policy.mjs": policy });
+const { relatedProductOffer } = load("recent-offers", {
+  "./observation-policy.mjs": policy,
+  "./price-display": load("price-display", {
+    "./whisky-pilot.mjs": bottles, "./shinsegae-product-details.mjs": details,
+    "./pilot-prices.mjs": pilotPrices,
+  }),
+});
 const { alternativeCandidates, pricedAlternatives, strengthChoiceQuote, searchChoiceRow, searchHeadlinePrice } = load("search-alternatives", {
   "./observation-policy.mjs": policy,
   "./product-groups": load("product-groups"),
@@ -27,6 +37,27 @@ const row = (item, hours, price = 100000) => ({
   quotes: [{ storeId: "shilla", krwPrice: price, observedAt: new Date(now - hours * 3600000).toISOString() }],
 });
 const pick = (items) => pricedAlternatives(source, [a, b, c], quoteRows(items, now));
+
+test("a related bottle shows the detail price even if a higher quote arrived later", () => {
+  const bottle = bottles.whiskyPilot.p25;
+  const shilla = { ...row(a, 2, 147561).quotes[0], id: "shilla-" + bottle.shillaSku,
+    priceEvidenceUrl: bottle.shillaUrl, usdPrice: 110.5 };
+  const lotte = { ...row(a, 1, 159367).quotes[0], storeId: "lotte", usdPrice: 119.34 };
+  const pickOffer = (...offers) => relatedProductOffer("p25", offers, now);
+  assert.equal(pickOffer(lotte, shilla), shilla);
+  assert.equal(pickOffer(shilla, lotte), shilla);
+  assert.equal(pickOffer(lotte, { ...shilla, status: "soldout" }), lotte);
+  assert.equal(pickOffer(lotte, { ...shilla, id: "wrong-sku" }), lotte);
+  assert.equal(pickOffer(lotte, { ...shilla, observedAt: row(a, 26).quotes[0].observedAt }), lotte);
+  assert.equal(relatedProductOffer("p25", [shilla, lotte], now + policy.RECENT_OBSERVATION_MS), undefined);
+  assert.equal(pickOffer(), undefined);
+});
+
+test("a single retailer's updated price replaces its older cheaper price on related cards", () => {
+  const older = { ...row(source, 2, 90000).quotes[0], updatedAt: "2026-12-26 13:00" };
+  const newer = { ...row(source, 1, 95000).quotes[0], updatedAt: "2026-12-26 14:00" };
+  assert.equal(relatedProductOffer(source.id, [older, newer], now), newer);
+});
 
 test("a model suggestion can only use that exact catalog row and fresh price", () => {
   const model = product("p101", "WF-1000XM5", "electronics");
