@@ -2,6 +2,8 @@ import archive from '../../data/content/benefit-publications.json';
 import latest from '../../data/content/benefit-latest.json';
 import sources from './benefit-sources.json';
 import type { MonthlyDealReport, BenefitCoverage } from './content-models';
+import { withMonthlyGuide } from './monthly-deals';
+import { januaryGuide } from './january-2027';
 
 export type PublishedBenefit = (typeof archive.monthly)[number]['benefits'][number];
 // Preserve the original issue archive. A separately dated supplement updates only
@@ -15,7 +17,7 @@ export const publishedWeeklyBenefits = archive.weekly.map(report => ({
   ...report,
   ...(report.period===weekStart(latest.checkedAt) ? {benefits:latest.benefits,updatedAt:latest.checkedAt,coverage:latest.coverage} : {coverage:'coverage' in report?report.coverage as BenefitCoverage[]:undefined}),
 }));
-export const publishedMonthlyBenefits: MonthlyDealReport[] = archive.monthly.map(report => ({
+const collectedMonths: MonthlyDealReport[] = archive.monthly.map(report => ({
   slug: report.slug,
   year: Number(report.slug.slice(0, 4)),
   month: Number(report.slug.slice(5, 7)),
@@ -29,5 +31,8 @@ export const publishedMonthlyBenefits: MonthlyDealReport[] = archive.monthly.map
     lastVerifiedAt: report.benefits.filter(benefit=>benefit.storeId===source.storeId).map(benefit=>benefit.checkedAt).sort().at(-1) ?? report.updatedAt,
   })),
   publishedAt: report.publishedAt,
-  updatedAt: report.updatedAt,
+  updatedAt: report.slug === januaryGuide.slug && report.slug === latest.checkedAt.slice(0, 7)
+    ? latest.checkedAt : report.updatedAt,
 }));
+
+export const publishedMonthlyBenefits = withMonthlyGuide(collectedMonths, januaryGuide);

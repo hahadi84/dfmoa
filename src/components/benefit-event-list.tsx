@@ -1,32 +1,15 @@
 'use client';
 
-import { useId, useState, useSyncExternalStore } from 'react';
+import { useId, useState } from 'react';
 import type { BenefitReportBenefit } from '@/lib/benefit-report-generator';
-import { benefitDay, benefitPeriodLabel, untilNextBenefitDay } from '@/lib/benefit-period.mjs';
-
-// The exported report can be several days old. Keep its dated entries intact for readers without JS.
-function subscribeToDay(refresh: () => void) {
-  let timer: number;
-  function schedule() {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(schedule, untilNextBenefitDay());
-    refresh();
-  }
-  schedule();
-  document.addEventListener('visibilitychange', schedule);
-  window.addEventListener('pageshow', schedule);
-  return () => {
-    window.clearTimeout(timer);
-    document.removeEventListener('visibilitychange', schedule);
-    window.removeEventListener('pageshow', schedule);
-  };
-}
+import { benefitPeriodLabel } from '@/lib/benefit-period.mjs';
+import { useBenefitDay } from './use-benefit-day';
 
 export function BenefitEventList({ benefits }: { benefits: BenefitReportBenefit[] }) {
   const [kind, setKind] = useState('전체');
   const [hideEnded, setHideEnded] = useState(false);
   const id = useId();
-  const today = useSyncExternalStore(subscribeToDay, benefitDay, () => '');
+  const today = useBenefitDay();
   const kinds = [...new Set(benefits.map(b => b.type))];
   const matching = benefits.filter(b => kind === '전체' || b.type === kind)
     .map(benefit => ({ benefit, label: benefitPeriodLabel(benefit, today) }));

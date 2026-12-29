@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/json-ld";
-import {
-  formatYearMonthSlug,
-  getDealsBuildDate,
-  getLatestMonthlyDealReportForDate,
-  sortMonthlyDealReports,
-} from "@/lib/monthly-deals";
+import { formatYearMonthSlug, getDealsBuildDate } from "@/lib/monthly-deals";
+import { DealMonths } from "@/components/deal-months";
 import { monthlyDealReports } from "@/lib/seo-content";
 
 export const metadata: Metadata = {
@@ -20,8 +16,8 @@ export const metadata: Metadata = {
 export default function DealsIndexPage() {
   const buildDate = getDealsBuildDate();
   const currentMonthSlug = formatYearMonthSlug(buildDate);
-  const latestReport = getLatestMonthlyDealReportForDate(monthlyDealReports, buildDate);
-  const archiveReports = sortMonthlyDealReports(monthlyDealReports).filter((report) => report.slug !== latestReport?.slug);
+  const months = monthlyDealReports.map(({ slug, year, month, title, summary, publishedAt, updatedAt }) =>
+    ({ slug, year, month, title, summary, publishedAt, updatedAt }));
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "홈", path: "/" },
     { name: "월간 혜택", path: "/deals" },
@@ -48,42 +44,7 @@ export default function DealsIndexPage() {
           공식 행사 목록에서 기간을 확인한 혜택을 월별로 모았습니다. 확인 가능한 변경 사항은 갱신하고, 이전 월 기록은 보관합니다.
         </p>
 
-        {latestReport ? (
-          <Link className="deal-latest-card" href={`/deals/${latestReport.slug}`}>
-            <span className="chip is-demo">최신 월</span>
-            <h2 className="section-title">{latestReport.title}</h2>
-            <p className="section-copy">{latestReport.summary}</p>
-            <div className="report-meta-row">
-              <span>현재 월 기준: {currentMonthSlug}</span>
-              <span>발행: {latestReport.publishedAt}</span>
-              <span>업데이트: {latestReport.updatedAt}</span>
-            </div>
-            <span className="text-link">최신 혜택 리포트 보기</span>
-          </Link>
-        ) : null}
-
-        <div className="section-head" style={{ marginTop: 18 }}>
-          <div>
-            <span className="eyebrow">Archive</span>
-            <h2 className="section-title">이전 월 아카이브</h2>
-            <p className="section-copy">월별 리포트는 최신 월 카드와 분리해 목록으로 제공합니다.</p>
-          </div>
-        </div>
-
-        <div className="deal-archive-list">
-          {archiveReports.map((report) => (
-            <Link key={report.slug} className="deal-archive-item" href={`/deals/${report.slug}`}>
-              <span className="chip is-soft">
-                {report.year}.{String(report.month).padStart(2, "0")}
-              </span>
-              <span>
-                <strong>{report.title}</strong>
-                <small>{report.summary}</small>
-              </span>
-              <span className="text-link">보기</span>
-            </Link>
-          ))}
-        </div>
+        <DealMonths reports={months} buildMonth={currentMonthSlug} />
       </div>
     </section>
   );

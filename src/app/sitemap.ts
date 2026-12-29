@@ -8,6 +8,8 @@ import { countryGuides, COUNTRY_GUIDANCE_CHECKED } from "@/lib/english-country-g
 import { EN_INCHEON_PICKUP_CHECKED, internationalProductIds, INTERNATIONAL_UPDATED, productLanguagePaths } from "@/lib/international";
 import { lastPriceObservation, latest } from "@/lib/sitemap-dates";
 import { benefitReports } from "@/lib/benefit-report-generator";
+import benefits from "../../data/content/benefit-latest.json";
+import { januaryGuide } from "@/lib/january-2027";
 import { airportGuides, brandLandings, comparePages, monthlyDealReports } from "@/lib/seo-content";
 import { SITE_OPERATOR } from "@/lib/site-operator";
 import { categories, guides, products } from "@/lib/site-data";
@@ -81,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/japan", latest([yenRate.date, "2026-12-20"])],
     ["/airport", "2026-12-18"],
     ['/deals', monthlyDealReports[0].updatedAt],
+    ["/benefits", latest([benefits.checkedAt, januaryGuide.updatedAt])],
     ['/benefit-reports', benefitReports[0].updatedAt],
   ]);
   const snapshots = readPriceSnapshotsByProductId(products);

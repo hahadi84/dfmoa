@@ -6,6 +6,7 @@ import { BenefitEventList } from '@/components/benefit-event-list';
 import latest from '../../../data/content/benefit-latest.json';
 import sources from '@/lib/benefit-sources.json';
 import { latestBenefitReport } from '@/lib/benefit-report-generator';
+import { januaryGuide } from '@/lib/january-2027';
 export const metadata: Metadata = {
   title:'면세점 할인·적립금 비교',
   description:'롯데·신라·신세계·현대면세점의 기간 확인 행사와 쿠폰·결제·여행 제휴 혜택을 회사별로 정리합니다. 실제 확인일과 원본 상세 조건을 확인하세요.',
@@ -19,6 +20,8 @@ export default function BenefitsPage() {
     <p className="section-copy">최근 점검: {latest.checkedAt} · {new Set(latest.benefits.map(b=>b.storeId)).size}사 {latest.benefits.length}개 기간 확인 행사 · 회사별 실제 확인일은 아래 표를 확인하세요.</p>
     {latest.benefits.length > 0 ? <AdBanner placement="top" /> : null}
     <nav aria-label="혜택 유형별 안내" className="chip-row">
+      {latest.checkedAt.slice(0, 7) <= januaryGuide.slug &&
+        <Link className="ghost-button" href={`/deals/${januaryGuide.slug}`}>2027년 1월 할인 계산</Link>}
       <Link className="ghost-button" href="/benefits/discounts">면세점 할인</Link>
       <Link className="ghost-button" href="/benefits/points">면세점 적립금</Link>
       <Link className="ghost-button" href="/deals">월간 혜택</Link>
