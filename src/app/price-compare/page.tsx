@@ -3,26 +3,30 @@ import { ComparisonBoard } from "@/components/comparison-board";
 import { getHomePriceList } from "@/lib/home-price-list";
 import { categories } from "@/lib/site-data";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/json-ld";
-import { preservedMetadata } from "@/lib/preserved-pages";
+import { buildSeoMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo-metadata";
 import Link from "@/components/app-link";
 import "./featured-comparisons.css";
 import { SearchForm } from "@/components/search-form";
 
-export const metadata = {
-  ...preservedMetadata("/price-compare"),
-  description: "예산별 면세 가격과 판매처별 확인 시각을 비교하세요. 향수 10ml당 가격, 위스키 온라인·기내 가격과 화장품 국내 결제액 차이를 확인할 수 있습니다.",
-};
+const heading = "예산별 면세점 가격 비교";
+
+export const metadata = buildSeoMetadata({
+  title: `${heading}와 판매처 확인`,
+  description: "상품당 예산을 5만 원, 10만 원, 20만 원 이하로 정해 면세품을 찾아보세요. ‘2곳 이상 비교’를 선택하면 같은 상품의 판매처별 가격 차이와 확인 시각을 볼 수 있습니다.",
+  path: "/price-compare",
+  image: { path: DEFAULT_OG_IMAGE, alt: "면세모아 면세가와 국내가 비교" },
+});
 
 export default function PriceComparePage() {
   const data = getHomePriceList();
-  const breadcrumb = buildBreadcrumbJsonLd([{ name: "홈", path: "/" }, { name: "면세점 가격 비교", path: "/price-compare" }]);
+  const breadcrumb = buildBreadcrumbJsonLd([{ name: "홈", path: "/" }, { name: heading, path: "/price-compare" }]);
   return <PriceCompareProductLinks>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
     <section className="page-section is-tight">
       <div className="container comparison-page">
-        <div className="breadcrumb"><Link href="/">홈</Link><span>/</span><span>면세점 가격 비교</span></div>
-        <h1 className="page-title">면세점 가격 비교</h1>
-        <p className="page-description">상품명이나 용량으로 검색하고 면세점별 가격을 비교하세요.</p>
+        <div className="breadcrumb"><Link href="/">홈</Link><span>/</span><span>{heading}</span></div>
+        <h1 className="page-title">{heading}</h1>
+        <p className="page-description">상품당 예산을 고르면 최근 72시간 안에 확인한 판매처별 가격을 볼 수 있습니다.</p>
         <SearchForm productLinkSource="price_compare" />
         <nav aria-label="비교 주제" className="compare-contents">
           <a href="#whisky">위스키</a><a href="#onboard">기내면세점</a>

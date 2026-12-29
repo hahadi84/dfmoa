@@ -57,7 +57,7 @@ function PriceList({ rows, demandAt, now }: { rows: BoardRow[]; demandAt: string
   }
   return <section className={styles.panel} aria-labelledby="compare-list" id="prices">
     <div className={styles.heading}>
-      <h2 id="compare-list">예산별 면세 가격</h2>
+      <h2 id="compare-list">예산과 비교 조건</h2>
       <span aria-live="polite">{matches.length}개 상품</span>
     </div>
     <div className={styles.filters}>

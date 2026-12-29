@@ -23,8 +23,8 @@ import { flightSummary } from "@/lib/flight-categories";
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
-    title: "면세점 가격 비교 | 위스키·향수·화장품 상품 검색",
-    description: "위스키·향수·화장품을 상품명과 용량으로 검색하세요. 면세모아에서 면세점별 공개 가격과 확인 시각을 비교하고, 판매처에서 할인 조건과 최종 결제액을 확인할 수 있습니다.",
+    title: "면세점 가격 비교와 상품 검색 | 면세모아",
+    description: "브랜드나 상품명, 용량으로 위스키·향수·화장품을 검색하세요. 롯데·신라·신세계·현대 면세점의 공개 가격과 확인 시각을 보고 공식몰에서 재고와 할인 조건을 확인하세요.",
     path: "/",
     image: {
       path: HOME_OG_IMAGE,
@@ -61,8 +61,8 @@ function HomeContent() {
       <div className="container">
         <section className="home-search">
           <div className="home-search-copy">
-            <h1>면세점 가격 비교</h1>
-            <p>롯데·신라·신세계·현대 면세점의 공개가를 확인하세요.</p>
+            <h1>면세점 상품 검색</h1>
+            <p>롯데·신라·신세계·현대 면세점 가격을 비교하세요.</p>
             <SearchForm />
             <PriceCompareProductLinks homePlacement="search" className="home-shortcuts">
               {shortcuts.map(({ slug, label }) => (

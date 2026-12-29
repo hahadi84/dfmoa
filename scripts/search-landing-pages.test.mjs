@@ -10,6 +10,38 @@ const edt = "/product/diptyque-do-son-75ml";
 const edp = "/product/diptyque-do-son-edp-75ml";
 const page = path => load(readFileSync("out" + path + "/index.html", "utf8"));
 
+test("Korean search and budget pages have distinct, indexable titles and share their own URLs", () => {
+  const home = page("");
+  const compare = page("/price-compare");
+  for (const [$, path, intent] of [[home, "", /상품 검색/], [compare, "/price-compare", /예산별/]]) {
+    const url = origin + path;
+    const description = $('meta[name="description"]').attr("content");
+    assert.equal($("h1").length, 1);
+    assert.match($("h1").text(), intent);
+    assert.match($("title").text(), intent);
+    assert.doesNotMatch($("title").text(), /면세모아.*면세모아/);
+    assert.doesNotMatch($('meta[name="robots"]').attr("content") ?? "", /noindex/i);
+    assert.equal($('link[rel="canonical"]').attr("href"), url);
+    assert.equal($('meta[property="og:url"]').attr("content"), url);
+    for (const key of ['property="og:title"', 'name="twitter:title"']) {
+      assert.match($(`meta[${key}]`).attr("content"), intent);
+    }
+    assert.equal($('meta[property="og:description"]').attr("content"), description);
+    assert.equal($('meta[name="twitter:description"]').attr("content"), description);
+  }
+  assert.match(home('meta[name="description"]').attr("content"), /브랜드.*상품명.*용량/);
+  assert.equal(home('.home-search form[action="/search"] input[name="q"]').length, 1);
+  assert.match(compare('meta[name="description"]').attr("content"), /예산.*판매처/);
+  assert.match(compare(".comparison-page > .page-description").text(), /예산.*72시간.*판매처/);
+  assert.equal(compare('[aria-label="상품당 예산"] button').length, 4);
+  const breadcrumb = compare('script[type="application/ld+json"]').toArray()
+    .flatMap(el => JSON.parse(compare(el).text())).find(item => item["@type"] === "BreadcrumbList");
+  const last = breadcrumb.itemListElement.at(-1);
+  assert.equal(last.name, compare("h1").text());
+  assert.equal(last.name, compare(".breadcrumb span").last().text());
+  assert.equal(last.item, origin + "/price-compare");
+});
+
 test("Do Son sizes have separate canonical addresses, references, and navigation", () => {
   const edt50 = "/product/diptyque-do-son-edt-50ml";
   const edt100 = "/product/diptyque-do-son-edt-100ml";

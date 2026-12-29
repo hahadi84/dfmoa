@@ -19,8 +19,8 @@ import { carePath, locales as careLocales, topics as careTopics } from "@/lib/ja
 const SITE_URL = SITE_OPERATOR.serviceUrl;
 // Actual date of the title/content revision; never substitute the build clock.
 const SEO_UPDATED_AT = "2026-10-25T00:00:00+09:00";
-const HOME_UPDATED = "2026-12-18";
-const PRICE_COMPARE_UPDATED = "2026-12-15T09:38:00+09:00";
+const SEARCH_LANDINGS_UPDATED = "2026-12-29T21:52:25+09:00";
+const PRODUCT_COMPARISON_UPDATED = "2026-12-15T09:38:00+09:00";
 // The localized home and product templates shipped together, independently of Korean copy.
 const INTERNATIONAL_SHOPPING_UPDATED = "2026-12-13T10:56:32+09:00";
 
@@ -82,22 +82,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/airport", "2026-12-18"],
     ['/deals', monthlyDealReports[0].updatedAt],
     ['/benefit-reports', benefitReports[0].updatedAt],
-    ["/price-compare", PRICE_COMPARE_UPDATED],
   ]);
   const snapshots = readPriceSnapshotsByProductId(products);
   const priceDates = new Map<string, string>();
   for (const product of products) {
     const observedAt = lastPriceObservation(snapshots[product.id]);
     priceDates.set(product.id, observedAt);
-    const comparisonRevision = ["beauty", "perfume", "liquor"].includes(product.categorySlug) ? PRICE_COMPARE_UPDATED : "";
+    const comparisonRevision = ["beauty", "perfume", "liquor"].includes(product.categorySlug) ? PRODUCT_COMPARISON_UPDATED : "";
     modified.set(`/product/${product.slug}`, latest([SEO_UPDATED_AT, comparisonRevision, product.contentUpdatedAt, observedAt]));
   }
   const productDate = (id: string) => {
     const product = products.find(item => item.id === id);
     return product ? modified.get(`/product/${product.slug}`) ?? "" : "";
   };
-  modified.set("", latest([HOME_UPDATED, ...priceDates.values()]));
-  modified.set("/price-compare", latest([PRICE_COMPARE_UPDATED, ...priceDates.values()]));
+  const searchLandingDate = latest([SEARCH_LANDINGS_UPDATED, ...priceDates.values()]);
+  modified.set("", searchLandingDate);
+  modified.set("/price-compare", searchLandingDate);
   modified.set("/deals", latest([SEO_UPDATED_AT, ...monthlyDealReports.map(report => report.updatedAt)]));
   for (const category of categories) {
     modified.set(`/category/${category.slug}`, latest(products.filter(product => product.categorySlug === category.slug).map(product => productDate(product.id))));
