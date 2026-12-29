@@ -27,6 +27,7 @@ import { featureSearches, formatKrw, getProductBySlug, getProductsByCategory, ge
 import { alternativeCandidates, pricedAlternatives, searchHeadlinePrice } from "@/lib/search-alternatives";
 import { useComparisonPrices } from "./use-comparison-prices";
 import { SearchProductChoices } from "./search-product-choices";
+import { SearchCatalogLink } from "./search-catalog-link";
 import { useSearchDetailLinks, type SearchDetailLink } from "./use-search-detail-links";
 import related from "./related-products.module.css";
 import { getSearchSuggestions } from "@/lib/search-suggestions";
@@ -451,6 +452,8 @@ export function SearchPageClient({ observations, productImages, modelPhotos, ini
           {catalogMatch?.id === "p9" && <p>EDT 75ml는 공식 규격을 확인하지 못했습니다. EDT 50ml·100ml 또는 EDP 75ml인지 확인하세요.</p>}
           {catalogMatch?.id === "p52" && <p>모델 번호 뒷자리와 다이얼 색상이 일치할 때만 비교하세요. 상세에서 모델별 공식 검색을 이용할 수 있습니다.</p>}
           <OfficialSourceLinks query={catalogMatch?.query ?? query} product={catalogMatch} compact />
+          {catalogMatch && <SearchCatalogLink key={catalogMatch.id} product={catalogMatch} priceState={priceState}
+            hasChoices={Boolean(alternatives.length || otherSpecs.length)} />}
           {!catalogMatch && !suggestedProducts.length && <div className="chip-row">
             <Link className="text-link" href={brand ? `/brand/${brand.slug}` : "/brand"}>{brand ? `${brand.nameKo} 등록 상품 보기` : "브랜드별 등록 상품 보기"}</Link>
             <Link className="text-link" href="/category">카테고리별 상품 보기</Link>

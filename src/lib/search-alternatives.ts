@@ -5,6 +5,14 @@ import type { LiveOffer } from "./search-types";
 import type { SearchObservation } from "./search-observations";
 import { observationState } from "./observation-policy.mjs";
 
+// A category is a browsing destination, not a claim that its products are substitutes.
+export function unpricedCatalogLink(source: Product, catalog: Product[], hasChoices: boolean) {
+  if (hasChoices || source.id === "p9") return;
+  const items = catalog.filter(item => item.categorySlug === source.categorySlug);
+  if (!items.some(item => item.id !== source.id)) return;
+  return { href: `/category/${source.categorySlug}?sort=recent`, count: items.length };
+}
+
 // A live offer takes priority over the last verified guest price. Never promote
 // an unavailable variant, a conditional amount or a historical price to the heading.
 export function searchHeadlinePrice(offers: LiveOffer[], records: SearchObservation[], now: number) {

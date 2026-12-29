@@ -96,3 +96,16 @@ test("no stale, invalid or mismatched prices, and no alternatives when the origi
   assert.equal(pick([row(source, 1), row(b, 2)]).length, 0);
   assert.equal(pick([row(a, 72)]).length, 1);
 });
+
+test("an unpriced exact match can browse the full category ordered by recent checks", () => {
+  const { unpricedCatalogLink } = load("search-alternatives");
+  const glasses = product("p7", "Dear 01", "eyewear");
+  const others = [product("p8", "RB2140", "eyewear"), product("p33", "OO9406", "eyewear")];
+  const link = unpricedCatalogLink(glasses, [glasses, ...others, source], false);
+  assert.equal(link.href, "/category/eyewear?sort=recent");
+  assert.equal(link.count, 3);
+  assert.equal(unpricedCatalogLink(glasses, [glasses, source], false), undefined);
+  assert.equal(unpricedCatalogLink(glasses, [glasses, ...others], true), undefined);
+  assert.equal(unpricedCatalogLink(product("p9", "75ml", "perfume"),
+    [product("p116", "75ml", "perfume")], false), undefined);
+});
