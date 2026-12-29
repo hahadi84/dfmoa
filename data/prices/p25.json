@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
       "fetchedAt": "2026-12-29T05:51:58+09:00",
       "queryAttempted": true,
@@ -35,16 +35,34 @@
           "fetchedAt": "2026-12-29T05:51:58+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-29T13:10:11+09:00"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-12-29T04:10:15.534Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-28T20:37:39.051Z",
+      "fetchedAt": "2026-12-29T04:10:16.500Z",
       "queryAttempted": true,
       "httpStatus": 200,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/shop/liquor_home",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
       "matched_via": null,
       "attempted_queries": [
         "발렌타인 21년 700ml"
@@ -52,24 +70,12 @@
       "items": [],
       "error": "listing_not_featured"
     },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-28T01:59:13.965Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
-    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-28T01:59:13.967Z",
+      "fetchedAt": "2026-12-29T04:10:15.534Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

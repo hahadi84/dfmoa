@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%84%EC%86%90",
       "fetchedAt": "2026-12-29T05:52:54+09:00",
       "queryAttempted": true,
@@ -34,7 +34,20 @@
           "fetchedAt": "2026-12-29T05:52:54+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-29T13:10:26+09:00"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
+      "fetchedAt": "2026-12-29T04:10:30.548Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "shinsegae": {
       "store": "shinsegae",
@@ -44,6 +57,11 @@
       "fetchedAt": "2026-12-11T11:30:16.879Z",
       "queryAttempted": true,
       "httpStatus": 406,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
       "matched_via": null,
       "attempted_queries": [
         "딥티크 도손 오 드 퍼퓸 75ml"
@@ -64,26 +82,14 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-28T20:37:42.052Z"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-28T01:59:48.863Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
+      "lastCheckedAt": "2026-12-29T04:10:30.548Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-28T01:59:48.863Z",
+      "fetchedAt": "2026-12-29T04:10:30.548Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
