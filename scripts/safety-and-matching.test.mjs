@@ -60,6 +60,16 @@ test('different whisky editions, ages and perfume flankers stay out of exact res
     { brand: '산토리', title: 'Hibiki Japanese Harmony 700ml' }), true);
 });
 
+test('Don Julio 1942 standard prices exclude seasonal bottles even with the same volume', () => {
+  const product = { id: 'p32', brand: 'Don Julio', volume: '750ml' };
+  const standard = { id: 'shilla-254931000001', manufacturerRef: 'DON JULIO 1942 0.75L', brand: '돈훌리오', title: '돈훌리오 1942 750ml' };
+  assert.equal(isVerifiedProductOffer(product, standard), true);
+  for (const patch of [{ id: 'shilla-254931000010' }, { manufacturerRef: 'DONJULIO F27 LNY0.75L06X01' },
+    { title: '돈 훌리오 1942 양띠 에디션 750ml' }, { title: 'Don Julio 1942 Lunar New Year 750ml' }]) {
+    assert.equal(isVerifiedProductOffer(product, { ...standard, ...patch }), false);
+  }
+});
+
 test('uses the full capacity and separates standard Blue Label from editions', () => {
   const perfume = { id: 'p1', brand: 'CREED', volume: '50ml' };
   for (const title of ['Aventus 0.50ml', 'Aventus .50ml', 'Aventus 1,050ml', 'Aventus 150ml', 'Aventus 50ml & 10ml']) {

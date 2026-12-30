@@ -75,7 +75,7 @@ const rules = {
  p29: { name: /royal\s*salute|로얄\s*살루트/i, variant: '21년', reject: /vintage|빈티지|edition|에디션|루나|뉴이어|peated|피[티트]드|피트\s*블렌드/i },
  p30: { name: /glenmorangie|글렌모렌지/i, variant: '10년' },
  p31: { name: /hennessy|헤네시/i, require: /\bXO\b|엑스오/i, reject: /paradis|파라디/i },
- p32: { name: /don\s*julio|돈\s*훌리오/i, require: /1942/ },
+ p32: { name: /don\s*julio|돈\s*훌리오/i, require: /1942/, reject: /에디션|한정|edition|limited|lunar\s*new\s*year/i },
  p92: { name: /^(?:무선 노이즈 캔슬링 헤드폰 (?:플래티넘 실버|미드나잇 블루|블랙) )?WH[\s-]*1000XM5\/(?:[BSPL]|PME)(?:\s+노이즈캔슬링\s+헤드폰\s+5세대)?$/i, modelOnly: true },
  p71: { name: /^에브리타임\s*로얄\s*\(\s*30포\s*\)$/, modelOnly: true },
  p74: { name: /^(?:솔가|solgar)\s*(?:비타민|vitamin)\s*D3\s*1000(?:\s*IU)?\s*90(?:정|\s*tablets?)$/i, modelOnly: true },
@@ -144,6 +144,8 @@ export function getOfferMatchReason(product, item) {
  if (!title || !matchesNamedVariant(rule, title) || (rule.reject && rule.reject.test(title))) return 'different_or_unverified_model';
  if (!matchesDoSonReference(product.id, item.manufacturerRef)) return 'manufacturer_reference_not_verified';
  if (product.id === 'p116' && item.id?.startsWith('shilla-') && item.id !== DO_SON_EDP_SHILLA_ID) return 'different_or_unverified_model';
+ if (product.id === 'p32' && item.id?.startsWith('shilla-') &&
+     (item.id !== 'shilla-254931000001' || (item.manufacturerRef && item.manufacturerRef !== 'DON JULIO 1942 0.75L'))) return 'manufacturer_reference_not_verified';
  const detail = shinsegaeDetail(product.id);
  const shilla = shillaDetail(product.id);
  if (product.id === 'p102' && item.id === 'shilla-' + shillaCollectionDetail(product.id).sku &&

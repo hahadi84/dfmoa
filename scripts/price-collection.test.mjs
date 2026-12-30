@@ -85,6 +85,19 @@ test("detail circuit breaker leaves searches independent and waits for the recov
   assert.deepEqual(recoveryStores(product, result, now + 7 * 3600000), ["shilla"]);
 });
 
+test("expiry summary includes unreached candidates and never credits pauses or carried prices", () => {
+  const due = new Set(["renewed", "denied", "paused", "unreached"]);
+  const summary = summarizeCollection([
+    { ...snapshot(), productSlug: "renewed" },
+    { ...snapshot({ status: "error", error: "HTTP 403" }), productSlug: "denied" },
+    { ...snapshot({ status: "error", queryAttempted: false, error: "detail_paused" }), productSlug: "paused" },
+    { ...snapshot(), productSlug: "other" },
+  ], due);
+  assert.deepEqual(summary.refresh, { candidates: 4, queried: 2, fresh: 1 });
+  assert.match(collectionReport(summary, 40), /36시간 내 만료 예정 4종 · 실제 조회 2종 · 새 가격 확인 1종 · 미갱신 3종/);
+  assert.doesNotMatch(collectionReport(summarizeCollection([])), /36시간/);
+});
+
 test("summaries distinguish blocked queries, cached skips, policy and carried prices", () => {
   const summary = summarizeCollection([
     { sources: { ...snapshot().sources, shinsegae: { status: "error", queryAttempted: true, error: "request_failed_406" } } },

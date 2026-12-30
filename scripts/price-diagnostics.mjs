@@ -26,9 +26,10 @@ function outcome(source) {
 
 // Feed only this run's verified results, before retention or manual checks.
 // One product can use several requests or share a listing with another product.
-export function summarizeCollection(snapshots) {
+export function summarizeCollection(snapshots, due) {
   const summary = { targets: snapshots.length, queried: 0, fresh: 0, stores: {} };
-  for (const { sources } of snapshots) {
+  if (due) summary.refresh = { candidates: due.size, queried: 0, fresh: 0 };
+  for (const { productSlug, sources } of snapshots) {
     let queried = false, fresh = false;
     for (const [id, source] of Object.entries(sources)) {
       const row = summary.stores[id] ??= { targets: 0, queried: 0, fresh: 0 };
@@ -50,6 +51,10 @@ export function summarizeCollection(snapshots) {
     }
     if (queried) summary.queried++;
     if (fresh) summary.fresh++;
+    if (due?.has(productSlug)) {
+      if (queried) summary.refresh.queried++;
+      if (fresh) summary.refresh.fresh++;
+    }
   }
   return summary;
 }
@@ -80,6 +85,11 @@ export function collectionReport(summary, required) {
       row.searchPaused, row.detailPaused, row.policy, row.soldOut, row.stockUnverified, row.notListed,
       row.mismatch, row.otherSkip, (row.otherFailure ?? 0) + (row.unknown ?? 0)];
     lines.push("| " + name + " | " + counts.map(n => n ?? 0).join(" | ") + " |");
+  }
+  if (summary.refresh) {
+    const { candidates, queried, fresh } = summary.refresh;
+    lines.push("", "36시간 내 만료 예정 " + candidates + "종 · 실제 조회 " + queried +
+      "종 · 새 가격 확인 " + fresh + "종 · 미갱신 " + (candidates - fresh) + "종");
   }
   const categories = summary.stores.shinsegae?.categories ?? {};
   for (const [label, page] of Object.entries(categories)) {

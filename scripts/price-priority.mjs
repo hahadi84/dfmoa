@@ -3,6 +3,7 @@ import { preparePriceSnapshot, OFFER_VALIDATION_VERSION,
   hasPublicPriceEvidence, isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { validateSearchDemand } from "./search-demand.mjs";
 import { canRecheck } from "./price-recovery.mjs";
+import { REQUIRED_TOTAL } from "./category-watchlist.mjs";
 import { shillaCollectionDetail } from "../src/lib/shinsegae-product-details.mjs";
 
 const DAY = 24 * 3600_000;
@@ -29,6 +30,7 @@ function storeObservations(sources, now) {
     if (["sold_out", "stock_unverified"].includes(source.error)) return [];
     return (source.items ?? []).filter(item => Number.isFinite(item.priceKrw) && item.priceKrw > 0).map(item => ({
       store, time: item.fetchedAt ?? (source.status === "ok" ? source.fetchedAt : undefined),
+      automated: !item.observationMethod,
     }));
   }).filter(row => observationState(row.time, now) !== "unknown")
     .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
@@ -79,20 +81,45 @@ export function prioritizedDemand(queue, { includeManual = false } = {}) {
 
 const isUrgent = row => row.reason === "expiring" || row.reason === "expired";
 
-function canPairToday(product, raw, now) {
-  if (!canRecheck(product) || raw?.productId !== product.id || raw.productSlug !== product.slug || !raw.sources) return false;
+function recheckObservations(product, raw, now) {
+  if (!canRecheck(product) || raw?.productId !== product.id || raw.productSlug !== product.slug || !raw.sources) return [];
   const { sources } = preparePriceSnapshot(product, raw, now);
   const shilla = sources.shilla;
   if (shilla?.status === "disabled_by_policy" || ["sold_out", "stock_unverified", "cookie_or_login_required",
-    "robots_or_terms_restricted", "retailer_rate_limit"].includes(shilla?.error)) return false;
-  return storeObservations(sources, now).some(row => {
-    const age = now - Date.parse(row.time);
-    return row.store !== "shilla" && age >= 0 && age <= COMPARISON_WINDOW_MS;
-  });
+    "robots_or_terms_restricted", "retailer_rate_limit", "HTTP 401", "HTTP 429"].includes(shilla?.error)) return [];
+  return storeObservations(sources, now);
+}
+
+// Allow one daily cycle plus the 12h gap to the evening recovery. This is
+// only a scheduling horizon, never an extension of the observation window.
+export function morningPlan(products, queue, snapshotFor, now = Date.now()) {
+  const deadlines = [];
+  const pairs = [];
+  for (const product of products) {
+    const rows = recheckObservations(product, snapshotFor(product.id), now);
+    if (rows.some(row => row.store !== "shilla" && Date.parse(row.time) <= now &&
+        now - Date.parse(row.time) <= COMPARISON_WINDOW_MS)) pairs.push(product.slug);
+    const last = rows[0];
+    if (!last?.automated || !["shilla", "shinsegae"].includes(last.store)) continue;
+    const expires = Date.parse(last.time) + RECENT_OBSERVATION_MS;
+    if (expires >= now && expires <= now + 1.5 * DAY) deadlines.push([product.slug, expires]);
+  }
+  const due = new Map(deadlines.sort((a, b) => a[1] - b[1]));
+  // Keep the existing 24h and expired groups first. Protect upcoming
+  // searches before filling the remaining search slots with other models.
+  const rank = row => isUrgent(row) ? 0 : due.has(row.product.slug) ? 1 : 2;
+  const priority = prioritizedDemand(queue).sort((a, b) => rank(a) - rank(b) ||
+    (rank(a) === 1 ? a.expires - b.expires : 0)).slice(0, 30);
+  const targets = buildMorningTargets(products, priority, pairs, due);
+  return { targets, priority, due };
+}
+
+export function morningTargets(products, queue, snapshotFor = () => null, now = Date.now()) {
+  return morningPlan(products, queue, snapshotFor, now).targets;
 }
 
 // Fixed comparisons still run once even if they also appear in demand.
-export function morningTargets(products, priority, snapshotFor = () => null, now = Date.now()) {
+function buildMorningTargets(products, priority, pairs, due) {
   const catalog = new Map(products.map(product => [product.slug, product]));
   const detail = priority.find(row => shillaCollectionDetail(row.product.id));
   const slugs = new Set([
@@ -101,9 +128,18 @@ export function morningTargets(products, priority, snapshotFor = () => null, now
     ...(detail ? [detail.product.slug] : []),
     "kiehls-ultra-facial-cream-125ml", "diptyque-do-son-edp-75ml",
     "diptyque-do-son-edt-50ml", "diptyque-do-son-edt-100ml", "citizen-tsuyosa-nj015",
-    ...products.filter(product => canPairToday(product, snapshotFor(product.id), now)).map(product => product.slug),
-    ...priority.map(row => row.product.slug),
+    ...pairs,
   ]);
+  const remaining = priority.map(row => row.product.slug);
+  const guaranteed = new Set([...slugs, ...remaining].filter(slug => catalog.has(slug)));
+  let spare = REQUIRED_TOTAL - guaranteed.size;
+  for (const slug of due.keys()) {
+    if (guaranteed.has(slug) || spare > 0) {
+      if (!guaranteed.has(slug)) spare--;
+      slugs.add(slug);
+    }
+  }
+  for (const slug of remaining) slugs.add(slug);
   return [...slugs].map(slug => catalog.get(slug)).filter(Boolean);
 }
 

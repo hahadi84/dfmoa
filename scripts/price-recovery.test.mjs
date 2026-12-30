@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
-import { demandQueue, prioritizedDemand, morningTargets, eveningTargets } from "./price-priority.mjs";
+import { demandQueue, prioritizedDemand, morningPlan, morningTargets, eveningTargets } from "./price-priority.mjs";
 import { buildVerifiedHistoryRecord } from "./verified-price-history.mjs";
 import { SHINSEGAE_HOME, whiskyPilot } from "../src/lib/whisky-pilot.mjs";
 
@@ -94,6 +94,34 @@ test("priority follows the final verified observation including exact 24h and 72
   const wrong = observed(60);
   wrong.items[0].title = "발렌타인 21년 500ml";
   assert.equal(classify({ shilla: wrong }).reason, "missing");
+});
+
+test("morning refresh uses the final verified expiry within 36h even without search demand", () => {
+  const due = (sources, raw = input(sources)) => morningPlan([bottle], [], () => raw, at(0)).due.get(bottle.slug);
+  assert.equal(due({ shilla: observed(36) }), at(36));
+  assert.equal(due({ shilla: observed(72) }), at(0));
+  for (const hours of [35, 73, -1]) assert.equal(due({ shilla: observed(hours) }), undefined);
+  assert.equal(due({ shilla: observed(60), shinsegae: observed(10, "shinsegae") }), undefined);
+  const source = observed(50);
+  assert.equal(due({ shilla: { ...source, status: "error", error: "HTTP 403", lastCheckedAt: fetchedAt } }), at(22));
+  for (const error of ["sold_out", "stock_unverified", "cookie_or_login_required", "robots_or_terms_restricted"]) {
+    assert.equal(due({ shilla: { ...source, status: "error", error, lastCheckedAt: fetchedAt } }), undefined);
+  }
+  assert.equal(due({}, { ...input({ shilla: source }), productSlug: "other" }), undefined);
+  source.items[0].observationMethod = "manual";
+  assert.equal(due({ shilla: source }), undefined);
+});
+
+test("36h morning planning does not change 24h review labels or enable an evening retry", () => {
+  const other = { id: "p26", slug: "johnnie-walker-blue-label-750ml" };
+  const products = [bottle, other];
+  const read = id => id === bottle.id ? input({ shilla: observed(44) }) : null;
+  const queue = demandQueue(products, demand(products), read, at(0));
+  const plan = morningPlan(products, queue, read, at(0));
+  assert.deepEqual(plan.priority.map(row => row.reason), ["current", "missing"]);
+  assert.deepEqual(prioritizedDemand(queue).map(row => row.reason), ["missing", "current"]);
+  assert.deepEqual(eveningTargets(products, plan.priority, true), []);
+  assert.equal(new Set(plan.targets).size, plan.targets.length);
 });
 
 test("verified history can prioritize a dropped record without supplying a price or reviving sold-out stock", () => {

@@ -19,7 +19,22 @@ export function validateSearchDemand(value, knownSlugs, now = Date.now()) {
       .sort((a, b) => b.count - a.count || a.productSlug.localeCompare(b.productSlug)) };
 }
 
-// A denied search supplies no new price or stock information. Only reuse a
+// A failed read must not replace the last good aggregate or restart its 48h clock.
+export async function resolveSearchDemand(readLive, readSaved, knownSlugs, now = Date.now()) {
+  try {
+    return { origin: "live", demand: validateSearchDemand(await readLive(), knownSlugs, now) };
+  } catch (error) {
+    try {
+      return { origin: "saved", demand: validateSearchDemand(readSaved(), knownSlugs, now), error };
+    } catch {
+      return { origin: "catalog", demand: null, error };
+    }
+  }
+}
+
+const temporarySearchFailure = /^(?:HTTP (?:403|406|429|5\d\d)|fetch failed|타임아웃|network_error|The operation was aborted due to timeout)$/;
+
+// A failed search supplies no new price or stock information. Only reuse a
 // verified public observation from the same search until its original expiry.
 function recentShillaSearchItems(product, previous, current) {
   const prior = previous.sources.shilla;
@@ -27,12 +42,12 @@ function recentShillaSearchItems(product, previous, current) {
   const now = Date.parse(attempt.fetchedAt);
   if (!product || !Number.isFinite(now) || ![previous, current].every(snapshot =>
     snapshot.productId === product.id && snapshot.productSlug === product.slug)) return [];
-  const paused = attempt.error === "search_paused" && attempt.queryAttempted === false;
-  if ((!paused && attempt.queryAttempted !== true) || attempt.store !== "shilla" || prior.store !== "shilla" ||
+  const paused = attempt.error === "search_paused";
+  if (attempt.queryAttempted !== !paused || attempt.store !== "shilla" || prior.store !== "shilla" ||
       !attempt.searchUrl?.startsWith("https://www.shilladfs.com/estore/kr/ko/search?") ||
       attempt.searchUrl !== prior.searchUrl || !(Date.parse(prior.fetchedAt) <= now)) return [];
   if (prior.status !== "ok" && !(prior.status === "error" &&
-      ((prior.error === "HTTP 403" && Date.parse(prior.lastCheckedAt) <= now) ||
+      ((temporarySearchFailure.test(prior.error) && Date.parse(prior.lastCheckedAt) <= now) ||
        (prior.error === "search_paused" && Date.parse(prior.pausedAt) <= now)))) return [];
 
   const items = prior.items.filter(item => item.priceBasis === "guest" &&
@@ -56,7 +71,7 @@ export function mergeSnapshotAfterFailure(previous, current, product) {
     if (detail && source.searchUrl !== detail.url) return [key, source];
     const error = source.error ?? "";
     // A stock notice is a successful inventory observation, not a transport failure.
-    if (error === "sold_out" || error === "stock_unverified") return [key, source];
+    if (error === "sold_out" || error === "stock_unverified" || (!detail && error === "HTTP 401")) return [key, source];
     // A paused route is not a new inventory check. For a search-to-detail
     // migration, carry over only the same verified SKU within its original TTL.
     const paused = error === "detail_paused" && source.queryAttempted === false;
@@ -73,7 +88,7 @@ export function mergeSnapshotAfterFailure(previous, current, product) {
         : { lastCheckedAt: source.fetchedAt };
       return [key, items.length ? { ...source, ...checked, items, fetchedAt: prior.fetchedAt } : source];
     }
-    if (!detail && key === "shilla" && (error === "HTTP 403" || error === "search_paused")) {
+    if (!detail && key === "shilla" && (temporarySearchFailure.test(error) || error === "search_paused")) {
       const items = recentShillaSearchItems(product, previous, current);
       const checked = error === "search_paused"
         ? { pausedAt: source.fetchedAt, lastCheckedAt: prior.lastCheckedAt ?? prior.fetchedAt }

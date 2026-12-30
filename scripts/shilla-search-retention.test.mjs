@@ -64,6 +64,25 @@ test("a denied Shilla search preserves only the original observation and never e
   assert.deepEqual(expired.sources.shilla.items, []);
 });
 
+test("temporary failures followed by a pause keep only the same verified guest observation", () => {
+  for (const error of ["HTTP 406", "HTTP 429", "HTTP 503", "network_error", "fetch failed",
+    "타임아웃", "The operation was aborted due to timeout"]) {
+    const attempt = failure({ error });
+    const first = merge(snapshot(), attempt);
+    assert.equal(first.fetchedAt, fetchedAt);
+    assert.equal(buildVerifiedHistoryRecord(product, attempt), null);
+    const pause = ms => failure({ error: "search_paused", queryAttempted: false, fetchedAt: at(ms) });
+    const retained = merge(first, pause(RECENT_OBSERVATION_MS));
+    assert.deepEqual(retained.sources.shilla.items, [item]);
+    assert.equal(retained.sources.shilla.lastCheckedAt, at(86400000));
+    assert.equal(retained.fetchedAt, fetchedAt);
+    assert.deepEqual(merge(retained, pause(RECENT_OBSERVATION_MS + 1)).sources.shilla.items, []);
+    assert.deepEqual(merge(snapshot({ searchUrl: "https://example.org/" }), attempt).sources.shilla.items, []);
+    assert.deepEqual(merge(snapshot(), failure({ error, queryAttempted: false })).sources.shilla.items, []);
+    assert.deepEqual(mergeSnapshotAfterFailure(snapshot(), attempt).sources.shilla.items, []);
+  }
+});
+
 test("the denied search must match a verified public price for this exact product and source", () => {
   const previous = snapshot();
   for (const prior of [
@@ -85,7 +104,8 @@ test("stock notices, blocked policies, mismatches and successful checks supersed
   const retained = merge(snapshot(), failure());
   for (const fields of [
     {error:"sold_out"}, {error:"stock_unverified"}, {error:"product_match_failed"},
-    {error:"robots_or_terms_restricted"}, {error:"cookie_or_login_required"},
+    {error:"robots_or_terms_restricted"}, {error:"cookie_or_login_required"}, {error:"HTTP 401"},
+    {error:"search_paused",queryAttempted:true},
     {status:"disabled_by_policy"}, {queryAttempted:false}, {searchUrl:"https://example.org/"},
     {status:"ok", error:null}, {fetchedAt:"invalid"},
   ]) {

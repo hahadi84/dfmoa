@@ -8,11 +8,11 @@ import vm from "node:vm";
 import { createRequire } from "node:module";
 import ts from "typescript";
 import { fetchShillaPrices } from "./shilla-fetcher.mjs";
-import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
+import { resolveSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
 import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
-import { demandQueue, prioritizedDemand, eveningTargets, morningTargets } from "./price-priority.mjs";
+import { demandQueue, prioritizedDemand, eveningTargets, morningPlan } from "./price-priority.mjs";
 import { reportCollection, summarizeCollection } from "./price-diagnostics.mjs";
 const collectRetailers = createRetailerCollector();
 const collectShilla = scheduledShilla(fetchShillaPrices);
@@ -316,7 +316,7 @@ function savedPriority(products) {
   if (!fs.existsSync(SEARCH_DEMAND_PATH)) return [];
   try {
     const demand = JSON.parse(fs.readFileSync(SEARCH_DEMAND_PATH, "utf8"));
-    return prioritizedDemand(demandQueue(products, demand, readSnapshot, Date.now(), readHistory));
+    return demandQueue(products, demand, readSnapshot, Date.now(), readHistory);
   } catch (error) {
     console.warn("[snapshot] Cannot prioritize saved search demand. Using catalog order.", error.message);
     return [];
@@ -351,12 +351,14 @@ async function main() {
   const preview = process.argv.includes("--plan");
   if (urgentOnly && !evening) throw new Error("--urgent-only requires --recover");
   if (evening || preview) {
-    const priority = savedPriority(products);
-    const targets = evening ? eveningTargets(products, priority, urgentOnly) : morningTargets(products, priority.slice(0, 30), readSnapshot);
+    const queue = savedPriority(products);
+    const plan = evening ? null : morningPlan(products, queue, readSnapshot);
+    const targets = evening ? eveningTargets(products, prioritizedDemand(queue), urgentOnly) : plan.targets;
     if (!preview) return recover(targets, loadShillaSearchCache());
     const rows = targets.map(product => ({
       product: product.query, id: product.id,
-      priority: priority.find(row => row.product.id === product.id)?.reason ?? "catalog",
+      priority: queue.find(row => row.product.id === product.id)?.reason ?? "catalog",
+      refreshBy: plan?.due.get(product.slug) ? new Date(plan.due.get(product.slug)).toISOString() : undefined,
       stores: evening ? recoveryStores(product, readSnapshot(product.id)) : undefined,
     })).filter(row => !evening || row.stores.length);
     console.log(JSON.stringify(rows, null, 2));
@@ -378,15 +380,17 @@ async function main() {
   const observations = [];
   const failures = [];
   const rejectedOffers = [];
-  let searchDemand = { generatedAt: null, windowDays: 7, metric: "daily_tab_product_searches", products: [] };
-  try {
+  const now = Date.now();
+  const { origin, demand: searchDemand, error } = await resolveSearchDemand(async () => {
     const response = await fetch("https://www.dfmoa.com/api/search-demand", { signal: AbortSignal.timeout(15_000) });
     if (!response.ok) throw new Error(`Search demand HTTP ${response.status}`);
-    searchDemand = validateSearchDemand(await response.json(), new Set(products.map((product) => product.slug)));
-  } catch (error) {
-    console.warn(`[snapshot] Internal search demand unavailable: ${error.message}; using category watchlist.`);
+    return response.json();
+  }, () => JSON.parse(fs.readFileSync(SEARCH_DEMAND_PATH, "utf8")), productBySlug, now);
+  if (error) console.warn(`[snapshot] Search demand unavailable: ${error.message}; using ${origin}.`);
+  if (origin !== "saved") {
+    const aggregate = searchDemand ?? { generatedAt: null, windowDays: 7, metric: "daily_tab_product_searches", products: [] };
+    fs.writeFileSync(SEARCH_DEMAND_PATH, JSON.stringify(aggregate, null, 2) + "\n");
   }
-  fs.writeFileSync(SEARCH_DEMAND_PATH, `${JSON.stringify(searchDemand, null, 2)}\n`);
 
   fs.mkdirSync(PRICE_DIR, { recursive: true });
   fs.mkdirSync(HISTORY_DIR, { recursive: true });
@@ -419,10 +423,9 @@ async function main() {
     return successful;
   };
 
-  const priorityDemand = searchDemand.generatedAt
-    ? prioritizedDemand(demandQueue(products, searchDemand, readSnapshot, Date.now(), readHistory)).slice(0, 30)
-    : [];
-  for (const product of morningTargets(products, priorityDemand, readSnapshot)) await collect(product);
+  const queue = searchDemand ? demandQueue(products, searchDemand, readSnapshot, now, readHistory) : [];
+  const { targets, priority: priorityDemand, due } = morningPlan(products, queue, readSnapshot, now);
+  for (const product of targets) await collect(product);
 
   // Within each quota prefer validated models due for a refresh. Rotate by
   // observation time so the same first forty don't starve the rest.
@@ -431,7 +434,8 @@ async function main() {
     const prior = readSnapshot(product.id);
     return [product.slug, Date.parse(prior?.fetchedAt) || 0];
   }));
-  const oldestFirst = (a, b) => priority.get(a) - priority.get(b);
+  const oldestFirst = (a, b) => (due.get(a) ?? Infinity) - (due.get(b) ?? Infinity) ||
+    priority.get(a) - priority.get(b);
   for (const [group, quota] of Object.entries(CATEGORY_QUOTAS)) {
     let accepted = selected.filter((item) => item.categorySlug === group).length;
 
@@ -471,8 +475,10 @@ async function main() {
       hour12: false,
     }).format(new Date()),
     requiredTotal: REQUIRED_TOTAL,
-    diagnostics: summarizeCollection(observations),
-    searchDemandGeneratedAt: searchDemand.generatedAt,
+    diagnostics: summarizeCollection(observations, due),
+    searchDemandOrigin: origin,
+    searchDemandGeneratedAt: searchDemand?.generatedAt ?? null,
+    refreshDueSlugs: [...due.keys()],
     prioritizedSlugs: priorityDemand.map(row => row.product.slug),
     selectedCount: selected.length,
     attemptedCount: attempted.length,

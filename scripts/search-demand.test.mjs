@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
+import { validateSearchDemand, resolveSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.mjs";
 import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
@@ -55,18 +55,36 @@ test("demand validation rejects stale data and filters unknown products and inva
   assert.throws(() => validateSearchDemand({ ...value, generatedAt: "2026-10-15T00:00:00Z" }, new Set(), now));
 });
 
+test("an unavailable aggregate uses a validated saved list only until its original deadline", async () => {
+  const generatedAt = "2026-10-14T00:00:00Z";
+  const saved = { generatedAt, windowDays: 7, metric: "daily_tab_product_searches",
+    products: [{ productSlug: "a", count: 2 }, { productSlug: "unknown", count: 6 }] };
+  const fail = () => { throw new Error("HTTP 503"); };
+  const deadline = Date.parse(generatedAt) + 48 * 3600_000;
+  const resolve = (live, backup, now = deadline) => resolveSearchDemand(live, backup, new Set(["a"]), now);
+  for (const live of [fail, () => ({}), async () => null]) {
+    const fallback = await resolve(live, () => saved);
+    assert.equal(fallback.origin, "saved");
+    assert.deepEqual(fallback.demand, { ...saved, products: [saved.products[0]] });
+  }
+  assert.equal((await resolve(fail, () => saved, deadline + 1)).origin, "catalog");
+  assert.equal((await resolve(fail, fail)).demand, null);
+  const empty = { ...saved, products: [] };
+  assert.deepEqual(await resolve(() => empty, fail), { origin: "live", demand: empty });
+});
+
 test("transient failure preserves the actual prior observation time, policy and match failures do not", () => {
-  const previous = { sources: { shilla: { status: "ok", fetchedAt: "2026-10-13T07:00:00+09:00", items: [{ priceKrw: 10000 }] } } };
+  const previous = { sources: { shinsegae: { status: "ok", fetchedAt: "2026-10-13T07:00:00+09:00", items: [{ priceKrw: 10000 }] } } };
   const failure = { fetchedAt: "2026-10-14T07:00:00+09:00", sources: {
-    shilla: { status: "error", error: "network_error", fetchedAt: "2026-10-14T07:00:00+09:00", items: [] } } };
+    shinsegae: { status: "error", error: "network_error", fetchedAt: "2026-10-14T07:00:00+09:00", items: [] } } };
   const merged = mergeSnapshotAfterFailure(previous, failure);
-  assert.equal(merged.sources.shilla.fetchedAt, previous.sources.shilla.fetchedAt);
-  assert.equal(merged.fetchedAt, previous.sources.shilla.fetchedAt);
-  assert.equal(merged.sources.shilla.error, "network_error");
+  assert.equal(merged.sources.shinsegae.fetchedAt, previous.sources.shinsegae.fetchedAt);
+  assert.equal(merged.fetchedAt, previous.sources.shinsegae.fetchedAt);
+  assert.equal(merged.sources.shinsegae.error, "network_error");
   for (const error of ["product_match_failed", "robots_or_terms_restricted", "cookie_or_login_required"]) {
     const result = mergeSnapshotAfterFailure(previous, { ...failure, sources: {
-      shilla: { ...failure.sources.shilla, error } } });
-    assert.deepEqual(result.sources.shilla.items, []);
+      shinsegae: { ...failure.sources.shinsegae, error } } });
+    assert.deepEqual(result.sources.shinsegae.items, []);
     assert.equal(result.fetchedAt, null);
   }
 });
