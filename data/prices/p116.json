@@ -3,15 +3,15 @@
   "productSlug": "diptyque-do-son-edp-75ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 퍼퓸 75ml",
-  "fetchedAt": "2026-12-29T05:52:54+09:00",
-  "updatedAtLabel": "2026-12-29 05:52 기준",
+  "fetchedAt": "2026-12-30T11:32:29+09:00",
+  "updatedAtLabel": "2026-12-30 11:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%84%EC%86%90",
-      "fetchedAt": "2026-12-29T05:52:54+09:00",
+      "fetchedAt": "2026-12-30T11:32:29+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,25 +24,24 @@
           "title": "오 드 퍼퓸 도손 75ml",
           "brand": "딥티크",
           "priceUsd": 206,
-          "priceKrw": 275092,
+          "priceKrw": 275360,
           "regularUsdPrice": 206,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%20%EB%8F%84%EC%86%90%2075ml",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2026/02/04/064113000627_20260204_09343451_12_064113000627_1.JPG",
           "matchScore": 103,
-          "fetchedAt": "2026-12-29T05:52:54+09:00"
+          "fetchedAt": "2026-12-30T11:32:29+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-29T13:10:26+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-29T04:10:30.548Z",
+      "fetchedAt": "2026-12-30T02:32:29.479Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -82,14 +81,14 @@
         }
       ],
       "error": "request_failed_406",
-      "lastCheckedAt": "2026-12-29T04:10:30.548Z"
+      "lastCheckedAt": "2026-12-30T02:32:29.479Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%ED%8D%BC%ED%93%B8%2075ml",
-      "fetchedAt": "2026-12-29T04:10:30.548Z",
+      "fetchedAt": "2026-12-30T02:32:29.479Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

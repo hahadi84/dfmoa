@@ -3,15 +3,15 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-29T05:52:15+09:00",
-  "updatedAtLabel": "2026-12-29 05:52 기준",
+  "fetchedAt": "2026-12-30T11:32:12+09:00",
+  "updatedAtLabel": "2026-12-30 11:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-29T05:52:15+09:00",
+      "fetchedAt": "2026-12-30T11:32:12+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,7 +24,7 @@
           "title": "조니워커 블루 750ml",
           "brand": "조니워커",
           "priceBasis": "guest",
-          "priceKrw": 212241,
+          "priceKrw": 212447,
           "priceUsd": 158.93,
           "regularUsdPrice": 227,
           "discountRate": 30,
@@ -32,18 +32,17 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%20750ml",
           "imageUrl": "https://image1.shilladfs.com/files/product3/2026/06/04/046331000002_20260604_09370658_12_046331000002_14.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-29T05:52:15+09:00"
+          "fetchedAt": "2026-12-30T11:32:12+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-29T13:10:16+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-29T04:10:20.571Z",
+      "fetchedAt": "2026-12-30T02:32:12.927Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -52,17 +51,12 @@
     },
     "shinsegae": {
       "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-27T01:17:25.922Z",
+      "fetchedAt": "2026-12-30T02:31:55.724Z",
       "queryAttempted": true,
       "httpStatus": 200,
-      "categoryCheck": {
-        "url": "https://www.ssgdfs.com/kr/shop/liquor_home",
-        "httpStatus": 406,
-        "error": "request_failed_406"
-      },
       "matched_via": null,
       "attempted_queries": [
         "조니워커 블루라벨 750ml"
@@ -73,24 +67,23 @@
           "title": "조니워커 블루라벨 750ml",
           "brand": "조니워커",
           "priceUsd": 158.9,
-          "priceKrw": 212639,
+          "priceKrw": 212401,
           "priceBasis": "guest",
           "regularUsdPrice": 227,
           "imageUrl": "https://img.ssgdfs.com/upload/C00001/goos/org/747/261204001412747.png?RS=500&SF=webp",
           "url": "https://www.ssgdfs.com/kr/main/initMain",
           "priceEvidenceUrl": "https://www.ssgdfs.com/kr/main/initMain",
-          "fetchedAt": "2026-12-27T01:17:25.922Z"
+          "fetchedAt": "2026-12-30T02:31:55.724Z"
         }
       ],
-      "error": "listing_not_featured",
-      "lastCheckedAt": "2026-12-29T04:10:16.500Z"
+      "error": null
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-29T04:10:20.571Z",
+      "fetchedAt": "2026-12-30T02:32:12.927Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -1,12 +1,8 @@
 {
-  "generatedAt": "2026-12-29T04:10:09.725Z",
+  "generatedAt": "2026-12-30T02:31:38.286Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
-    {
-      "productSlug": "jo-malone-english-pear-100ml",
-      "count": 3
-    },
     {
       "productSlug": "tom-ford-oud-wood-50ml",
       "count": 3
@@ -92,11 +88,11 @@
       "count": 1
     },
     {
-      "productSlug": "godiva-gold-collection",
+      "productSlug": "hera-black-cushion-15g",
       "count": 1
     },
     {
-      "productSlug": "hera-black-cushion-15g",
+      "productSlug": "jo-malone-english-pear-100ml",
       "count": 1
     },
     {
@@ -105,10 +101,6 @@
     },
     {
       "productSlug": "la-mer-moisturizing-cream-60ml",
-      "count": 1
-    },
-    {
-      "productSlug": "lacto-fit-gold",
       "count": 1
     },
     {
@@ -177,6 +169,10 @@
     },
     {
       "productSlug": "toblerone-milk-chocolate",
+      "count": 1
+    },
+    {
+      "productSlug": "vivienne-westwood-wallet",
       "count": 1
     },
     {

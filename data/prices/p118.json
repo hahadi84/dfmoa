@@ -3,15 +3,15 @@
   "productSlug": "diptyque-do-son-edt-100ml",
   "categorySlug": "perfume",
   "query": "딥티크 도손 오 드 뚜왈렛 100ml",
-  "fetchedAt": "2026-12-29T05:51:29+09:00",
-  "updatedAtLabel": "2026-12-29 05:51 기준",
+  "fetchedAt": "2026-12-30T11:32:15+09:00",
+  "updatedAtLabel": "2026-12-30 11:32 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
-      "fetchedAt": "2026-12-29T05:51:29+09:00",
+      "fetchedAt": "2026-12-30T11:32:15+09:00",
       "queryAttempted": true,
       "matched_via": "product_detail",
       "attempted_queries": [
@@ -24,22 +24,21 @@
           "brand": "딥티크",
           "title": "오 드 뚜왈렛 도손 100ml",
           "priceUsd": 176,
-          "priceKrw": 235030,
+          "priceKrw": 235259,
           "priceBasis": "guest",
           "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5094207",
-          "fetchedAt": "2026-12-29T05:51:29+09:00"
+          "fetchedAt": "2026-12-30T11:32:15+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-29T13:10:37+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%20100ml",
-      "fetchedAt": "2026-12-29T04:10:40.514Z",
+      "fetchedAt": "2026-12-30T02:32:15.589Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +50,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000111",
-      "fetchedAt": "2026-12-29T04:10:40.514Z",
+      "fetchedAt": "2026-12-30T02:32:15.589Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "categoryCheck": {
@@ -71,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%94%A5%ED%8B%B0%ED%81%AC%20%EB%8F%84%EC%86%90%20%EC%98%A4%20%EB%93%9C%20%EB%9A%9C%EC%99%88%EB%A0%9B%20100ml",
-      "fetchedAt": "2026-12-29T04:10:40.514Z",
+      "fetchedAt": "2026-12-30T02:32:15.589Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
