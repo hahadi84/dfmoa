@@ -3,18 +3,20 @@
   "productSlug": "biotherm-life-plankton-125ml",
   "categorySlug": "beauty",
   "query": "비오템 라이프 플랑크톤 에센스 125ml",
-  "fetchedAt": "2026-12-30T10:44:21+09:00",
-  "updatedAtLabel": "2026-12-30 10:44 기준",
+  "fetchedAt": "2026-12-31T02:33:28+09:00",
+  "updatedAtLabel": "2026-12-31 02:33 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%94%8C%EB%9E%91%ED%81%AC%ED%86%A4",
-      "fetchedAt": "2026-12-30T10:44:21+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-31T02:33:28+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "라이프 플랑크톤"
+      ],
       "items": [
         {
           "id": "shilla-040210000307",
@@ -22,21 +24,19 @@
           "title": "라이프 플랑크톤™ 온천수 에센스-속건조 수분 125ml",
           "brand": "비오템",
           "priceUsd": 61,
-          "priceKrw": 81538,
+          "priceKrw": 81300,
           "regularUsdPrice": 61,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 39.65,
-          "conditionalPriceKrw": 53000,
+          "conditionalPriceKrw": 52846,
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%94%8C%EB%9E%91%ED%81%AC%ED%86%A4%E2%84%A2%20%EC%98%A8%EC%B2%9C%EC%88%98%20%EC%97%90%EC%84%BC%EC%8A%A4-%EC%86%8D%EA%B1%B4%EC%A1%B0%20%EC%88%98%EB%B6%84",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/12/24/040210000307_20251224_17472208_12_040210000307_5.JPG",
           "matchScore": 63,
-          "fetchedAt": "2026-12-30T10:44:21+09:00"
+          "fetchedAt": "2026-12-31T02:33:28+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-30T02:34:49.323Z",
-      "lastCheckedAt": "2026-12-30T10:44:21+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

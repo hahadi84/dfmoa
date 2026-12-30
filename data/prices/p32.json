@@ -13,10 +13,9 @@
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A41942750ml",
       "fetchedAt": "2026-12-28T11:06:48+09:00",
       "queryAttempted": true,
-      "matched_via": "alias_nospace",
+      "matched_via": "original",
       "attempted_queries": [
-        "돈훌리오1942750ml",
-        "돈 훌리오 1942 750ml"
+        "돈훌리오1942750ml"
       ],
       "items": [
         {
@@ -36,7 +35,7 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-30T11:31:44+09:00"
+      "lastCheckedAt": "2026-12-31T02:26:52+09:00"
     },
     "lotte": {
       "store": "lotte",

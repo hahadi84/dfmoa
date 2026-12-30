@@ -3,18 +3,20 @@
   "productSlug": "stonehenge-silver-necklace",
   "categorySlug": "jewelry",
   "query": "스톤헨지 실버 목걸이",
-  "fetchedAt": "2026-12-30T10:49:31+09:00",
-  "updatedAtLabel": "2026-12-30 10:49 기준",
+  "fetchedAt": "2026-12-31T02:34:38+09:00",
+  "updatedAtLabel": "2026-12-31 02:34 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=SA25C29T",
-      "fetchedAt": "2026-12-30T10:49:31+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-31T02:34:38+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "SA25C29T"
+      ],
       "items": [
         {
           "id": "shilla-672423003590",
@@ -22,21 +24,19 @@
           "title": "위드 유 SA25C29T 실버 목걸이",
           "brand": "스톤헨지",
           "priceUsd": 135,
-          "priceKrw": 180454,
+          "priceKrw": 179928,
           "regularUsdPrice": 135,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 114.75,
-          "conditionalPriceKrw": 153386,
+          "conditionalPriceKrw": 152939,
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5806920",
           "imageUrl": "https://image2.shilladfs.com/files/product2/2025/10/01/672423003590_20251001_11034346_12_672423003590_1.JPG",
           "matchScore": 63,
-          "fetchedAt": "2026-12-30T10:49:31+09:00"
+          "fetchedAt": "2026-12-31T02:34:38+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-30T02:34:49.367Z",
-      "lastCheckedAt": "2026-12-30T10:49:31+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

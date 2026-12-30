@@ -3,15 +3,15 @@
   "productSlug": "ballantines-21-700ml",
   "categorySlug": "liquor",
   "query": "발렌타인 21년 700ml",
-  "fetchedAt": "2026-12-29T05:51:58+09:00",
-  "updatedAtLabel": "2026-12-29 05:51 기준",
+  "fetchedAt": "2026-12-31T02:31:53+09:00",
+  "updatedAtLabel": "2026-12-31 02:31 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-29T05:51:58+09:00",
+      "fetchedAt": "2026-12-31T02:31:53+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,38 +24,25 @@
           "title": "발렌타인 21년 700ml",
           "brand": "발렌타인",
           "priceBasis": "guest",
-          "priceKrw": 147561,
-          "priceUsd": 110.5,
+          "priceKrw": 142742,
+          "priceUsd": 107.1,
           "regularUsdPrice": 170,
-          "discountRate": 35,
+          "discountRate": 37,
           "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/b/ballantine",
           "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
           "imageUrl": "https://image2.shilladfs.com/files/product3/2026/07/22/046131000043_20260722_16361779_12_046131000043_1.JPG",
           "matchScore": 111,
-          "fetchedAt": "2026-12-29T05:51:58+09:00"
+          "fetchedAt": "2026-12-31T02:31:53+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-30T11:31:49+09:00"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-30T02:31:54.043Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": null
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-30T02:31:55.724Z",
+      "fetchedAt": "2026-12-30T17:31:40.590Z",
       "queryAttempted": true,
       "httpStatus": 200,
       "categoryCheck": {
@@ -69,6 +56,18 @@
       ],
       "items": [],
       "error": "listing_not_featured"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2021%EB%85%84%20700ml",
+      "fetchedAt": "2026-12-30T02:31:54.043Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "hyundai": {
       "store": "hyundai",

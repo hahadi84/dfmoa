@@ -12,9 +12,11 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=232789D",
       "fetchedAt": "2026-12-30T10:44:51+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "232789D"
+      ],
       "items": [
         {
           "id": "shilla-031914003125",
@@ -34,9 +36,8 @@
           "fetchedAt": "2026-12-30T10:44:51+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-30T02:34:49.336Z",
-      "lastCheckedAt": "2026-12-30T10:44:51+09:00"
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-31T02:37:47+09:00"
     },
     "lotte": {
       "store": "lotte",

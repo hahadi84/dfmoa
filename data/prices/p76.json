@@ -3,18 +3,20 @@
   "productSlug": "lacto-fit-gold",
   "categorySlug": "health",
   "query": "락토핏 골드 유산균",
-  "fetchedAt": "2026-12-30T10:44:11+09:00",
-  "updatedAtLabel": "2026-12-30 10:44 기준",
+  "fetchedAt": "2026-12-31T02:35:58+09:00",
+  "updatedAtLabel": "2026-12-31 02:35 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C",
-      "fetchedAt": "2026-12-30T10:44:11+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-31T02:35:58+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "락토핏 골드"
+      ],
       "items": [
         {
           "id": "shilla-973828000017",
@@ -22,19 +24,17 @@
           "title": "락토핏 골드(50포)",
           "brand": "종근당건강",
           "priceUsd": 8.54,
-          "priceKrw": 11415,
+          "priceKrw": 11382,
           "regularUsdPrice": 8.54,
           "discountRate": null,
           "priceBasis": "guest",
           "url": "https://www.shilladfs.com/estore/kr/ko/p/5950805",
           "imageUrl": "https://image1.shilladfs.com/files/product2/2026/05/19/973828000017_20260519_16521169_12_973828000017_2.JPG",
           "matchScore": 0,
-          "fetchedAt": "2026-12-30T10:44:11+09:00"
+          "fetchedAt": "2026-12-31T02:35:58+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-30T02:34:49.344Z",
-      "lastCheckedAt": "2026-12-30T10:44:11+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

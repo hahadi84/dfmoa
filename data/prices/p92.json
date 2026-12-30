@@ -11,12 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%86%8C%EB%8B%88%20WH-1000XM5",
-      "fetchedAt": "2026-12-30T02:34:49.324Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2026-12-31T02:36:38+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "소니 WH-1000XM5"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "stock_unverified"
     },
     "lotte": {
       "store": "lotte",

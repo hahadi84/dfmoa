@@ -12,9 +12,11 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST8005-SSB",
       "fetchedAt": "2026-12-30T10:46:01+09:00",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "ST8005-SSB"
+      ],
       "items": [
         {
           "id": "shilla-930722000011",
@@ -32,9 +34,8 @@
           "fetchedAt": "2026-12-30T10:46:01+09:00"
         }
       ],
-      "error": "search_paused",
-      "pausedAt": "2026-12-30T02:34:49.357Z",
-      "lastCheckedAt": "2026-12-30T10:46:01+09:00"
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-31T02:37:43+09:00"
     },
     "lotte": {
       "store": "lotte",

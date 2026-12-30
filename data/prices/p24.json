@@ -11,14 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4",
-      "fetchedAt": "2026-12-30T11:33:29+09:00",
+      "fetchedAt": "2026-12-31T02:27:03+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "이솝 레저렉션 핸드밤"
       ],
       "items": [],
-      "error": "HTTP 403"
+      "error": "stock_unverified"
     },
     "lotte": {
       "store": "lotte",
