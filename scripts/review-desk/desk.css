@@ -9,6 +9,10 @@ strong { font-size:18px }
 #progress { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums }
 h1 { font-size:28px; margin:32px 0 8px }
 p { margin:4px 0; color:var(--muted) }
+details { margin-top:12px }
+summary { color:var(--blue); cursor:pointer; font-weight:600 }
+.links { display:flex; gap:6px 16px; flex-wrap:wrap }
+.deadline { margin-top:6px; color:var(--ok); font-weight:600; font-size:14px }
 .filters { margin:24px 0 14px; flex-wrap:wrap }
 #query { flex:1; min-width:180px }
 button, select, input:not([type=checkbox]) { font:inherit; border-radius:6px; min-height:44px; padding:8px 12px }

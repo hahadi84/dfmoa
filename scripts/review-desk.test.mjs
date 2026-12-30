@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loadSiteData } from "./snapshot-prices.mjs";
 import { appendReviews, deskTargets, renderDesk, reviewBatch } from "./review-desk.mjs";
-import { parsePriceLine } from "./review-desk/amount.mjs";
+import { parsePriceLine, parseShinsegaeSelection } from "./review-desk/amount.mjs";
 import { soldOutChecks } from "../src/lib/store-checks.mjs";
 import checks from "../data/official-store-checks.json" with { type: "json" };
 
@@ -29,6 +29,31 @@ test("only a single complete visible currency pair can populate the review form"
     "$0 1원", "$5 0원", "$5 (100원", "$100 $120.50 160900원", "$120.50 160900원 100원"]) {
     assert.equal(parsePriceLine(line), undefined, line);
   }
+});
+
+test("Shinsegae pasted details require the exact registered variant, available stock and one selling price", () => {
+  const id = productId => targets.find(t => t.identity.store === "shinsegae" && t.identity.productId === productId).identity;
+  const sample = [
+    "딥티크 DIPTYQUE", "오 드 퍼퓸 도손 75ml", "판매가", "$206", "275,360원",
+    "할인가", "로그인 후 최대혜택 할인가를 확인하세요.", "바로구매",
+    "Ref.NO", "DOSONP75CV1", "상품 코드", "103988000079",
+  ].join("\n");
+  const parse = text => parseShinsegaeSelection(text, id("p116"));
+  assert.deepEqual(parse(sample), { priceBasis: "guest", priceUsd: 206, priceKrw: 275360 });
+  assert.deepEqual(parse(sample.replaceAll("\n", "\t")), parse(sample));
+  assert.deepEqual(parseShinsegaeSelection("키엘 KIEHL'S\n울트라 훼이셜 크림 125ml\n판매가 $60 80,202원\n바로 구매\nRef.NO S0666100 상품 코드 104050100240", id("p20")),
+    { priceBasis: "guest", priceUsd: 60, priceKrw: 80202 });
+  for (const [from, to] of [["딥티크", "키엘"], ["75ml", "75ml 리필"], ["75ml", "50ml"], ["퍼퓸", "뚜왈렛"],
+    ["판매가", "회원판매가"], ["판매가", "쿠폰 적용\n판매가"], ["판매가", "할인가"], ["바로구매", ""],
+    ["275,360원", "275,360원\n회원 전용"], ["바로구매", "바로구매\n판매 중단"],
+    ["바로구매", "바로구매\n일시 품절"], ["바로구매", "바로구매\n재입고 알림"], ["바로구매", "바로구매\n구매 불가"],
+    ["275,360원", "275,360원\n$100 130,000원"], ["275,360원", ""], ["DOSONP75CV1", "DOSON50V2"],
+    ["103988000079", "1039880000791"], ["상품 코드", "상품 코드 001\n상품 코드"]]) {
+    assert.equal(parse(sample.replace(from, to)), undefined, to);
+  }
+  for (const productId of ["p117", "p118", "p25"]) assert.equal(parseShinsegaeSelection(sample, id(productId)), undefined);
+  assert.equal(parse(sample + "\n" + sample), undefined);
+  assert.equal(parseShinsegaeSelection(sample, { ...id("p116"), store: "lotte" }), undefined);
 });
 
 test("the offline queue covers the approved targets only and keeps previous prices out of new records", () => {
@@ -66,6 +91,20 @@ test("newer automated observations take precedence over a delayed manual import"
     sources: { shinsegae: { status: "ok", fetchedAt: checkedAt, items: [auto] } } });
   const updated = deskTargets(products, checks, snapshot, now);
   assert.throws(() => reviewBatch([{ ...sold, checkedAt: new Date(now - 50).toISOString() }], products, updated, now), /시각/);
+});
+
+test("a detail 406 needs follow-up only until a newer review, never for a skipped attempt", () => {
+  const task = targets.find(t => t.identity.productId === "p20" && t.identity.store === "shinsegae");
+  const product = products.find(p => p.id === task.identity.productId);
+  const source = { store: "shinsegae", searchUrl: task.identity.url, status: "error", httpStatus: 406, items: [],
+    error: "request_failed_406", queryAttempted: true, fetchedAt: task.prior.checkedAt, lastCheckedAt: checkedAt };
+  const get = patch => deskTargets([product], checks, () => ({ productId: product.id, productSlug: product.slug,
+    sources: { shinsegae: { ...source, ...patch } } }), now)[0];
+  assert.equal(get({}).needsReview, true);
+  assert.equal(get({ lastCheckedAt: task.prior.checkedAt }).needsReview, false);
+  assert.equal(get({ queryAttempted: false }).needsReview, false);
+  assert.equal(get({ searchUrl: "https://www.ssgdfs.com/" }).needsReview, false);
+  assert.equal(get({ error: "request_failed_429" }).needsReview, false);
 });
 
 test("an explicit append preserves prior rows, rejects re-imports and detects intervening edits", t => {

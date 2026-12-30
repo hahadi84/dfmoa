@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
-import { comparisonStores, morningTargets } from "./price-priority.mjs";
+import { comparisonStores, comparisonWindow, morningTargets } from "./price-priority.mjs";
 import { comparisonReview, validateReview } from "./price-review.mjs";
 import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
@@ -82,10 +82,27 @@ test("a second option is not a second shop and the comparison window is independ
     shilla: { status: "ok", items: [a, a] }, shinsegae: { status: "ok", items: [b] },
   } };
   assert.equal(comparisonStores(cream, raw, now).size, 2);
+  assert.equal(comparisonWindow(cream, raw, now).pairUntil, null);
+  assert.equal(comparisonWindow(cream, raw, now).otherStoreDeadline("shilla"), now);
+  assert.equal(comparisonWindow(cream, raw, now).otherStoreDeadline("shinsegae"), now + 86400000);
   assert.equal(comparisonStores(cream, raw, now + 72 * 3600000 + 1).size, 0);
   b.fetchedAt = new Date(now - 86400001).toISOString();
   assert.equal(comparisonStores(cream, raw, now).size, 1);
   assert.ok(comparisonReview([cream], () => raw, now).includes(detail.url));
+  const end = now + 86400000;
+  raw.sources.shinsegae = { status: "error", error: "request_failed_406", queryAttempted: true,
+    searchUrl: detail.url, fetchedAt: new Date(end).toISOString(), items: [] };
+  assert.equal(comparisonWindow(cream, raw, end).pairUntil, end);
+  assert.equal(comparisonWindow(cream, raw, end + 1).pairUntil, null);
+  assert.equal(comparisonWindow(cream, { ...raw, productSlug: "other" }, now).pairUntil, null);
+  const review = comparisonReview([cream], () => raw, end);
+  assert.match(review, /2026-12-11 16:00 KST까지/);
+  assert.match(review, /신세계 상세 406 · 상품 코드 104050100240 · 품번 S0666100/);
+  assert.match(review, /dispctg\/brand\/kiehls/);
+  raw.sources.shinsegae.queryAttempted = false;
+  const late = comparisonReview([cream], () => raw, end + 1);
+  assert.doesNotMatch(late, /406/);
+  assert.match(late, /두 곳 모두 재확인/);
 });
 
 test("a reviewed bottle requires the exact shop, name, URL, guest price and review time", () => {

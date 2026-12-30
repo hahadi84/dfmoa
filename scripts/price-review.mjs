@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSiteData, readHistory } from "./snapshot-prices.mjs";
-import { comparisonStores, demandQueue, prioritizedDemand } from "./price-priority.mjs";
+import { comparisonWindow, demandQueue, prioritizedDemand } from "./price-priority.mjs";
 import { formatObservationTime, observationState } from "../src/lib/observation-policy.mjs";
 import { isVerifiedProductOffer } from "../src/lib/product-offer-validation.mjs";
 import { shillaCollectionDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
@@ -39,12 +39,27 @@ export function reviewTarget(product, store) {
   if (store === "shinsegae") return shinsegaeDetail(product.id);
 }
 
+// Navigation only. Brand pages are never submitted as evidence for a detail review.
+export function shinsegaeBrandUrl(id) {
+  if (["p116", "p117", "p118"].includes(id)) return "https://www.ssgdfs.com/kr/dispctg/brand/DIPTYQUE";
+  if (id === "p20") return "https://www.ssgdfs.com/kr/dispctg/brand/kiehls";
+}
+
+export function shinsegaeDenied(product, raw) {
+  const source = raw?.sources?.shinsegae;
+  const detail = shinsegaeDetail(product.id);
+  return !!detail && raw?.productId === product.id && raw.productSlug === product.slug &&
+    source?.queryAttempted === true && source.searchUrl === detail.url &&
+    source.status === "error" && source.error === "request_failed_406";
+}
+
 export function comparisonReview(products, snapshotFor, now = Date.now()) {
   const lines = [];
   for (const product of products) {
     const targets = ["shinsegae", "lotte"].filter(store => reviewTarget(product, store));
     if (!targets.length) continue;
-    const active = comparisonStores(product, snapshotFor(product.id), now);
+    const raw = snapshotFor(product.id);
+    const { stores: active, pairUntil } = comparisonWindow(product, raw, now);
     if (active.size !== 1) continue;
     const [only] = active;
     const missing = ["shilla", ...targets].filter(store => store !== only);
@@ -53,11 +68,20 @@ export function comparisonReview(products, snapshotFor, now = Date.now()) {
         "https://www.shilladfs.com/estore/kr/ko/search?text=" + encodeURIComponent(product.query);
       return "[" + stores[store] + "](" + url + ")";
     });
-    lines.push("- " + product.query + " · " + stores[only] + "만 확인 · " + links.join(" · "));
+    const brandUrl = missing.includes("shinsegae") && shinsegaeBrandUrl(product.id);
+    if (brandUrl) links.push("[신세계 브랜드관](" + brandUrl + ")");
+    if (missing.includes("shinsegae") && shinsegaeDenied(product, raw)) {
+      const { code, ref } = shinsegaeDetail(product.id);
+      links.push("신세계 상세 406 · 상품 코드 " + code + " · 품번 " + ref);
+    }
+    const deadline = pairUntil ? formatObservationTime(new Date(pairUntil).toISOString()) + " KST까지 다른 한 곳 확인"
+      : "24시간 경과 · 두 곳 모두 재확인";
+    lines.push({ order: pairUntil ?? Infinity,
+      text: "- " + product.query + " · " + stores[only] + "만 확인 · " + deadline + " · " + links.join(" · ") });
   }
   return ["## 복수 면세점 비교 복구 후보 " + lines.length + "종", "",
     "가격이 한 곳만 남은 등록 상품입니다. 같은 단품의 구매 가능 여부와 24시간 이내 표시가를 대조하세요.",
-    ...lines, ""].join("\n");
+    ...lines.sort((a, b) => a.order - b.order).map(line => line.text), ""].join("\n");
 }
 
 function officialLinks(product) {

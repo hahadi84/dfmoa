@@ -12,11 +12,28 @@ const rows = targets.map(task => {
   const find = selector => row.querySelector(selector);
   find("a").href = identity.url;
   find("a span").textContent = shop + (code ? " 공식 상품 열기" : " 공식 검색 열기");
+  if (task.brandUrl) {
+    const brand = find("a").cloneNode(true);
+    brand.href = task.brandUrl;
+    brand.querySelector("span").textContent = "브랜드관";
+    find(".links").append(brand);
+  }
   find("h2").textContent = query;
   find(".title").textContent = identity.brand + " · " + identity.title;
   find(".codes").textContent = code ? "상품 코드 " + code + " · 품번 " + identity.manufacturerRef : "검색 결과에서 위 상품명과 단품 여부 대조";
   const last = prior.soldOut ? "품절" : prior.priceKrw ? won(prior.priceKrw) : "재고 미확인";
-  find(".previous").textContent = (task.needsPair ? "비교 우선 · " : "") + "이전 기록 " + showTime(prior.checkedAt) + " · " + last;
+  find(".previous").textContent = "이전 기록 " + showTime(prior.checkedAt) + " · " + last;
+  if (task.detailDenied) find(".previous").textContent += " · 자동 조회 406";
+  if (task.needsPair) {
+    find(".deadline").hidden = false;
+    find(".deadline").textContent = task.pairUntil && task.pairUntil >= Date.now()
+      ? "비교 복구 · " + showTime(task.pairUntil) + " KST까지 확인" : "24시간 경과 · 두 곳 모두 재확인";
+  } else if (task.otherUntil) {
+    find(".deadline").hidden = false;
+    find(".deadline").textContent = task.otherUntil >= Date.now()
+      ? "다른 면세점과 비교해 갱신 가능 · " + showTime(task.otherUntil) + " KST까지"
+      : "한 곳만 갱신하면 비교가 중단됩니다. 다른 면세점도 함께 확인하세요.";
+  }
   const price = find(".amount"), sold = find("[type=checkbox]"), action = find("button"), feedback = find(".feedback");
   function refresh() {
     const saved = confirmed.get(task);
@@ -33,6 +50,23 @@ const rows = targets.map(task => {
       price.value ? "달러와 원화가 한 쌍인 판매가만 입력하세요." : "";
   }
   price.oninput = refresh;
+  if (identity.store === "shinsegae" && code) {
+    price.placeholder = "판매가 또는 상품 상세 복사";
+    price.onpaste = event => {
+      const text = event.clipboardData?.getData("text/plain");
+      if (!text || parsePriceLine(text)) return;
+      event.preventDefault();
+      const pair = parseShinsegaeSelection(text, identity);
+      price.value = pair ? "$" + pair.priceUsd + " " + pair.priceKrw + "원" : "";
+      refresh();
+      if (pair) {
+        feedback.textContent = "상품 대조 완료 · " + feedback.textContent;
+      } else {
+        feedback.classList.add("error");
+        feedback.textContent = "상품명·품번·상품 코드와 판매가 한 쌍, 바로구매 표시를 확인하세요.";
+      }
+    };
+  }
   sold.onchange = () => { price.value = ""; refresh(); };
   action.onclick = () => {
     if (confirmed.has(task)) {
@@ -53,8 +87,10 @@ function filter() {
   const shop = byId("shop").value, state = byId("state").value, query = compact(byId("query").value);
   let count = 0;
   for (const { task, row, search } of rows) {
+    const done = confirmed.has(task);
     row.hidden = (shop && task.identity.store !== shop) || !search.includes(query) ||
-      (state && (state === "done") !== confirmed.has(task));
+      (state === "pair" && !task.needsPair) || (state === "denied" && !task.needsReview) ||
+      (state && (state === "done") !== done);
     if (!row.hidden) count++;
   }
   byId("empty").hidden = count > 0;

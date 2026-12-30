@@ -37,12 +37,24 @@ function storeObservations(sources, now) {
 }
 
 // Use the board's time window. Several options from one shop count just once.
+export function comparisonWindow(product, raw, now = Date.now()) {
+  const matches = raw?.productId === product.id && raw.productSlug === product.slug && raw.sources;
+  const rows = matches ? storeObservations(preparePriceSnapshot(product, raw, now).sources, now) : [];
+  const latest = Date.parse(rows[0]?.time);
+  const active = rows.filter(row => observationState(row.time, now) === "recent" &&
+    latest - Date.parse(row.time) <= COMPARISON_WINDOW_MS);
+  const stores = new Set(active.map(row => row.store));
+  // A fresh second quote can recover a single-store row only within 24h of the first.
+  const pairUntil = stores.size === 1 ? latest + COMPARISON_WINDOW_MS : null;
+  function otherStoreDeadline(store) {
+    const other = active.find(row => row.store !== store);
+    return other ? Date.parse(other.time) + COMPARISON_WINDOW_MS : null;
+  }
+  return { stores, pairUntil: pairUntil >= now ? pairUntil : null, otherStoreDeadline };
+}
+
 export function comparisonStores(product, raw, now = Date.now()) {
-  if (raw?.productId !== product.id || raw.productSlug !== product.slug || !raw.sources) return new Set();
-  const { sources } = preparePriceSnapshot(product, raw, now);
-  const rows = storeObservations(sources, now);
-  return new Set(rows.filter(row => observationState(row.time, now) === "recent" &&
-    Date.parse(rows[0].time) - Date.parse(row.time) <= COMPARISON_WINDOW_MS).map(row => row.store));
+  return comparisonWindow(product, raw, now).stores;
 }
 
 // Rank products by the loss of their LAST price, not by the oldest retailer

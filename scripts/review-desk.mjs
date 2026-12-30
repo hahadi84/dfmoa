@@ -5,8 +5,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ExternalLink, Download } from "lucide-react";
 import { loadSiteData, readSnapshot } from "./snapshot-prices.mjs";
-import { reviewTarget, validateReview } from "./price-review.mjs";
-import { comparisonStores } from "./price-priority.mjs";
+import { reviewTarget, shinsegaeBrandUrl, shinsegaeDenied, validateReview } from "./price-review.mjs";
+import { comparisonWindow } from "./price-priority.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 import { formatObservationTime } from "../src/lib/observation-policy.mjs";
 
@@ -40,12 +40,19 @@ export function deskTargets(products, history, snapshotFor = readSnapshot, now =
       if (["sold_out", "stock_unverified"].includes(source?.error) && Date.parse(source.fetchedAt) > Date.parse(prior.checkedAt)) {
         prior = { checkedAt: source.fetchedAt, soldOut: source.error === "sold_out" };
       }
-      const active = comparisonStores(product, raw, now);
+      const { stores: active, pairUntil, otherStoreDeadline } = comparisonWindow(product, raw, now);
+      const needsPair = active.size === 1 && !active.has(store);
+      const detailDenied = store === "shinsegae" && shinsegaeDenied(product, raw);
+      const deniedAt = detailDenied && Date.parse(source?.lastCheckedAt ?? source?.fetchedAt);
       tasks.push({ identity, query: product.query, shop: shops[store], code: target.code, prior,
-        needsPair: active.size === 1 && !active.has(store) });
+        brandUrl: store === "shinsegae" ? shinsegaeBrandUrl(product.id) : undefined,
+        detailDenied, needsReview: detailDenied && deniedAt > Date.parse(prior.checkedAt),
+        otherUntil: active.size >= 2 ? otherStoreDeadline(store) : null,
+        needsPair, pairUntil: needsPair ? pairUntil : null });
     }
   }
-  return tasks.sort((a, b) => Number(b.needsPair) - Number(a.needsPair) ||
+  return tasks.sort((a, b) => (a.pairUntil ?? Infinity) - (b.pairUntil ?? Infinity) ||
+    Number(b.needsPair) - Number(a.needsPair) ||
     Date.parse(a.prior.checkedAt) - Date.parse(b.prior.checkedAt));
 }
 
