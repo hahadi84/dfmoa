@@ -12,11 +12,9 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
       "fetchedAt": "2026-12-30T10:42:27+09:00",
-      "queryAttempted": true,
-      "matched_via": "product_detail",
-      "attempted_queries": [
-        "1105042"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-162513000012",
@@ -31,15 +29,28 @@
           "fetchedAt": "2026-12-30T10:42:27+09:00"
         }
       ],
-      "error": "HTTP 403",
+      "error": "detail_paused",
+      "pausedAt": "2026-12-31T02:21:34.175Z",
       "lastCheckedAt": "2026-12-31T02:32:43+09:00"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "disabled_by_policy",
+      "source_status": "disabled_by_policy",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
+      "fetchedAt": "2026-12-31T02:21:34.175Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "robots_or_terms_restricted"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-30T17:32:47.991Z",
+      "fetchedAt": "2026-12-31T02:21:34.175Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "categoryCheck": {
@@ -54,24 +65,12 @@
       "items": [],
       "error": "request_failed_406"
     },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-30T02:34:49.044Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
-    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-30T02:34:49.044Z",
+      "fetchedAt": "2026-12-31T02:21:34.175Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -3,15 +3,15 @@
   "productSlug": "hamilton-khaki-field-mechanical",
   "categorySlug": "watch",
   "query": "해밀턴 카키 필드 메카니컬",
-  "fetchedAt": "2026-12-31T02:31:33+09:00",
-  "updatedAtLabel": "2026-12-31 02:31 기준",
+  "fetchedAt": "2026-12-31T11:20:34+09:00",
+  "updatedAtLabel": "2026-12-31 11:20 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "ok",
       "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=KHAKI%20FIELD%20Mechanical",
-      "fetchedAt": "2026-12-31T02:31:33+09:00",
+      "fetchedAt": "2026-12-31T11:20:34+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -33,7 +33,7 @@
           "url": "https://www.shilladfs.com/estore/kr/ko/p/4297470",
           "imageUrl": "https://image2.shilladfs.com/files/product/2019/03/21/064922000626_20190321_14564986_12_064922000626_1.JPG",
           "matchScore": 79,
-          "fetchedAt": "2026-12-31T02:31:33+09:00"
+          "fetchedAt": "2026-12-31T11:20:34+09:00"
         }
       ],
       "error": null
@@ -43,7 +43,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-30T02:34:39.046Z",
+      "fetchedAt": "2026-12-31T02:20:34.621Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +55,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-30T02:34:39.046Z",
+      "fetchedAt": "2026-12-31T02:20:34.621Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +67,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-30T02:34:39.046Z",
+      "fetchedAt": "2026-12-31T02:20:34.621Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

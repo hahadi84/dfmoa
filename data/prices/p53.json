@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1",
       "fetchedAt": "2026-12-31T02:33:58+09:00",
       "queryAttempted": true,
@@ -36,14 +36,15 @@
           "fetchedAt": "2026-12-31T02:33:58+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-31T11:30:39+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080",
-      "fetchedAt": "2026-12-30T02:34:49.360Z",
+      "fetchedAt": "2026-12-31T02:30:44.167Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -55,7 +56,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080",
-      "fetchedAt": "2026-12-30T02:34:49.360Z",
+      "fetchedAt": "2026-12-31T02:30:44.167Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%8B%B0%EC%8F%98%20PRX%20%ED%8C%8C%EC%9B%8C%EB%A7%A4%ED%8B%B1%2080",
-      "fetchedAt": "2026-12-30T02:34:49.360Z",
+      "fetchedAt": "2026-12-31T02:30:44.167Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

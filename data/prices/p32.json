@@ -3,46 +3,30 @@
   "productSlug": "don-julio-1942-750ml",
   "categorySlug": "liquor",
   "query": "돈 훌리오 1942 750ml",
-  "fetchedAt": "2026-12-28T11:06:48+09:00",
-  "updatedAtLabel": "2026-12-28 11:06 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A41942750ml",
-      "fetchedAt": "2026-12-28T11:06:48+09:00",
+      "fetchedAt": "2026-12-31T11:18:14+09:00",
       "queryAttempted": true,
-      "matched_via": "original",
+      "matched_via": "alias_nospace",
       "attempted_queries": [
-        "돈훌리오1942750ml"
+        "돈훌리오1942750ml",
+        "돈 훌리오 1942 750ml"
       ],
-      "items": [
-        {
-          "id": "shilla-254931000001",
-          "manufacturerRef": "DON JULIO 1942 0.75L",
-          "title": "돈훌리오 1942 750ml",
-          "brand": "돈훌리오",
-          "priceUsd": 171,
-          "priceKrw": 228832,
-          "regularUsdPrice": 171,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%8F%88%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-          "imageUrl": "https://image1.shilladfs.com/files/product3/2026/11/16/254931000001_20261116_11181192_12_254931000001_7.JPG",
-          "matchScore": 115,
-          "fetchedAt": "2026-12-28T11:06:48+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-31T02:26:52+09:00"
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-30T02:31:49.045Z",
+      "fetchedAt": "2026-12-31T02:18:19.186Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -54,7 +38,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-30T02:31:49.046Z",
+      "fetchedAt": "2026-12-31T02:18:19.187Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "matched_via": null,
@@ -69,7 +53,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%8F%88%20%ED%9B%8C%EB%A6%AC%EC%98%A4%201942%20750ml",
-      "fetchedAt": "2026-12-30T02:31:49.047Z",
+      "fetchedAt": "2026-12-31T02:18:19.188Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

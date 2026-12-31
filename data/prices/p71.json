@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A0%95%EA%B4%80%EC%9E%A5%20%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84%2030%ED%8F%AC",
       "fetchedAt": "2026-12-31T02:35:18+09:00",
       "queryAttempted": true,
@@ -34,14 +34,15 @@
           "fetchedAt": "2026-12-31T02:35:18+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2026-12-31T11:29:24+09:00"
     },
     "lotte": {
       "store": "lotte",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A0%95%EA%B4%80%EC%9E%A5%20%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84%2030%ED%8F%AC",
-      "fetchedAt": "2026-12-30T02:34:49.345Z",
+      "fetchedAt": "2026-12-31T02:29:29.183Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -53,7 +54,7 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A0%95%EA%B4%80%EC%9E%A5%20%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84%2030%ED%8F%AC",
-      "fetchedAt": "2026-12-30T02:34:49.345Z",
+      "fetchedAt": "2026-12-31T02:29:29.183Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +66,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A0%95%EA%B4%80%EC%9E%A5%20%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84%EB%A1%9C%EC%96%84%2030%ED%8F%AC",
-      "fetchedAt": "2026-12-30T02:34:49.345Z",
+      "fetchedAt": "2026-12-31T02:29:29.183Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
