@@ -11,7 +11,7 @@ export function BenefitCollectionStatus({coverage}:{coverage?: BenefitCoverage[]
       <tbody>{coverage.map(item=><tr key={item.storeId}>
         <th scope="row" style={{padding:'12px 8px'}}>{sources.find(s=>s.storeId===item.storeId)?.name ?? item.storeId}</th>
         <td style={{padding:'12px 8px'}}>{labels[item.status] ?? '확인 필요'}</td>
-        <td style={{padding:'12px 8px'}}>{item.count}개{item.scannedCount!==undefined?<small style={{display:'block'}}>목록 {item.scannedCount}항목 확인</small>:null}</td>
+        <td style={{padding:'12px 8px'}}>{item.status === 'error' ? '미확인' : `${item.count}개`}{item.scannedCount!==undefined?<small style={{display:'block'}}>목록 {item.scannedCount}항목 확인</small>:null}</td>
         <td style={{padding:'12px 8px'}}>{item.lastVerifiedAt ?? '미확인'}</td>
         <td style={{padding:'12px 8px'}}><a className="text-link" href={item.sourceUrl} target="_blank" rel="noreferrer">원본 확인</a></td>
       </tr>)}</tbody>

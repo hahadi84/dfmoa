@@ -27,3 +27,21 @@ export function benefitPeriodLabel({ startDate, endDate }, today) {
   if (today === endDate) return '오늘 종료 예정';
   return null;
 }
+
+/**
+ * On the static page we only know how many entries were collected.
+ * After hydration, count dated windows, without claiming eligibility.
+ * @param {{ startDate?: string, endDate?: string }[]} periods
+ * @param {string} today
+ * @param {boolean} failed
+ */
+export function benefitCountLabel(periods, today, failed) {
+  if (failed) return '목록 미확인';
+  if (!today) return `수록 ${periods.length}개`;
+  if (!periods.length) return '수록 0개';
+  const active = periods.filter(({ startDate, endDate }) =>
+    startDate && endDate && validDay(startDate) && validDay(endDate) &&
+    startDate <= today && today <= endDate
+  );
+  return `기간 내 ${active.length}개`;
+}

@@ -1,8 +1,7 @@
 import Link from '@/components/app-link';
 import { BenefitCollectionStatus } from '@/components/benefit-collection-status';
-import { BenefitEventList } from '@/components/benefit-event-list';
+import { CurrentBenefitStores } from './current-benefit-stores';
 import latest from '../../../data/content/benefit-latest.json';
-import sources from '@/lib/benefit-sources.json';
 
 type Props = {
   topic: 'discounts' | 'points';
@@ -51,28 +50,11 @@ export function BenefitTopicPage({ topic, title, description, checks }: Props) {
             {latest.checkedAt} 수집 기준 {events.length}개. 공식 목록에서 행사명과 기간을 확인한 항목입니다.
             혜택 금액, 적용 자격, 변경·종료 여부는 공식 상세 페이지에서 확인하세요.
           </p>
-          {sources.map(source => {
-            const offers = events.filter(event => event.storeId === source.storeId);
-            const failed = latest.coverage.find(item => item.storeId === source.storeId)?.status === 'error';
-            return (
-              <details key={source.storeId} className="guide-section">
-                <summary>
-                  {source.name} · {failed ? '확인 실패' : `${offers.length}개 확인`}
-                </summary>
-                {offers.length ? (
-                  <BenefitEventList benefits={offers.map(event => ({
-                    title: event.title,
-                    type: isPoints ? '적립금·포인트' : /카드|페이|결제/.test(event.title) ? '카드·결제 할인' : '할인·쿠폰',
-                    url: event.url,
-                    startDate: event.startDate,
-                    endDate: event.endDate,
-                    description: `${event.startDate} ~ ${event.endDate} · ${event.checkedAt} 목록 확인 · ${event.description}`,
-                  }))} />
-                ) : <p className="section-copy">공식 혜택 목록에서 적용 가능한 행사를 확인하세요.</p>}
-                <a className="text-link" href={source.url} target="_blank" rel="noreferrer">{source.name} 공식 혜택 목록</a>
-              </details>
-            );
-          })}
+          <CurrentBenefitStores
+            topic={topic}
+            failedStoreIds={latest.coverage.filter(item => item.status === 'error').map(item => item.storeId)}
+            events={events}
+          />
           <p className="section-copy">아래 확인 범위는 할인·적립금 외 행사를 포함한 전체 수집 내역입니다.</p>
           <BenefitCollectionStatus coverage={latest.coverage} />
         </section>

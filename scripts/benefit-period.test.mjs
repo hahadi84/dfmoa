@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { benefitDay, benefitPeriodLabel, untilNextBenefitDay } from '../src/lib/benefit-period.mjs';
+import { benefitCountLabel, benefitDay, benefitPeriodLabel, untilNextBenefitDay } from '../src/lib/benefit-period.mjs';
 
 test('benefit dates include the last Korean calendar day regardless of browser timezone', () => {
   const period = { startDate: '2026-12-01', endDate: '2026-12-20' };
@@ -19,6 +19,31 @@ test('a one-day benefit does not imply confirmed availability', () => {
   assert.equal(benefitPeriodLabel(period, '2028-02-28'), '시작 전');
   assert.equal(benefitPeriodLabel(period, '2028-02-29'), '오늘 종료 예정');
   assert.equal(benefitPeriodLabel(period, '2028-03-01'), '기간 종료');
+});
+
+test('current benefit counts follow inclusive Korean dates across the new year', () => {
+  const entries = [
+    { startDate: '2026-12-01', endDate: '2026-12-31' },
+    { startDate: '2026-12-31', endDate: '2027-01-31' },
+    { startDate: '2027-01-02', endDate: '2027-01-02' },
+  ];
+  const midnight = Date.parse('2026-12-31T15:00:00Z');
+  assert.equal(benefitCountLabel(entries, '', false), '수록 3개');
+  assert.equal(benefitCountLabel(entries, benefitDay(midnight - 1), false), '기간 내 2개');
+  assert.equal(benefitCountLabel(entries, benefitDay(midnight), false), '기간 내 1개');
+  assert.equal(benefitCountLabel(entries, '2027-01-02', false), '기간 내 2개');
+  assert.equal(benefitCountLabel(entries, '2027-02-01', false), '기간 내 0개');
+});
+
+test('missing coverage is distinct from a verified empty list, including static HTML', () => {
+  for (const today of ['', '2026-12-31']) {
+    assert.equal(benefitCountLabel([], today, true), '목록 미확인');
+    assert.equal(benefitCountLabel([], today, false), '수록 0개');
+  }
+  assert.equal(benefitCountLabel([
+    {}, { startDate: '2026-12-01', endDate: '2026-12-32' },
+    { startDate: '2027-01-01', endDate: '2026-12-01' },
+  ], '2026-12-31', false), '기간 내 0개');
 });
 
 test('legacy, missing, invalid and reversed dates cannot hide an event', () => {
