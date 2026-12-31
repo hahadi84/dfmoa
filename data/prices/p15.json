@@ -6,6 +6,26 @@
   "fetchedAt": "2026-12-29T05:51:44+09:00",
   "updatedAtLabel": "2026-12-29 05:51 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=113340400004",
+      "fetchedAt": "2026-12-31T17:42:34.461Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
+      "matched_via": null,
+      "attempted_queries": [
+        "메종 마르지엘라 레이지 선데이 모닝 100ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -45,26 +65,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=113340400004",
-      "fetchedAt": "2026-12-31T02:19:34.168Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "categoryCheck": {
-        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
-        "httpStatus": 406,
-        "error": "request_failed_406"
-      },
-      "matched_via": null,
-      "attempted_queries": [
-        "메종 마르지엘라 레이지 선데이 모닝 100ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",

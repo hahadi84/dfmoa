@@ -6,6 +6,26 @@
   "fetchedAt": "2026-12-31T11:18:34+09:00",
   "updatedAtLabel": "2026-12-31 11:18 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
+      "fetchedAt": "2026-12-31T17:41:55.373Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/shop/liquor_home",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
+      "matched_via": null,
+      "attempted_queries": [
+        "발렌타인 21년 700ml"
+      ],
+      "items": [],
+      "error": "listing_not_featured"
+    },
     "shilla": {
       "store": "shilla",
       "status": "ok",
@@ -48,26 +68,6 @@
       "attempted_queries": [],
       "items": [],
       "error": "robots_or_terms_restricted"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
-      "fetchedAt": "2026-12-31T02:18:36.279Z",
-      "queryAttempted": true,
-      "httpStatus": 200,
-      "categoryCheck": {
-        "url": "https://www.ssgdfs.com/kr/shop/liquor_home",
-        "httpStatus": 406,
-        "error": "request_failed_406"
-      },
-      "matched_via": null,
-      "attempted_queries": [
-        "발렌타인 21년 700ml"
-      ],
-      "items": [],
-      "error": "listing_not_featured"
     },
     "hyundai": {
       "store": "hyundai",
