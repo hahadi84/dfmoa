@@ -1,8 +1,8 @@
 export const checkoutCopy = {
   ko: {
-    title: "실결제액 직접 비교", clear: "초기화", unit: "원", placeholder: "금액 입력",
+    title: "실결제액 직접 비교", clear: "전체 초기화", unit: "원", placeholder: "금액 입력",
     stores: ["롯데면세점", "신라면세점", "신세계면세점", "현대면세점", "국내 쇼핑몰"],
-    hint: "같은 규격과 수량으로 쿠폰·적립금까지 반영한 최종 금액을 입력하세요.",
+    hint: "같은 규격과 수량으로 할인 후 최종 금액을 입력하세요. 국내가는 배송비까지 포함하세요.",
     start: "두 곳 이상 입력해 주세요.", next: "한 곳 더 입력해 주세요.",
     guide: "입력한 금액 중 가장 저렴한 곳과 차액을 바로 보여 드립니다.",
     error: "표시된 금액을 확인해 주세요.", invalid: "1원부터 9,999,999,999원까지 정수로 입력하세요.",
@@ -10,9 +10,9 @@ export const checkoutCopy = {
     privacy: "입력한 금액은 이 화면에서만 계산하며 저장하거나 전송하지 않습니다.",
   },
   en: {
-    title: "Compare totals", clear: "Clear", unit: "KRW", placeholder: "Amount",
+    title: "Compare totals", clear: "Clear all", unit: "KRW", placeholder: "Amount",
     stores: ["Lotte", "Shilla", "Shinsegae", "Hyundai", "Korean shop"],
-    hint: "Enter the final price in won after coupons and points. Match the size and quantity.",
+    hint: "Match the size and quantity. Enter totals after discounts, including domestic shipping.",
     start: "Enter at least two totals.", next: "Enter one more total.",
     guide: "See which store costs less and how much you save.",
     error: "Check the highlighted amounts.", invalid: "Enter a whole number from 1 to 9,999,999,999 KRW.",
@@ -20,9 +20,9 @@ export const checkoutCopy = {
     privacy: "Amounts stay on this page. They are never saved or sent.",
   },
   ja: {
-    title: "支払額を入力して比較", clear: "クリア", unit: "ウォン", placeholder: "金額",
+    title: "支払額を入力して比較", clear: "すべてクリア", unit: "ウォン", placeholder: "金額",
     stores: ["ロッテ免税店", "新羅免税店", "新世界免税店", "現代免税店", "韓国の通販"],
-    hint: "同じ規格・数量で、クーポンやポイント適用後の支払額をウォンで入力してください。",
+    hint: "同じ規格・数量で割引後の支払額を入力してください。韓国の通販は送料も含めてください。",
     start: "2店舗以上の金額を入力してください。", next: "もう1店舗の金額を入力してください。",
     guide: "最も安い店舗と差額が表示されます。",
     error: "入力内容をご確認ください。", invalid: "1～9,999,999,999ウォンの整数で入力してください。",
@@ -30,9 +30,9 @@ export const checkoutCopy = {
     privacy: "入力した金額はこのページ内でのみ計算し、保存・送信しません。",
   },
   zh: {
-    title: "手动比较实付金额", clear: "清空", unit: "韩元", placeholder: "输入金额",
+    title: "手动比较实付金额", clear: "全部清空", unit: "韩元", placeholder: "输入金额",
     stores: ["乐天免税店", "新罗免税店", "新世界免税店", "现代免税店", "韩国网店"],
-    hint: "请按相同的规格和数量，输入使用优惠券和积分后的实付金额（韩元）。",
+    hint: "请输入相同规格、数量的折后实付金额。韩国网购请包含运费。",
     start: "请至少输入两家店的金额。", next: "请再输入一家店的金额。",
     guide: "即刻查看哪家店更便宜以及各店差价。",
     error: "请检查标出的金额。", invalid: "请输入1至9,999,999,999之间的整数，单位为韩元。",

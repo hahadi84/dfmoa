@@ -286,7 +286,7 @@ export function ProductPageClient({
             {historyRows.length > 0 && <a className="text-link" href="#price-history">지난 가격 기록 보기</a>}
           </div>
         )}
-        <CheckoutComparison hasPrice={datesPending || showEstimate} />
+        <CheckoutComparison key={"checkout-" + product.slug} slug={product.slug} volume={product.volume} hasPrice={datesPending || showEstimate} />
         {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
           {tsuyosaModels.map(model => (
             <div key={model.ref}>

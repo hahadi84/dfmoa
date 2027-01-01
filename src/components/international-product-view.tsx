@@ -46,7 +46,7 @@ export function InternationalProductView({ product, item, title, specification, 
       {locale !== "en" && productName(product, locale) !== item.name && <p className="intl-original" lang="en">{item.name}</p>}
       {specification && <p className="page-description">{specification}</p>}
       {children}
-      <CheckoutComparison key={product.slug} hasPrice={offers.length > 0} locale={locale} />
+      <CheckoutComparison key={product.slug} slug={product.slug} volume={product.volume} hasPrice={offers.length > 0} locale={locale} />
       <InternationalPrices detail locale={locale} slug={item.slug} offers={offers} unavailable={collection?.unavailable}/>
       {internationalWhiskies[item.id] && <InternationalWhiskyProduct item={{ ...item, offers }} locale={locale}/>}
       <details className="surface-card intl-stores">
