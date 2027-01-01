@@ -55,7 +55,7 @@ function writePreferences(productSlug: string, preferences: EffectivePricePrefer
       })
     );
   } catch {
-    window.localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ [productSlug]: preferences }));
+    // Keep the estimator usable when the browser blocks storage.
   }
 }
 
@@ -66,18 +66,15 @@ function toNumber(value: string) {
 
 export function EffectivePriceCalculator({
   product,
-  sourcePrices,
+  pricedSources,
   events = [],
 }: {
   product: Product;
-  sourcePrices: SourcePrice[];
+  pricedSources: SourcePrice[];
   events?: import("@/lib/calculator-events").CalculatorEvent[];
 }) {
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [preferences, setPreferences] = useState<EffectivePricePreferences>(() => readPreferences(product.slug));
-  const pricedSources = sourcePrices.filter(
-    (sourcePrice) => typeof sourcePrice.price === "number" && sourcePrice.status !== "low_confidence"
-  );
   const selectedSource =
     pricedSources.find((sourcePrice) => sourcePrice.sourceId === preferences.sourceId) ?? pricedSources[0];
   const selectedStore = selectedSource ? getStoreById(selectedSource.sourceId as StoreId) : undefined;
@@ -141,19 +138,7 @@ export function EffectivePriceCalculator({
     </article>;
   }
 
-  if (!pricedSources.length) {
-    return (
-      <article id="effective-price" className="surface-card effective-price-panel">
-        <div>
-          <span className="eyebrow">Estimate</span>
-          <h2 className="card-title">예상 실결제가 계산기</h2>
-          <p className="section-copy">
-            아직 확인된 공개가가 없어 계산을 시작할 수 없습니다. 공식 면세점 원본에서 판매 여부를 확인해 주세요.
-          </p>
-        </div>
-      </article>
-    );
-  }
+  if (!pricedSources.length) return null;
 
   return (
     <article id="effective-price" className="surface-card effective-price-panel">
@@ -162,7 +147,7 @@ export function EffectivePriceCalculator({
           <span className="eyebrow">Estimate</span>
           <h2 className="card-title">예상 실결제가 계산기</h2>
           <p className="section-copy">
-            공개가와 직접 입력한 혜택을 조합해 내 조건 기준 예상가를 계산합니다.
+            면세점 공개가에서 선택한 혜택을 뺀 예상액입니다. 최종 금액은 위의 실결제액 직접 비교에 입력하세요.
           </p>
         </div>
         <span className="status-chip is-limited">참고 계산</span>

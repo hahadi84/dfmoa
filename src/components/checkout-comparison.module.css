@@ -1,0 +1,131 @@
+.panel {
+  container-type: inline-size;
+  margin-block: 16px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.panel :is(h2, p) { margin: 0; }
+.panel:lang(ja), .panel:lang(zh) { word-break: normal; }
+.panel button { background: none; border: 0; cursor: pointer; color: var(--color-accent); }
+.panel button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -3px; }
+.panel button:hover:not(:disabled) { color: var(--color-accent-hover); background: var(--color-bg-subtle); }
+.panel svg { flex: none; }
+.heading { font-size: 18px; }
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  border-radius: var(--radius-md);
+}
+.chevron { margin-left: auto; }
+.toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.hint { padding: 0 20px 16px; color: var(--color-text-secondary); }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-inline: 20px;
+}
+.fields { display: grid; gap: 8px; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 4px 8px;
+  align-items: center;
+}
+.row label { font-weight: 600; cursor: text; }
+.money {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.money:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-border); }
+.money:has([aria-invalid="true"]) { border-color: #ad3020; }
+.panel .row .money input {
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  font-size: clamp(16px, 3cqi, 17px);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.money input::placeholder { font-size: 14px; font-weight: 400; color: var(--color-text-muted); }
+.error { grid-column: 1 / -1; color: #a02c1c; font-size: 14px; }
+.summary {
+  scroll-margin-block: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.empty { display: grid; gap: 5px; text-align: center; justify-items: center; }
+.empty svg { margin-bottom: 7px; color: var(--color-accent); }
+.empty span, .caption { font-size: 14px; color: var(--color-text-secondary); }
+.empty span { max-width: 26ch; }
+.best { margin-top: 5px; font-size: 17px; }
+.total { font-size: 26px; line-height: 1.35; color: var(--color-accent-hover); }
+.differences {
+  margin-top: 14px;
+  border-top: 1px solid var(--color-accent-border);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.differences > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+.differences strong { margin-left: auto; }
+.footer, .footer p, .footer button { display: flex; align-items: center; gap: 6px; }
+.footer { padding: 10px 10px 8px 20px; justify-content: space-between; }
+.footer p { font-size: 13px; color: var(--color-text-muted); }
+.footer button { min-height: 44px; padding: 0 10px; white-space: nowrap; font-size: 14px; font-weight: 600; border-radius: var(--radius-sm); }
+.footer button:disabled { cursor: default; color: var(--color-text-muted); }
+
+@container (max-width: 620px) {
+  .heading { font-size: 17px; }
+  .toggle { padding: 12px 14px; }
+  .hint { font-size: 14px; padding: 0 14px 12px; }
+  .layout { padding-inline: 14px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); font-size: 14px; }
+  .money { padding: 0 8px; gap: 4px; }
+  .summary { padding: 14px; }
+  .total { font-size: 22px; }
+  .empty svg, .empty span { display: none; }
+  .footer { padding: 8px 4px 8px 14px; }
+}
+
+@container (max-width: 300px) {
+  .row { grid-template-columns: 88px minmax(0, 1fr); gap: 4px; }
+  .money { padding-inline: 5px; }
+  .money:lang(ja) { font-size: 12px; }
+}

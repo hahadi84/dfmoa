@@ -13,6 +13,7 @@ import { RelatedProducts } from "./related-products";
 import type { RelatedProduct } from "@/lib/related-products";
 import { ContentContextCard } from "@/components/content-context-card";
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
+import { CheckoutComparison } from "@/components/checkout-comparison";
 import { EffectivePriceCalculator } from "@/components/effective-price-calculator";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
@@ -43,6 +44,7 @@ import {
   buildOfficialSearchUrl,
   getAggregatePriceCopy,
   getAggregatePriceStatus,
+  getComparableSourcePrices,
   getPriceStatusLabel,
   getPriceStatusTone,
   getRoyalSaluteSearchLabel,
@@ -230,6 +232,8 @@ export function ProductPageClient({
   const bestStore = lowestOffer ? getStoreById(lowestOffer.storeId) : undefined;
   const searchLabel = getRoyalSaluteSearchLabel(product.slug, lowestOffer?.sourceUrl);
   const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now });
+  const estimateSources = getComparableSourcePrices(sourcePrices);
+  const showEstimate = !isLoading && !blockingError && !datesPending && estimateSources.length > 0;
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
   const isBallantines = product.slug === "ballantines-21-700ml";
   const hasComparisonIntro = isRoyalSalute || Boolean(bottleComparison) || isBallantines;
@@ -273,9 +277,16 @@ export function ProductPageClient({
         </div>
         {!hasComparisonIntro && <p className="section-copy">{product.displayName}</p>}
         {(!hasComparisonIntro || product.id === "p17") && <p className="page-description">{product.summary}</p>}
-        {!selected.length && historyRows.length > 0 && (
-          <div><a className="text-link product-reference" href="#price-history">지난 가격 기록 보기</a></div>
+        {showCollectionUnavailableNotice && (
+          <div className="product-checkout-note">
+            <span>{historyOnly || historyRows.length
+              ? "최근 72시간 안에 확인한 공개가가 없습니다."
+              : "같은 규격의 공개가를 확인하지 못했습니다."}</span>
+            <a className="text-link" href="#public-prices">면세점별 판매처 보기</a>
+            {historyRows.length > 0 && <a className="text-link" href="#price-history">지난 가격 기록 보기</a>}
+          </div>
         )}
+        <CheckoutComparison hasPrice={datesPending || showEstimate} />
         {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
           {tsuyosaModels.map(model => (
             <div key={model.ref}>
@@ -319,16 +330,9 @@ export function ProductPageClient({
         </nav>}
         {(isRoyalSalute || isBallantines) && <WhiskyPriceComparison product={product} reviewedRows={reviewedRows} offers={selected} now={now} />}
         {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} datesPending={datesPending} />}
-        {product.id === "p12" && offers.length > 0 && (
+        {product.id === "p12" && showEstimate && (
           <a className="text-link product-reference" href="#effective-price">예상 결제액 계산</a>
         )}
-
-        {showCollectionUnavailableNotice && !bottleComparison && !strengthUnconfirmed ? (
-          <div className="product-collection-status" role="status">
-            <strong>{historyOnly ? "최근 72시간 안에 확인한 공개가가 없습니다." : "같은 규격의 공개가를 확인하지 못했습니다."}</strong>
-            <span>{historyOnly ? "이전 확인가는 예상 결제액 계산에서 제외합니다." : "판매 여부와 가격은 공식 면세점에서 확인해 주세요."}</span>
-          </div>
-        ) : null}
 
         {historyOnly && !pilot && !bottleComparison && <HistoricalCollectedPrices offers={collectedOffers} now={now} product={product} />}
         {bottleComparison ? (
@@ -379,8 +383,8 @@ export function ProductPageClient({
           <ReviewedPriceComparison title={product.query} productSlug={product.slug} rows={reviewedRows} builtAt={initialTime} />
         </details>}
 
-        {!isLoading && !blockingError && !datesPending && !historyOnly ? (
-          <EffectivePriceCalculator events={events} product={product} sourcePrices={sourcePrices} />
+        {showEstimate ? (
+          <EffectivePriceCalculator events={events} product={product} pricedSources={estimateSources} />
         ) : null}
 
 

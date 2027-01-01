@@ -7,6 +7,7 @@ import { InternationalRetailerLink } from "./international-retailer-link";
 import { TravelerRetailerLink } from "./traveler-tools";
 import { InternationalWhiskyProduct } from "./international-whisky-product";
 import { InternationalPrices, PriceTime } from "./international-prices";
+import { CheckoutComparison } from "./checkout-comparison";
 import { useCollectedPrices } from "./use-collected-prices";
 import { useObservationClock } from "./use-observation-clock";
 import { market, marketStores } from "@/lib/international-copy";
@@ -45,6 +46,7 @@ export function InternationalProductView({ product, item, title, specification, 
       {locale !== "en" && productName(product, locale) !== item.name && <p className="intl-original" lang="en">{item.name}</p>}
       {specification && <p className="page-description">{specification}</p>}
       {children}
+      <CheckoutComparison key={product.slug} hasPrice={offers.length > 0} locale={locale} />
       <InternationalPrices detail locale={locale} slug={item.slug} offers={offers} unavailable={collection?.unavailable}/>
       {internationalWhiskies[item.id] && <InternationalWhiskyProduct item={{ ...item, offers }} locale={locale}/>}
       <details className="surface-card intl-stores">
