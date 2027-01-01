@@ -104,7 +104,8 @@ export function allowWeeklyBuild({ subject, context, currentCommit, previousComm
     (releaseDay === '2026-12-30' && subject === 'release(requested-price-stability): 2026-12-30') ||
     (releaseDay === '2026-12-30' && subject === 'release(requested-shinsegae-compare): 2026-12-30') ||
     (releaseDay === '2026-12-31' && subject === 'release(requested-benefits-recovery): 2026-12-31') ||
-    (releaseDay === '2027-01-01' && subject === 'release(requested-restore-five): 2027-01-01');
+    (releaseDay === '2027-01-01' && subject === 'release(requested-restore-five): 2027-01-01') ||
+    (releaseDay === '2027-01-01' && subject === 'release(requested-lazy-sunday): 2027-01-01');
   return context === 'production' && (reviewedProductPricesRequested || productLanguagePricesAdsRequested || whiskyPilotRequested || searchRequested || featuredCompareRequested || homeSlimAdsRequested || calculatorReadyRequested || november28Requested || verifiedUpdatesRequested || mobileYenRequested || purchaseInfoRequested || priceSummaryRequested || scheduled || requested || adsRequested || airportRequested || searchAdRequested || unifiedAirportRequested || shoppingRequested || marketShoppingRequested || internationalAdsRequested || naverRequested || snippetsRequested || benefitTopicsRequested || brandDirectoryRequested || securityRequested || collectionRequested || searchAnalyticsRequested || shoppingFactsRequested || shoppingRoutingRequested || analyticsReceiptRequested || japanTravelRequested || guideLayoutRequested || japanSnippetsRequested || yenProductsRequested || koreaPricesRequested) &&
     /^[a-f0-9]{40}$/i.test(currentCommit ?? '') &&
     /^[a-f0-9]{40}$/i.test(previousCommit ?? '') && previousCommit !== currentCommit &&

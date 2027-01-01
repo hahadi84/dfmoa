@@ -505,5 +505,33 @@
     "url": "https://kor.lottedfs.com/kr/product/productDetail?prdNo=20000729161",
     "checkedAt": "2026-12-31T09:50:10.962Z",
     "soldOut": true
+  },
+  {
+    "productId": "p15",
+    "store": "shilla",
+    "checkedAt": "2027-01-01T00:08:13.403Z",
+    "id": "shilla-209313000004",
+    "brand": "메종 마르지엘라 향수",
+    "title": "레플리카 레이지 선데이 모닝 오 드 뚜왈렛 향수 100ml",
+    "manufacturerRef": "L5072402",
+    "url": "https://www.shilladfs.com/estore/kr/ko/p/4428115",
+    "priceBasis": "guest",
+    "priceUsd": 135,
+    "priceKrw": 180198,
+    "soldOut": false
+  },
+  {
+    "productId": "p15",
+    "store": "shinsegae",
+    "checkedAt": "2027-01-01T00:08:20.622Z",
+    "id": "shinsegae-113340400004",
+    "brand": "메종 마르지엘라 향수",
+    "title": "레플리카 레이지 선데이 모닝 향수 EDT 100ml",
+    "manufacturerRef": "L5072402",
+    "url": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=113340400004",
+    "priceBasis": "guest",
+    "priceUsd": 135,
+    "priceKrw": 180198,
+    "soldOut": false
   }
 ]
