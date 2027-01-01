@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import { appendReviews } from "./append-reviews.mjs";
+export { appendReviews };
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -6,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ExternalLink, Download } from "lucide-react";
 import { loadSiteData, readSnapshot } from "./snapshot-prices.mjs";
 import { reviewTarget, shinsegaeBrandUrl, shinsegaeDenied, validateReview } from "./price-review.mjs";
+import { checkedLedger } from "../src/lib/review-policy.mjs";
 import { comparisonWindow } from "./price-priority.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 import { formatObservationTime } from "../src/lib/observation-policy.mjs";
@@ -75,18 +78,6 @@ export function reviewBatch(rows, products, targets, now = Date.now()) {
   }).sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt));
 }
 
-export function appendReviews(destination, original, rows) {
-  const next = [...JSON.parse(original), ...rows];
-  const temporary = destination + "." + process.pid + ".tmp";
-  fs.writeFileSync(temporary, JSON.stringify(next, null, 2) + "\n", { flag: "wx" });
-  try {
-    if (fs.readFileSync(destination, "utf8") !== original) throw new Error("기존 자료가 변경됐습니다. 다시 검토하세요.");
-    fs.renameSync(temporary, destination);
-  } finally {
-    fs.rmSync(temporary, { force: true });
-  }
-}
-
 export function renderDesk(targets) {
   const read = name => fs.readFileSync(new URL("./review-desk/" + name, import.meta.url), "utf8");
   const icon = glyph => renderToStaticMarkup(createElement(glyph, { size: 16, "aria-hidden": "true" }));
@@ -112,6 +103,8 @@ function main(args) {
     return;
   }
   const rows = reviewBatch(JSON.parse(fs.readFileSync(name, "utf8")), products, targets);
+  const prior = JSON.parse(original);
+  checkedLedger([...prior, ...rows], prior, products);
   for (const row of rows) console.log(shops[row.store], row.title, formatObservationTime(row.checkedAt), "KST",
     row.soldOut ? "품절" : "$" + row.priceUsd + " · " + row.priceKrw.toLocaleString("ko-KR") + "원");
   if (mode === "apply") appendReviews(file, original, rows);

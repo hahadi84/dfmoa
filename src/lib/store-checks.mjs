@@ -2,8 +2,8 @@ import checks from "../../data/official-store-checks.json" with { type: "json" }
 import { observationState } from "./observation-policy.mjs";
 
 // Only the dated, manually verified public listing can supply an offer without a retailer SKU.
-export function matchesReviewedListing(productId, store, offer) {
-  return checks.some(row => !row.soldOut && row.productId === productId && row.store === store &&
+export function matchesReviewedListing(productId, store, offer, reviews = checks) {
+  return reviews.some(row => !row.soldOut && row.productId === productId && row.store === store &&
     row.id === offer.id && row.url === offer.priceEvidenceUrl && row.title === offer.title &&
     row.brand === offer.brand && row.checkedAt === (offer.fetchedAt ?? offer.observedAt) &&
     row.priceKrw === (offer.priceKrw ?? offer.krwPrice) && row.priceUsd === (offer.priceUsd ?? offer.usdPrice));
@@ -21,11 +21,11 @@ export function soldOutChecks(productId, now, reviews = checks) {
 
 // Keep reviews separate from scheduled feeds. A failed request never changes the observation time.
 // Preserve a more recent verified listing. A superseded price can't return after a stock notice expires.
-/** @template T @param {T} snapshot @param {number} [now] @returns {T} */
-export function applyStoreChecks(snapshot, now = Date.now()) {
+/** @template T @param {T} snapshot @param {number} [now] @param {typeof checks} [reviews] @returns {T} */
+export function applyStoreChecks(snapshot, now = Date.now(), reviews = checks) {
   if (!snapshot?.sources) return snapshot;
   const sources = { ...snapshot.sources };
-  for (const row of checks) {
+  for (const row of reviews) {
     if (row.productId !== snapshot.productId || observationState(row.checkedAt, now) === "unknown") continue;
     const prior = sources[row.store];
     if (["sold_out", "stock_unverified"].includes(prior?.error) &&

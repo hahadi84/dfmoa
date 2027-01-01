@@ -27,7 +27,7 @@ export function InternationalProductView({ product, item, title, specification, 
   const t = market[locale];
   const now = useObservationClock(initialTime);
   const collection = useCollectedPrices(product.id);
-  const offers = recentOffers(product.id, collection?.result?.offers ?? item.offers, now);
+  const offers = recentOffers(product.id, collection?.result?.offers ?? item.offers, now, collection?.checks);
   const { representative, storeCount } = getPriceDisplay(offers);
   const image = collection?.result?.productImageUrl ?? item.productImageUrl ?? representative?.imageUrl;
   const seller = representative && marketStores(locale)[representative.storeId];

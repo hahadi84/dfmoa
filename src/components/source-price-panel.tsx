@@ -99,7 +99,8 @@ export function SourcePriceStatusPanel({
           const searchLabel = getRoyalSaluteSearchLabel(product?.slug, sourceHref);
           const timestamp = formatDisplayTimestamp(sourcePrice.fetchedAt);
           const hasPrice = typeof sourcePrice.price === "number";
-          const statusLabel = hasPrice && datedOnly ? "확인 당시 기록" : getPriceStatusLabel(sourcePrice.status);
+          const statusLabel = !hasPrice && sourcePrice.message?.includes("확인 당시 일시품절")
+            ? "확인 당시 품절" : hasPrice && datedOnly ? "확인 당시 기록" : getPriceStatusLabel(sourcePrice.status);
           const source = dutyFreeSources.find((item) => item.id === sourcePrice.sourceId);
 
           return (

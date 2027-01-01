@@ -24,8 +24,8 @@ function useGuideOffers<T extends HTMLElement>(item: EnglishCatalogItem) {
     return () => observer.disconnect();
   }, []);
   const collection = useCollectedPrices(visible ? item.id : undefined);
-  const now = useObservationClock(item.buildTimestamp, visible);
-  return { ref, offers: recentOffers(item.id, collection?.result?.offers ?? item.offers, now), failed: collection?.unavailable };
+  const now = useObservationClock(item.buildTimestamp);
+  return { ref, offers: recentOffers(item.id, collection?.result?.offers ?? item.offers, now, collection?.checks), failed: collection?.unavailable };
 }
 
 export function GuidePrice({ item, locale, fallback, label }: GuideProps & { fallback: string; label: string }) {
@@ -34,7 +34,7 @@ export function GuidePrice({ item, locale, fallback, label }: GuideProps & { fal
   const t = shoppingCopy[locale];
   return <div ref={ref}>
     {offer ? <>
-      <p>{label} · {marketStores(locale)[offer.storeId].name} · {formatKrw(offer.krwPrice)} · <PriceTime offer={offer}/></p>
+      <p>{label} · {marketStores(locale)[offer.storeId].name} · <span data-nosnippet="">{formatKrw(offer.krwPrice)}</span> · <PriceTime offer={offer}/></p>
       <p>{offer.discountRate != null && <>{t.discount} {offer.discountRate}% · </>}{t.dutyTerms} <a href={offer.sourceUrl}>{t.source}</a></p>
     </> : <p>{fallback}</p>}
     {failed && <p role="status">{market[locale].failure}</p>}
@@ -47,7 +47,7 @@ export function GuidePriceRows({ item, locale }: GuideProps) {
   return <tbody ref={ref}>
     {offers.map(offer => <tr key={offer.id}>
       <th scope="row">{marketStores(locale)[offer.storeId].name}<small lang="ko">{offer.title}</small></th>
-      <td>{formatKrw(offer.krwPrice)}<small><PriceTime offer={offer}/></small></td>
+      <td><span data-nosnippet="">{formatKrw(offer.krwPrice)}</span><small><PriceTime offer={offer}/></small></td>
       <td>{offer.discountRate != null && <strong>{t.discount} {offer.discountRate}% </strong>}
         {offer.regularUsdPrice && offer.usdPrice ? <small>USD {offer.regularUsdPrice} → {offer.usdPrice}</small> : null}
         {t.dutyTerms} <a href={offer.sourceUrl}>{t.source}</a></td>

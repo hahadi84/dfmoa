@@ -45,8 +45,8 @@ export function RelatedProducts({ source, items, categoryName, now }: {
       </div>
       {items.map((item, index) => {
         const result = collections[item.id]?.result;
-        const quote = result ? relatedProductOffer(item.id, result.offers, now) : item.quote;
-        const priced = quote && observationState(quote.observedAt, now) === "recent" && quote.krwPrice > 0;
+        const quote = result ? relatedProductOffer(item.id, result.offers, now, collections[item.id]?.checks) : item.quote;
+        const priced = visible && quote && observationState(quote.observedAt, now) === "recent" && quote.krwPrice > 0;
         return (
           <Link key={item.id} href={`/product/${item.slug}`} className={styles.row}
             onClick={() => trackEvent("shopping_product_open", {
@@ -57,7 +57,7 @@ export function RelatedProducts({ source, items, categoryName, now }: {
               <SafeProductImage src={visible ? result?.productImageUrl ?? item.productImageUrl : undefined} categorySlug={source.categorySlug} alt="" />
             </span>
             <span className={styles.name}><strong>{item.label}</strong><small>{item.reason}</small></span>
-            <span className={styles.price}>
+            <span className={styles.price} data-nosnippet="">
               {priced ? <><strong>{formatKrw(quote.krwPrice)}</strong>
                 <small>{getStoreById(quote.storeId)?.shortName} · <time dateTime={quote.observedAt}>{formatObservationTime(quote.observedAt).slice(5)}</time> 확인</small></>
                 : <small>규격과 판매처 보기</small>}

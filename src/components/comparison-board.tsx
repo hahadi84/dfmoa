@@ -21,12 +21,12 @@ function ProductRow({ item, rank }: { item: BoardRow; rank?: number }) {
       </span>
       <span className={styles.name}>
         <strong>{rank && <span className={styles.rank}>{rank}위 </span>}{item.name}</strong>
-        <span className={styles.details}>{item.quotes.map(q =>
+        <span className={styles.details} data-nosnippet="">{item.quotes.map(q =>
           <span key={q.storeId}>{getStoreById(q.storeId)?.shortName} {formatKrw(q.krwPrice)}{" "}
             <time dateTime={q.observedAt}>{formatObservationTime(q.observedAt).slice(5)}</time></span>
         )}</span>
       </span>
-      <span className={styles.amount}>
+      <span className={styles.amount} data-nosnippet="">
         <strong>{formatKrw(item.price)}</strong>
         <span>{item.difference === null ? "1곳 확인" : item.difference === 0 ? "동일 가격" : formatKrw(item.difference) + " 차이"}</span>
         {item.tenMl && <small>10ml당 {formatKrw(item.tenMl)}</small>}
@@ -115,8 +115,8 @@ function PriceList({ rows, demandAt, now }: { rows: BoardRow[]; demandAt: string
 }
 
 export function ComparisonBoard({ initial, builtAt }: { initial: ComparisonData; builtAt: number }) {
-  const { rows, now, demandAt, failed } = useComparisonPrices(initial, builtAt);
-  return <div className={styles.board}>
+  const { rows, now, demandAt, failed, ready } = useComparisonPrices(initial, builtAt);
+  return <div className={styles.board} data-wait-for-clock={ready ? undefined : ""}>
     {failed && <p role="status" className={styles.hint}>가격을 새로 불러오지 못했습니다. 저장된 가격의 확인 시각을 확인하세요.</p>}
     <PriceList rows={rows} now={now} demandAt={demandAt} />
     <ComparisonGuides rows={rows} now={now} />

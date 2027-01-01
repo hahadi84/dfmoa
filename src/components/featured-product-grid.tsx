@@ -51,7 +51,7 @@ function CategoryPrice({ price }: Pick<CategoryProduct, "price">) {
   const { quotes, difference } = price;
   const first = quotes[0];
   const last = quotes[quotes.length - 1];
-  return <div className="featured-product-price">
+  return <div className="featured-product-price" data-nosnippet="">
     <strong>{difference !== null && "최저 "}{getStoreById(first.storeId)?.shortName} {formatKrw(first.krwPrice)}</strong>
     <time dateTime={first.observedAt}>{formatObservationTime(first.observedAt)} 확인</time>
     {difference !== null && <>

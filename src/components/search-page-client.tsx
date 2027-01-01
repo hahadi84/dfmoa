@@ -267,7 +267,7 @@ export function SearchPageClient({ observations, productImages, modelPhotos, ini
     ? [...collection.result.offers, ...(collection.result.historicalOffers ?? [])]
     : records.flatMap(row => row.offer ? [row.offer] : []);
   const liveOffers = strengthChoices.length ? [] : collectedComparison && catalogMatch
-    ? selectCollectedPrices(catalogMatch.id, collectedOffers, now)
+    ? selectCollectedPrices(catalogMatch.id, collectedOffers, now, collection?.checks)
     : result?.offers ?? [];
   const relatedLiveOffers = strengthChoices.length || (collectedComparison && !pilot) ? [] : result?.relatedOffers ?? [];
   const fallbackStatuses = stores.map((store) => {
@@ -334,7 +334,7 @@ export function SearchPageClient({ observations, productImages, modelPhotos, ini
     ? searchHeadlinePrice(liveOffers, recordedPrices, now) : undefined;
   const recentRecord = recordedPrices.find(row => observationState(row.observedAt, now) === "recent");
   const noRecentPrice = !comparablePrices.length && !recentRecord;
-  const unavailableStores = catalogMatch && noRecentPrice ? soldOutChecks(catalogMatch.id, now) : [];
+  const unavailableStores = catalogMatch && noRecentPrice ? soldOutChecks(catalogMatch.id, now, collection?.checks) : [];
   const statusRows = collectedComparison ? collection?.result?.statuses : result?.statuses;
   const failedLookup = Boolean((collectedComparison ? collection?.unavailable : error)
     || statusRows?.some(row => row.state === "error"));

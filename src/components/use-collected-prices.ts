@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { StoreChecks } from "@/lib/recent-offers";
 import type { SearchApiResponse } from "@/lib/search-types";
 
-type Collection = { productId: string; result?: SearchApiResponse; unavailable?: boolean };
+type Collection = { productId: string; checks?: StoreChecks; reviewVersion?: string; result?: SearchApiResponse; unavailable?: boolean };
 type Collections = Partial<Record<string, Collection>>;
 
 export function useCollectedPrices(productId?: string) {
@@ -23,14 +24,16 @@ export function usePriceCollections(ids: readonly string[]) {
       if (pending.has(productId)) return;
       pending.add(productId);
       try {
-        const response = await fetch("/api/collected-prices/" + encodeURIComponent(productId), { signal: controller.signal });
+        const response = await fetch("/api/collected-prices/" + encodeURIComponent(productId), {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+        });
         if (!response.ok) throw new Error("Collection unavailable");
         const data: Collection = await response.json();
         if (data.productId !== productId || !Array.isArray(data.result?.offers)) throw new Error("Invalid collection");
         if (!controller.signal.aborted) setCollections(previous => ({ ...previous, [productId]: data }));
       } catch {
         if (!controller.signal.aborted) setCollections(previous => ({
-          ...previous, [productId]: { productId, result: previous[productId]?.result, unavailable: true },
+          ...previous, [productId]: { ...previous[productId], productId, unavailable: true },
         }));
       } finally {
         pending.delete(productId);

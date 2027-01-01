@@ -209,11 +209,11 @@ export function ProductPageClient({
   const priceResult = daily ?? live;
   const collectedOffers = [...(daily?.offers ?? []), ...(daily?.historicalOffers ?? [])];
   // A tab can outlive both the exported page and a successful price refresh.
-  const selected = daily ? recentOffers(product.id, collectedOffers, now) : live?.offers ?? [];
+  const selected = daily ? recentOffers(product.id, collectedOffers, now, collection?.checks) : live?.offers ?? [];
   // Until the visitor's clock is available, show dated records only, never a computed checkout price.
   const datesPending = !ready && !pilot && selected.length > 0;
   const offers = datesPending ? [] : selected;
-  const unavailableStores = soldOutChecks(product.id, now)
+  const unavailableStores = soldOutChecks(product.id, now, collection?.checks)
     .filter(row => !selected.some(offer => offer.storeId === row.store));
   const blockingError = error && !daily;
   const statuses = (priceResult?.statuses ?? []).map(status => {
@@ -329,7 +329,11 @@ export function ProductPageClient({
           ))}
         </nav>}
         {(isRoyalSalute || isBallantines) && <WhiskyPriceComparison product={product} reviewedRows={reviewedRows} offers={selected} now={now} />}
-        {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison} reviewedRows={reviewedRows} offers={collectedOffers} now={now} datesPending={datesPending} />}
+        {bottleComparison && collection?.unavailable && <p role="status" className="section-copy">가격을 새로 불러오지 못했습니다. 저장된 기록의 확인 시각을 확인하세요.</p>}
+        {bottleComparison && <SingleBottlePriceComparison product={product} comparison={bottleComparison}
+          reviewedRows={reviewedRows.filter(row => !unavailableStores.some(notice => notice.store === row.store &&
+            Date.parse(notice.checkedAt) >= Date.parse(row.checkedAt)))}
+          offers={collectedOffers} now={now} datesPending={datesPending} />}
         {product.id === "p12" && showEstimate && (
           <a className="text-link product-reference" href="#effective-price">예상 결제액 계산</a>
         )}

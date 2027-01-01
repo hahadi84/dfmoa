@@ -36,7 +36,7 @@ export function HomeCategoryCount({ slug }: { slug: CategorySlug }) {
 }
 
 export function HomePriceShelf({ locale }: { locale?: ShoppingLocale }) {
-  const { rows, demandAt, now, failed } = useHomeData();
+  const { rows, demandAt, now, failed, ready } = useHomeData();
   const { items, ranked, mixed } = homePriceItems(rows, demandAt, now);
   const [selection, setSelection] = useState("popular");
   const order = !ranked && selection === "popular" ? "recent" : selection;
@@ -78,7 +78,7 @@ export function HomePriceShelf({ locale }: { locale?: ShoppingLocale }) {
                   <SafeProductImage src={item.image} alt="" categorySlug={product.categorySlug} />
                 </div>
                 <h3>{name}</h3>
-                <strong>{formatKrw(quote.krwPrice)}</strong>
+                <strong><span data-nosnippet="" hidden={!ready}>{formatKrw(quote.krwPrice)}</span></strong>
                 <p>{label} · <time dateTime={quote.observedAt} title={`${timestamp} KST`}>{timestamp.slice(5)}{locale && " KST"}</time>{!locale && " 확인"}</p>
               </Link>
               <FavoriteButton product={product} sourcePage="home" labels={t && { name, add: t.add, remove: t.remove }} />

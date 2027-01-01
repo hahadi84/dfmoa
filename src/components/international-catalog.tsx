@@ -8,7 +8,7 @@ import { FavoriteButton, useFavoriteProducts, useRecentProducts } from "./produc
 import { TravelerProductSearch, type PriceLookup } from "./traveler-product-search";
 import { ShoppingActionLink } from "./shopping-actions";
 import { amount, CurrencyPicker, PriceTime, RateNote } from "./international-prices";
-import { useObservationClock } from "./use-observation-clock";
+import { useObservationTime } from "./use-observation-clock";
 import { usePriceCollections } from "./use-collected-prices";
 import { localizedProductPath, productName } from "@/lib/international-products";
 import { market, marketStores } from "@/lib/international-copy";
@@ -54,7 +54,7 @@ export function InternationalCatalog({ items, initial, locale }: {
   const visible = useMemo(() => items.filter(item => category === "all" || item.category === category), [category, items]);
   const pages = Math.ceil(visible.length / pageSize);
   const slice = useMemo(() => visible.slice(page * pageSize, (page + 1) * pageSize), [visible, page]);
-  const now = useObservationClock(initial.asOf);
+  const { now, ready } = useObservationTime(initial.asOf);
 
   useEffect(() => {
     const node = catalog.current;
@@ -74,7 +74,7 @@ export function InternationalCatalog({ items, initial, locale }: {
     const item = items.find(item => item.id === id);
     const rows = loaded?.result?.offers ?? item?.offers ?? [];
     const productImageUrl = loaded?.result?.productImageUrl ?? item?.productImageUrl;
-    return { offers: recentOffers(id, rows, now), productImageUrl, unavailable: loaded?.unavailable };
+    return { offers: recentOffers(id, rows, now, loaded?.checks), productImageUrl, unavailable: loaded?.unavailable };
   };
 
   return <div className="airport-home intl-home"><div className="container">
@@ -105,7 +105,7 @@ export function InternationalCatalog({ items, initial, locale }: {
             <ShoppingActionLink locale={locale} source="traveler_catalog" kind="product" product={item.slug} href={localizedProductPath(product, locale)}>
               <SafeProductImage src={productImageUrl ?? offer?.imageUrl} alt="" categorySlug={item.category}/>
               <div><h3>{name}</h3>
-                {offer ? <><strong>{amount(offer, currency, locale)}</strong>
+                {offer ? <><strong><span data-nosnippet="" hidden={!ready}>{amount(offer, currency, locale)}</span></strong>
                   <small>{marketStores(locale)[offer.storeId].name} · <PriceTime offer={offer}/></small></> :
                   <small>{t.unavailable}</small>}
                 {unavailable && <small>{t.failure}</small>}

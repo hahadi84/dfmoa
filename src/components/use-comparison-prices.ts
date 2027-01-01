@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useObservationClock } from "./use-observation-clock";
+import { useObservationTime } from "./use-observation-clock";
 import { quoteRows } from "@/lib/compare-board";
 import type { ComparisonData } from "@/lib/comparison-data";
 import { products, getStoreById } from "@/lib/site-data";
@@ -23,7 +23,7 @@ function validFeed(feed: ComparisonData) {
 
 // Prices, demand and category totals update together, even between weekly releases.
 export function useComparisonPrices(initial: ComparisonData, builtAt = initial.asOf) {
-  const now = useObservationClock(builtAt);
+  const { now, ready } = useObservationTime(builtAt);
   const [data, setData] = useState(initial);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -44,7 +44,7 @@ export function useComparisonPrices(initial: ComparisonData, builtAt = initial.a
             const rows = next.rows.map(row => ({ ...row, image: row.image ?? photos.get(row.id) ?? null }));
             return { ...next, rows };
           });
-          setFailed(false);
+          setFailed(response.headers.get("X-Review-Fallback") === "1");
         }
       } catch {
         if (!controller.signal.aborted) setFailed(true);
@@ -58,5 +58,5 @@ export function useComparisonPrices(initial: ComparisonData, builtAt = initial.a
     return () => { controller.abort(); clearInterval(interval); document.removeEventListener("visibilitychange", refresh); };
   }, []);
   const rows = useMemo(() => quoteRows(data.rows, now), [data.rows, now]);
-  return { rows, demandAt: data.demandAt, now, failed };
+  return { rows, demandAt: data.demandAt, now, failed, ready };
 }

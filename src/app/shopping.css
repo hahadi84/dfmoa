@@ -111,6 +111,8 @@ details.benefit-application-panel { margin-block: 16px; background: #f7f9fb; pad
 .detail-grid .page-title, .detail-grid .fragrance-heading { margin: 0; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.4; letter-spacing: -.035em; text-wrap: pretty; }
 .detail-grid .page-description { margin-block: 12px 20px; font-size: 16px; line-height: 1.65; word-break: keep-all; }
 .detail-grid #public-prices { margin-bottom: 16px; }
+/* Static cards can be served long after their observations expire. */
+[data-wait-for-clock] [data-nosnippet] { visibility: hidden; }
 .product-checkout-note {
   display: flex;
   align-items: center;

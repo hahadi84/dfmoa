@@ -13,14 +13,14 @@ function unique(values: string[]) {
 }
 
 export function CategoryGrid({ catalog, initial }: { catalog: CatalogEntry[]; initial: ComparisonData }) {
-  const { rows: prices, failed } = useComparisonPrices(initial);
+  const { rows: prices, failed, ready } = useComparisonPrices(initial);
   const rows = useMemo(() => categoryRows(catalog, prices), [catalog, prices]);
-  return <>
+  return <div style={{ display: "contents" }} data-wait-for-clock={ready ? undefined : ""}>
     {failed && <p role="alert">최신 가격을 불러오지 못했습니다. 상품별 확인 시각을 참고하세요.</p>}
     <Suspense fallback={<FeaturedProductGrid rows={rows} />}>
       <CategoryFilterGrid rows={rows} />
     </Suspense>
-  </>;
+  </div>;
 }
 
 function CategoryFilterGrid({ rows }: { rows: CategoryProduct[] }) {

@@ -1,21 +1,23 @@
 import { preparePriceSnapshot } from "./product-offer-validation.mjs";
 import { buildSearchResultFromSnapshot } from "./price-snapshot-view";
 import type { ProductPriceSnapshot } from "./price-snapshot-types";
+import type { StoreChecks } from "./recent-offers";
 import { products } from "./site-data";
 
 type Demand = { generatedAt: string | null; windowDays: number; metric: string; products: { productSlug: string; count: number }[] };
 type Input = { snapshots: ProductPriceSnapshot[]; demand: Demand };
 
-export function comparisonData({ snapshots, demand }: Input) {
+export function comparisonData({ snapshots, demand }: Input, checks?: StoreChecks, now = Date.now()) {
   if (!Array.isArray(snapshots) || !Array.isArray(demand.products) ||
     demand.windowDays !== 7 || demand.metric !== "daily_tab_product_searches") throw new Error("Invalid comparison data");
   const entries = new Map(snapshots.map(snapshot => [snapshot.productId, snapshot]));
   const searches = new Map(demand.products.map(row => [row.productSlug, row.count]));
   const rows = products.flatMap(product => {
-    const snapshot = entries.get(product.id);
+    const snapshot = entries.get(product.id) ?? (checks?.some(row => row.productId === product.id)
+      ? { productId: product.id, productSlug: product.slug, categorySlug: product.categorySlug, query: product.query, sources: {} } : null);
     if (!snapshot || snapshot.productSlug !== product.slug) return [];
-    const verified = preparePriceSnapshot(product, snapshot);
-    const { offers, productImageUrl } = buildSearchResultFromSnapshot(product, verified);
+    const verified = preparePriceSnapshot(product, snapshot, now, checks);
+    const { offers, productImageUrl } = buildSearchResultFromSnapshot(product, verified, checks, now);
     const quotes = offers.flatMap(({ storeId, observedAt, krwPrice }) =>
       observedAt ? [{ storeId, observedAt, krwPrice }] : []);
     if (!quotes.length) return [];
@@ -26,7 +28,7 @@ export function comparisonData({ snapshots, demand }: Input) {
       image: productImageUrl ?? null, quotes,
     }];
   });
-  return { asOf: Date.now(), demandAt: demand.generatedAt, rows };
+  return { asOf: now, demandAt: demand.generatedAt, rows };
 }
 
 export type ComparisonData = ReturnType<typeof comparisonData>;

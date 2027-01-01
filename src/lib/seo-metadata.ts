@@ -1,10 +1,10 @@
 import { pilotBottle } from "./whisky-pilot.mjs";
 import type { Metadata } from "next";
 import { internationalProductIds, productLanguagePaths } from "@/lib/international";
-import { getSnapshotBestItem, formatSnapshotTimestamp } from "@/lib/price-snapshot-view";
+import { getSnapshotBestItem } from "@/lib/price-snapshot-view";
 import { observationState } from "./observation-policy.mjs";
 import { SITE_OPERATOR } from "@/lib/site-operator";
-import { formatKrw, getStoreById, type Category, type Product } from "@/lib/site-data";
+import { type Category, type Product } from "@/lib/site-data";
 import type { ProductPriceSnapshot } from "@/lib/price-snapshot-types";
 
 export const SITE_URL = SITE_OPERATOR.serviceUrl;
@@ -154,15 +154,11 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
     };
   }
 
-  const store = getStoreById(best.sourceId);
-  const priceKrw = Number(best.item.priceKrw ?? 0);
-  const fetchedAt = best.observedAt;
-  const dateLabel = formatSnapshotTimestamp(fetchedAt).slice(0, 10) || "최근";
-  const storeName = store?.shortName ?? best.sourceId;
+  // Static search descriptions can outlive an observation or a stock update.
 
   return {
     title: `${product.query} 면세점 가격 비교`,
-    description: `${product.query} 면세 공개가 ${formatKrw(priceKrw)} (${storeName}, ${dateLabel} 확인). 면세점별 공식 링크와 할인 조건을 비교하고, 재고와 최종 결제액은 판매처에서 확인하세요.`,
+    description: `${product.query} 면세 가격을 비교할 때는 ${buyingChecks[product.categorySlug]}부터 확인하세요. 면세점과 국내 쇼핑몰의 최종 결제액을 입력하면 차액을 비교할 수 있습니다.`,
     imagePath: `/og/product/${product.slug}.png`,
     hasPrice: true,
   };

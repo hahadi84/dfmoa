@@ -1,5 +1,5 @@
 import { buildPriceRangeSummary } from "./price-display";
-import { recentOffers } from "./recent-offers";
+import { recentOffers, type StoreChecks } from "./recent-offers";
 import { pilotBottle } from "./whisky-pilot.mjs";
 import { offerPickupAirports } from "./single-bottle-products";
 import { buildOfficialSearchUrl } from "@/lib/source-policy";
@@ -171,14 +171,13 @@ function buildSnapshotSourceHealth(
   };
 }
 
-export function buildSearchResultFromSnapshot(product: Product, snapshot?: ProductPriceSnapshot | null): SearchApiResponse {
+export function buildSearchResultFromSnapshot(product: Product, snapshot?: ProductPriceSnapshot | null, reviews?: StoreChecks, now = Date.now()): SearchApiResponse {
   const sourceEntries = getSourceEntries(snapshot);
   const observed = sourceEntries
     .flatMap(([sourceId, source]) => source.items.map((_, index) => buildOffer(sourceId as StoreId, source, product, index)))
     .filter((offer): offer is LiveOffer => Boolean(offer))
     .sort((left, right) => left.krwPrice - right.krwPrice);
-  const now = Date.now();
-  const offers = recentOffers(product.id, observed, now);
+  const offers = recentOffers(product.id, observed, now, reviews);
   const historicalOffers = !pilotBottle(product.id)
     ? observed.filter(offer => observationState(offer.observedAt, now) === "historical") : [];
   const firstFetchedAt = offers[0]?.updatedAt || formatSnapshotTimestamp(snapshot?.fetchedAt) || "";

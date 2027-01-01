@@ -11,8 +11,8 @@ export const ROYAL_SALUTE_SIGNATURE_SHILLA_ID = "shilla-" + royalSaluteShilla.sh
 const DO_SON_EDP_SHILLA_ID = "shilla-064113000627";
 
 // Older Shilla feed amounts for the standard bottle cannot be reconstructed from the title alone.
-export function hasPublicPriceEvidence(productId, storeId, item) {
- if (item.id?.startsWith("review-")) return matchesReviewedListing(productId, storeId, item);
+export function hasPublicPriceEvidence(productId, storeId, item, reviews) {
+ if (item.id?.startsWith("review-")) return matchesReviewedListing(productId, storeId, item, reviews);
  if (productId === "p17" && storeId === "shilla") return item.id === "shilla-001810000515" && item.manufacturerRef === "PG5401";
  if (productId === "p29" && storeId === "shilla") return item.id === ROYAL_SALUTE_SIGNATURE_SHILLA_ID;
  if (!matchesDoSonReference(productId, item.manufacturerRef)) return false;
@@ -176,11 +176,11 @@ export function getOfferMatchReason(product, item) {
 /** @param {{id:string,volume:string,brand?:string}} product @param {OfferIdentity} item */
 export function isVerifiedProductOffer(product, item) { return getOfferMatchReason(product,item) === null; }
 /** @template T @param {{id:string,volume:string}} product @param {T} snapshot @returns {T} */
-export function filterVerifiedSnapshot(product, snapshot) {
+export function filterVerifiedSnapshot(product, snapshot, reviews) {
  if (!snapshot || typeof snapshot !== 'object' || !('sources' in snapshot)) return snapshot;
  const value = /** @type {{sources:Record<string,any>}} */ (snapshot);
  const sources = Object.fromEntries(Object.entries(value.sources).map(([id,source]) => {
-  const verified = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item) && hasPublicPriceEvidence(product.id, id, item));
+  const verified = (source.items ?? []).filter(item => isVerifiedProductOffer(product,item) && hasPublicPriceEvidence(product.id, id, item, reviews));
   const items = id === 'shilla' ? verified.map(normalizeShillaSnapshotItem).filter(Boolean) : verified.filter(item => item.priceBasis === "guest");
   return [id,{...source,items,...(source.items?.length && !items.length ? {status:'error',error:'product_match_failed'} : {})}];
  }));
@@ -227,10 +227,10 @@ export function retainProductImage(product, current, previous) {
 }
 
 // Validate the feed before deciding whether a newer offer supersedes a review.
-/** @template T @param {{id:string,volume:string}} product @param {T} snapshot @param {number} [now] @returns {T} */
-export function preparePriceSnapshot(product, snapshot, now = Date.now()) {
+/** @template T @param {{id:string,volume:string}} product @param {T} snapshot @param {number} [now] @param {typeof import("../../data/official-store-checks.json")} [reviews] @returns {T} */
+export function preparePriceSnapshot(product, snapshot, now = Date.now(), reviews) {
  const verified = filterVerifiedSnapshot(product, snapshot);
  if (!verified?.sources) return verified;
  const productImage = snapshotPhoto(product, verified);
- return filterVerifiedSnapshot(product, applyStoreChecks({ ...verified, productImage }, now));
+ return filterVerifiedSnapshot(product, applyStoreChecks({ ...verified, productImage }, now, reviews), reviews);
 }
