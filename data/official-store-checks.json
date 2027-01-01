@@ -533,5 +533,33 @@
     "priceUsd": 135,
     "priceKrw": 180198,
     "soldOut": false
+  },
+  {
+    "productId": "p117",
+    "store": "shilla",
+    "checkedAt": "2027-01-01T02:02:16.345Z",
+    "id": "shilla-064113000598",
+    "brand": "딥티크",
+    "title": "오 드 뚜왈렛 도손 50ml",
+    "manufacturerRef": "DOSON50V2",
+    "url": "https://www.shilladfs.com/estore/kr/ko/p/5058179",
+    "priceBasis": "guest",
+    "priceUsd": 126,
+    "priceKrw": 168184,
+    "soldOut": false
+  },
+  {
+    "productId": "p117",
+    "store": "shinsegae",
+    "checkedAt": "2027-01-01T02:02:27.406Z",
+    "id": "shinsegae-103988000095",
+    "brand": "딥티크",
+    "title": "오 드 뚜왈렛 도손 50ml",
+    "manufacturerRef": "DOSON50V2",
+    "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
+    "priceBasis": "guest",
+    "priceUsd": 126,
+    "priceKrw": 168184,
+    "soldOut": false
   }
 ]
