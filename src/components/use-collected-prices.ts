@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { StoreChecks } from "@/lib/recent-offers";
 import type { SearchApiResponse } from "@/lib/search-types";
 
-type Collection = { productId: string; checks?: StoreChecks; reviewVersion?: string; result?: SearchApiResponse; unavailable?: boolean };
+export type Collection = { productId: string; checks?: StoreChecks; reviewVersion?: string; result?: SearchApiResponse; unavailable?: boolean; fallback?: boolean };
 type Collections = Partial<Record<string, Collection>>;
 
 export function useCollectedPrices(productId?: string) {
@@ -29,6 +29,7 @@ export function usePriceCollections(ids: readonly string[]) {
         });
         if (!response.ok) throw new Error("Collection unavailable");
         const data: Collection = await response.json();
+        data.fallback = response.headers.get("X-Review-Fallback") === "1";
         if (data.productId !== productId || !Array.isArray(data.result?.offers)) throw new Error("Invalid collection");
         if (!controller.signal.aborted) setCollections(previous => ({ ...previous, [productId]: data }));
       } catch {

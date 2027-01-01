@@ -1,23 +1,20 @@
 "use client";
 
-import { startTransition, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "@/components/app-link";
 import { FavoriteButton, useFavoriteProducts, useRecentProducts } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { SearchForm } from "@/components/search-form";
 import { trackEvent } from "@/lib/analytics";
 import { brandLandings } from "@/lib/seo-content";
-import { buildSearchApiPath } from "@/lib/search-api-url";
+import { usePriceCollections, type Collection } from "./use-collected-prices";
+import { useObservationClock } from "./use-observation-clock";
+import { recentOffers } from "@/lib/recent-offers";
+import { comparableQuotes } from "@/lib/purchase-comparison";
+import { PriceTarget } from "./price-target";
 import { buildSourcePrices, formatDisplayTimestamp, getAggregatePriceStatus, getComparableSourcePrices, getPriceStatusLabel, getPriceStatusTone } from "@/lib/source-policy";
 import { categories, formatKrw, getCategoryBySlug, getStoreById, products, type Product, type StoreId } from "@/lib/site-data";
-import type { SearchApiResponse, SourcePrice } from "@/lib/search-types";
-
-type FavoriteInsight = {
-  productSlug: string;
-  result: SearchApiResponse | null;
-  error: string | null;
-  isLoading: boolean;
-};
+import type { SourcePrice } from "@/lib/search-types";
 
 type FavoritesPageClientProps = {
   popularProducts: Product[];
@@ -43,78 +40,11 @@ export function FavoritesPageClient({ popularProducts, productImages }: Favorite
         .slice(0, 8),
     [productBySlug, recentProducts]
   );
-  const [insights, setInsights] = useState<Record<string, FavoriteInsight>>({});
-
-  useEffect(() => {
-    const targets = favoriteProducts.slice(0, 12);
-    const controller = new AbortController();
-
-    if (!targets.length) {
-      return () => controller.abort();
-    }
-
-    startTransition(() => {
-      setInsights((current) => {
-        const next = { ...current };
-
-        for (const product of targets) {
-          next[product.slug] = {
-            productSlug: product.slug,
-            result: current[product.slug]?.result ?? null,
-            error: null,
-            isLoading: true,
-          };
-        }
-
-        return next;
-      });
-    });
-
-    targets.forEach(async (product) => {
-      try {
-        const response = await fetch(buildSearchApiPath(product.query, { productId: product.slug }), {
-          signal: controller.signal,
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const result = (await response.json()) as SearchApiResponse;
-
-        startTransition(() => {
-          setInsights((current) => ({
-            ...current,
-            [product.slug]: {
-              productSlug: product.slug,
-              result,
-              error: null,
-              isLoading: false,
-            },
-          }));
-        });
-      } catch (fetchError) {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        startTransition(() => {
-          setInsights((current) => ({
-            ...current,
-            [product.slug]: {
-              productSlug: product.slug,
-              result: null,
-              error: fetchError instanceof Error ? fetchError.message : "가격 상태를 확인하지 못했습니다.",
-              isLoading: false,
-            },
-          }));
-        });
-      }
-    });
-
-    return () => controller.abort();
-  }, [favoriteProducts]);
+  const [limit,setLimit] = useState(12);
+  const visible = favoriteProducts.slice(0,limit);
+  const ids = useMemo(()=>favoriteProducts.slice(0,limit).map(product=>product.id),[favoriteProducts,limit]);
+  const insights = usePriceCollections(ids);
+  const now = useObservationClock(0);
 
   return (
     <div className="favorites-page">
@@ -122,22 +52,22 @@ export function FavoritesPageClient({ popularProducts, productImages }: Favorite
         <span className="eyebrow">Retention</span>
         <h1 className="page-title">관심상품</h1>
         <p className="page-description">
-          다시 확인할 상품의 최근 확인 공개가, 면세점별 source status, 가격 기준 시각, 예상 실결제가 계산 진입점을
-          한곳에 모았습니다.
+          목표가를 저장하고 다시 방문하면 최근 확인한 공개가와의 차이를 볼 수 있습니다.
         </p>
         <SearchForm compact />
       </div>
 
       {favoriteProducts.length ? (
         <div className="favorite-insight-grid">
-          {favoriteProducts.map((product) => (
+          {visible.map((product) => (
             <FavoriteInsightCard
               key={product.slug}
               product={product}
               imageUrl={productImages[product.id]}
-              insight={insights[product.slug]}
+              insight={insights[product.id]} now={now}
             />
           ))}
+          {limit < favoriteProducts.length && <button className="ghost-button" type="button" onClick={()=>setLimit(n=>n+12)}>관심상품 더 보기</button>}
         </div>
       ) : (
         <EmptyFavoritesState recentProducts={recentKnownProducts} popularProducts={popularProducts} productImages={productImages} />
@@ -172,15 +102,17 @@ export function FavoritesPageClient({ popularProducts, productImages }: Favorite
 function FavoriteInsightCard({
   product,
   imageUrl,
-  insight,
+  insight, now,
 }: {
   product: Product;
   imageUrl?: string;
-  insight?: FavoriteInsight;
+  insight?: Collection; now:number;
 }) {
+  const offers = insight?.result ? recentOffers(product.id, insight.result.offers.filter(row=>row.status!=="soldout"),now,insight.checks) : [];
+  const price = !insight?.unavailable && !insight?.fallback ? comparableQuotes(offers,now)[0]?.krwPrice : undefined;
   const sourcePrices = insight?.result
     ? buildSourcePrices({
-        offers: insight.result.offers,
+        offers, now,
         statuses: insight.result.statuses,
         query: product.query,
       })
@@ -208,7 +140,7 @@ function FavoriteInsightCard({
       <div className="favorite-price-row">
         <div>
           <span className={`status-chip ${getPriceStatusTone(aggregateStatus)}`}>
-            {insight?.isLoading ? "가격 확인 중" : getPriceStatusLabel(aggregateStatus)}
+            {!insight ? "가격 확인 중" : getPriceStatusLabel(aggregateStatus)}
           </span>
           <strong>{lowestPrice?.price ? formatKrw(lowestPrice.price) : "원본 확인 필요"}</strong>
           <small>
@@ -221,9 +153,10 @@ function FavoriteInsightCard({
         </Link>
       </div>
 
+      <PriceTarget product={product} price={price} list />
       <SourceStatusSummary sourcePrices={sourcePrices} />
 
-      {insight?.error ? <p className="form-message is-error">가격 상태를 불러오지 못했습니다. 원본 링크로 확인해 주세요.</p> : null}
+      {insight?.unavailable || insight?.fallback ? <p className="form-message is-error">가격 상태를 불러오지 못했습니다. 원본 링크로 확인해 주세요.</p> : null}
 
       <div className="favorite-card-actions">
         <Link className="ghost-button" href={`/search?q=${encodeURIComponent(product.query)}`}>
@@ -255,7 +188,7 @@ function FavoriteInsightCard({
 
 function SourceStatusSummary({ sourcePrices }: { sourcePrices: SourcePrice[] }) {
   if (!sourcePrices.length) {
-    return <p className="section-copy">면세점별 source status를 확인하는 중입니다.</p>;
+    return <p className="section-copy">면세점별 가격 확인 상태를 확인하는 중입니다.</p>;
   }
 
   return (
@@ -285,7 +218,7 @@ function EmptyFavoritesState({
       <span className="eyebrow">Start Here</span>
       <h2 className="card-title">아직 관심상품이 없습니다.</h2>
       <p className="section-copy">
-        인기 상품이나 최근 본 상품에서 관심상품을 추가하면 가격 기준 시각, source status, 예상 실결제가 계산을
+        인기 상품이나 최근 본 상품에서 관심상품을 추가하면 가격 기준 시각, 가격 확인 상태, 예상 실결제가 계산을
         빠르게 다시 확인할 수 있습니다.
       </p>
 

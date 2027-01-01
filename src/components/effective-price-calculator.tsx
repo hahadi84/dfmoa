@@ -68,9 +68,13 @@ export function EffectivePriceCalculator({
   product,
   pricedSources,
   events = [],
+  canTransfer,
+  onTransfer,
 }: {
   product: Product;
   pricedSources: SourcePrice[];
+  canTransfer?: (source: SourcePrice) => boolean;
+  onTransfer?: (store: string, amount: number) => void;
   events?: import("@/lib/calculator-events").CalculatorEvent[];
 }) {
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
@@ -147,7 +151,7 @@ export function EffectivePriceCalculator({
           <span className="eyebrow">Estimate</span>
           <h2 className="card-title">예상 실결제가 계산기</h2>
           <p className="section-copy">
-            면세점 공개가에서 선택한 혜택을 뺀 예상액입니다. 최종 금액은 위의 실결제액 직접 비교에 입력하세요.
+            면세점 공개가에서 선택한 혜택을 뺀 예상액입니다. 결제 전 적용 조건을 확인하세요.
           </p>
         </div>
         <span className="status-chip is-limited">참고 계산</span>
@@ -260,6 +264,11 @@ export function EffectivePriceCalculator({
         </div>
       </div>
 
+      {estimate && selectedSource && canTransfer?.(selectedSource) && onTransfer && estimate.estimatedFinalPrice > 0 &&
+        <button type="button" className="ghost-button" id="transfer-estimate"
+          onClick={() => onTransfer(selectedSource.sourceId, estimate.estimatedFinalPrice)}>
+          {selectedStore?.shortName} 예상액으로 비교하기
+        </button>}
       {activeEvents.length > 0 && <section className="estimate-details" aria-label="수집한 공식 행사">
         <h3>{selectedStore?.shortName}에서 확인할 행사</h3>
         <p>상품 제외 조건과 본인 자격을 확인한 뒤 사용 가능한 쿠폰 금액을 입력하세요.</p>

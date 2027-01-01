@@ -6,14 +6,15 @@ import { recentOffers } from "@/lib/recent-offers";
 import { formatObservationTime, observationState } from "@/lib/observation-policy.mjs";
 import { soldOutChecks } from "@/lib/store-checks.mjs";
 import { findOtherSpecs } from "@/lib/catalog-variants";
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { comparableQuotes } from "@/lib/purchase-comparison";
 import { BenefitApplicationPanel } from "@/components/benefit-application-panel";
 import { CategoryTravelNotice } from "@/components/category-travel-notice";
 import { RelatedProducts } from "./related-products";
 import type { RelatedProduct } from "@/lib/related-products";
 import { ContentContextCard } from "@/components/content-context-card";
 import { DomesticPricePanel } from "@/components/domestic-price-panel";
-import { CheckoutComparison } from "@/components/checkout-comparison";
+import { CheckoutComparison, type CheckoutHandle } from "@/components/checkout-comparison";
 import { EffectivePriceCalculator } from "@/components/effective-price-calculator";
 import Link from "@/components/app-link";
 import { OfferTable } from "@/components/offer-table";
@@ -26,6 +27,7 @@ import { shinsegaeDetail } from "@/lib/shinsegae-product-details.mjs";
 import { tsuyosaModels } from "@/lib/tsuyosa.mjs";
 import { HistoricalCollectedPrices, PriceRangeSummary } from "@/components/price-range-summary";
 import { PriceLoadingCard } from "@/components/price-loading-card";
+import { PriceTarget } from "./price-target";
 import { FavoriteButton, RecentProductsTracker } from "@/components/product-actions";
 import { SafeProductImage } from "@/components/product-image";
 import { SourceHealthPanel } from "@/components/source-health-panel";
@@ -87,6 +89,7 @@ export function ProductPageClient({
 }: ProductPageClientProps) {
   useEffect(() => { recordSearchArrival(product); }, [product]);
   const pilot = Boolean(pilotBottle(product.id));
+  const checkout = useRef<CheckoutHandle>(null);
   const collectedComparison = usesCollectedComparison(product.id);
   const otherStrengths = product.categorySlug === "perfume" ? findOtherSpecs(product.query) : [];
   const [likeTarget, setLikeTarget] = useState<HTMLSpanElement | null>(null);
@@ -234,6 +237,8 @@ export function ProductPageClient({
   const sourcePrices = buildSourcePrices({ offers, statuses, query: product.query, now });
   const estimateSources = getComparableSourcePrices(sourcePrices);
   const showEstimate = !isLoading && !blockingError && !datesPending && estimateSources.length > 0;
+  const usable = ready && daily && !blockingError && !collection?.unavailable && !collection?.fallback
+    ? comparableQuotes(offers.filter(q => q.status !== "soldout"), now) : [];
   const isRoyalSalute = product.slug === "royal-salute-21-700ml";
   const isBallantines = product.slug === "ballantines-21-700ml";
   const hasComparisonIntro = isRoyalSalute || Boolean(bottleComparison) || isBallantines;
@@ -286,7 +291,9 @@ export function ProductPageClient({
             {historyRows.length > 0 && <a className="text-link" href="#price-history">지난 가격 기록 보기</a>}
           </div>
         )}
-        <CheckoutComparison key={"checkout-" + product.slug} slug={product.slug} volume={product.volume} hasPrice={datesPending || showEstimate} />
+        <CheckoutComparison key={"checkout-" + product.slug} slug={product.slug} volume={product.volume} hasPrice={datesPending || showEstimate}
+          ref={checkout} quotes={usable} history={initialResult?.history} now={now} />
+        <PriceTarget key={"goal-"+product.slug} product={product} price={usable[0]?.krwPrice} />
         {product.id === "p52" && <section className="model-checks" aria-label="다이얼별 모델 번호">
           {tsuyosaModels.map(model => (
             <div key={model.ref}>
@@ -388,7 +395,9 @@ export function ProductPageClient({
         </details>}
 
         {showEstimate ? (
-          <EffectivePriceCalculator events={events} product={product} pricedSources={estimateSources} />
+          <EffectivePriceCalculator key={"estimate-"+product.slug} events={events} product={product} pricedSources={estimateSources}
+            canTransfer={source => usable.some(q => q.storeId === source.sourceId && q.krwPrice === source.price)}
+            onTransfer={(store, amount) => checkout.current?.applyEstimate(store, amount)} />
         ) : null}
 
 

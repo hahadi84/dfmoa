@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const effectiveDate = "2026-04-20";
-const updatedDate = "2026-12-28 (이용 경로 분석 및 외부 서비스 목록 수정)";
+const updatedDate = "2027-01-01 (관심상품 목표가의 브라우저 저장 안내)";
 
 const collectionRows = [
   ["기존 신청", "이메일 주소", "기존 리포트·가격 알림 신청자의 수신거부 처리 (신규 접수 종료)"],
@@ -31,6 +31,7 @@ const processorRows = [
 ];
 
 const cookieRows = [
+  ["dfmoa:favorites (브라우저 저장소)", "관심상품과 목표가를 이 브라우저에서 비교합니다. 목표가는 브라우저에만 저장하며 서버로 전송하지 않습니다.", "관심 해제 또는 사이트 데이터 삭제 시까지", "관심상품에서 목표가 삭제 또는 관심 해제"],
   [
     "_ga, _ga_*",
     `Google Analytics 4 방문 분석 (측정 ID ${SITE_OPERATOR.analyticsMeasurementId})`,

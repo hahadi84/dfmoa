@@ -1,6 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useImperativeHandle, useRef, useState, type Ref } from "react";
+import type { LiveOffer, SearchHistorySummary } from "@/lib/search-types";
+import { checkoutStores, comparableQuotes, fillPublic, linkedEntries, quoteKey, validAmount, type CheckoutEntry } from "@/lib/purchase-comparison";
+import { PurchaseSummary } from "./purchase-summary";
 import { ArrowLeftRight, Calculator, ChevronDown, LockKeyhole, Plus, RotateCcw, X } from "lucide-react";
 import { checkoutCopy } from "@/lib/checkout-copy";
 import { compareCheckoutAmounts, parseCheckoutAmount } from "@/lib/checkout-comparison.mjs";
@@ -10,18 +13,24 @@ import { DiscountFields, JapanFields, PackFields } from "./checkout-tools";
 import { SerumGuide } from "./serum-guide";
 import styles from "./checkout-comparison.module.css";
 
-type Props = { hasPrice: boolean; locale?: keyof typeof checkoutCopy; volume: string; slug: string };
+export type CheckoutHandle = { applyEstimate: (store:string, amount:number) => void };
+type Props = { hasPrice: boolean; locale?: keyof typeof checkoutCopy; volume: string; slug: string;
+  quotes?:LiveOffer[]; history?:SearchHistorySummary; now?:number; ref?:Ref<CheckoutHandle> };
 const emptyJapan = { yen: "", rate: "", fee: "" };
 const emptyDiscount = { base: "", coupon: "", percent: true, cap: "", points: "", card: "" };
 
-export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Props) {
+export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug, quotes = [], history, now = 0, ref }: Props) {
   const t = checkoutCopy[locale];
   const u = toolsCopy[locale];
   const firstField = useRef<HTMLInputElement>(null);
   const summary = useRef<HTMLDivElement>(null);
   const compareButton = useRef<HTMLButtonElement>(null);
-  const [amounts, setAmounts] = useState(() => t.stores.map(() => ""));
-  const [estimates, setEstimates] = useState(() => t.stores.map(() => false));
+  const [entries, setEntries] = useState<CheckoutEntry[]>(() => t.stores.map(() => ({ value:"" })));
+  const active = linkedEntries(entries, quotes);
+  const stale = entries.some((e,i) => e !== active[i]);
+  const amounts = active.map(e => e.value);
+  const estimates = active.map(e => e.estimate);
+  const [notice, setNotice] = useState("");
   const [mode, setMode] = useState(0);
   const [japan, setJapan] = useState<typeof emptyJapan | null>(null);
   const [selected, setSelected] = useState(0);
@@ -52,9 +61,44 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
   });
 
   function change(index: number, value: string, estimate = false) {
-    setAmounts(previous => previous.map((old, i) => i === index ? value : old));
-    setEstimates(previous => previous.map((old, i) => i === index ? estimate : old));
+    setEntries(active.map((old,i) => i === index ? {value,estimate} : old));
+    setNotice("");
   }
+
+  function reveal() {
+    setExpanded(true);
+    setMode(0);
+    requestAnimationFrame(() => {
+      compareButton.current?.focus({preventScroll:true});
+      compareButton.current?.closest("section")?.scrollIntoView({block:"start"});
+    });
+  }
+  function importPrices(at:number) {
+    const safe = comparableQuotes(quotes, at);
+    const filled = fillPublic(linkedEntries(entries, safe),safe);
+    setEntries(filled);
+    setNotice(!safe.length ? "공개가 확인 기간이 지났습니다." :
+      filled.some((e,i) => e.value && !amounts[i].trim()) ? "빈칸에 로그인 전 공개가를 넣었습니다. 할인 후 금액으로 수정하세요." : "입력한 금액을 유지했습니다.");
+    reveal();
+  }
+  useImperativeHandle(ref, () => ({
+    applyEstimate(store, amount) {
+      const safe = comparableQuotes(quotes, Date.now());
+      const source = safe.find(q => q.storeId === store);
+      const i = checkoutStores.findIndex(id => id === store);
+      const current = linkedEntries(entries,safe);
+      if (!source || i < 0 || !validAmount(amount)) {
+        setNotice("예상액을 넣지 못했습니다. 공개가와 할인 조건을 다시 확인하세요.");
+      } else if (current[i].value.trim() && !current[i].basis) {
+        setNotice(t.stores[i]+"의 입력값을 유지했습니다. 바꾸려면 이 칸을 비운 뒤 다시 시도하세요.");
+      } else {
+        current[i] = {value:amount.toLocaleString("ko-KR"),estimate:true,basis:quoteKey(source)};
+        setNotice(t.stores[i]+" 예상액을 넣었습니다. 다른 판매처의 금액도 비교해 보세요.");
+      }
+      setEntries(current);
+      reveal();
+    }
+  }));
 
   function won(amount: number) {
     const number = amount > 0 && amount < 0.01 ? "<0.01" : amount.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
@@ -62,8 +106,8 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
   }
 
   function reset() {
-    setAmounts(t.stores.map(() => ""));
-    setEstimates(t.stores.map(() => false));
+    setEntries(t.stores.map(() => ({value:""})));
+    setNotice("");
     setDiscounts(t.stores.map(() => emptyDiscount));
     setSelected(0);
     setJapan(null);
@@ -83,6 +127,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
   }
 
   return <>
+    {quotes.length > 0 && <PurchaseSummary quotes={quotes} history={history} slug={slug} now={now} onImport={importPrices}/>}
     {serum && <SerumGuide openPacks={openPacks} />}
     <section id="checkout-comparison" className={styles.panel} aria-labelledby="checkout-toggle" data-nosnippet="">
       <h2 className={styles.heading}>
@@ -94,6 +139,8 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
         </button>
       </h2>
       <div id="checkout-body" hidden={!open}>
+        {(stale || notice) && <p className={styles.transfer} role="status">{stale
+          ? "공개가가 달라졌거나 확인 기간이 지나 연결된 금액을 비웠습니다. 다시 확인해 주세요." : notice}</p>}
         <div className={styles.modes} role="group" aria-label={t.title}>
           {u.modes.map((label, i) => <button type="button" key={label} id={"checkout-mode-" + i}
             ref={i === 0 ? compareButton : i === 2 ? packButton : undefined} aria-pressed={mode === i}
@@ -114,7 +161,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
                 const id = "checkout-amount-" + index;
                 return (
                   <div className={styles.row} key={store}>
-                    <label htmlFor={id}>{store}{estimates[index] && <small className={styles.estimate}>{u.estimate}</small>}</label>
+                    <label htmlFor={id}>{store}{(estimates[index] || active[index].basis) && <small className={styles.estimate}>{estimates[index] ? u.estimate : "공개가"}</small>}</label>
                     <div className={styles.money}>
                       <input id={id} ref={index === 0 ? firstField : undefined}
                         type="text" inputMode="numeric" autoComplete="off" enterKeyHint="done"
@@ -127,7 +174,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
                         onChange={event => change(index, event.currentTarget.value)}
                         onBlur={event => {
                           const value = parseCheckoutAmount(event.currentTarget.value);
-                          if (value) change(index, value.toLocaleString("ko-KR"), estimates[index]);
+                          if (value && !active[index].basis) change(index, value.toLocaleString("ko-KR"), estimates[index]);
                         }}
                         onKeyDown={event => {
                           if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
@@ -159,6 +206,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
                   <span className={styles.caption}>{!result.gaps.length ? t.equal : result.winners.length > 1 ? t.tied : t.lowest}</span>
                   <strong className={styles.best}>{result.winners.map(i => stores[i]).join(" · ")}</strong>
                   <strong className={styles.total}>{won(result.lowest)}</strong>
+                  {active.some(e => e.basis && !e.estimate) && <p className={styles.help}>로그인 전 공개가가 포함되어 있습니다.</p>}
                   {result.gaps.length > 0 && (
                     <div className={styles.differences}>
                       <span className={styles.caption}>{t.gap}</span>

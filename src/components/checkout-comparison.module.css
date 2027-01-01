@@ -34,6 +34,7 @@
 .chevron { margin-left: auto; }
 .toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 .hint { padding: 0 20px 16px; color: var(--color-text-secondary); }
+.panel .transfer { padding: 0 20px 12px; color: var(--color-accent); font-size: 14px; }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);

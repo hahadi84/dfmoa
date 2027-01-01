@@ -7,6 +7,7 @@ export const STORAGE_EVENT_NAME = "dfmoa-storage-change";
 export const MAX_RECENT_PRODUCTS = 20;
 
 export type FavoriteProduct = {
+  targetKrw?: number;
   productId: string;
   slug: string;
   brand: string;
@@ -61,6 +62,8 @@ function toFavoriteProduct(value: unknown): FavoriteProduct | null {
     slug,
     brand,
     name,
+    targetKrw: typeof value.targetKrw === "number" && Number.isSafeInteger(value.targetKrw) &&
+      value.targetKrw > 0 && value.targetKrw <= 9_999_999_999 ? value.targetKrw : undefined,
     volume: getString(value.volume),
     category: getString(value.category) ?? getString(value.categorySlug),
     imageUrl: getString(value.imageUrl) ?? null,
@@ -95,7 +98,8 @@ function toRecentProduct(value: unknown): RecentProduct | null {
 }
 
 export function canUseLocalStorage() {
-  return typeof window !== "undefined" && Boolean(window.localStorage);
+  try { return typeof window !== "undefined" && Boolean(window.localStorage); }
+  catch { return false; }
 }
 
 export function emitRetentionStorageChange() {
@@ -140,16 +144,27 @@ export function readRecentProducts(snapshot = getRawStorageSnapshot(RECENT_PRODU
 
 export function writeFavoriteProducts(products: FavoriteProduct[]) {
   if (!canUseLocalStorage()) {
-    return;
+    return false;
   }
 
   try {
     const deduped = Array.from(new Map(products.map((product) => [product.slug, product])).values());
     window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(deduped));
     emitRetentionStorageChange();
+    return true;
   } catch {
-    // Ignore storage quota/private mode errors. The UI can continue without persistence.
+    return false;
   }
+}
+
+export function saveTarget(product: Product, targetKrw?: number) {
+  if (targetKrw !== undefined && (!Number.isSafeInteger(targetKrw) || targetKrw <= 0 || targetKrw > 9_999_999_999)) return false;
+  const rows = readFavoriteProducts();
+  if (!rows.some(row => row.slug === product.slug)) {
+    if (targetKrw === undefined) return true;
+    rows.unshift(productToFavorite(product));
+  }
+  return writeFavoriteProducts(rows.map(row => row.slug === product.slug ? {...row,targetKrw} : row));
 }
 
 export function writeRecentProducts(products: RecentProduct[]) {
