@@ -88,6 +88,8 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(snapshot): $(date -u +'%Y-%m-%dT%H:%MZ') [skip netlify]"
+            git fetch --no-tags origin refs/heads/main
+            node scripts/prepare-recovery-push.mjs --snapshot
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
