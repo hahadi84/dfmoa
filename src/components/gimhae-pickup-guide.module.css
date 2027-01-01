@@ -58,14 +58,18 @@
   margin-bottom: 6px;
 }
 
-.page a {
+.korean { line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.korean .note a { text-decoration: underline; text-underline-offset: 3px; }
+.korean .note { margin-bottom: 18px; }
+.korean .actions a { color: var(--accent-strong); }
+.page a, .counters a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
 }
 
-.page a svg { flex-shrink: 0; }
+.page a svg, .counters a svg { flex-shrink: 0; }
 .actions {
   display: flex;
   flex-wrap: wrap;

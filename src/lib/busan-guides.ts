@@ -1,6 +1,7 @@
 export const stationStatusCheckedAt = "2026-11-26";
 export const jaGimhaePickup = {
   checkedAt: "2026-12-29",
+  updatedAt: "2027-01-01",
   shillaPickup: "https://www.shilladfs.com/comm/kr/ja/shoppingGuideStep3",
   shillaOrder: "https://www.shilladfs.com/comm/kr/ja/shoppingGuideStep2",
   lotteHelp: "https://jpn.lps.lottedfs.com/kr/customer/csSubMain",
@@ -41,7 +42,7 @@ export const busanCopy = {
   station:"釜山駅で買うお土産｜KTX乗車前の東柏商会ガイド",airport:"金海空港の免税品受け取り｜新羅・ロッテの場所と時間",
   stationQ:"KTXに乗る前、釜山駅の土産店は営業している？",airportQ:"注文の締め切りと当日の持ち物",
   stationDesc:"釜山駅でKTXに乗る前に、駅前広場の土産店に立ち寄れるか確認。運営元の開店案内と問い合わせ先を掲載しています。",
-  airportDesc:"釜山・金海国際空港（PUS）で予約した免税品を受け取る方へ。新羅とロッテの引渡場の場所、受取時間の目安、電話番号、引換券の準備と注文締め切りの確認方法を紹介します。",
+  airportDesc:"釜山・金海国際空港（PUS）の出発予定時刻から、新羅とロッテの免税品を受け取る時間の目安を計算できます。引渡場の場所、電話番号、引換券と注文締め切りの確認方法も紹介します。",
   intro:"釜山観光の公式サイトでは、東柏商会はKTX駅舎の外、駅前広場の106号室に掲載されています。2026年11月26日に確認した運営元の案内では、同じ住所の「釜山スーパー」は12月開店予定です。それまでの営業状況は案内されていないため、駅を出る前にお問い合わせください。",
   operator:"運営元の開店案内・電話番号を確認（韓国語）",
   labels:["お土産と贈る相手","持ち運びの目安","単価・入数"],

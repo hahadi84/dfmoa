@@ -7,6 +7,7 @@ import { compareCheckoutAmounts, parseCheckoutAmount } from "@/lib/checkout-comp
 import { initialPacks, japanTotal } from "@/lib/checkout-tools.mjs";
 import { toolsCopy } from "@/lib/checkout-tools-copy";
 import { DiscountFields, JapanFields, PackFields } from "./checkout-tools";
+import { SerumGuide } from "./serum-guide";
 import styles from "./checkout-comparison.module.css";
 
 type Props = { hasPrice: boolean; locale?: keyof typeof checkoutCopy; volume: string; slug: string };
@@ -25,7 +26,14 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
   const [japan, setJapan] = useState<typeof emptyJapan | null>(null);
   const [selected, setSelected] = useState(0);
   const [discounts, setDiscounts] = useState(() => t.stores.map(() => emptyDiscount));
-  const [packs, setPacks] = useState(() => initialPacks(volume));
+  const serum = locale === "ko" && slug === "estee-lauder-anr-100ml";
+  const packButton = useRef<HTMLButtonElement>(null);
+  function startingPacks() {
+    const value = initialPacks(volume);
+    if (serum) value.b.count = "2";
+    return value;
+  }
+  const [packs, setPacks] = useState(startingPacks);
   // Follow availability until the shopper interacts, then keep their working view stable.
   const [expanded, setExpanded] = useState<boolean | null>(null);
   const open = expanded ?? !hasPrice;
@@ -59,13 +67,23 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
     setDiscounts(t.stores.map(() => emptyDiscount));
     setSelected(0);
     setJapan(null);
-    setPacks(initialPacks(volume));
+    setPacks(startingPacks());
     setMode(0);
     if (mode === 0) firstField.current?.focus();
     else compareButton.current?.focus();
   }
 
-  return (
+  function openPacks() {
+    setExpanded(true);
+    setMode(2);
+    requestAnimationFrame(() => {
+      packButton.current?.focus({ preventScroll: true });
+      packButton.current?.closest("section")?.scrollIntoView({ block: "start" });
+    });
+  }
+
+  return <>
+    {serum && <SerumGuide openPacks={openPacks} />}
     <section id="checkout-comparison" className={styles.panel} aria-labelledby="checkout-toggle" data-nosnippet="">
       <h2 className={styles.heading}>
         <button id="checkout-toggle" className={styles.toggle} type="button"
@@ -78,7 +96,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
       <div id="checkout-body" hidden={!open}>
         <div className={styles.modes} role="group" aria-label={t.title}>
           {u.modes.map((label, i) => <button type="button" key={label} id={"checkout-mode-" + i}
-            ref={i === 0 ? compareButton : undefined} aria-pressed={mode === i}
+            ref={i === 0 ? compareButton : i === 2 ? packButton : undefined} aria-pressed={mode === i}
             onClick={() => { setExpanded(true); setMode(i); }}>{label}</button>)}
         </div>
         {mode === 1 ? <DiscountFields locale={locale} won={won} selected={selected} select={setSelected}
@@ -88,7 +106,7 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
             change(selected, amount.toLocaleString("ko-KR"), true);
             setMode(0);
             compareButton.current?.focus();
-          }}/> : mode === 2 ? <PackFields locale={locale} won={won} packs={packs} change={setPacks} choices={choices}/> : <>
+          }}/> : mode === 2 ? <PackFields serum={serum} locale={locale} won={won} packs={packs} change={setPacks} choices={choices}/> : <>
           <p id="checkout-hint" className={styles.hint}>{t.hint}</p>
           <div className={styles.layout}>
             <div className={styles.fields} role="group" aria-labelledby="checkout-toggle" aria-describedby="checkout-hint">
@@ -179,5 +197,5 @@ export function CheckoutComparison({ hasPrice, locale = "ko", volume, slug }: Pr
         </div>
       </div>
     </section>
-  );
+  </>;
 }

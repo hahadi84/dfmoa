@@ -121,7 +121,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     modified.set(`/${locale}${shoppingPaths.gifts}`, shoppingRevision);
   }
   modified.set("/en/guide/incheon-duty-free-pickup", `${EN_INCHEON_PICKUP_CHECKED}T00:00:00+09:00`);
-  modified.set(`/ja${shoppingPaths.airport}`, `${jaGimhaePickup.checkedAt}T00:00:00+09:00`);
+  for (const airport of airportGuides) {
+    if (airport.publishedAt) modified.set(`/airport/${airport.slug}`, `${airport.updatedAt}T00:00:00+09:00`);
+  }
+  modified.set(`/ja${shoppingPaths.airport}`, `${jaGimhaePickup.updatedAt}T00:00:00+09:00`);
   const productAlternates = new Map<string, Record<string, string>>();
   for (const product of products.filter(item => internationalProductIds.includes(item.id))) {
     const paths = productLanguagePaths(`/product/${product.slug}`);

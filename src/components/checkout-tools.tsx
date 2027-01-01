@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { checkoutCopy } from "@/lib/checkout-copy";
+import { parseCheckoutAmount } from "@/lib/checkout-comparison.mjs";
 import { toolsCopy } from "@/lib/checkout-tools-copy";
 import { comparePacks, discountedTotal, initialPacks, japanTotal } from "@/lib/checkout-tools.mjs";
 import styles from "./checkout-comparison.module.css";
@@ -115,7 +116,8 @@ export function DiscountFields({ locale, won, selected, select, draft, change, p
   </>;
 }
 
-export function PackFields({ locale, won, packs, change, choices }: Format & {
+export function PackFields({ locale, won, packs, change, choices, serum }: Format & {
+  serum: boolean;
   packs: Packs; change: (v: Packs) => void; choices: { label: string; amount: number }[];
 }) {
   const t = checkoutCopy[locale], u = toolsCopy[locale];
@@ -126,9 +128,14 @@ export function PackFields({ locale, won, packs, change, choices }: Format & {
   const label = quantity(each ? 1 : 10);
   const per = locale === "en" || locale === "zh" ? u.per + label : label + u.per;
   const common = result?.common;
+  const bottles = serum && packs.unit === "ml" && [packs.a, packs.b].every(p => Number(p.size) === 100)
+    && ["1", "2"].includes(packs.a.count) && packs.b.count === "2";
+  const totals = bottles && result ? [Number(parseCheckoutAmount(packs.a.price)), Number(parseCheckoutAmount(packs.b.price))] : null;
   const bad = Object.values(invalid).some(group => Object.values(group).some(Boolean));
   return <>
-    <p className={styles.hint}>{each ? u.noSize : u.packHint}</p>
+    <p className={styles.hint}>{bottles
+      ? "A에는 단품 " + packs.a.count + "병의 결제 총액을, B에는 듀오 한 세트의 결제 총액을 입력하세요."
+      : each ? u.noSize : u.packHint}</p>
     <div className={styles.measure}>
       <label htmlFor="pack-unit">{u.measure}</label>
       <select className={styles.select} id="pack-unit" value={packs.unit}
@@ -165,11 +172,20 @@ export function PackFields({ locale, won, packs, change, choices }: Format & {
         {result.rows.map(({amount,unitPrice}, i) => <div key={i} className={styles.pair}>
           <span>{i === 0 ? "A" : "B"} · {quantity(amount)}</span><strong>{won(unitPrice)}</strong>
         </div>)}
+        {totals && <div className={styles.pair}>
+          <span>100ml 한 병당</span>
+          <strong>A {won(totals[0] / Number(packs.a.count))} · B {won(totals[1] / 2)}</strong>
+        </div>}
         {result.winner && <div className={styles.pair}><span>{u.difference}</span><strong>{won(result.difference)}</strong></div>}
         {common && result.winner && <div className={styles.equivalent}>
           <span>{u.basis} · {quantity(common.quantity)} ({common.smaller} × {common.copies})</span>
           <strong>{result.winner} · {won(common.difference)} {u.cheaper}</strong>
         </div>}
+        {totals && packs.a.count === "1" && <p className={styles.help}>
+          {totals[1] === totals[0] ? "듀오와 단품 한 병의 결제 총액이 같습니다."
+            : "듀오의 결제 총액은 단품 한 병보다 " + won(Math.abs(totals[1] - totals[0])) + (totals[1] > totals[0] ? " 더 높습니다." : " 더 낮습니다.")}
+          {" "}200ml 비교는 같은 할인가로 단품을 두 번 살 수 있다고 가정합니다.
+        </p>}
       </> : <strong className={bad ? styles.error : styles.caption}>{bad ? t.error : u.fillPacks}</strong>}
     </div>
   </>;

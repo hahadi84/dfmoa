@@ -15,6 +15,7 @@ export type BrandLanding = {
 };
 
 export type AirportGuide = {
+  publishedAt?: string;
   slug: string;
   title: string;
   airportName: string;

@@ -93,7 +93,7 @@ export function getProductSeoSummary(product: Product, snapshot?: ProductPriceSn
   }
   if (product.id === "p17") {
     return {
-      title: "에스티로더 갈색병 100ml 면세 가격과 회원 할인 조건",
+      title: "에스티로더 갈색병 100ml 면세 가격과 단품·듀오 비교",
       description: product.summary,
       imagePath: `/og/product/${product.slug}.png`,
       hasPrice: Boolean(best),
@@ -168,9 +168,7 @@ export function buildProductMetadata(product: Product, snapshot?: ProductPriceSn
   const seo = getProductSeoSummary(product, snapshot);
 
   const metadata = buildSeoMetadata({
-    title: product.slug === "estee-lauder-anr-100ml" && seo.hasPrice
-      ? `${product.query} 면세점 가격 비교 · 단품 기준`
-      : seo.title,
+    title: seo.title,
     description: seo.description,
     path: `/product/${product.slug}`,
     image: {

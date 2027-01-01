@@ -242,13 +242,14 @@ export const airportGuides: AirportGuide[] = [
   },
   {
     slug: "pus",
-    title: "부산 김해공항 면세 수령 가이드",
+    title: "김해공항 면세품 인도장 위치와 수령 시간",
     airportName: "김해국제공항",
-    description: "부산 김해공항 출국 전에는 면세점별 수령 가능 여부와 인도장 동선을 확인해야 합니다.",
+    terminal: "국제선 2층",
+    description: "부산 김해공항 국제선에서 출국심사를 마친 뒤 이용하는 신라·롯데면세점 인도장입니다. 항공편 출발 시각을 입력하면 면세점별 방문 시간을 계산할 수 있습니다.",
     pickupNotes: [
-      "항공편과 출국 터미널 기준으로 원본 면세점에서 최종 수령 가능 여부를 확인하세요.",
-      "지역 공항은 상품 노출과 수령 가능성이 수도권 공항과 다를 수 있습니다.",
-      "가격과 혜택은 최근 확인 공개가 기준 참고값으로 봐야 합니다.",
+      "주문 전에는 출국일과 김해공항 출발 편명을 등록하세요. 같은 항공편도 상품을 보관한 곳에 따라 주문 마감이 달라집니다.",
+      "출국 당일에는 주문자 본인의 여권 원본, 탑승권과 교환권을 준비하세요. 두 곳에서 주문했다면 각 면세점 인도장에 따로 방문하세요.",
+      "항공편이 바뀌면 주문한 면세점에 변경된 출국 정보로 수령할 수 있는지 먼저 문의하세요.",
     ],
     categoryWarnings: [
       { category: "주류", warnings: ["도착지 반입 규정과 수량 제한을 확인하세요."] },
@@ -260,7 +261,8 @@ export const airportGuides: AirportGuide[] = [
     ],
     relatedProductIds: idsFromSlugs(["rayban-wayfarer-rb2140", "byredo-blanche-100ml"]),
     relatedGuideSlugs: ["airport-duty-free-basics"],
-    updatedAt: UPDATED_AT,
+    publishedAt: UPDATED_AT,
+    updatedAt: "2027-01-01",
   },
 ];
 

@@ -45,7 +45,9 @@ test("Gimhae guides retain their three language alternates, sitemap entries and 
     if (lang === "ja") {
       const date = $("article time").attr("datetime");
       assert.equal(date, "2026-12-29");
-      assert.equal(Date.parse(entry.find("lastmod").text()), Date.parse(date + "T00:00:00+09:00"));
+      const updated = $("#guide-updated").attr("datetime");
+      assert.equal(updated, "2027-01-01");
+      assert.equal(Date.parse(entry.find("lastmod").text()), Date.parse(updated + "T00:00:00+09:00"));
     } else {
       assert.equal($("article table tbody tr").length, 2);
       assert.equal($('article a[href^="tel:"]').length, 0);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/app-link";
+import { GimhaeKoreanPickup } from "@/components/gimhae-pickup-guide";
 import { ContentProductGrid } from "@/components/content-product-grid";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { airportGuides, getAirportGuideBySlug, getRelatedGuides } from "@/lib/seo-content";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: AirportPageProps): Promise<Me
 
   return {
     title: airport.title,
-    description: `${airport.title}와 면세품 수령, 반입 주의사항, 공식 확인 링크를 정리했습니다.`,
+    description: slug === "pus" ? airport.description : `${airport.title}와 면세품 수령, 반입 주의사항, 공식 확인 링크를 정리했습니다.`,
     alternates: {
       canonical: `/airport/${airport.slug}`,
     },
@@ -54,7 +55,7 @@ export default async function AirportPage({ params }: AirportPageProps) {
     title: airport.title,
     description: airport.description,
     path: `/airport/${airport.slug}`,
-    publishedAt: airport.updatedAt,
+    publishedAt: airport.publishedAt ?? airport.updatedAt,
     updatedAt: airport.updatedAt,
   });
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -88,6 +89,8 @@ export default async function AirportPage({ params }: AirportPageProps) {
             <span>업데이트: {airport.updatedAt}</span>
           </div>
         </article>
+
+        {slug === "pus" && <GimhaeKoreanPickup />}
 
         <div className="split-grid" style={{ marginTop: 12 }}>
           <article className="surface-card">
