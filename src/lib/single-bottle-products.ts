@@ -40,7 +40,17 @@ export const singleBottleProducts: Partial<Record<string, BottleComparison>> = {
     specification: "어드밴스드 나이트 리페어 100ml 한 병 · PG5401",
     conditionsHeading: "혜택 조건",
     storeOrder: ["lotte", "shilla", "shinsegae"],
-    stores: { shilla: { offerId: "shilla-001810000515" } },
+    stores: {
+      lotte: {
+        offerId: "lotte-20000729161",
+        productUrl: "https://kor.lottedfs.com/kr/product/productDetail?prdNo=20000729161",
+      },
+      shilla: { offerId: "shilla-001810000515" },
+      shinsegae: {
+        offerId: "shinsegae-101030100636",
+        productUrl: "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636",
+      },
+    },
   },
   "creed-aventus-50ml": {
     headingId: "creed-prices-heading",

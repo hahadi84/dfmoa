@@ -10,6 +10,7 @@ import * as validation from "../src/lib/product-offer-validation.mjs";
 import * as time from "../src/lib/observation-policy.mjs";
 import { readShillaListingPrices, shillaResultPrice } from "../src/lib/shilla-listing-price.mjs";
 import { buildVerifiedHistoryRecord } from "./verified-price-history.mjs";
+import { reviewTarget } from "./price-review.mjs";
 
 const standard = { skuNo: "046331000002", code: "287148", userPrice: { guestPrice: 215.65 } };
 const fixture = (usd = "158.93", krw = "210,763") => `<li class="product_box"><a data-code="287148"></a>
@@ -163,6 +164,24 @@ test("home uses the same observation window as search even when an older store i
   snapshot.sources.shilla.items[0].fetchedAt = at(79);
   snapshot.sources.shinsegae.items[0].fetchedAt = at(80);
   assert.equal(home(), undefined);
+});
+
+test("single-bottle comparison rows accept the exact listing checked at each official store", () => {
+  for (const [id, slug] of [
+    ["p17", "estee-lauder-anr-100ml"],
+    ["p12", "bleu-de-chanel-edp-100ml"],
+    ["p1", "creed-aventus-50ml"],
+  ]) {
+    const comparison = bottleProducts.singleBottleProducts[slug];
+    for (const store of ["lotte", "shinsegae"]) {
+      const target = reviewTarget({ id }, store);
+      if (!target) continue;
+      assert.ok(comparison.storeOrder.includes(store), slug + " " + store);
+      const row = comparison.stores[store];
+      assert.equal(row?.offerId, store + "-" + target.code, slug + " " + store);
+      assert.equal(row.productUrl, target.url);
+    }
+  }
 });
 
 test("ANR 100ml requires its exact bottle and expires without substituting a conditional price", () => {
