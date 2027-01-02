@@ -3,15 +3,15 @@
   "productSlug": "hamilton-khaki-field-mechanical",
   "categorySlug": "watch",
   "query": "해밀턴 카키 필드 메카니컬",
-  "fetchedAt": "2026-12-31T11:20:34+09:00",
-  "updatedAtLabel": "2026-12-31 11:20 기준",
+  "fetchedAt": "2027-01-03T01:45:30+09:00",
+  "updatedAtLabel": "2027-01-03 01:45 기준",
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "error",
-      "source_status": "error",
+      "status": "ok",
+      "source_status": "ok",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=KHAKI%20FIELD%20Mechanical",
-      "fetchedAt": "2026-12-31T11:20:34+09:00",
+      "fetchedAt": "2027-01-03T01:45:30+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
@@ -24,20 +24,19 @@
           "title": "KHAKI FIELD Mechanical 38mm",
           "brand": "해밀턴",
           "priceUsd": 590,
-          "priceKrw": 786352,
+          "priceKrw": 787532,
           "regularUsdPrice": 590,
           "discountRate": null,
           "priceBasis": "guest",
           "conditionalPriceUsd": 531,
-          "conditionalPriceKrw": 707717,
+          "conditionalPriceKrw": 708779,
           "url": "https://www.shilladfs.com/estore/kr/ko/p/4297470",
           "imageUrl": "https://image2.shilladfs.com/files/product/2019/03/21/064922000626_20190321_14564986_12_064922000626_1.JPG",
           "matchScore": 79,
-          "fetchedAt": "2026-12-31T11:20:34+09:00"
+          "fetchedAt": "2027-01-03T01:45:30+09:00"
         }
       ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2027-01-02T11:29:47+09:00"
+      "error": null
     },
     "lotte": {
       "store": "lotte",

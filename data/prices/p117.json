@@ -32,7 +32,27 @@
         }
       ],
       "error": "HTTP 403",
-      "lastCheckedAt": "2027-01-02T11:30:02+09:00"
+      "lastCheckedAt": "2027-01-03T01:47:55+09:00"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
+      "fetchedAt": "2027-01-02T16:47:59.929Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
+      "matched_via": null,
+      "attempted_queries": [
+        "딥티크 도손 오 드 뚜왈렛 50ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
     },
     "lotte": {
       "store": "lotte",
@@ -48,26 +68,6 @@
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/103988000095",
-      "fetchedAt": "2027-01-02T02:30:07.047Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "categoryCheck": {
-        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
-        "httpStatus": 406,
-        "error": "request_failed_406"
-      },
-      "matched_via": null,
-      "attempted_queries": [
-        "딥티크 도손 오 드 뚜왈렛 50ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",

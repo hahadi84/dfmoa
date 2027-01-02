@@ -3,7 +3,7 @@
   "productSlug": "johnnie-walker-blue-label-750ml",
   "categorySlug": "liquor",
   "query": "조니워커 블루라벨 750ml",
-  "fetchedAt": "2026-12-31T11:18:51+09:00",
+  "fetchedAt": "2026-12-31T02:18:36.279Z",
   "updatedAtLabel": "2026-12-31 11:18 기준",
   "sources": {
     "shilla": {
@@ -11,47 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-31T11:18:51+09:00",
+      "fetchedAt": "2027-01-03T01:47:09+09:00",
       "queryAttempted": true,
       "matched_via": "original",
       "attempted_queries": [
         "조니워커 블루라벨 750ml"
       ],
-      "items": [
-        {
-          "id": "shilla-046331000002",
-          "manufacturerRef": "JW BLUE 75CL",
-          "title": "조니워커 블루 750ml",
-          "brand": "조니워커",
-          "priceBasis": "guest",
-          "priceKrw": 211828,
-          "priceUsd": 158.93,
-          "regularUsdPrice": 227,
-          "discountRate": 30,
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/b/johnniewalker",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%20750ml",
-          "imageUrl": "https://image1.shilladfs.com/files/product3/2026/06/04/046331000002_20260604_09370658_12_046331000002_14.JPG",
-          "matchScore": 0,
-          "fetchedAt": "2026-12-31T11:18:51+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2027-01-02T11:29:41+09:00"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2027-01-02T02:29:42.461Z",
-      "queryAttempted": true,
-      "httpStatus": 200,
-      "matched_via": null,
-      "attempted_queries": [
-        "조니워커 블루라벨 750ml"
-      ],
       "items": [],
-      "error": "product_match_failed"
+      "error": "HTTP 403"
     },
     "shinsegae": {
       "store": "shinsegae",
@@ -86,7 +53,22 @@
         }
       ],
       "error": "listing_not_featured",
-      "lastCheckedAt": "2027-01-02T02:29:43.596Z"
+      "lastCheckedAt": "2027-01-02T16:47:16.357Z"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
+      "fetchedAt": "2027-01-02T02:29:42.461Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "조니워커 블루라벨 750ml"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "hyundai": {
       "store": "hyundai",

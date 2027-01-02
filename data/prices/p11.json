@@ -11,12 +11,14 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A5%B4%EB%9D%BC%EB%B3%B4%20%EC%83%81%ED%83%88%2033%2050ml",
-      "fetchedAt": "2027-01-02T02:30:08.757Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
+      "fetchedAt": "2027-01-03T01:46:20+09:00",
+      "queryAttempted": true,
+      "matched_via": "original",
+      "attempted_queries": [
+        "르라보 상탈 33 50ml"
+      ],
       "items": [],
-      "error": "search_paused"
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",

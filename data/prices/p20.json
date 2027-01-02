@@ -6,6 +6,41 @@
   "fetchedAt": "2026-12-30T11:32:20+09:00",
   "updatedAtLabel": "2026-12-30 11:32 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+      "fetchedAt": "2026-12-11T11:29:56.344Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
+      "matched_via": null,
+      "attempted_queries": [
+        "키엘 울트라 훼이셜 크림 125ml"
+      ],
+      "items": [
+        {
+          "id": "shinsegae-104050100240",
+          "manufacturerRef": "S0666100",
+          "observationMethod": "official_page_review",
+          "title": "울트라 훼이셜 크림 125ML",
+          "brand": "키엘",
+          "priceKrw": 79200,
+          "priceUsd": 60,
+          "priceBasis": "guest",
+          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
+          "fetchedAt": "2026-12-11T11:29:56.344Z"
+        }
+      ],
+      "error": "request_failed_406",
+      "lastCheckedAt": "2027-01-02T16:48:00.337Z"
+    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -48,41 +83,6 @@
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-      "fetchedAt": "2026-12-11T11:29:56.344Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "categoryCheck": {
-        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
-        "httpStatus": 406,
-        "error": "request_failed_406"
-      },
-      "matched_via": null,
-      "attempted_queries": [
-        "키엘 울트라 훼이셜 크림 125ml"
-      ],
-      "items": [
-        {
-          "id": "shinsegae-104050100240",
-          "manufacturerRef": "S0666100",
-          "observationMethod": "official_page_review",
-          "title": "울트라 훼이셜 크림 125ML",
-          "brand": "키엘",
-          "priceKrw": 79200,
-          "priceUsd": 60,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-          "url": "https://www.ssgdfs.com/kr/goos/view/0/0/0/104050100240",
-          "fetchedAt": "2026-12-11T11:29:56.344Z"
-        }
-      ],
-      "error": "request_failed_406",
-      "lastCheckedAt": "2027-01-02T02:30:02.042Z"
     },
     "hyundai": {
       "store": "hyundai",

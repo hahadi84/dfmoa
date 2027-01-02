@@ -6,6 +6,26 @@
   "fetchedAt": "2026-12-31T11:24:29+09:00",
   "updatedAtLabel": "2026-12-31 11:24 기준",
   "sources": {
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636",
+      "fetchedAt": "2027-01-02T16:48:00.316Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/dispctg/ctg/beauty",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
+      "matched_via": null,
+      "attempted_queries": [
+        "에스티로더 갈색병 100ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
+    },
     "shilla": {
       "store": "shilla",
       "status": "error",
@@ -52,21 +72,6 @@
       ],
       "items": [],
       "error": "product_match_failed"
-    },
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636",
-      "fetchedAt": "2027-01-02T02:30:09.322Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "에스티로더 갈색병 100ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",
