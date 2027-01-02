@@ -23,11 +23,11 @@ export function deskTargets(products, history, snapshotFor = readSnapshot, now =
     const raw = snapshotFor(product.id);
     const { stores: active, pairUntil, otherStoreDeadline, comparisonUntil, lostAt, reason } = comparisonWindow(product, raw, now, history);
     for (const store of Object.keys(shops)) {
-      const target = reviewTarget(product, store);
-      if (!target) continue;
-      const id = target.id ?? store + "-" + target.code;
       const last = history.filter(r => r.productId === product.id && r.store === store)
         .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))[0];
+      const target = reviewTarget(product, store, last?.url);
+      if (!target) continue;
+      const id = target.id ?? store + "-" + target.code;
       if (!last || last.id !== id || last.url !== target.url || last.manufacturerRef !== target.ref ||
           (target.title && target.title !== last.title)) throw new Error(product.query + " · " + shops[store] + " 등록 정보 확인 필요");
       const identity = { productId: product.id, store, id, brand: last.brand, title: last.title,

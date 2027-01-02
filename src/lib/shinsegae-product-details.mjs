@@ -19,6 +19,10 @@ export function shinsegaeDetail(productId) {
 export const SHINSEGAE_BEAUTY = "https://www.ssgdfs.com/kr/dispctg/ctg/beauty";
 export const SHINSEGAE_LIQUOR = "https://www.ssgdfs.com/kr/shop/liquor_home";
 
+// Browsed manually. These are not extra collection routes.
+export const SHINSEGAE_REVIEW_LIQUOR = "https://wkr.ssgdfs.com/kr/dispctg/ctg/liquor";
+export const SHINSEGAE_REVIEW_ANR = "https://wkr.ssgdfs.com/kr/goos/view/esteelauder/skincare/0/" + listings.p17.code;
+
 // A featured card must independently expose the exact product and variant.
 export function featuredShinsegaeDetail(code) {
   const id = Object.keys(listings).find(key => listings[key].code === code);

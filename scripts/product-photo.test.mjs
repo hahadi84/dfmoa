@@ -55,7 +55,8 @@ test("two empty daily collections retain only the photo and identity, never a pr
     assert.deepEqual(saved.sources.shilla.items, []);
     assert.equal(saved.fetchedAt, null);
   }
-  const later = preparePriceSnapshot(product, saved, now + 30 * 86400000);
+  // Model two empty collections with no subsequent manual price observation.
+  const later = preparePriceSnapshot(product, saved, now + 30 * 86400000, []);
   assert.equal(later.productImage.imageUrl, bottle.imageUrl);
   assert.deepEqual(later.sources.shilla.items, []);
 });

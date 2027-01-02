@@ -7,6 +7,7 @@ import { loadSiteData } from "./snapshot-prices.mjs";
 import { appendReviews, deskTargets, renderDesk, reviewBatch } from "./review-desk.mjs";
 import { parsePriceLine, parseShinsegaeSelection } from "./review-desk/amount.mjs";
 import { soldOutChecks } from "../src/lib/store-checks.mjs";
+import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 import checks from "../data/official-store-checks.json" with { type: "json" };
 
 const { products } = loadSiteData();
@@ -86,10 +87,13 @@ test("reject changed listing, conditional, duplicate, invalid or older reviews a
 });
 
 test("newer automated observations take precedence over a delayed manual import", () => {
-  const auto = { ...sold, fetchedAt: checkedAt, ...guest, priceEvidenceUrl: sold.url, soldOut: false };
+  // The scheduled detail URL can differ from the last manually reviewed page.
+  const url = shinsegaeDetail("p17").url;
+  const auto = { ...sold, url, fetchedAt: checkedAt, ...guest, priceEvidenceUrl: url, soldOut: false };
   const snapshot = id => id === "p17" && ({ productId: id, productSlug: products.find(p => p.id === id).slug,
     sources: { shinsegae: { status: "ok", fetchedAt: checkedAt, items: [auto] } } });
   const updated = deskTargets(products, checks, snapshot, now);
+  assert.equal(updated.find(t => t.identity.id === auto.id).prior.checkedAt, checkedAt);
   assert.throws(() => reviewBatch([{ ...sold, checkedAt: new Date(now - 50).toISOString() }], products, updated, now), /시각/);
 });
 

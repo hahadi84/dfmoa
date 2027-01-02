@@ -1,4 +1,5 @@
-import { shillaCollectionDetail, shinsegaeDetail } from "./shinsegae-product-details.mjs";
+import { shillaCollectionDetail, shinsegaeDetail, SHINSEGAE_REVIEW_ANR, SHINSEGAE_REVIEW_LIQUOR } from "./shinsegae-product-details.mjs";
+import { pilotBottle } from "./whisky-pilot.mjs";
 import { observationState } from "./observation-policy.mjs";
 import { isVerifiedProductOffer } from "./product-offer-validation.mjs";
 
@@ -15,16 +16,30 @@ const lotteListings = {
   p17: { code: "20000729161", ref: "PG5401" },
 };
 
-export function reviewTarget(product, store) {
-  // Verified on Shilla's regular EDP listing. Do not redirect the scheduled
-  // search or reuse this reference for the 75 ml EDT or a limited edition.
-  if (store === "shilla" && product.id === "p116") {
-    return { code: "5031434", sku: "064113000627", ref: "DOSONP75CV1",
-      url: "https://www.shilladfs.com/estore/kr/ko/p/5031434" };
+// Public guest listings for manual checks only. Keep the scheduled sources unchanged.
+const shillaReviews = {
+  p12: { code: "370545", sku: "036913000101", ref: "107360", title: "블루 드 샤넬 오 드 빠르펭 스프레이 100ml" },
+  p17: { code: "4721722", sku: "001810000515", ref: "PG5401", title: "Advanced Night Repair 어드밴스드 나이트 리페어 싱크로나이즈드 멀티-리커버리 콤플렉스 100ml" },
+  p116: { code: "5031434", sku: "064113000627", ref: "DOSONP75CV1" },
+};
+
+export function reviewTarget(product, store, observedUrl = "") {
+  if (store === "shilla") {
+    const bottle = pilotBottle(product.id);
+    if (bottle) return { code: bottle.shillaCode, sku: bottle.shillaSku, title: bottle.shillaTitle,
+      ref: bottle.shillaRef, url: bottle.shillaUrl };
+    const listing = shillaReviews[product.id];
+    if (listing) return { ...listing, url: "https://www.shilladfs.com/estore/kr/ko/p/" + listing.code };
+    return shillaCollectionDetail(product.id);
   }
-  if (store === "shilla") return shillaCollectionDetail(product.id);
   if (!["lotte", "shinsegae"].includes(store)) return;
   const lotte = store === "lotte";
+  if (!lotte && product.id === "p17" && observedUrl === SHINSEGAE_REVIEW_ANR) {
+    return { ...shinsegaeDetail(product.id), url: observedUrl };
+  }
+  if (!lotte && pilotBottle(product.id) && observedUrl === SHINSEGAE_REVIEW_LIQUOR) {
+    return { id: "review-" + product.id + "-shinsegae", title: pilotBottle(product.id).title, url: observedUrl };
+  }
   const bottle = bottleSearches[product.id];
   if (bottle) {
     const url = lotte ? "https://kor.lottedfs.com/kr/search?comSearchWord=" + encodeURIComponent(product.query)
@@ -40,7 +55,7 @@ export function reviewTarget(product, store) {
 
 // Preflight only. No collection, file writes, automatic approvals or history updates.
 export function validateReview(row, product, now = Date.now()) {
-  const detail = product && reviewTarget(product, row.store);
+  const detail = product && reviewTarget(product, row.store, row.url);
   if (!detail || row.productId !== product.id || row.url !== detail.url ||
       row.id !== (detail.id ?? row.store + "-" + (detail.sku ?? detail.code)) || row.manufacturerRef !== detail.ref ||
       (detail.title && row.title !== detail.title) ||

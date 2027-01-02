@@ -6,6 +6,7 @@ import { checkedLedger } from "../src/lib/review-policy.mjs";
 import { preparePriceSnapshot } from "../src/lib/product-offer-validation.mjs";
 import { soldOutChecks } from "../src/lib/store-checks.mjs";
 import { selectPilotPrices } from "../src/lib/pilot-prices.mjs";
+import { SHINSEGAE_REVIEW_ANR, SHINSEGAE_REVIEW_LIQUOR, shillaCollectionDetail } from "../src/lib/shinsegae-product-details.mjs";
 import { createReader, revision, reviewHeaders } from "../netlify/functions/_shared/approved-reviews.mjs";
 
 const { products } = loadSiteData();
@@ -137,4 +138,38 @@ test("new search-list prices need exact approved evidence on both server and cli
   assert.equal(selectPilotPrices("p25",[offer],time,ledger).length,1);
   assert.equal(selectPilotPrices("p25",[{...offer,krwPrice:1}],time,ledger).length,0);
   assert.equal(selectPilotPrices("p25",[offer],time+total+1,ledger).length,0);
+});
+
+test("manual Shilla listings bind each regular bottle to its SKU, reference and evidence page", () => {
+  for (const id of ["p12", "p17", "p25", "p26"]) {
+    const row = checks.find(r => r.productId === id && r.store === "shilla" && r.checkedAt.startsWith("2027-01-02"));
+    assert.ok(row);
+    const now = Date.parse(row.checkedAt);
+    assert.equal(shillaCollectionDetail(id), undefined);
+    assert.doesNotThrow(() => checkedLedger([row], [], products, now));
+    for (const patch of [{id: row.id + "9"}, {manufacturerRef: "other"}, {url: row.url + "?extra"},
+      {title: row.title + " 한정판"}, {priceBasis: "member"}]) {
+      assert.throws(() => checkedLedger([{...row,...patch}], [], products, now));
+    }
+  }
+});
+
+test("the alternate Shinsegae pages require a matching dated review and cannot supply an automatic quote", () => {
+  for (const id of ["p17", "p25", "p26"]) {
+    const url = id === "p17" ? SHINSEGAE_REVIEW_ANR : SHINSEGAE_REVIEW_LIQUOR;
+    const row = checks.find(r => r.productId === id && r.store === "shinsegae" && r.url === url);
+    assert.ok(row);
+    const now = Date.parse(row.checkedAt);
+    const reviews = checkedLedger([row], [], products, now);
+    const offer = {id: row.id, title: row.title, brand: row.brand, storeId: row.store,
+      manufacturerRef: row.manufacturerRef, observedAt: row.checkedAt, priceEvidenceUrl: row.url,
+      krwPrice: row.priceKrw, usdPrice: row.priceUsd};
+    assert.deepEqual(selectPilotPrices(id, [offer], now, []), []);
+    assert.deepEqual(selectPilotPrices(id, [offer], now, reviews), [offer]);
+    assert.deepEqual(selectPilotPrices(id, [{...offer, krwPrice: 1}], now, reviews), []);
+    assert.deepEqual(selectPilotPrices(id, [offer], now + total + 1, reviews), []);
+    for (const wrong of [url + "#other", id === "p17" ? SHINSEGAE_REVIEW_LIQUOR : SHINSEGAE_REVIEW_ANR]) {
+      assert.throws(() => checkedLedger([{...row,url:wrong}], [], products, now));
+    }
+  }
 });
