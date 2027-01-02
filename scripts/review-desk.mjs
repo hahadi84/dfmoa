@@ -7,9 +7,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ExternalLink, Download } from "lucide-react";
 import { loadSiteData, readSnapshot } from "./snapshot-prices.mjs";
-import { reviewTarget, shinsegaeBrandUrl, shinsegaeDenied, validateReview } from "./price-review.mjs";
+import { reviewTarget, shillaReviewUrl, shinsegaeBrandUrl, shinsegaeDenied, validateReview } from "./price-review.mjs";
 import { checkedLedger } from "../src/lib/review-policy.mjs";
-import { comparisonWindow } from "./price-priority.mjs";
+import { compareUrgency, comparisonWindow } from "./price-priority.mjs";
 import { filterVerifiedSnapshot } from "../src/lib/product-offer-validation.mjs";
 import { formatObservationTime } from "../src/lib/observation-policy.mjs";
 
@@ -20,6 +20,8 @@ const shops = { lotte: "롯데", shinsegae: "신세계" };
 export function deskTargets(products, history, snapshotFor = readSnapshot, now = Date.now()) {
   const tasks = [];
   for (const product of products) {
+    const raw = snapshotFor(product.id);
+    const { stores: active, pairUntil, otherStoreDeadline, comparisonUntil, lostAt, reason } = comparisonWindow(product, raw, now, history);
     for (const store of Object.keys(shops)) {
       const target = reviewTarget(product, store);
       if (!target) continue;
@@ -30,7 +32,6 @@ export function deskTargets(products, history, snapshotFor = readSnapshot, now =
           (target.title && target.title !== last.title)) throw new Error(product.query + " · " + shops[store] + " 등록 정보 확인 필요");
       const identity = { productId: product.id, store, id, brand: last.brand, title: last.title,
         ...(target.ref && { manufacturerRef: target.ref }), url: target.url };
-      const raw = snapshotFor(product.id);
       const matches = raw?.productId === product.id && raw.productSlug === product.slug;
       const source = matches && filterVerifiedSnapshot(product, raw).sources?.[store];
       let prior = { checkedAt: last.checkedAt, soldOut: last.soldOut, priceKrw: last.soldOut ? null : last.priceKrw };
@@ -43,19 +44,21 @@ export function deskTargets(products, history, snapshotFor = readSnapshot, now =
       if (["sold_out", "stock_unverified"].includes(source?.error) && Date.parse(source.fetchedAt) > Date.parse(prior.checkedAt)) {
         prior = { checkedAt: source.fetchedAt, soldOut: source.error === "sold_out" };
       }
-      const { stores: active, pairUntil, otherStoreDeadline } = comparisonWindow(product, raw, now);
       const needsPair = active.size === 1 && !active.has(store);
       const detailDenied = store === "shinsegae" && shinsegaeDenied(product, raw);
       const deniedAt = detailDenied && Date.parse(source?.lastCheckedAt ?? source?.fetchedAt);
       tasks.push({ identity, query: product.query, shop: shops[store], code: target.code, prior,
         brandUrl: store === "shinsegae" ? shinsegaeBrandUrl(product.id) : undefined,
         detailDenied, needsReview: detailDenied && deniedAt > Date.parse(prior.checkedAt),
+        reason, comparisonUntil, lostAt, inComparison: active.has(store),
+        shillaUrl: reason ? shillaReviewUrl(product) : undefined,
         otherUntil: active.size >= 2 ? otherStoreDeadline(store) : null,
         needsPair, pairUntil: needsPair ? pairUntil : null });
     }
   }
-  return tasks.sort((a, b) => (a.pairUntil ?? Infinity) - (b.pairUntil ?? Infinity) ||
+  return tasks.sort((a, b) => compareUrgency(a, b) ||
     Number(b.needsPair) - Number(a.needsPair) ||
+    Number(b.inComparison) - Number(a.inComparison) ||
     Date.parse(a.prior.checkedAt) - Date.parse(b.prior.checkedAt));
 }
 

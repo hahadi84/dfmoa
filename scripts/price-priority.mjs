@@ -36,21 +36,48 @@ function storeObservations(sources, now) {
     .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
 }
 
-// Use the board's time window. Several options from one shop count just once.
-export function comparisonWindow(product, raw, now = Date.now()) {
-  const matches = raw?.productId === product.id && raw.productSlug === product.slug && raw.sources;
-  const rows = matches ? storeObservations(preparePriceSnapshot(product, raw, now).sources, now) : [];
-  const latest = Date.parse(rows[0]?.time);
-  const active = rows.filter(row => observationState(row.time, now) === "recent" &&
+// The second newest distinct shop determines when a comparison disappears.
+// Earlier observations can flag a recent loss, but never count as active prices.
+function windowFromRows(rows, now) {
+  const byStore = new Map();
+  for (const row of rows) {
+    if (!byStore.has(row.store) && Date.parse(row.time) <= now) byStore.set(row.store, row);
+  }
+  const shops = [...byStore.values()];
+  const latest = Date.parse(shops[0]?.time);
+  const active = shops.filter(row => observationState(row.time, now) === "recent" &&
     latest - Date.parse(row.time) <= COMPARISON_WINDOW_MS);
   const stores = new Set(active.map(row => row.store));
+  const second = Date.parse(shops[1]?.time);
+  const comparable = latest - second <= COMPARISON_WINDOW_MS;
+  const until = comparable ? second + RECENT_OBSERVATION_MS : null;
+  const comparisonUntil = stores.size >= 2 ? until : null;
+  const lostAt = until != null && until < now && now - until <= RECENT_OBSERVATION_MS ? until : null;
   // A fresh second quote can recover a single-store row only within 24h of the first.
   const pairUntil = stores.size === 1 ? latest + COMPARISON_WINDOW_MS : null;
   function otherStoreDeadline(store) {
     const other = active.find(row => row.store !== store);
     return other ? Date.parse(other.time) + COMPARISON_WINDOW_MS : null;
   }
-  return { stores, pairUntil: pairUntil >= now ? pairUntil : null, otherStoreDeadline };
+  const split = !comparable && stores.size === 1 && now - second <= 2 * RECENT_OBSERVATION_MS;
+  const reason = comparisonUntil != null && comparisonUntil <= now + DAY ? "comparison_expiring"
+    : lostAt != null ? "comparison_expired" : split ? "comparison_split" : null;
+  return { stores, active, comparisonUntil, lostAt, reason,
+    pairUntil: pairUntil >= now ? pairUntil : null, otherStoreDeadline };
+}
+
+export function comparisonWindow(product, raw, now = Date.now(), checks) {
+  const matches = raw?.productId === product.id && raw.productSlug === product.slug && raw.sources;
+  const rows = matches ? storeObservations(preparePriceSnapshot(product, raw, now, checks).sources, now) : [];
+  return windowFromRows(rows, now);
+}
+
+export function compareUrgency(a, b) {
+  const rank = { comparison_expiring: 0, comparison_split: 1, comparison_expired: 2 };
+  return (rank[a?.reason] ?? 3) - (rank[b?.reason] ?? 3) ||
+    (a?.comparisonUntil ?? Infinity) - (b?.comparisonUntil ?? Infinity) ||
+    (a?.pairUntil ?? Infinity) - (b?.pairUntil ?? Infinity) ||
+    (b?.lostAt ?? 0) - (a?.lostAt ?? 0);
 }
 
 export function comparisonStores(product, raw, now = Date.now()) {
@@ -107,8 +134,11 @@ function recheckObservations(product, raw, now) {
 export function morningPlan(products, queue, snapshotFor, now = Date.now()) {
   const deadlines = [];
   const pairs = [];
+  const comparisons = new Map();
   for (const product of products) {
     const rows = recheckObservations(product, snapshotFor(product.id), now);
+    const window = windowFromRows(rows, now);
+    if (window.reason) comparisons.set(product.slug, window);
     if (rows.some(row => row.store !== "shilla" && Date.parse(row.time) <= now &&
         now - Date.parse(row.time) <= COMPARISON_WINDOW_MS)) pairs.push(product.slug);
     const last = rows[0];
@@ -122,8 +152,8 @@ export function morningPlan(products, queue, snapshotFor, now = Date.now()) {
   const rank = row => isUrgent(row) ? 0 : due.has(row.product.slug) ? 1 : 2;
   const priority = prioritizedDemand(queue).sort((a, b) => rank(a) - rank(b) ||
     (rank(a) === 1 ? a.expires - b.expires : 0)).slice(0, 30);
-  const targets = buildMorningTargets(products, priority, pairs, due);
-  return { targets, priority, due };
+  const targets = buildMorningTargets(products, priority, pairs, due, comparisons);
+  return { targets, priority, due, comparisons };
 }
 
 export function morningTargets(products, queue, snapshotFor = () => null, now = Date.now()) {
@@ -131,7 +161,7 @@ export function morningTargets(products, queue, snapshotFor = () => null, now = 
 }
 
 // Fixed comparisons still run once even if they also appear in demand.
-function buildMorningTargets(products, priority, pairs, due) {
+function buildMorningTargets(products, priority, pairs, due, comparisons) {
   const catalog = new Map(products.map(product => [product.slug, product]));
   const detail = priority.find(row => shillaCollectionDetail(row.product.id));
   const slugs = new Set([
@@ -145,14 +175,16 @@ function buildMorningTargets(products, priority, pairs, due) {
   const remaining = priority.map(row => row.product.slug);
   const guaranteed = new Set([...slugs, ...remaining].filter(slug => catalog.has(slug)));
   let spare = REQUIRED_TOTAL - guaranteed.size;
-  for (const slug of due.keys()) {
+  const urgent = [...comparisons.keys()].sort((a, b) => compareUrgency(comparisons.get(a), comparisons.get(b)));
+  for (const slug of new Set([...urgent, ...due.keys()])) {
     if (guaranteed.has(slug) || spare > 0) {
       if (!guaranteed.has(slug)) spare--;
       slugs.add(slug);
     }
   }
   for (const slug of remaining) slugs.add(slug);
-  return [...slugs].map(slug => catalog.get(slug)).filter(Boolean);
+  return [...slugs].filter(slug => catalog.has(slug)).sort((a, b) =>
+    compareUrgency(comparisons.get(a), comparisons.get(b))).map(slug => catalog.get(slug));
 }
 
 export function eveningTargets(products, priority, urgentOnly = false) {
@@ -161,4 +193,17 @@ export function eveningTargets(products, priority, urgentOnly = false) {
   const slugs = new Set(preferred.map(row => row.product.slug));
   if (!urgentOnly) for (const slug of catalog.keys()) slugs.add(slug);
   return [...slugs].map(slug => catalog.get(slug)).filter(Boolean);
+}
+
+// Reorder only the existing candidates. recoveryStores still decides whether
+// an individual retailer may be contacted at the actual time of the attempt.
+export function eveningPlan(products, queue, snapshotFor, now = Date.now(), urgentOnly = false) {
+  const targets = eveningTargets(products, prioritizedDemand(queue), urgentOnly);
+  const comparisons = new Map();
+  for (const product of targets) {
+    const window = comparisonWindow(product, snapshotFor(product.id), now);
+    if (window.reason) comparisons.set(product.slug, window);
+  }
+  targets.sort((a, b) => compareUrgency(comparisons.get(a.slug), comparisons.get(b.slug)));
+  return { targets, comparisons };
 }

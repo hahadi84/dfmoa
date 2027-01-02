@@ -18,6 +18,12 @@ const rows = targets.map(task => {
     brand.querySelector("span").textContent = "브랜드관";
     find(".links").append(brand);
   }
+  if (task.shillaUrl) {
+    const shilla = find("a").cloneNode(true);
+    shilla.href = task.shillaUrl;
+    shilla.querySelector("span").textContent = "신라 대조용";
+    find(".links").append(shilla);
+  }
   find("h2").textContent = query;
   find(".title").textContent = identity.brand + " · " + identity.title;
   find(".codes").textContent = code ? "상품 코드 " + code + " · 품번 " + identity.manufacturerRef : "검색 결과에서 위 상품명과 단품 여부 대조";
@@ -33,6 +39,14 @@ const rows = targets.map(task => {
     find(".deadline").textContent = task.otherUntil >= Date.now()
       ? "다른 면세점과 비교해 갱신 가능 · " + showTime(task.otherUntil) + " KST까지"
       : "한 곳만 갱신하면 비교가 중단됩니다. 다른 면세점도 함께 확인하세요.";
+  }
+  if (task.comparisonUntil || task.lostAt) {
+    const notice = find(".deadline");
+    const end = task.comparisonUntil ?? task.lostAt;
+    const expired = Date.now() > end;
+    const instruction = notice.hidden || expired ? "두 곳 모두 재확인" : notice.textContent;
+    notice.hidden = false;
+    notice.textContent = showTime(end) + (expired ? " KST 비교 만료 · " : " KST 비교 만료 예정 · ") + instruction;
   }
   const price = find(".amount"), sold = find("[type=checkbox]"), action = find("button"), feedback = find(".feedback");
   function refresh() {
@@ -85,11 +99,16 @@ const rows = targets.map(task => {
 
 function filter() {
   const shop = byId("shop").value, state = byId("state").value, query = compact(byId("query").value);
+  const now = Date.now();
   let count = 0;
   for (const { task, row, search } of rows) {
     const done = confirmed.has(task);
+    const lost = task.lostAt || (task.comparisonUntil && task.comparisonUntil < now);
+    const expiring = task.comparisonUntil >= now && task.comparisonUntil <= now + 86400000;
     row.hidden = (shop && task.identity.store !== shop) || !search.includes(query) ||
-      (state === "pair" && !task.needsPair) || (state === "denied" && !task.needsReview) ||
+      (state === "expiring" && !expiring) ||
+      (state === "pair" && !task.needsPair && task.reason !== "comparison_split" && !lost) ||
+      (state === "denied" && !task.needsReview) ||
       (state && (state === "done") !== done);
     if (!row.hidden) count++;
   }

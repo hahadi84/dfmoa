@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendReviews } from "./append-reviews.mjs";
 import { loadSiteData, readHistory } from "./snapshot-prices.mjs";
-import { comparisonWindow, demandQueue, prioritizedDemand } from "./price-priority.mjs";
+import { compareUrgency, comparisonWindow, demandQueue, prioritizedDemand } from "./price-priority.mjs";
 import { formatObservationTime } from "../src/lib/observation-policy.mjs";
 import { checkedLedger, reviewTarget, validateReview } from "../src/lib/review-policy.mjs";
 export { reviewTarget, validateReview };
-import { shillaCollectionDetail, shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
+import { shinsegaeDetail } from "../src/lib/shinsegae-product-details.mjs";
 
 const stores = { shilla: "신라", shinsegae: "신세계", lotte: "롯데", hyundai: "현대" };
 
@@ -25,19 +25,40 @@ export function shinsegaeDenied(product, raw) {
     source.status === "error" && source.error === "request_failed_406";
 }
 
+export function shillaReviewUrl(product) {
+  return reviewTarget(product, "shilla")?.url ??
+    "https://www.shilladfs.com/estore/kr/ko/search?text=" + encodeURIComponent(product.query).replaceAll("(", "%28").replaceAll(")", "%29");
+}
+
 export function comparisonReview(products, snapshotFor, now = Date.now()) {
   const lines = [];
+  const risks = [];
+  const goal = 10;
+  let current = 0, expiring = 0;
+  const kst = time => formatObservationTime(new Date(time).toISOString()) + " KST";
   for (const product of products) {
-    const targets = ["shinsegae", "lotte"].filter(store => reviewTarget(product, store));
-    if (!targets.length) continue;
     const raw = snapshotFor(product.id);
-    const { stores: active, pairUntil } = comparisonWindow(product, raw, now);
+    const window = comparisonWindow(product, raw, now);
+    const { stores: active, pairUntil, reason, comparisonUntil, lostAt } = window;
+    if (active.size >= 2) current++;
+    if (reason === "comparison_expiring") expiring++;
+    const targets = ["shinsegae", "lotte"].filter(store => reviewTarget(product, store));
+    if (reason) {
+      const state = window.active.map(row => stores[row.store] + " " + formatObservationTime(row.time)).join(" / ");
+      const deadline = comparisonUntil !== null ? kst(comparisonUntil) + " 비교 만료 예정"
+        : lostAt !== null ? kst(lostAt) + " 비교 만료" : "판매처 확인 시각 차이 24시간 초과";
+      const action = pairUntil ? kst(pairUntil) + "까지 다른 판매처 확인" : "두 곳 모두 재확인";
+      const links = officialLinks(product, new Set(["shilla", ...targets, ...active]));
+      risks.push({ ...window, text: "- " + product.query + " · " + deadline + " · " +
+        (state || "현재 공개가 없음") + " · " + action + " · " + links });
+      continue;
+    }
+    if (!targets.length) continue;
     if (active.size !== 1) continue;
     const [only] = active;
     const missing = ["shilla", ...targets].filter(store => store !== only);
     const links = missing.map(store => {
-      const url = reviewTarget(product, store)?.url ??
-        "https://www.shilladfs.com/estore/kr/ko/search?text=" + encodeURIComponent(product.query);
+      const url = reviewTarget(product, store)?.url ?? shillaReviewUrl(product);
       return "[" + stores[store] + "](" + url + ")";
     });
     const brandUrl = missing.includes("shinsegae") && shinsegaeBrandUrl(product.id);
@@ -51,20 +72,27 @@ export function comparisonReview(products, snapshotFor, now = Date.now()) {
     lines.push({ order: pairUntil ?? Infinity,
       text: "- " + product.query + " · " + stores[only] + "만 확인 · " + deadline + " · " + links.join(" · ") });
   }
-  return ["## 복수 면세점 비교 복구 후보 " + lines.length + "종", "",
+  return ["## 복수 면세점 비교 " + current + "종 / 목표 " + goal + "종", "",
+    kst(now) + " 기준 · 목표까지 " + Math.max(0, goal - current) + "종 · 24시간 안에 " +
+      expiring + "종 만료 예정 · 갱신이 없으면 " + (current - expiring) + "종 유지", "",
+    "### 만료 임박과 재확인 목록", "",
+    "같은 규격의 로그인 전 단품 가격과 재고를 확인하세요. 한 곳만 갱신하면 확인 시차가 24시간을 넘어 비교가 끊길 수 있습니다.",
+    "시각은 한국 시간입니다. 접근 제한, 품절, 미확인은 새 가격으로 기록하지 않습니다.", "",
+    ...(risks.length ? risks.sort(compareUrgency).map(row => row.text) : ["해당 상품 없음"]), "",
+    "### 한 곳만 확인된 추가 후보 " + lines.length + "종", "",
     "가격이 한 곳만 남은 등록 상품입니다. 같은 단품의 구매 가능 여부와 24시간 이내 표시가를 대조하세요.",
     ...lines.sort((a, b) => a.order - b.order).map(line => line.text), ""].join("\n");
 }
 
-function officialLinks(product) {
+function officialLinks(product, include) {
   const word = encodeURIComponent(product.query).replaceAll("(", "%28").replaceAll(")", "%29");
   const urls = {
-    shilla: shillaCollectionDetail(product.id)?.url ?? "https://www.shilladfs.com/estore/kr/ko/search?text=" + word,
+    shilla: shillaReviewUrl(product),
     shinsegae: shinsegaeDetail(product.id)?.url ?? "https://www.ssgdfs.com/kr/search/resultsTotal?query=" + word,
     lotte: "https://kor.lottedfs.com/kr/search?comSearchWord=" + word,
     hyundai: "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=" + word,
   };
-  return Object.entries(urls).map(([key, url]) =>
+  return Object.entries(urls).filter(([key]) => !include || include.has(key)).map(([key, url]) =>
     "[" + stores[key] + "](" + (reviewTarget(product, key)?.url ?? url) + ")").join(" · ");
 }
 
@@ -134,6 +162,7 @@ function main() {
   const comparison = comparisonReview(products, snapshotFor);
   console.log(comparison);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, comparison);
+  if (process.argv.includes("--comparisons")) return;
   const demand = read("data/search-demand.json");
   if (!demand.generatedAt) {
     console.warn("::warning::검색 집계가 없어 이번 확인 목록을 생략했습니다.");

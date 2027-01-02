@@ -23,8 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm ci
-      - run: node --test scripts/shilla-search-retention.test.mjs scripts/price-recovery.test.mjs scripts/price-collection.test.mjs scripts/prepare-recovery-push.test.mjs
+      - run: node --test scripts/shilla-search-retention.test.mjs scripts/price-recovery.test.mjs scripts/price-collection.test.mjs scripts/prepare-recovery-push.test.mjs scripts/comparison-expiry.test.mjs
       - name: Recheck eligible stores without replacing unrelated observations
+        id: prices
         run: node scripts/snapshot-prices.mjs --recover
         timeout-minutes: 30
       - name: Publish recovered observations
@@ -38,6 +39,10 @@ jobs:
             node scripts/prepare-recovery-push.mjs
             git push
           fi
+
+      - name: Report comparison deadlines and official review links
+        if: always() && (steps.prices.outcome == 'success' || steps.prices.outcome == 'failure')
+        run: npm run prices:review -- --comparisons
 
   snapshot:
     if: github.event.schedule != '0 10 * * *'
@@ -72,6 +77,7 @@ jobs:
       - name: Record verified whisky comparison after collection
         run: node scripts/report-coverage.mjs --record-pilot
       - name: List popular products for manual verification
+        if: always() && (steps.prices.outcome == 'success' || steps.prices.outcome == 'failure')
         run: npm run prices:review
       - name: Commit updated prices
         if: always()

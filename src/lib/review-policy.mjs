@@ -16,6 +16,12 @@ const lotteListings = {
 };
 
 export function reviewTarget(product, store) {
+  // Verified on Shilla's regular EDP listing. Do not redirect the scheduled
+  // search or reuse this reference for the 75 ml EDT or a limited edition.
+  if (store === "shilla" && product.id === "p116") {
+    return { code: "5031434", sku: "064113000627", ref: "DOSONP75CV1",
+      url: "https://www.shilladfs.com/estore/kr/ko/p/5031434" };
+  }
   if (store === "shilla") return shillaCollectionDetail(product.id);
   if (!["lotte", "shinsegae"].includes(store)) return;
   const lotte = store === "lotte";

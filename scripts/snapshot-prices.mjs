@@ -12,7 +12,7 @@ import { resolveSearchDemand, mergeSnapshotAfterFailure } from "./search-demand.
 
 import { createRetailerCollector } from "./retailer-snapshot.mjs";
 import { recoveryStores, scheduledShilla } from "./price-recovery.mjs";
-import { demandQueue, prioritizedDemand, eveningTargets, morningPlan } from "./price-priority.mjs";
+import { demandQueue, eveningPlan, morningPlan } from "./price-priority.mjs";
 import { reportCollection, summarizeCollection } from "./price-diagnostics.mjs";
 const collectRetailers = createRetailerCollector();
 const collectShilla = scheduledShilla(fetchShillaPrices);
@@ -352,14 +352,18 @@ async function main() {
   if (urgentOnly && !evening) throw new Error("--urgent-only requires --recover");
   if (evening || preview) {
     const queue = savedPriority(products);
-    const plan = evening ? null : morningPlan(products, queue, readSnapshot);
-    const targets = evening ? eveningTargets(products, prioritizedDemand(queue), urgentOnly) : plan.targets;
+    const now = Date.now();
+    const plan = evening ? eveningPlan(products, queue, readSnapshot, now, urgentOnly)
+      : morningPlan(products, queue, readSnapshot, now);
+    const { targets, comparisons } = plan;
     if (!preview) return recover(targets, loadShillaSearchCache());
     const rows = targets.map(product => ({
       product: product.query, id: product.id,
-      priority: queue.find(row => row.product.id === product.id)?.reason ?? "catalog",
-      refreshBy: plan?.due.get(product.slug) ? new Date(plan.due.get(product.slug)).toISOString() : undefined,
-      stores: evening ? recoveryStores(product, readSnapshot(product.id)) : undefined,
+      priority: comparisons.get(product.slug)?.reason ?? queue.find(row => row.product.id === product.id)?.reason ?? "catalog",
+      comparisonUntil: comparisons.get(product.slug)?.comparisonUntil
+        ? new Date(comparisons.get(product.slug).comparisonUntil).toISOString() : undefined,
+      refreshBy: plan.due?.has(product.slug) ? new Date(plan.due.get(product.slug)).toISOString() : undefined,
+      stores: evening ? recoveryStores(product, readSnapshot(product.id), now) : undefined,
     })).filter(row => !evening || row.stores.length);
     console.log(JSON.stringify(rows, null, 2));
     return;
