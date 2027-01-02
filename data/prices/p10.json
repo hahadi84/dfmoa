@@ -3,55 +3,42 @@
   "productSlug": "byredo-blanche-100ml",
   "categorySlug": "perfume",
   "query": "바이레도 블랑쉬 100ml",
-  "fetchedAt": "2026-12-30T10:41:36+09:00",
-  "updatedAtLabel": "2026-12-30 10:41 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
-      "fetchedAt": "2026-12-30T10:41:36+09:00",
-      "queryAttempted": true,
-      "matched_via": "product_detail",
-      "attempted_queries": [
-        "65204847"
-      ],
-      "items": [
-        {
-          "id": "shilla-163113000265",
-          "manufacturerRef": "65204847",
-          "brand": "바이레도",
-          "title": "Blanche EDP 100ML",
-          "priceUsd": 253,
-          "priceKrw": 338185,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/5495371",
-          "fetchedAt": "2026-12-30T10:41:36+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-31T11:21:29+09:00"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-31T02:21:34.173Z",
+      "fetchedAt": "2027-01-02T02:30:09.010Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "detail_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
+      "fetchedAt": "2027-01-02T02:30:09.040Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "바이레도 블랑쉬 100ml"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-31T02:21:34.173Z",
+      "fetchedAt": "2027-01-02T02:30:09.010Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -63,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%B0%94%EC%9D%B4%EB%A0%88%EB%8F%84%20%EB%B8%94%EB%9E%91%EC%89%AC%20100ml",
-      "fetchedAt": "2026-12-31T02:21:34.173Z",
+      "fetchedAt": "2027-01-02T02:30:09.010Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

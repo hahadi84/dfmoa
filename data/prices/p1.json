@@ -3,43 +3,42 @@
   "productSlug": "creed-aventus-50ml",
   "categorySlug": "perfume",
   "query": "크리드 어벤투스 50ml",
-  "fetchedAt": "2026-12-30T10:42:27+09:00",
-  "updatedAtLabel": "2026-12-30 10:42 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
-      "fetchedAt": "2026-12-30T10:42:27+09:00",
+      "fetchedAt": "2027-01-02T02:30:09.042Z",
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
+      "items": [],
+      "error": "detail_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
+      "fetchedAt": "2027-01-02T02:30:09.090Z",
       "queryAttempted": true,
-      "matched_via": "product_detail",
+      "httpStatus": 200,
+      "matched_via": null,
       "attempted_queries": [
-        "1105042"
+        "크리드 어벤투스 50ml"
       ],
-      "items": [
-        {
-          "id": "shilla-162513000012",
-          "manufacturerRef": "1105042",
-          "brand": "크리드",
-          "title": "AVENTUS 50ml",
-          "priceUsd": 300,
-          "priceKrw": 401010,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/3390888",
-          "fetchedAt": "2026-12-30T10:42:27+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2027-01-01T02:41:49+09:00"
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=110370400011",
-      "fetchedAt": "2026-12-31T17:41:54.156Z",
+      "fetchedAt": "2027-01-02T02:30:09.043Z",
       "queryAttempted": true,
       "httpStatus": 406,
       "categoryCheck": {
@@ -54,24 +53,12 @@
       "items": [],
       "error": "request_failed_406"
     },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-31T02:21:34.175Z",
-      "queryAttempted": false,
-      "matched_via": null,
-      "attempted_queries": [],
-      "items": [],
-      "error": "robots_or_terms_restricted"
-    },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%81%AC%EB%A6%AC%EB%93%9C%20%EC%96%B4%EB%B2%A4%ED%88%AC%EC%8A%A4%2050ml",
-      "fetchedAt": "2026-12-31T02:21:34.175Z",
+      "fetchedAt": "2027-01-02T02:30:09.043Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

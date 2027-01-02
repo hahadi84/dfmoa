@@ -33,27 +33,30 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-31T02:30:44.179Z",
+      "pausedAt": "2027-01-02T02:30:08.241Z",
       "lastCheckedAt": "2026-12-31T02:36:28+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
-      "fetchedAt": "2026-12-31T02:30:44.179Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:08.284Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "제주 감귤 초콜릿"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
-      "fetchedAt": "2026-12-31T02:30:44.179Z",
+      "fetchedAt": "2027-01-02T02:30:08.241Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%20%EC%B4%88%EC%BD%9C%EB%A6%BF",
-      "fetchedAt": "2026-12-31T02:30:44.179Z",
+      "fetchedAt": "2027-01-02T02:30:08.241Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

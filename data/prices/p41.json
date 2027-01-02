@@ -12,11 +12,9 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=L2605089218",
       "fetchedAt": "2026-12-31T02:32:38+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "L2605089218"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-000814009676",
@@ -36,27 +34,31 @@
           "fetchedAt": "2026-12-31T02:32:38+09:00"
         }
       ],
-      "error": "HTTP 403",
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:07.726Z",
       "lastCheckedAt": "2026-12-31T11:28:39+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-12-31T02:28:44.172Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:07.815Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "롱샴 르 플리아쥬 미디엄"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-12-31T02:28:44.172Z",
+      "fetchedAt": "2027-01-02T02:30:07.726Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -68,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%B1%EC%83%B4%20%EB%A5%B4%20%ED%94%8C%EB%A6%AC%EC%95%84%EC%A5%AC%20%EB%AF%B8%EB%94%94%EC%97%84",
-      "fetchedAt": "2026-12-31T02:28:44.172Z",
+      "fetchedAt": "2027-01-02T02:30:07.726Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

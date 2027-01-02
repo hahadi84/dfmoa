@@ -11,35 +11,34 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-31T11:23:24+09:00",
-      "queryAttempted": true,
-      "matched_via": "alias_nospace",
-      "attempted_queries": [
-        "헤라 블랙 쿠션 15g",
-        "헤라블랙쿠션15g",
-        "헤라 블랙 쿠션"
-      ],
-      "items": [],
-      "error": "product_match_failed"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-31T02:23:24.606Z",
+      "fetchedAt": "2027-01-02T02:30:09.170Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "search_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
+      "fetchedAt": "2027-01-02T02:30:09.202Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "헤라 블랙 쿠션 15g"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-31T02:23:24.606Z",
+      "fetchedAt": "2027-01-02T02:30:09.170Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -51,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%2015g",
-      "fetchedAt": "2026-12-31T02:23:24.606Z",
+      "fetchedAt": "2027-01-02T02:30:09.170Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

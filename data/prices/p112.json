@@ -35,27 +35,30 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-31T02:30:44.175Z",
+      "pausedAt": "2027-01-02T02:30:08.367Z",
       "lastCheckedAt": "2026-12-31T02:38:13+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=5636712",
-      "fetchedAt": "2026-12-31T02:30:44.175Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:08.398Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "5636712"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=5636712",
-      "fetchedAt": "2026-12-31T02:30:44.175Z",
+      "fetchedAt": "2027-01-02T02:30:08.367Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=5636712",
-      "fetchedAt": "2026-12-31T02:30:44.175Z",
+      "fetchedAt": "2027-01-02T02:30:08.367Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A9%94%EA%B0%80%EB%A7%A8%20180%EC%A0%95",
       "fetchedAt": "2026-12-31T11:29:49+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "메가맨 180정"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-050628000526",
@@ -34,26 +32,31 @@
           "fetchedAt": "2026-12-31T11:29:49+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:10.291Z",
+      "lastCheckedAt": "2026-12-31T11:29:49+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-31T02:29:49.569Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:10.324Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "GNC 메가맨"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-31T02:29:49.569Z",
+      "fetchedAt": "2027-01-02T02:30:10.291Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=GNC%20%EB%A9%94%EA%B0%80%EB%A7%A8",
-      "fetchedAt": "2026-12-31T02:29:49.569Z",
+      "fetchedAt": "2027-01-02T02:30:10.291Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -6,32 +6,15 @@
   "fetchedAt": "2026-12-31T11:24:29+09:00",
   "updatedAtLabel": "2026-12-31 11:24 기준",
   "sources": {
-    "shinsegae": {
-      "store": "shinsegae",
-      "status": "error",
-      "source_status": "error",
-      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636",
-      "fetchedAt": "2026-12-31T17:42:34.910Z",
-      "queryAttempted": true,
-      "httpStatus": 406,
-      "matched_via": null,
-      "attempted_queries": [
-        "에스티로더 갈색병 100ml"
-      ],
-      "items": [],
-      "error": "request_failed_406"
-    },
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%82%98%EC%9D%B4%ED%8A%B8%20%EB%A6%AC%ED%8E%98%EC%96%B4%20100ml",
       "fetchedAt": "2026-12-31T11:24:29+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "나이트 리페어 100ml"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-001810000515",
@@ -51,26 +34,46 @@
           "fetchedAt": "2026-12-31T11:24:29+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:09.322Z",
+      "lastCheckedAt": "2026-12-31T11:24:29+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EA%B0%88%EC%83%89%EB%B3%91%20100ml",
-      "fetchedAt": "2026-12-31T02:24:29.604Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:09.352Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "에스티로더 갈색병 100ml"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
+    },
+    "shinsegae": {
+      "store": "shinsegae",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://www.ssgdfs.com/kr/goos/initDetailGoos?goos_cd=101030100636",
+      "fetchedAt": "2027-01-02T02:30:09.322Z",
+      "queryAttempted": true,
+      "httpStatus": 406,
+      "matched_via": null,
+      "attempted_queries": [
+        "에스티로더 갈색병 100ml"
+      ],
+      "items": [],
+      "error": "request_failed_406"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EA%B0%88%EC%83%89%EB%B3%91%20100ml",
-      "fetchedAt": "2026-12-31T02:24:29.604Z",
+      "fetchedAt": "2027-01-02T02:30:09.322Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

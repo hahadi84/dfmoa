@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=KHAKI%20FIELD%20Mechanical",
       "fetchedAt": "2026-12-31T11:20:34+09:00",
       "queryAttempted": true,
@@ -36,26 +36,30 @@
           "fetchedAt": "2026-12-31T11:20:34+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2027-01-02T11:29:47+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-31T02:20:34.621Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:29:52.171Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "해밀턴 카키 필드 메카니컬"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-31T02:20:34.621Z",
+      "fetchedAt": "2027-01-02T02:29:52.046Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +71,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%ED%95%B4%EB%B0%80%ED%84%B4%20%EC%B9%B4%ED%82%A4%20%ED%95%84%EB%93%9C%20%EB%A9%94%EC%B9%B4%EB%8B%88%EC%BB%AC",
-      "fetchedAt": "2026-12-31T02:20:34.621Z",
+      "fetchedAt": "2027-01-02T02:29:52.046Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
       "fetchedAt": "2026-12-31T11:26:59+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "로얄살루트 21년 700ml"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-110231000020",
@@ -35,26 +33,31 @@
           "fetchedAt": "2026-12-31T11:26:59+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:09.541Z",
+      "lastCheckedAt": "2026-12-31T11:26:59+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-31T02:26:59.720Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:09.572Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "로얄살루트 21년 700ml"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-31T02:26:59.720Z",
+      "fetchedAt": "2027-01-02T02:30:09.541Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -66,7 +69,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%A1%9C%EC%96%84%EC%82%B4%EB%A3%A8%ED%8A%B8%2021%EB%85%84%20700ml",
-      "fetchedAt": "2026-12-31T02:26:59.720Z",
+      "fetchedAt": "2027-01-02T02:30:09.541Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

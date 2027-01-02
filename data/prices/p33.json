@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=0OO9406A940634",
       "fetchedAt": "2026-12-31T11:20:54+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "0OO9406A940634"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-031525001907",
@@ -34,26 +32,31 @@
           "fetchedAt": "2026-12-31T11:20:54+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:29:52.186Z",
+      "lastCheckedAt": "2026-12-31T11:20:54+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-31T02:20:54.814Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:29:52.269Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "오클리 수트로 OO9406"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-31T02:20:54.814Z",
+      "fetchedAt": "2027-01-02T02:29:52.186Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -65,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%98%A4%ED%81%B4%EB%A6%AC%20%EC%88%98%ED%8A%B8%EB%A1%9C%20OO9406",
-      "fetchedAt": "2026-12-31T02:20:54.814Z",
+      "fetchedAt": "2027-01-02T02:29:52.186Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

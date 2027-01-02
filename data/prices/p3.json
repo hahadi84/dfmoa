@@ -3,55 +3,44 @@
   "productSlug": "sulwhasoo-first-care-serum-90ml",
   "categorySlug": "beauty",
   "query": "설화수 윤조에센스 90ml",
-  "fetchedAt": "2026-12-30T10:41:53+09:00",
-  "updatedAtLabel": "2026-12-30 10:41 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
-      "fetchedAt": "2026-12-30T10:41:53+09:00",
+      "fetchedAt": "2027-01-02T11:29:52+09:00",
       "queryAttempted": true,
       "matched_via": "product_detail",
       "attempted_queries": [
         "111175065"
       ],
-      "items": [
-        {
-          "id": "shilla-670610001167",
-          "manufacturerRef": "111175065",
-          "brand": "설화수",
-          "title": "윤조에센스 6세대 90ml",
-          "priceUsd": 88,
-          "priceKrw": 117629,
-          "priceBasis": "guest",
-          "priceEvidenceUrl": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
-          "url": "https://www.shilladfs.com/estore/kr/ko/p/5899365",
-          "fetchedAt": "2026-12-30T10:41:53+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2027-01-01T02:41:55+09:00"
+      "items": [],
+      "error": "HTTP 403"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%2090ml",
-      "fetchedAt": "2026-12-31T02:24:19.539Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:29:57.260Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "설화수 윤조에센스 90ml"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%2090ml",
-      "fetchedAt": "2026-12-31T02:24:19.539Z",
+      "fetchedAt": "2027-01-02T02:29:57.044Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -63,7 +52,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%2090ml",
-      "fetchedAt": "2026-12-31T02:24:19.539Z",
+      "fetchedAt": "2027-01-02T02:29:57.044Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

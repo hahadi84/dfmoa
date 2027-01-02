@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=232789D",
       "fetchedAt": "2026-12-31T11:28:39+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "232789D"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-031914003125",
@@ -36,26 +34,31 @@
           "fetchedAt": "2026-12-31T11:28:39+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:08.609Z",
+      "lastCheckedAt": "2026-12-31T11:28:39+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=232789D",
-      "fetchedAt": "2026-12-31T02:28:39.470Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:08.638Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "232789D"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=232789D",
-      "fetchedAt": "2026-12-31T02:28:39.470Z",
+      "fetchedAt": "2027-01-02T02:30:08.609Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=232789D",
-      "fetchedAt": "2026-12-31T02:28:39.470Z",
+      "fetchedAt": "2027-01-02T02:30:08.609Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

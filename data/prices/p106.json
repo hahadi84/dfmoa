@@ -8,15 +8,13 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=TF-891-K-5901A",
       "fetchedAt": "2026-12-31T11:30:29+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "TF-891-K-5901A"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-052525001584",
@@ -36,26 +34,31 @@
           "fetchedAt": "2026-12-31T11:30:29+09:00"
         }
       ],
-      "error": null
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:10.572Z",
+      "lastCheckedAt": "2026-12-31T11:30:29+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=TF-891-K-5901A",
-      "fetchedAt": "2026-12-31T02:30:29.544Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:10.607Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "TF-891-K-5901A"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=TF-891-K-5901A",
-      "fetchedAt": "2026-12-31T02:30:29.544Z",
+      "fetchedAt": "2027-01-02T02:30:10.572Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=TF-891-K-5901A",
-      "fetchedAt": "2026-12-31T02:30:29.544Z",
+      "fetchedAt": "2027-01-02T02:30:10.572Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

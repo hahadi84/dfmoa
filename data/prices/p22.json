@@ -11,34 +11,34 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8",
-      "fetchedAt": "2026-12-31T11:24:04+09:00",
-      "queryAttempted": true,
-      "matched_via": "alias_en",
-      "attempted_queries": [
-        "시세이도 얼티뮨",
-        "시세이도 얼티뮨 75ml"
-      ],
-      "items": [],
-      "error": "HTTP 403"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-31T02:24:09.171Z",
+      "fetchedAt": "2027-01-02T02:30:09.245Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "search_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
+      "fetchedAt": "2027-01-02T02:30:09.275Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "시세이도 얼티뮨 75ml"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-31T02:24:09.171Z",
+      "fetchedAt": "2027-01-02T02:30:09.245Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -50,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8B%9C%EC%84%B8%EC%9D%B4%EB%8F%84%20%EC%96%BC%ED%8B%B0%EB%AE%A8%2075ml",
-      "fetchedAt": "2026-12-31T02:24:09.171Z",
+      "fetchedAt": "2027-01-02T02:30:09.245Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

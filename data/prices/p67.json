@@ -35,27 +35,30 @@
         }
       ],
       "error": "search_paused",
-      "pausedAt": "2026-12-31T02:30:44.173Z",
+      "pausedAt": "2027-01-02T02:30:08.041Z",
       "lastCheckedAt": "2026-12-31T02:34:58+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-31T02:30:44.173Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:08.072Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "스와로브스키 SWAN NECKLACE CZWH/RHS"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-31T02:30:44.173Z",
+      "fetchedAt": "2027-01-02T02:30:08.041Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -67,7 +70,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%8A%A4%EC%99%80%EB%A1%9C%EB%B8%8C%EC%8A%A4%ED%82%A4%20SWAN%20NECKLACE%20CZWH%2FRHS",
-      "fetchedAt": "2026-12-31T02:30:44.173Z",
+      "fetchedAt": "2027-01-02T02:30:08.041Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

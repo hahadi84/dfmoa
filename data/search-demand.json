@@ -1,14 +1,26 @@
 {
-  "generatedAt": "2026-12-31T02:18:08.470Z",
+  "generatedAt": "2027-01-02T02:29:41.179Z",
   "windowDays": 7,
   "metric": "daily_tab_product_searches",
   "products": [
+    {
+      "productSlug": "johnnie-walker-blue-label-750ml",
+      "count": 2
+    },
+    {
+      "productSlug": "tiffany-return-to-tiffany-bracelet",
+      "count": 2
+    },
     {
       "productSlug": "tom-ford-oud-wood-50ml",
       "count": 2
     },
     {
       "productSlug": "bleu-de-chanel-edp-100ml",
+      "count": 1
+    },
+    {
+      "productSlug": "celine-triomphe-cl40194u",
       "count": 1
     },
     {
@@ -32,19 +44,23 @@
       "count": 1
     },
     {
-      "productSlug": "polo-ralph-lauren-cap",
+      "productSlug": "rayban-rb2016-601-31",
       "count": 1
     },
     {
-      "productSlug": "samsonite-evoa-spinner",
+      "productSlug": "sony-wh-1000xm5",
+      "count": 1
+    },
+    {
+      "productSlug": "stscott-brenta-st5088rrbr",
+      "count": 1
+    },
+    {
+      "productSlug": "sulwhasoo-first-care-serum-90ml",
       "count": 1
     },
     {
       "productSlug": "swatch-moonswatch-mission-moon",
-      "count": 1
-    },
-    {
-      "productSlug": "tiffany-return-to-tiffany-bracelet",
       "count": 1
     },
     {

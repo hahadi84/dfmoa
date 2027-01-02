@@ -3,58 +3,42 @@
   "productSlug": "stscott-brenta-st5088rrbr",
   "categorySlug": "watch",
   "query": "ST5088RRBR",
-  "fetchedAt": "2026-12-30T10:46:21+09:00",
-  "updatedAtLabel": "2026-12-30 10:46 기준",
+  "fetchedAt": null,
+  "updatedAtLabel": null,
   "sources": {
     "shilla": {
       "store": "shilla",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=ST5088RRBR",
-      "fetchedAt": "2026-12-30T10:46:21+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "ST5088RRBR"
-      ],
-      "items": [
-        {
-          "id": "shilla-930722000002",
-          "manufacturerRef": "ST5088RRBR",
-          "title": "#Rose / BRENTA LEATHER WATCH",
-          "brand": "세인트스코트",
-          "priceUsd": 23.8,
-          "priceKrw": 31813,
-          "regularUsdPrice": 23.8,
-          "discountRate": null,
-          "priceBasis": "guest",
-          "url": "https://www.shilladfs.com/estore/kr/ko/search?text=%23Rose%20%2F%20BRENTA%20LEATHER%20WATCH",
-          "imageUrl": "https://image1.shilladfs.com/files/product2/2025/10/28/930722000002_20251028_16244925_12_930722000002_1.JPG",
-          "matchScore": 0,
-          "fetchedAt": "2026-12-30T10:46:21+09:00"
-        }
-      ],
-      "error": "HTTP 403",
-      "lastCheckedAt": "2026-12-31T11:30:34+09:00"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST5088RRBR",
-      "fetchedAt": "2026-12-31T02:30:39.165Z",
+      "fetchedAt": "2027-01-02T02:29:52.324Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "search_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=ST5088RRBR",
+      "fetchedAt": "2027-01-02T02:29:52.377Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "ST5088RRBR"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=ST5088RRBR",
-      "fetchedAt": "2026-12-31T02:30:39.165Z",
+      "fetchedAt": "2027-01-02T02:29:52.324Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -66,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=ST5088RRBR",
-      "fetchedAt": "2026-12-31T02:30:39.165Z",
+      "fetchedAt": "2027-01-02T02:29:52.324Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

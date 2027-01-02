@@ -8,8 +8,8 @@
   "sources": {
     "shilla": {
       "store": "shilla",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
       "fetchedAt": "2026-12-31T11:18:51+09:00",
       "queryAttempted": true,
@@ -35,28 +35,37 @@
           "fetchedAt": "2026-12-31T11:18:51+09:00"
         }
       ],
-      "error": null
+      "error": "HTTP 403",
+      "lastCheckedAt": "2027-01-02T11:29:41+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-31T02:18:51.821Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:29:42.461Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "조니워커 블루라벨 750ml"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
-      "status": "ok",
-      "source_status": "ok",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/main/initMain",
       "fetchedAt": "2026-12-31T02:18:36.279Z",
       "queryAttempted": true,
       "httpStatus": 200,
+      "categoryCheck": {
+        "url": "https://www.ssgdfs.com/kr/shop/liquor_home",
+        "httpStatus": 406,
+        "error": "request_failed_406"
+      },
       "matched_via": null,
       "attempted_queries": [
         "조니워커 블루라벨 750ml"
@@ -76,14 +85,15 @@
           "fetchedAt": "2026-12-31T02:18:36.279Z"
         }
       ],
-      "error": null
+      "error": "listing_not_featured",
+      "lastCheckedAt": "2027-01-02T02:29:43.596Z"
     },
     "hyundai": {
       "store": "hyundai",
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EB%B2%A8%20750ml",
-      "fetchedAt": "2026-12-31T02:18:51.821Z",
+      "fetchedAt": "2027-01-02T02:29:42.002Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

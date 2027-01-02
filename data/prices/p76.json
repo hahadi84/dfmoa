@@ -12,11 +12,9 @@
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C",
       "fetchedAt": "2026-12-31T02:35:58+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "락토핏 골드"
-      ],
+      "queryAttempted": false,
+      "matched_via": null,
+      "attempted_queries": [],
       "items": [
         {
           "id": "shilla-973828000017",
@@ -34,27 +32,31 @@
           "fetchedAt": "2026-12-31T02:35:58+09:00"
         }
       ],
-      "error": "HTTP 403",
+      "error": "search_paused",
+      "pausedAt": "2027-01-02T02:30:08.161Z",
       "lastCheckedAt": "2026-12-31T11:29:49+09:00"
     },
     "lotte": {
       "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
+      "status": "error",
+      "source_status": "error",
       "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-12-31T02:29:54.185Z",
-      "queryAttempted": false,
+      "fetchedAt": "2027-01-02T02:30:08.204Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
       "matched_via": null,
-      "attempted_queries": [],
+      "attempted_queries": [
+        "락토핏 골드 유산균"
+      ],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-12-31T02:29:54.185Z",
+      "fetchedAt": "2027-01-02T02:30:08.161Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -66,7 +68,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EB%9D%BD%ED%86%A0%ED%95%8F%20%EA%B3%A8%EB%93%9C%20%EC%9C%A0%EC%82%B0%EA%B7%A0",
-      "fetchedAt": "2026-12-31T02:29:54.185Z",
+      "fetchedAt": "2027-01-02T02:30:08.161Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],

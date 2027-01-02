@@ -11,33 +11,34 @@
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.shilladfs.com/estore/kr/ko/search?text=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4",
-      "fetchedAt": "2026-12-31T11:24:19+09:00",
-      "queryAttempted": true,
-      "matched_via": "original",
-      "attempted_queries": [
-        "이솝 레저렉션 핸드밤"
-      ],
-      "items": [],
-      "error": "stock_unverified"
-    },
-    "lotte": {
-      "store": "lotte",
-      "status": "disabled_by_policy",
-      "source_status": "disabled_by_policy",
-      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-31T02:24:19.538Z",
+      "fetchedAt": "2027-01-02T02:30:09.276Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
       "items": [],
-      "error": "robots_or_terms_restricted"
+      "error": "search_paused"
+    },
+    "lotte": {
+      "store": "lotte",
+      "status": "error",
+      "source_status": "error",
+      "searchUrl": "https://kor.lottedfs.com/kr/search?comSearchWord=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
+      "fetchedAt": "2027-01-02T02:30:09.319Z",
+      "queryAttempted": true,
+      "httpStatus": 200,
+      "matched_via": null,
+      "attempted_queries": [
+        "이솝 레저렉션 핸드밤 75ml"
+      ],
+      "items": [],
+      "error": "product_match_failed"
     },
     "shinsegae": {
       "store": "shinsegae",
       "status": "error",
       "source_status": "error",
       "searchUrl": "https://www.ssgdfs.com/kr/search/resultsTotal?query=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-31T02:24:19.538Z",
+      "fetchedAt": "2027-01-02T02:30:09.277Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
@@ -49,7 +50,7 @@
       "status": "disabled_by_policy",
       "source_status": "disabled_by_policy",
       "searchUrl": "https://m.hddfs.com/shop/sr/searchResult.do?searchType=basic&searchTerm=%EC%9D%B4%EC%86%9D%20%EB%A0%88%EC%A0%80%EB%A0%89%EC%85%98%20%ED%95%B8%EB%93%9C%EB%B0%A4%2075ml",
-      "fetchedAt": "2026-12-31T02:24:19.538Z",
+      "fetchedAt": "2027-01-02T02:30:09.277Z",
       "queryAttempted": false,
       "matched_via": null,
       "attempted_queries": [],
